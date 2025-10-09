@@ -29,19 +29,62 @@ class AgentCore:
 
     def _select_reasoning_model(self):
         """
-        Seleciona um modelo Gemini disponível para o raciocínio interno do agente.
+        Lista os modelos Gemini disponíveis e solicita que o usuário escolha um
+        para ser usado como o modelo de raciocínio do agente.
         """
         print("DEBUG: Selecionando modelo Gemini para raciocínio interno...")
         available_models = get_available_models()
+
+        if not available_models:
+            print("ERRO: Nenhum modelo Gemini encontrado. Verifique sua chave de API.", file=sys.stderr)
+            sys.exit(1)
+
+        # Lógica para filtrar e priorizar modelos para apresentação
+        model_families = ["gemini-1.5-pro", "gemini-1.5-flash", "gemini-1.0-pro", "gemini-pro"]
+        filtered_models = []
+        found_families = set()
+
+        # Prioriza versões 'latest'
+        for family in model_families:
+            latest_version = f"models/{family}-latest"
+            if latest_version in available_models and family not in found_families:
+                filtered_models.append(latest_version)
+                found_families.add(family)
         
+        # Adiciona outros modelos se a lista ainda não estiver cheia (até 5)
         for model in available_models:
-            if "gemini" in model["name"] and "generateContent" in model["supported_methods"]:
-                self.reasoning_model = model["name"]
-                print(f"DEBUG: Modelo Gemini selecionado para raciocínio: {self.reasoning_model}")
-                return
-        
-        print("ERRO: Nenhum modelo Gemini adequado encontrado para raciocínio interno. Verifique sua chave de API e a disponibilidade de modelos.", file=sys.stderr)
-        sys.exit(1)
+            if len(filtered_models) >= 5:
+                break
+            if model not in filtered_models and "gemini" in model:
+                 # Evita adicionar famílias já encontradas
+                family_name = model.split('/')[1].rsplit('-', 1)[0]
+                if family_name not in found_families:
+                    filtered_models.append(model)
+                    found_families.add(family_name)
+
+        if not filtered_models:
+             print("ERRO: Nenhum modelo Gemini filtrado pôde ser selecionado.", file=sys.stderr)
+             sys.exit(1)
+
+        print("\nPor favor, escolha um modelo para o raciocínio do agente:")
+        for i, model_name in enumerate(filtered_models):
+            print(f"  [{i + 1}] {model_name}")
+
+        while True:
+            try:
+                choice = input(f"Digite o número do modelo (1-{len(filtered_models)}): ")
+                choice_index = int(choice) - 1
+                if 0 <= choice_index < len(filtered_models):
+                    self.reasoning_model = filtered_models[choice_index]
+                    print(f"DEBUG: Modelo Gemini selecionado para raciocínio: {self.reasoning_model}")
+                    return
+                else:
+                    print("Seleção inválida. Por favor, tente novamente.")
+            except ValueError:
+                print("Entrada inválida. Por favor, digite um número.")
+            except (KeyboardInterrupt, EOFError):
+                print("\nSeleção de modelo cancelada. Encerrando agente.")
+                sys.exit(0)
 
     def _register_tools(self):
         """
@@ -65,6 +108,7 @@ class AgentCore:
         Sua tarefa é analisar a solicitação do usuário e identificar a intenção principal e quaisquer parâmetros relevantes.
 
         As intenções possíveis são:
+        - `list_tools`: Listar todas as ferramentas disponíveis. Não possui parâmetros.
         - `analyze_quality`: Analisar a qualidade de um arquivo de código. Parâmetros: `file_path` (string).
         - `create_plan`: Criar um plano de ação. Parâmetros: `task_description` (string) ou `requirements_file` (string).
         - `generate_docs`: Gerar documentação para um arquivo ou projeto. Parâmetros: `path` (string, pode ser arquivo ou diretório).
@@ -128,6 +172,14 @@ class AgentCore:
                 
                 intent = intent_data.get("intent", "unknown")
                 parameters = intent_data.get("parameters", {})
+
+                if intent == 'list_tools':
+                    print("Agente: As seguintes ferramentas estão disponíveis:")
+                    tools = self.tool_registry.list_tools()
+                    for tool_intent, script in tools.items():
+                        print(f"  - {tool_intent} (executa '{script}')")
+                    print("") # Linha em branco para espaçamento
+                    continue # Volta para o início do loop
 
                 print(f"Agente: Intenção reconhecida: '{intent}' com parâmetros: {parameters}\n")
 
