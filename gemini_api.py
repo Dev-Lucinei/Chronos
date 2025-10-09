@@ -41,7 +41,7 @@ def get_available_models() -> list[str]:
         print(f"Erro ao listar os modelos: {e}", file=sys.stderr)
         return []
 
-def call_gemini(prompt: str, model_name: str = "gemini-1.0-pro") -> str:
+def call_gemini(prompt: str, model_name: str = "gemini-pro-latest") -> str:
     """
     Faz uma chamada para a API Gemini com o prompt fornecido.
 

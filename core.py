@@ -19,27 +19,34 @@ class AgentCore:
         print("DEBUG: AgentCore inicializado.")
         self.tool_registry = ToolRegistry()
         
-        # Caminho para o executável Python do ambiente virtual
-        venv_python_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'venv', 'Scripts', 'python.exe')
-        self.tool_executor = ToolExecutor(venv_python_path)
+        # Usa o mesmo interpretador Python que está executando este script.
+        # Isso garante que as ferramentas rodem no mesmo ambiente virtual.
+        current_python_executable = sys.executable
+        self.tool_executor = ToolExecutor(current_python_executable)
+        print(f"DEBUG: ToolExecutor usará o interpretador: {current_python_executable}")
 
         self.reasoning_model = None
         self._select_reasoning_model()
         self._register_tools()
 
     def _select_reasoning_model(self):
-        """
-        Lista os modelos Gemini disponíveis e solicita que o usuário escolha um
-        para ser usado como o modelo de raciocínio do agente.
-        """
+        """Orquestra a seleção interativa do modelo de raciocínio."""
         print("DEBUG: Selecionando modelo Gemini para raciocínio interno...")
         available_models = get_available_models()
-
         if not available_models:
             print("ERRO: Nenhum modelo Gemini encontrado. Verifique sua chave de API.", file=sys.stderr)
             sys.exit(1)
 
-        # Lógica para filtrar e priorizar modelos para apresentação
+        prioritized_models = self._get_prioritized_models(available_models)
+        if not prioritized_models:
+            print("ERRO: Nenhum modelo Gemini filtrado pôde ser selecionado.", file=sys.stderr)
+            sys.exit(1)
+
+        self.reasoning_model = self._prompt_user_for_model_choice(prioritized_models)
+        print(f"DEBUG: Modelo Gemini selecionado para raciocínio: {self.reasoning_model}")
+
+    def _get_prioritized_models(self, available_models: list, limit: int = 5) -> list:
+        """Filtra e prioriza a lista de modelos para apresentar ao usuário."""
         model_families = ["gemini-1.5-pro", "gemini-1.5-flash", "gemini-1.0-pro", "gemini-pro"]
         filtered_models = []
         found_families = set()
@@ -51,33 +58,33 @@ class AgentCore:
                 filtered_models.append(latest_version)
                 found_families.add(family)
         
-        # Adiciona outros modelos se a lista ainda não estiver cheia (até 5)
+        # Adiciona outros modelos se a lista ainda não estiver cheia
         for model in available_models:
-            if len(filtered_models) >= 5:
+            if len(filtered_models) >= limit:
                 break
             if model not in filtered_models and "gemini" in model:
-                 # Evita adicionar famílias já encontradas
-                family_name = model.split('/')[1].rsplit('-', 1)[0]
-                if family_name not in found_families:
-                    filtered_models.append(model)
-                    found_families.add(family_name)
+                try:
+                    family_name = model.split('/')[1].rsplit('-', 1)[0]
+                    if family_name not in found_families:
+                        filtered_models.append(model)
+                        found_families.add(family_name)
+                except IndexError:
+                    continue # Ignora modelos com nomes malformados
+        
+        return filtered_models
 
-        if not filtered_models:
-             print("ERRO: Nenhum modelo Gemini filtrado pôde ser selecionado.", file=sys.stderr)
-             sys.exit(1)
-
+    def _prompt_user_for_model_choice(self, models: list) -> str:
+        """Exibe a lista de modelos e captura a escolha do usuário."""
         print("\nPor favor, escolha um modelo para o raciocínio do agente:")
-        for i, model_name in enumerate(filtered_models):
+        for i, model_name in enumerate(models):
             print(f"  [{i + 1}] {model_name}")
 
         while True:
             try:
-                choice = input(f"Digite o número do modelo (1-{len(filtered_models)}): ")
+                choice = input(f"Digite o número do modelo (1-{len(models)}): ")
                 choice_index = int(choice) - 1
-                if 0 <= choice_index < len(filtered_models):
-                    self.reasoning_model = filtered_models[choice_index]
-                    print(f"DEBUG: Modelo Gemini selecionado para raciocínio: {self.reasoning_model}")
-                    return
+                if 0 <= choice_index < len(models):
+                    return models[choice_index]
                 else:
                     print("Seleção inválida. Por favor, tente novamente.")
             except ValueError:
@@ -173,6 +180,19 @@ class AgentCore:
                 intent = intent_data.get("intent", "unknown")
                 parameters = intent_data.get("parameters", {})
 
+                # Converte caminhos de arquivo para absolutos para evitar ambiguidades
+                path_keys = ['file_path', 'path', 'source_file', 'requirements_file']
+                for key in path_keys:
+                    if key in parameters and parameters[key]:
+                        path_param = parameters[key]
+                        current_dir_name = os.path.basename(os.getcwd())
+                        # Se o caminho for o nome do diretório atual, use o CWD
+                        if path_param == current_dir_name:
+                            parameters[key] = os.getcwd()
+                        else:
+                            # Senão, resolva o caminho a partir do CWD
+                            parameters[key] = os.path.abspath(path_param)
+
                 if intent == 'list_tools':
                     print("Agente: As seguintes ferramentas estão disponíveis:")
                     tools = self.tool_registry.list_tools()
@@ -181,7 +201,23 @@ class AgentCore:
                     print("") # Linha em branco para espaçamento
                     continue # Volta para o início do loop
 
-                print(f"Agente: Intenção reconhecida: '{intent}' com parâmetros: {parameters}\n")
+                # Se a intenção for conhecida, executa a ferramenta
+                if intent != 'unknown':
+                    tool_script = self.tool_registry.get_tool_path(intent)
+                    if tool_script:
+                        print(f"Agente: Intenção '{intent}' reconhecida. Executando a ferramenta '{tool_script}'...")
+                        stdout, stderr, exit_code = self.tool_executor.execute_tool(tool_script, parameters)
+                        print("\n--- Início do Resultado da Ferramenta ---")
+                        if stdout:
+                            print(stdout)
+                        if stderr:
+                            print("Erros:", file=sys.stderr)
+                            print(stderr, file=sys.stderr)
+                        print("--- Fim do Resultado da Ferramenta ---\n")
+                    else:
+                        print(f"Agente: A intenção '{intent}' foi reconhecida, mas não há nenhuma ferramenta registrada para executá-la.\n")
+                else:
+                    print(f"Agente: Não consegui entender a solicitação. Tente reformular ou peça para 'listar as ferramentas disponíveis'.\n")
 
             except (KeyboardInterrupt, EOFError):
                 print("\n\n--- Sessão do Agente encerrada pelo usuário. ---")

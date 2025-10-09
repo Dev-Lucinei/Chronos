@@ -40,10 +40,11 @@ class ToolExecutor:
                 capture_output=True,
                 text=True, # Decodifica stdout/stderr como texto
                 encoding='utf-8',
+                errors='replace', # Substitui caracteres problemáticos em vez de falhar
                 check=False # Não levanta exceção para códigos de saída diferentes de zero
             )
-            stdout = result.stdout.strip()
-            stderr = result.stderr.strip()
+            stdout = result.stdout.strip() if result.stdout else ""
+            stderr = result.stderr.strip() if result.stderr else ""
             exit_code = result.returncode
 
             print(f"DEBUG: Ferramenta '{tool_script_path}' executada. Exit Code: {exit_code}")
