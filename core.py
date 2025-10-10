@@ -7,17 +7,20 @@ from textwrap import dedent
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from gemini_api import call_gemini, get_available_models
-from tool_registry import ToolRegistry
 from tool_executor import ToolExecutor
+# Importando os novos componentes do MVP
+from view import ConsoleView
+from state import ApplicationState
 
-class AgentCore:
+class AgentPresenter:
     """
-    O núcleo do agente de codificação autônomo.
-    Responsável por interpretar a intenção do usuário, orquestrar ferramentas e gerenciar o fluxo da conversa.
+    O "Apresentador" no padrão MVP.
+    Orquestra a lógica da aplicação, mediando entre a View (console) e o Model (estado).
     """
-    def __init__(self):
-        print("DEBUG: AgentCore inicializado.", file=sys.stderr)
-        self.tool_registry = ToolRegistry()
+    def __init__(self, model: ApplicationState, view: ConsoleView):
+        print("DEBUG: AgentPresenter inicializado.", file=sys.stderr)
+        self.model = model
+        self.view = view
         
         # Usa o mesmo interpretador Python que está executando este script.
         # Isso garante que as ferramentas rodem no mesmo ambiente virtual.
@@ -25,7 +28,6 @@ class AgentCore:
         self.tool_executor = ToolExecutor(current_python_executable)
         print(f"DEBUG: ToolExecutor usará o interpretador: {current_python_executable}", file=sys.stderr)
 
-        self.reasoning_model = None
         self._select_reasoning_model()
         self._register_tools()
 
@@ -42,8 +44,9 @@ class AgentCore:
             print("ERRO: Nenhum modelo Gemini filtrado pôde ser selecionado.", file=sys.stderr)
             sys.exit(1)
 
-        self.reasoning_model = self._prompt_user_for_model_choice(prioritized_models)
-        print(f"DEBUG: Modelo Gemini selecionado para raciocínio: {self.reasoning_model}", file=sys.stderr)
+        chosen_model = self._prompt_user_for_model_choice(prioritized_models)
+        self.model.set_reasoning_model(chosen_model)
+        print(f"DEBUG: Modelo Gemini selecionado para raciocínio: {self.model.reasoning_model}", file=sys.stderr)
 
     def _get_prioritized_models(self, available_models: list, limit: int = 5) -> list:
         """Filtra e prioriza a lista de modelos para apresentar ao usuário."""
@@ -97,13 +100,13 @@ class AgentCore:
         """
         Registra as ferramentas disponíveis no ToolRegistry.
         """
-        # Exemplo de registro de ferramentas. Expandir conforme necessário.
-        self.tool_registry.register_tool("analyze_quality", "quality_tool.py")
-        self.tool_registry.register_tool("create_plan", "planning_tool.py")
-        self.tool_registry.register_tool("generate_docs", "docs_tool.py")
-        self.tool_registry.register_tool("create_requirements", "requirements_tool.py")
-        self.tool_registry.register_tool("scaffold_test", "testing_tool.py")
-        self.tool_registry.register_tool("propose_architecture", "architecture_tool.py")
+        # Acessa o tool_registry através do modelo
+        self.model.tool_registry.register_tool("analyze_quality", "quality_tool.py")
+        self.model.tool_registry.register_tool("create_plan", "planning_tool.py")
+        self.model.tool_registry.register_tool("generate_docs", "docs_tool.py")
+        self.model.tool_registry.register_tool("create_requirements", "requirements_tool.py")
+        self.model.tool_registry.register_tool("scaffold_test", "testing_tool.py")
+        self.model.tool_registry.register_tool("propose_architecture", "architecture_tool.py")
         # Adicionar outras ferramentas conforme forem sendo desenvolvidas/integradas
 
     def _interpret_user_intent(self, user_input: str) -> dict:
@@ -117,12 +120,12 @@ class AgentCore:
         As intenções possíveis são:
         - `list_tools`: Listar todas as ferramentas disponíveis. Não possui parâmetros.
         - `analyze_quality`: Analisar a qualidade de um arquivo de código. Parâmetros: `file_path` (string).
-        - `create_plan`: Criar um plano de ação. Parâmetros: `task_description` (string) ou `requirements_file` (string).
+        - `create_plan`: Criar um plano de ação. Parâmetros: `task_description` (string) ou `context_files` (list[string]).
         - `generate_docs`: Gerar documentação para um arquivo ou projeto. Parâmetros: `path` (string, pode ser arquivo ou diretório).
         - `create_requirements`: Criar uma especificação de requisitos. Parâmetros: `task_description` (string).
         - `scaffold_test`: Gerar um esqueleto de teste para um arquivo. Parâmetros: `source_file` (string), `framework` (string, opcional, padrão 'pytest').
-        - `propose_architecture`: Propor uma arquitetura de software. Parâmetros: `requirements_file` (string).
-        - `unknown`: Se a intenção não puder ser claramente identificada. Inicie uma conversa em linguagem natural com usuário, afim de entender a intenção do usuário.
+        - `propose_architecture`: Propor uma arquitetura de software. Parâmetros: `context_files` (list[string]).
+        - `unknown`: Se a intenção não puder ser claramente identificada.
 
         A saída deve ser um objeto JSON com as chaves "intent" e "parameters".
         Se a intenção for `unknown`, os parâmetros devem ser um objeto vazio.
@@ -135,6 +138,8 @@ class AgentCore:
           Saída: ```json\n{{ "intent": "create_plan", "parameters": {{ "task_description": "desenvolver um sistema de login" }} }}\n```
         - Usuário: "Gere a documentação para a pasta src"
           Saída: ```json\n{{ "intent": "generate_docs", "parameters": {{ "path": "src" }} }}\n```
+        - Usuário: "leia os arquivos README.md e ROADMAP.md para criar um plano"
+          Saída: ```json\n{{ "intent": "create_plan", "parameters": {{ "context_files": ["README.md", "ROADMAP.md"] }} }}\n```
         - Usuário: "Olá"
           Saída: ```json\n{{ "intent": "unknown", "parameters": {{}} }}\n```
 
@@ -143,7 +148,7 @@ class AgentCore:
         """
         
         try:
-            response_text = call_gemini(dedent(prompt), model_name=self.reasoning_model)
+            response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
             # Tenta extrair o JSON da resposta do Gemini
             if "```json" in response_text and "```" in response_text:
                 json_str = response_text.split("```json")[1].split("```")[0].strip()
@@ -175,7 +180,7 @@ class AgentCore:
         """
         
         try:
-            response_text = call_gemini(dedent(prompt), model_name=self.reasoning_model)
+            response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
             return response_text.strip()
         except Exception as e:
             print(f"ERROR: Erro ao formular resposta conversacional: {e}", file=sys.stderr)
@@ -193,23 +198,21 @@ class AgentCore:
 
         Entrada do usuário: "{user_input}"
         """
-        response_text = call_gemini(dedent(prompt), model_name=self.reasoning_model)
+        response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
         return response_text.strip()
 
     def run(self):
         """
         Inicia o loop principal de interação do agente.
         """
-        print("--- Agente de Codificação Iniciado ---")
-        print("Digite 'sair' ou 'exit' para encerrar a sessão.")
-        print("---" * 20)
+        self.view.show_startup_message()
 
         while True:
             try:
-                user_input = input("Você: ")
+                user_input = self.view.get_user_input()
 
                 if user_input.lower() in ["sair", "exit", "quit"]:
-                    print("\n--- Sessão do Agente encerrada. ---")
+                    self.view.show_shutdown_message()
                     break
                 
                 if not user_input.strip(): # Ignora entradas vazias
@@ -222,32 +225,39 @@ class AgentCore:
                 parameters = intent_data.get("parameters", {})
 
                 # Converte caminhos de arquivo para absolutos para evitar ambiguidades
-                path_keys = ['file_path', 'path', 'source_file', 'requirements_file']
-                for key in path_keys:
-                    if key in parameters and parameters[key]:
-                        path_param = parameters[key]
-                        current_dir_name = os.path.basename(os.getcwd())
-                        # Se o caminho for o nome do diretório atual, use o CWD
-                        if path_param == current_dir_name:
-                            parameters[key] = os.getcwd()
-                        else:
-                            # Senão, resolva o caminho a partir do CWD
-                            parameters[key] = os.path.abspath(path_param)
+                path_keys_single = ['file_path', 'path', 'source_file']
+                path_keys_list = ['context_files']
+
+                for key in path_keys_single:
+                    if key in parameters and isinstance(parameters[key], str):
+                        parameters[key] = os.path.abspath(parameters[key])
+                
+                for key in path_keys_list:
+                    if key in parameters and isinstance(parameters[key], list):
+                        parameters[key] = [os.path.abspath(p) for p in parameters[key]]
 
                 if intent == 'list_tools':
-                    print("Agente: As seguintes ferramentas estão disponíveis:")
-                    tools = self.tool_registry.list_tools()
-                    for tool_intent, script in tools.items():
-                        print(f"  - {tool_intent} (executa '{script}')")
-                    print("") # Linha em branco para espaçamento
+                    tools = self.model.tool_registry.list_tools()
+                    self.view.display_tool_list(tools)
                     continue # Volta para o início do loop
 
                 # Se a intenção for conhecida, executa a ferramenta
                 if intent != 'unknown':
-                    tool_script = self.tool_registry.get_tool_path(intent)
+                    tool_script = self.model.tool_registry.get_tool_path(intent)
                     if tool_script:
-                        print(f"Agente: Intenção '{intent}' reconhecida. Executando a ferramenta '{tool_script}'...")
-                        stdout, stderr, exit_code = self.tool_executor.execute_tool(tool_script, parameters)
+                        self.view.display_message(
+                            f"Intenção '{intent}' reconhecida. Executando a ferramenta '{tool_script}'..."
+                        )
+
+                        # Lógica de seleção de parâmetros para evitar enviar dados extras para as ferramentas.
+                        # Para 'create_plan', se 'context_files' existir, use apenas ele.
+                        tool_params = parameters
+                        if intent == 'create_plan' and 'context_files' in parameters:
+                            tool_params = {'context_files': parameters['context_files']}
+                        elif intent == 'propose_architecture' and 'context_files' in parameters:
+                            tool_params = {'context_files': parameters['context_files']}
+
+                        stdout, stderr, exit_code = self.tool_executor.execute_tool(tool_script, tool_params)
                         
                         # --- NEW LOGIC FOR CONVERSATIONAL RESPONSE ---
                         conversational_response = self._formulate_conversational_response(
@@ -258,21 +268,26 @@ class AgentCore:
                             stderr=stderr,
                             exit_code=exit_code
                         )
-                        print(f"Agente: {conversational_response}\n")
+                        self.view.display_message(conversational_response)
                         # --- END NEW LOGIC ---
                     else:
-                        print(f"Agente: A intenção '{intent}' foi reconhecida, mas não há nenhuma ferramenta registrada para executá-la.\n")
+                        self.view.display_message(
+                            f"A intenção '{intent}' foi reconhecida, mas não há nenhuma ferramenta registrada para executá-la."
+                        )
                 else:
                     clarification_response = self._formulate_clarification_response(user_input)
-                    print(f"Agente: {clarification_response}\n")
+                    self.view.display_message(clarification_response)
 
             except (KeyboardInterrupt, EOFError):
-                print("\n\n--- Sessão do Agente encerrada pelo usuário. ---")
+                self.view.show_shutdown_message()
                 break
             except Exception as e:
                 print(f"\nOcorreu um erro inesperado no loop principal: {e}", file=sys.stderr)
                 break
 
 if __name__ == "__main__":
-    agent = AgentCore()
-    agent.run()
+    # O ponto de entrada agora monta a arquitetura MVP
+    app_state = ApplicationState()
+    app_view = ConsoleView()
+    presenter = AgentPresenter(model=app_state, view=app_view)
+    presenter.run()

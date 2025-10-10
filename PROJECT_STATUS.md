@@ -1,15 +1,29 @@
 ### **Documento de Acompanhamento do Projeto: Agente de Codificação Autônomo**
 
-#### **Status Atual: 10 de Outubro de 2025**
+#### **Status Atual: 11 de Outubro de 2025**
 
 ---
 
 ### **3. Entregas e Marcos Concluídos (Principais Realizações)**
 
-*   **Conclusão da Fase 2.2 (Diálogo de Esclarecimento):**
-    *   O agente agora é capaz de manter uma conversa livre quando um comando não aciona uma ferramenta específica.
-    *   Implementado o método `_formulate_clarification_response` no `core.py` para gerar respostas contextuais para saudações, perguntas vagas ou quando o usuário parece perdido.
-    *   Isso remove a resposta estática anterior ("Não consegui entender...") e torna a interação com o agente significativamente mais fluida e inteligente.
+*   **Refatoração para Arquitetura MVP (Model-View-Presenter):**
+    *   O núcleo do projeto foi reestruturado para seguir o padrão MVP, melhorando a separação de responsabilidades e a testabilidade.
+    *   **Model (`state.py`):** Centraliza o estado da aplicação (ferramentas, histórico, etc.).
+    *   **View (`view.py`):** Encapsula toda a interação com o console (entrada/saída).
+    *   **Presenter (`core.py`):** O antigo `AgentCore` foi transformado no `AgentPresenter`, orquestrando a lógica entre o Model e a View.
+
+*   **Correção da Passagem de Parâmetros para Ferramentas:**
+    *   Resolvido um bug crítico onde o agente passava parâmetros incorretos (`task_description` e `context_files`) para as ferramentas, causando falhas na execução.
+    *   O `AgentPresenter` agora filtra os parâmetros para enviar apenas os dados esperados por cada ferramenta.
+    *   O `ToolExecutor` foi aprimorado para lidar corretamente com argumentos que são listas, como múltiplos caminhos de arquivo.
+
+### **Documento de Acompanhamento do Projeto: Agente de Codificação Autônomo**
+
+#### **Status Atual: 10 de Outubro de 2025**
+
+---
+
+### **3. Entregas e Marcos Concluídos (Principais Realizações)**
 
 *   **Refatoração do Núcleo do Agente (`core.py`):**
     *   **Portabilidade do Executor de Ferramentas:** O caminho para o interpretador Python foi generalizado usando `sys.executable`, permitindo que o agente opere em diferentes sistemas operacionais.
@@ -28,17 +42,6 @@ O `ROADMAP.md` e o `copilot-instructions.md` continuam a ser os guias principais
 ---
 
 ### **2. Entregas e Marcos Concluídos (Principais Realizações)**
-
-*   **Conclusão da Fase 1 (Intenção e Execução):**
-    *   O agente agora executa o ciclo completo: `Interpretação -> Execução -> Resultado`.
-    *   A ferramenta `quality_tool` foi aprimorada para analisar diretórios inteiros, usando uma estratégia de lotes para evitar limites de API.
-    *   Diversos bugs de execução foram corrigidos, tornando o agente significativamente mais estável.
-
-*   **Melhorias de Usabilidade e Estabilidade Iniciais:**
-    *   Implementada a seleção interativa de modelo e o comando interno `list_tools`.
-
-*   **Estrutura do Núcleo do Agente (Fase 0):**
-    *   A estrutura inicial do projeto e dos componentes do agente foi estabelecida.
 
 ---
 

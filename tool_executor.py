@@ -26,11 +26,13 @@ class ToolExecutor:
 
         # Converte o dicionário de argumentos em uma lista de strings para o subprocesso
         for key, value in args.items():
-            # Assume que argumentos são passados como --key value ou apenas value para posicionais
-            # Para simplificar, vamos passar apenas argumentos posicionais por enquanto
-            # Uma implementação mais robusta precisaria de um parser de argumentos mais inteligente
             if value is not None:
-                command.append(str(value))
+                if isinstance(value, list):
+                    # Se o valor for uma lista, estende o comando com seus itens
+                    command.extend([str(item) for item in value])
+                else:
+                    # Senão, apenas anexa o valor como string
+                    command.append(str(value))
 
         print(f"DEBUG: Executando comando da ferramenta: {command}", file=sys.stderr)
         try:
