@@ -45,8 +45,9 @@ def _get_project_files(path_to_analyze: str) -> tuple[list[tuple[str, str]], int
                     content = file_path.read_text(encoding="utf-8", errors="replace")
                     total_chars += len(content)
                     project_files.append((str(relative_path), content))
-                except Exception:
-                    # Ignora arquivos que não podem ser lidos
+                except Exception as e:
+                    # Ignora arquivos que não podem ser lidos, mas registra o erro
+                    print(f"DEBUG: Ignorando arquivo {file_path} devido a erro de leitura: {e}", file=sys.stderr)
                     continue
     return project_files, total_chars
 
@@ -61,24 +62,24 @@ def analyze_code_quality(path_to_analyze: str) -> str:
 
     # --- Lógica para Diretório ---
     if os.path.isdir(path_to_analyze):
-        print(f"DEBUG: Analisando o diretório '{project_name}'. Calculando tamanho...")
+        print(f"DEBUG: Analisando o diretório '{project_name}'. Calculando tamanho...", file=sys.stderr)
         project_files, total_chars = _get_project_files(path_to_analyze)
 
         if not project_files:
             return f"Erro: Nenhum arquivo .py encontrado no diretório '{path_to_analyze}'."
 
-        print(f"DEBUG: Total de caracteres do projeto: {total_chars}")
+        print(f"DEBUG: Total de caracteres do projeto: {total_chars}", file=sys.stderr)
 
         # Se o projeto for grande, analisa em lotes
         if total_chars > TOKEN_LIMIT_THRESHOLD:
-            print("DEBUG: Projeto grande detectado. Iniciando análise em lotes...")
+            print("DEBUG: Projeto grande detectado. Iniciando análise em lotes...", file=sys.stderr)
             individual_reports = []
             for rel_path, content in project_files:
-                print(f"DEBUG: Analisando arquivo individual: {rel_path}...")
+                print(f"DEBUG: Analisando arquivo individual: {rel_path}...", file=sys.stderr)
                 report = _get_single_file_report(rel_path, content)
                 individual_reports.append(f"### Relatório para: {rel_path}\n\n{report}\n")
             
-            print("DEBUG: Todos os arquivos analisados. Gerando relatório de síntese final...")
+            print("DEBUG: Todos os arquivos analisados. Gerando relatório de síntese final...", file=sys.stderr)
             synthesis_prompt = f"""
             Você é um arquiteto de software sênior. Abaixo estão relatórios de qualidade de código para múltiplos arquivos de um mesmo projeto. Sua tarefa é sintetizar esses relatórios em uma única análise holística e de alto nível do projeto inteiro.
 
@@ -100,7 +101,7 @@ def analyze_code_quality(path_to_analyze: str) -> str:
 
         # Se o projeto for pequeno, analisa de uma vez
         else:
-            print("DEBUG: Projeto pequeno. Analisando de uma só vez...")
+            print("DEBUG: Projeto pequeno. Analisando de uma só vez...", file=sys.stderr)
             source_code = "\n---\n".join([f"# Arquivo: {path}\n\n{content}" for path, content in project_files])
             prompt = f"""
             Você é um revisor de código sênior e especialista em arquitetura de software. Sua tarefa é analisar um projeto Python composto por múltiplos arquivos, fornecido abaixo, e gerar um relatório de qualidade holístico.
@@ -120,7 +121,7 @@ def analyze_code_quality(path_to_analyze: str) -> str:
 
     # --- Lógica para Arquivo Único ---
     elif os.path.isfile(path_to_analyze):
-        print(f"DEBUG: Analisando arquivo único: {project_name}")
+        print(f"DEBUG: Analisando arquivo único: {project_name}", file=sys.stderr)
         try:
             source_code = Path(path_to_analyze).read_text(encoding="utf-8", errors="replace")
             return _get_single_file_report(project_name, source_code)

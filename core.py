@@ -16,14 +16,14 @@ class AgentCore:
     Responsável por interpretar a intenção do usuário, orquestrar ferramentas e gerenciar o fluxo da conversa.
     """
     def __init__(self):
-        print("DEBUG: AgentCore inicializado.")
+        print("DEBUG: AgentCore inicializado.", file=sys.stderr)
         self.tool_registry = ToolRegistry()
         
         # Usa o mesmo interpretador Python que está executando este script.
         # Isso garante que as ferramentas rodem no mesmo ambiente virtual.
         current_python_executable = sys.executable
         self.tool_executor = ToolExecutor(current_python_executable)
-        print(f"DEBUG: ToolExecutor usará o interpretador: {current_python_executable}")
+        print(f"DEBUG: ToolExecutor usará o interpretador: {current_python_executable}", file=sys.stderr)
 
         self.reasoning_model = None
         self._select_reasoning_model()
@@ -31,7 +31,7 @@ class AgentCore:
 
     def _select_reasoning_model(self):
         """Orquestra a seleção interativa do modelo de raciocínio."""
-        print("DEBUG: Selecionando modelo Gemini para raciocínio interno...")
+        print("DEBUG: Selecionando modelo Gemini para raciocínio interno...", file=sys.stderr)
         available_models = get_available_models()
         if not available_models:
             print("ERRO: Nenhum modelo Gemini encontrado. Verifique sua chave de API.", file=sys.stderr)
@@ -43,7 +43,7 @@ class AgentCore:
             sys.exit(1)
 
         self.reasoning_model = self._prompt_user_for_model_choice(prioritized_models)
-        print(f"DEBUG: Modelo Gemini selecionado para raciocínio: {self.reasoning_model}")
+        print(f"DEBUG: Modelo Gemini selecionado para raciocínio: {self.reasoning_model}", file=sys.stderr)
 
     def _get_prioritized_models(self, available_models: list, limit: int = 5) -> list:
         """Filtra e prioriza a lista de modelos para apresentar ao usuário."""
@@ -122,7 +122,7 @@ class AgentCore:
         - `create_requirements`: Criar uma especificação de requisitos. Parâmetros: `task_description` (string).
         - `scaffold_test`: Gerar um esqueleto de teste para um arquivo. Parâmetros: `source_file` (string), `framework` (string, opcional, padrão 'pytest').
         - `propose_architecture`: Propor uma arquitetura de software. Parâmetros: `requirements_file` (string).
-        - `unknown`: Se a intenção não puder ser claramente identificada.
+        - `unknown`: Se a intenção não puder ser claramente identificada. Inicie uma conversa em linguagem natural com usuário, afim de entender a intenção do usuário.
 
         A saída deve ser um objeto JSON com as chaves "intent" e "parameters".
         Se a intenção for `unknown`, os parâmetros devem ser um objeto vazio.
@@ -149,11 +149,52 @@ class AgentCore:
                 json_str = response_text.split("```json")[1].split("```")[0].strip()
                 return json.loads(json_str)
             else:
-                print(f"DEBUG: Resposta do Gemini não contém JSON esperado: {response_text}", file=sys.stderr)
+                print(f"WARN: Resposta do Gemini não contém JSON esperado: {response_text}", file=sys.stderr)
                 return {"intent": "unknown", "parameters": {}}
         except Exception as e:
-            print(f"DEBUG: Erro ao interpretar intenção: {e}", file=sys.stderr)
+            print(f"ERROR: Erro ao interpretar intenção: {e}", file=sys.stderr)
             return {"intent": "unknown", "parameters": {}}
+
+    def _formulate_conversational_response(self, user_input: str, tool_script: str, parameters: dict, stdout: str, stderr: str, exit_code: int) -> str:
+        """
+        Usa a API Gemini para gerar uma resposta conversacional a partir do resultado de uma ferramenta.
+        """
+        prompt = f"""
+        Você é um assistente de IA que ajuda a apresentar resultados técnicos de forma clara e conversacional para um usuário.
+        O usuário fez a seguinte solicitação: "{user_input}"
+        A ferramenta executada foi: "{tool_script}" com os parâmetros: {parameters}.
+        O resultado técnico obtido foi:
+        --- Saída Padrão (stdout) ---
+        {stdout}
+        --- Saída de Erro (stderr) ---
+        {stderr}
+        --- Código de Saída ---
+        {exit_code}
+
+        Por favor, resuma este resultado em uma resposta amigável e útil para o usuário. Se houve erros, explique-os de forma compreensível. Se a execução foi bem-sucedida, descreva o que foi feito ou qual o resultado principal. Evite jargões técnicos excessivos.
+        """
+        
+        try:
+            response_text = call_gemini(dedent(prompt), model_name=self.reasoning_model)
+            return response_text.strip()
+        except Exception as e:
+            print(f"ERROR: Erro ao formular resposta conversacional: {e}", file=sys.stderr)
+            return "Desculpe, não consegui formular uma resposta conversacional para este resultado."
+
+    def _formulate_clarification_response(self, user_input: str) -> str:
+        """Gera uma resposta para interações que não acionam uma ferramenta."""
+        prompt = f"""
+        Você é um assistente de IA amigável e prestativo. O usuário disse algo que você não entendeu como um comando para uma ferramenta.
+        Sua tarefa é responder de forma natural e conversacional.
+
+        - Se for uma saudação, responda à saudação.
+        - Se for uma pergunta vaga, peça mais detalhes.
+        - Se parecer que o usuário está perdido, sugira que ele pode pedir para 'listar as ferramentas disponíveis'.
+
+        Entrada do usuário: "{user_input}"
+        """
+        response_text = call_gemini(dedent(prompt), model_name=self.reasoning_model)
+        return response_text.strip()
 
     def run(self):
         """
@@ -161,7 +202,7 @@ class AgentCore:
         """
         print("--- Agente de Codificação Iniciado ---")
         print("Digite 'sair' ou 'exit' para encerrar a sessão.")
-        print("-" * 60)
+        print("---" * 20)
 
         while True:
             try:
@@ -174,7 +215,7 @@ class AgentCore:
                 if not user_input.strip(): # Ignora entradas vazias
                     continue
 
-                print(f"DEBUG: Interpretando intenção para: '{user_input}'")
+                print(f"DEBUG: Interpretando intenção para: '{user_input}'", file=sys.stderr)
                 intent_data = self._interpret_user_intent(user_input)
                 
                 intent = intent_data.get("intent", "unknown")
@@ -207,17 +248,23 @@ class AgentCore:
                     if tool_script:
                         print(f"Agente: Intenção '{intent}' reconhecida. Executando a ferramenta '{tool_script}'...")
                         stdout, stderr, exit_code = self.tool_executor.execute_tool(tool_script, parameters)
-                        print("\n--- Início do Resultado da Ferramenta ---")
-                        if stdout:
-                            print(stdout)
-                        if stderr:
-                            print("Erros:", file=sys.stderr)
-                            print(stderr, file=sys.stderr)
-                        print("--- Fim do Resultado da Ferramenta ---\n")
+                        
+                        # --- NEW LOGIC FOR CONVERSATIONAL RESPONSE ---
+                        conversational_response = self._formulate_conversational_response(
+                            user_input=user_input,
+                            tool_script=tool_script,
+                            parameters=parameters,
+                            stdout=stdout,
+                            stderr=stderr,
+                            exit_code=exit_code
+                        )
+                        print(f"Agente: {conversational_response}\n")
+                        # --- END NEW LOGIC ---
                     else:
                         print(f"Agente: A intenção '{intent}' foi reconhecida, mas não há nenhuma ferramenta registrada para executá-la.\n")
                 else:
-                    print(f"Agente: Não consegui entender a solicitação. Tente reformular ou peça para 'listar as ferramentas disponíveis'.\n")
+                    clarification_response = self._formulate_clarification_response(user_input)
+                    print(f"Agente: {clarification_response}\n")
 
             except (KeyboardInterrupt, EOFError):
                 print("\n\n--- Sessão do Agente encerrada pelo usuário. ---")

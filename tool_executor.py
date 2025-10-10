@@ -8,7 +8,7 @@ class ToolExecutor:
     """
     def __init__(self, venv_python_path: str):
         self.venv_python_path = venv_python_path
-        print(f"DEBUG: ToolExecutor inicializado com Python do venv: {self.venv_python_path}")
+        print(f"DEBUG: ToolExecutor inicializado com Python do venv: {self.venv_python_path}", file=sys.stderr)
 
     def execute_tool(self, tool_script_path: str, args: dict) -> tuple[str, str, int]:
         """
@@ -32,7 +32,7 @@ class ToolExecutor:
             if value is not None:
                 command.append(str(value))
 
-        print(f"DEBUG: Executando comando da ferramenta: {command}")
+        print(f"DEBUG: Executando comando da ferramenta: {command}", file=sys.stderr)
         try:
             # Captura stdout e stderr
             result = subprocess.run(
@@ -47,9 +47,9 @@ class ToolExecutor:
             stderr = result.stderr.strip() if result.stderr else ""
             exit_code = result.returncode
 
-            print(f"DEBUG: Ferramenta '{tool_script_path}' executada. Exit Code: {exit_code}")
-            if stdout: print(f"DEBUG: STDOUT da ferramenta: {stdout[:200]}...") # Limita para logs
-            if stderr: print(f"DEBUG: STDERR da ferramenta: {stderr[:200]}...") # Limita para logs
+            print(f"DEBUG: Ferramenta '{tool_script_path}' executada. Exit Code: {exit_code}", file=sys.stderr)
+            if stdout: print(f"DEBUG: STDOUT da ferramenta: {stdout[:200]}...", file=sys.stderr) # Limita para logs
+            if stderr: print(f"DEBUG: STDERR da ferramenta: {stderr[:200]}...", file=sys.stderr) # Limita para logs
 
             return stdout, stderr, exit_code
         except FileNotFoundError:

@@ -26,9 +26,12 @@ def create_action_plan(requirements_spec: str) -> str:
     ---
     """
 
-    # Chama a API Gemini para gerar o plano
-    action_plan = call_gemini(dedent(prompt))
-    return action_plan
+    try:
+        # Chama a API Gemini para gerar o plano
+        action_plan = call_gemini(dedent(prompt))
+        return action_plan
+    except Exception as e:
+        return f"Erro ao gerar o plano de ação: {e}"
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
