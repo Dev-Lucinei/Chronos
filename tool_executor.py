@@ -1,60 +1,57 @@
 import subprocess
 import sys
 import os
+import logging
+import importlib
+from pathlib import Path
 
 class ToolExecutor:
     """
-    Responsável por executar scripts de ferramentas como subprocessos e capturar suas saídas.
+    Responsável por executar funções de ferramentas, seja por importação direta (preferencial)
+    ou como subprocessos (legado).
     """
     def __init__(self, venv_python_path: str):
         self.venv_python_path = venv_python_path
-        print(f"DEBUG: ToolExecutor inicializado com Python do venv: {self.venv_python_path}", file=sys.stderr)
+        logging.info(f"ToolExecutor inicializado com Python do venv: {self.venv_python_path}")
 
-    def execute_tool(self, tool_script_path: str, args: dict) -> tuple[str, str, int]:
+    def execute_tool(self, tool_script_path: str, function_name: str, args: dict) -> tuple[str, str, int]:
         """
-        Executa um script de ferramenta Python com os argumentos fornecidos.
+        Executa uma função de ferramenta Python via importação direta.
 
         Args:
-            tool_script_path: O caminho absoluto ou relativo para o script da ferramenta (ex: 'quality_tool.py').
-            args: Um dicionário de argumentos a serem passados para o script. As chaves devem corresponder
-                  aos nomes dos argumentos esperados pelo script (ex: 'file_path').
+            tool_script_path: O caminho para o script da ferramenta (ex: 'planning_tool.py').
+            function_name: O nome da função a ser executada dentro do módulo.
+            args: Um dicionário de argumentos a serem passados para a função da ferramenta.
 
         Returns:
             Uma tupla contendo (stdout, stderr, exit_code).
         """
-        command = [self.venv_python_path, tool_script_path]
+        # Constrói o nome completo do módulo no formato 'pacote.modulo'
+        # Ex: 'agent_tools.docs_tool'
+        package_name = Path(tool_script_path).parent.name
+        module_stem = Path(tool_script_path).stem
+        full_module_name = f"{package_name}.{module_stem}"
 
-        # Converte o dicionário de argumentos em uma lista de strings para o subprocesso
-        for key, value in args.items():
-            if value is not None:
-                if isinstance(value, list):
-                    # Se o valor for uma lista, estende o comando com seus itens
-                    command.extend([str(item) for item in value])
-                else:
-                    # Senão, apenas anexa o valor como string
-                    command.append(str(value))
+        if not function_name:
+            error_message = f"Erro: Nenhum nome de função foi fornecido para a ferramenta '{module_stem}'."
+            logging.error(error_message)
+            return "", error_message, 1
 
-        print(f"DEBUG: Executando comando da ferramenta: {command}", file=sys.stderr)
         try:
-            # Captura stdout e stderr
-            result = subprocess.run(
-                command,
-                capture_output=True,
-                text=True, # Decodifica stdout/stderr como texto
-                encoding='utf-8',
-                errors='replace', # Substitui caracteres problemáticos em vez de falhar
-                check=False # Não levanta exceção para códigos de saída diferentes de zero
-            )
-            stdout = result.stdout.strip() if result.stdout else ""
-            stderr = result.stderr.strip() if result.stderr else ""
-            exit_code = result.returncode
+            # Importa o módulo dinamicamente usando seu nome completo.
+            # Isso garante que as importações relativas dentro do módulo funcionem.
+            tool_module = importlib.import_module(full_module_name)
+            tool_function = getattr(tool_module, function_name)
 
-            print(f"DEBUG: Ferramenta '{tool_script_path}' executada. Exit Code: {exit_code}", file=sys.stderr)
-            if stdout: print(f"DEBUG: STDOUT da ferramenta: {stdout[:200]}...", file=sys.stderr) # Limita para logs
-            if stderr: print(f"DEBUG: STDERR da ferramenta: {stderr[:200]}...", file=sys.stderr) # Limita para logs
+            logging.debug(f"Executando função '{function_name}' do módulo '{full_module_name}' com args: {args}")
+            
+            # Chama a função diretamente com os parâmetros desempacotados
+            result = tool_function(**args)
+            
+            logging.info(f"Função '{function_name}' executada com sucesso.")
+            return str(result), "", 0 # Retorna resultado como stdout, sem erro, e código de saída 0
 
-            return stdout, stderr, exit_code
-        except FileNotFoundError:
-            return "", f"Erro: Interpretador Python não encontrado em {self.venv_python_path}", 1
         except Exception as e:
-            return "", f"Erro ao executar a ferramenta {tool_script_path}: {e}", 1
+            error_message = f"Erro ao executar a ferramenta '{tool_script_path}' via import: {e}"
+            logging.error(error_message, exc_info=True)
+            return "", error_message, 1

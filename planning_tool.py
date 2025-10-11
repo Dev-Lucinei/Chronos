@@ -1,42 +1,55 @@
-import argparse
 import sys
 import os
 from textwrap import dedent
 from pathlib import Path
 
-# Garante que o diretório 'agent_tools' esteja no path para o import funcionar
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+from .gemini_api import call_gemini
 
-from gemini_api import call_gemini
-
-def create_action_plan(context_files: list[str]) -> str:
+def create_action_plan(task_description: str = None, context_files: list[str] = None) -> str:
     """
-    Usa a API Gemini para gerar um plano de ação detalhado a partir do conteúdo de um ou mais arquivos de contexto.
+    Usa a API Gemini para gerar um plano de ação detalhado a partir de uma descrição de tarefa ou do conteúdo de arquivos de contexto.
     """
-    aggregated_content = ""
-    for file_path in context_files:
-        try:
-            content = Path(file_path).read_text(encoding="utf-8")
-            aggregated_content += f"--- Conteúdo de: {os.path.basename(file_path)} ---\n{content}\n\n"
-        except FileNotFoundError:
-            return f"Erro: O arquivo de contexto '{file_path}' não foi encontrado."
-        except Exception as e:
-            return f"Erro ao ler o arquivo '{file_path}': {e}"
+    if not task_description and not context_files:
+        return "Erro: É necessário fornecer uma descrição da tarefa ou arquivos de contexto para criar um plano."
 
-    if not aggregated_content:
-        return "Erro: Nenhum conteúdo foi fornecido para criar o plano."
+    context_str = ""
+    if task_description:
+        context_str += f"Descrição da Tarefa: {task_description}\n\n"
+
+    if context_files:
+        aggregated_content = ""
+        for file_path in context_files:
+            try:
+                content = Path(file_path).read_text(encoding="utf-8")
+                aggregated_content += f"--- Conteúdo de: {os.path.basename(file_path)} ---\n{content}\n\n"
+            except FileNotFoundError:
+                return f"Erro: O arquivo de contexto '{file_path}' não foi encontrado."
+            except Exception as e:
+                return f"Erro ao ler o arquivo '{file_path}': {e}"
+        
+        if aggregated_content:
+            context_str += f"Arquivos de Contexto:\n{aggregated_content}"
 
     prompt = f"""
-    Você é um gerente de projetos de software de IA. Sua tarefa é criar um plano de ação detalhado para um desenvolvedor de IA.
-    O plano deve ser baseado no contexto fornecido abaixo, que pode incluir arquivos de requisitos, READMEs ou outros documentos.
+       Você é um gerente de projetos de software de IA, encarregado de criar um plano de ação detalhado e acionável para um desenvolvedor. A saída DEVE ser EXCLUSIVAMENTE um documento YAML estruturado, sem qualquer texto adicional, introdução ou conclusão.
 
-    Crie um plano de ação em Markdown com fases claras (ex: Configuração, Implementação, Testes, Documentação).
-    Divida cada fase em tarefas atômicas e, se aplicável, liste as dependências entre elas.
-    O plano deve ser prático e fácil de seguir.
+O plano deve ser técnico, prático e de fácil execução, aderindo rigorosamente à seguinte estrutura YAML:
 
+`project_plan`: (Chave principal)
+  `phases`: (Lista)
+    - `name`: (String) Título descritivo da fase (ex: "Fase 1: Análise e Planejamento").
+      `tasks`: (Lista)
+        - `id`: (String) Identificador único para a tarefa (ex: T1.1).
+          `description`: (String) Descrição clara e atômica da tarefa a ser executada.
+          `deliverable`: (String) Resultado ou artefato esperado após a conclusão da tarefa.
+          `dependencies`: (Lista de Strings) Lista de IDs de tarefas precedentes (use `[]` se não houver dependências).
+
+O plano deve cobrir um ciclo de vida completo de desenvolvimento de software de IA, com fases lógicas e tarefas bem definidas. Mesmo na ausência de um contexto de projeto específico, gere um plano modelo robusto e aplicável, mantendo um tom estritamente técnico e objetivo.
+    
+    
     **Contexto do Projeto Fornecido:**
     ---
-    {aggregated_content}
+    {context_str}
     ---
     """
 
@@ -46,20 +59,3 @@ def create_action_plan(context_files: list[str]) -> str:
         return action_plan
     except Exception as e:
         return f"Erro ao gerar o plano de ação: {e}"
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Cria um plano de ação detalhado a partir de um ou mais arquivos de contexto usando a API Gemini."
-    )
-    parser.add_argument(
-        "context_files",
-        nargs="+",  # Aceita um ou mais argumentos
-        type=str,
-        help="Caminho para um ou mais arquivos de contexto (ex: README.md, requirements.yaml).",
-    )
-    args = parser.parse_args()
-
-    print("--- Plano de Ação (Gerado pela API) ---")
-    action_plan = create_action_plan(args.context_files)
-    print(action_plan)
-    print("--- Fim do Plano de Ação ---")

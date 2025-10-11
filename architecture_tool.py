@@ -1,12 +1,8 @@
-import argparse
 import sys
 import os
 from textwrap import dedent
 
-# Garante que o diretório 'agent_tools' esteja no path para o import funcionar
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-from gemini_api import call_gemini
+from .gemini_api import call_gemini
 
 def propose_architecture(requirements_spec: str) -> str:
     """
@@ -30,24 +26,3 @@ def propose_architecture(requirements_spec: str) -> str:
     # Chama a API Gemini para gerar a proposta de arquitetura
     architecture_proposal = call_gemini(dedent(prompt))
     return architecture_proposal
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Propõe uma arquitetura de software usando a API Gemini."
-    )
-    parser.add_argument(
-        "requirements_file",
-        nargs="?",
-        type=argparse.FileType("r", encoding="utf-8"),
-        default=sys.stdin,
-        help="Caminho para o arquivo requirements.yaml (lê da entrada padrão se não for fornecido).",
-    )
-    args = parser.parse_args()
-
-    with args.requirements_file as f:
-        requirements_data = f.read()
-
-    print("--- Proposta de Arquitetura (Gerada pela API) ---")
-    architecture_proposal = propose_architecture(requirements_data)
-    print(architecture_proposal)
-    print("--- Fim da Proposta de Arquitetura ---")

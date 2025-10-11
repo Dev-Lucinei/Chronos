@@ -1,13 +1,9 @@
-import argparse
 import sys
 import os
 from pathlib import Path
 from textwrap import dedent
 
-# Garante que o diretório 'agent_tools' esteja no path para o import funcionar
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-from gemini_api import call_gemini
+from .gemini_api import call_gemini
 
 def generate_project_documentation(project_path: str) -> str:
     """
@@ -65,21 +61,13 @@ def generate_project_documentation(project_path: str) -> str:
     """
 
     documentation = call_gemini(dedent(prompt))
-    return documentation
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Gera documentação para um projeto inteiro usando a API Gemini."
-    )
-    parser.add_argument(
-        "project_path",
-        type=str,
-        help="Caminho para o diretório do projeto a ser documentado.",
-    )
-    args = parser.parse_args()
-
-    print(f"--- Gerando documentação para o projeto em '{args.project_path}' (via API) ---")
-    doc_content = generate_project_documentation(args.project_path)
-    print("\n--- README.md Gerado ---\n")
-    print(doc_content)
-    print("\n--- Fim da Documentação ---")
+    # Salva a documentação em um arquivo README_gerado.md no diretório do projeto
+    output_path = Path(project_path) / "README_gerado.md"
+    try:
+        output_path.write_text(documentation, encoding="utf-8")
+        success_message = f"Documentação gerada com sucesso e salva em: {str(output_path).replace('\\', '/')}"
+        return success_message
+    except Exception as e:
+        error_message = f"Erro ao salvar o arquivo de documentação: {e}"
+        return error_message

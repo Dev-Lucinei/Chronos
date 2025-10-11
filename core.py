@@ -1,24 +1,35 @@
 import sys
 import os
 import json
+import logging
 from textwrap import dedent
+from typing import Dict, Any
 
-# Garante que o diretório 'agent_tools' esteja no path para o import funcionar
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-from gemini_api import call_gemini, get_available_models
-from tool_executor import ToolExecutor
+from .gemini_api import call_gemini, get_available_models
+from .tool_executor import ToolExecutor
 # Importando os novos componentes do MVP
-from view import ConsoleView
-from state import ApplicationState
+from .view import ConsoleView
+from .state import ApplicationState
+
+# Configuração do logging
+logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
+
+PROMPTS_DIR = os.path.dirname(__file__)
 
 class AgentPresenter:
     """
     O "Apresentador" no padrão MVP.
     Orquestra a lógica da aplicação, mediando entre a View (console) e o Model (estado).
     """
+    # Constantes para intenções e comandos
+    INTENT_UNKNOWN = "unknown"
+    INTENT_LIST_TOOLS = "list_tools"
+    EXIT_COMMANDS = ["sair", "exit", "quit"]
+
+
     def __init__(self, model: ApplicationState, view: ConsoleView):
         print("DEBUG: AgentPresenter inicializado.", file=sys.stderr)
+        logging.info("Inicializando o AgentPresenter.")
         self.model = model
         self.view = view
         
@@ -26,126 +37,46 @@ class AgentPresenter:
         # Isso garante que as ferramentas rodem no mesmo ambiente virtual.
         current_python_executable = sys.executable
         self.tool_executor = ToolExecutor(current_python_executable)
-        print(f"DEBUG: ToolExecutor usará o interpretador: {current_python_executable}", file=sys.stderr)
+        logging.info(f"ToolExecutor usará o interpretador: {current_python_executable}")
 
         self._select_reasoning_model()
         self._register_tools()
 
     def _select_reasoning_model(self):
         """Orquestra a seleção interativa do modelo de raciocínio."""
-        print("DEBUG: Selecionando modelo Gemini para raciocínio interno...", file=sys.stderr)
+        logging.debug("Selecionando modelo Gemini para raciocínio interno...")
         available_models = get_available_models()
         if not available_models:
-            print("ERRO: Nenhum modelo Gemini encontrado. Verifique sua chave de API.", file=sys.stderr)
+            logging.critical("Nenhum modelo Gemini encontrado. Verifique sua chave de API.")
             sys.exit(1)
 
-        prioritized_models = self._get_prioritized_models(available_models)
-        if not prioritized_models:
-            print("ERRO: Nenhum modelo Gemini filtrado pôde ser selecionado.", file=sys.stderr)
-            sys.exit(1)
-
-        chosen_model = self._prompt_user_for_model_choice(prioritized_models)
+        # Simplificado para usar a lógica da view
+        chosen_model = self.view.prompt_for_model_choice(available_models)
         self.model.set_reasoning_model(chosen_model)
-        print(f"DEBUG: Modelo Gemini selecionado para raciocínio: {self.model.reasoning_model}", file=sys.stderr)
-
-    def _get_prioritized_models(self, available_models: list, limit: int = 5) -> list:
-        """Filtra e prioriza a lista de modelos para apresentar ao usuário."""
-        model_families = ["gemini-1.5-pro", "gemini-1.5-flash", "gemini-1.0-pro", "gemini-pro"]
-        filtered_models = []
-        found_families = set()
-
-        # Prioriza versões 'latest'
-        for family in model_families:
-            latest_version = f"models/{family}-latest"
-            if latest_version in available_models and family not in found_families:
-                filtered_models.append(latest_version)
-                found_families.add(family)
-        
-        # Adiciona outros modelos se a lista ainda não estiver cheia
-        for model in available_models:
-            if len(filtered_models) >= limit:
-                break
-            if model not in filtered_models and "gemini" in model:
-                try:
-                    family_name = model.split('/')[1].rsplit('-', 1)[0]
-                    if family_name not in found_families:
-                        filtered_models.append(model)
-                        found_families.add(family_name)
-                except IndexError:
-                    continue # Ignora modelos com nomes malformados
-        
-        return filtered_models
-
-    def _prompt_user_for_model_choice(self, models: list) -> str:
-        """Exibe a lista de modelos e captura a escolha do usuário."""
-        print("\nPor favor, escolha um modelo para o raciocínio do agente:")
-        for i, model_name in enumerate(models):
-            print(f"  [{i + 1}] {model_name}")
-
-        while True:
-            try:
-                choice = input(f"Digite o número do modelo (1-{len(models)}): ")
-                choice_index = int(choice) - 1
-                if 0 <= choice_index < len(models):
-                    return models[choice_index]
-                else:
-                    print("Seleção inválida. Por favor, tente novamente.")
-            except ValueError:
-                print("Entrada inválida. Por favor, digite um número.")
-            except (KeyboardInterrupt, EOFError):
-                print("\nSeleção de modelo cancelada. Encerrando agente.")
-                sys.exit(0)
+        logging.info(f"Modelo Gemini selecionado para raciocínio: {self.model.reasoning_model}")
 
     def _register_tools(self):
-        """
-        Registra as ferramentas disponíveis no ToolRegistry.
-        """
-        # Acessa o tool_registry através do modelo
-        self.model.tool_registry.register_tool("analyze_quality", "quality_tool.py")
-        self.model.tool_registry.register_tool("create_plan", "planning_tool.py")
-        self.model.tool_registry.register_tool("generate_docs", "docs_tool.py")
-        self.model.tool_registry.register_tool("create_requirements", "requirements_tool.py")
-        self.model.tool_registry.register_tool("scaffold_test", "testing_tool.py")
-        self.model.tool_registry.register_tool("propose_architecture", "architecture_tool.py")
-        # Adicionar outras ferramentas conforme forem sendo desenvolvidas/integradas
+        """Registra as ferramentas a partir de um arquivo de configuração."""
+        config_path = os.path.join(os.path.dirname(__file__), 'tools_config.json')
+        self.model.tool_registry.load_tools_from_config(config_path)
+        logging.info(f"Ferramentas registradas a partir de {config_path}")
+
+    def _load_prompt(self, filename: str) -> str:
+        """Carrega um template de prompt de um arquivo."""
+        try:
+            with open(os.path.join(PROMPTS_DIR, filename), 'r', encoding='utf-8') as f:
+                return f.read()
+        except FileNotFoundError:
+            logging.error(f"Arquivo de prompt não encontrado: {filename}")
+            return "" # Retorna string vazia para evitar quebras
 
     def _interpret_user_intent(self, user_input: str) -> dict:
         """
         Usa a API Gemini para interpretar a intenção do usuário e extrair parâmetros.
         """
-        prompt = f"""
-        Você é um assistente de IA que interpreta comandos de usuário para orquestrar ferramentas de desenvolvimento.
-        Sua tarefa é analisar a solicitação do usuário e identificar a intenção principal e quaisquer parâmetros relevantes.
-
-        As intenções possíveis são:
-        - `list_tools`: Listar todas as ferramentas disponíveis. Não possui parâmetros.
-        - `analyze_quality`: Analisar a qualidade de um arquivo de código. Parâmetros: `file_path` (string).
-        - `create_plan`: Criar um plano de ação. Parâmetros: `task_description` (string) ou `context_files` (list[string]).
-        - `generate_docs`: Gerar documentação para um arquivo ou projeto. Parâmetros: `path` (string, pode ser arquivo ou diretório).
-        - `create_requirements`: Criar uma especificação de requisitos. Parâmetros: `task_description` (string).
-        - `scaffold_test`: Gerar um esqueleto de teste para um arquivo. Parâmetros: `source_file` (string), `framework` (string, opcional, padrão 'pytest').
-        - `propose_architecture`: Propor uma arquitetura de software. Parâmetros: `context_files` (list[string]).
-        - `unknown`: Se a intenção não puder ser claramente identificada.
-
-        A saída deve ser um objeto JSON com as chaves "intent" e "parameters".
-        Se a intenção for `unknown`, os parâmetros devem ser um objeto vazio.
-        Certifique-se de que o JSON seja válido e completo.
-
-        Exemplos de saída:
-        - Usuário: "Analise a qualidade do meu arquivo main.py"
-          Saída: ```json\n{{ "intent": "analyze_quality", "parameters": {{ "file_path": "main.py" }} }}\n```
-        - Usuário: "Crie um plano para desenvolver um sistema de login"
-          Saída: ```json\n{{ "intent": "create_plan", "parameters": {{ "task_description": "desenvolver um sistema de login" }} }}\n```
-        - Usuário: "Gere a documentação para a pasta src"
-          Saída: ```json\n{{ "intent": "generate_docs", "parameters": {{ "path": "src" }} }}\n```
-        - Usuário: "leia os arquivos README.md e ROADMAP.md para criar um plano"
-          Saída: ```json\n{{ "intent": "create_plan", "parameters": {{ "context_files": ["README.md", "ROADMAP.md"] }} }}\n```
-        - Usuário: "Olá"
-          Saída: ```json\n{{ "intent": "unknown", "parameters": {{}} }}\n```
-
-        **Solicitação do Usuário:**
-        "{user_input}"
-        """
+        history = self.model.get_formatted_history()
+        prompt_template = self._load_prompt('interpret_intent.prompt')
+        prompt = prompt_template.format(history=history, user_input=user_input)
         
         try:
             response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
@@ -154,136 +85,140 @@ class AgentPresenter:
                 json_str = response_text.split("```json")[1].split("```")[0].strip()
                 return json.loads(json_str)
             else:
-                print(f"WARN: Resposta do Gemini não contém JSON esperado: {response_text}", file=sys.stderr)
+                logging.warning(f"Resposta do Gemini não contém JSON esperado: {response_text}")
                 return {"intent": "unknown", "parameters": {}}
         except Exception as e:
-            print(f"ERROR: Erro ao interpretar intenção: {e}", file=sys.stderr)
+            logging.error(f"Erro ao interpretar intenção: {e}", exc_info=True)
             return {"intent": "unknown", "parameters": {}}
 
     def _formulate_conversational_response(self, user_input: str, tool_script: str, parameters: dict, stdout: str, stderr: str, exit_code: int) -> str:
         """
         Usa a API Gemini para gerar uma resposta conversacional a partir do resultado de uma ferramenta.
         """
-        prompt = f"""
-        Você é um assistente de IA que ajuda a apresentar resultados técnicos de forma clara e conversacional para um usuário.
-        O usuário fez a seguinte solicitação: "{user_input}"
-        A ferramenta executada foi: "{tool_script}" com os parâmetros: {parameters}.
-        O resultado técnico obtido foi:
-        --- Saída Padrão (stdout) ---
-        {stdout}
-        --- Saída de Erro (stderr) ---
-        {stderr}
-        --- Código de Saída ---
-        {exit_code}
-
-        Por favor, resuma este resultado em uma resposta amigável e útil para o usuário. Se houve erros, explique-os de forma compreensível. Se a execução foi bem-sucedida, descreva o que foi feito ou qual o resultado principal. Evite jargões técnicos excessivos.
-        """
+        prompt_template = self._load_prompt('formulate_response.prompt')
+        prompt = prompt_template.format(user_input=user_input, tool_script=tool_script, parameters=parameters, stdout=stdout, stderr=stderr, exit_code=exit_code)
         
         try:
             response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
             return response_text.strip()
         except Exception as e:
-            print(f"ERROR: Erro ao formular resposta conversacional: {e}", file=sys.stderr)
+            logging.error(f"Erro ao formular resposta conversacional: {e}", exc_info=True)
             return "Desculpe, não consegui formular uma resposta conversacional para este resultado."
 
     def _formulate_clarification_response(self, user_input: str) -> str:
         """Gera uma resposta para interações que não acionam uma ferramenta."""
-        prompt = f"""
-        Você é um assistente de IA amigável e prestativo. O usuário disse algo que você não entendeu como um comando para uma ferramenta.
-        Sua tarefa é responder de forma natural e conversacional.
-
-        - Se for uma saudação, responda à saudação.
-        - Se for uma pergunta vaga, peça mais detalhes.
-        - Se parecer que o usuário está perdido, sugira que ele pode pedir para 'listar as ferramentas disponíveis'.
-
-        Entrada do usuário: "{user_input}"
-        """
+        history = self.model.get_formatted_history()
+        prompt_template = self._load_prompt('formulate_clarification.prompt')
+        prompt = prompt_template.format(history=history, user_input=user_input)
         response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
         return response_text.strip()
+
+    def _resolve_parameter_paths(self, parameters: dict) -> dict:
+        """
+        Converte todos os parâmetros que representam caminhos de arquivo para caminhos absolutos.
+        """
+        # Lê os metadados de caminhos do registro de ferramentas
+        path_keys = self.model.tool_registry.get_path_parameter_keys()
+
+        for key, is_list in path_keys.items():
+            if key in parameters:
+                if is_list and isinstance(parameters[key], list):
+                    parameters[key] = [os.path.abspath(p) for p in parameters[key]]
+                elif not is_list and isinstance(parameters[key], str):
+                    parameters[key] = os.path.abspath(parameters[key])
+        
+        logging.debug(f"Parâmetros com caminhos resolvidos: {parameters}")
+        return parameters
 
     def run(self):
         """
         Inicia o loop principal de interação do agente.
         """
         self.view.show_startup_message()
-
         while True:
             try:
                 user_input = self.view.get_user_input()
 
-                if user_input.lower() in ["sair", "exit", "quit"]:
+                if user_input.lower() in self.EXIT_COMMANDS:
                     self.view.show_shutdown_message()
                     break
                 
-                if not user_input.strip(): # Ignora entradas vazias
+                if not user_input.strip():
                     continue
 
-                print(f"DEBUG: Interpretando intenção para: '{user_input}'", file=sys.stderr)
+                logging.debug(f"Interpretando intenção para: '{user_input}'")
                 intent_data = self._interpret_user_intent(user_input)
-                
-                intent = intent_data.get("intent", "unknown")
+                intent = intent_data.get("intent", self.INTENT_UNKNOWN)
                 parameters = intent_data.get("parameters", {})
 
-                # Converte caminhos de arquivo para absolutos para evitar ambiguidades
-                path_keys_single = ['file_path', 'path', 'source_file']
-                path_keys_list = ['context_files']
-
-                for key in path_keys_single:
-                    if key in parameters and isinstance(parameters[key], str):
-                        parameters[key] = os.path.abspath(parameters[key])
-                
-                for key in path_keys_list:
-                    if key in parameters and isinstance(parameters[key], list):
-                        parameters[key] = [os.path.abspath(p) for p in parameters[key]]
-
-                if intent == 'list_tools':
-                    tools = self.model.tool_registry.list_tools()
-                    self.view.display_tool_list(tools)
-                    continue # Volta para o início do loop
-
-                # Se a intenção for conhecida, executa a ferramenta
-                if intent != 'unknown':
-                    tool_script = self.model.tool_registry.get_tool_path(intent)
-                    if tool_script:
-                        self.view.display_message(
-                            f"Intenção '{intent}' reconhecida. Executando a ferramenta '{tool_script}'..."
-                        )
-
-                        # Lógica de seleção de parâmetros para evitar enviar dados extras para as ferramentas.
-                        # Para 'create_plan', se 'context_files' existir, use apenas ele.
-                        tool_params = parameters
-                        if intent == 'create_plan' and 'context_files' in parameters:
-                            tool_params = {'context_files': parameters['context_files']}
-                        elif intent == 'propose_architecture' and 'context_files' in parameters:
-                            tool_params = {'context_files': parameters['context_files']}
-
-                        stdout, stderr, exit_code = self.tool_executor.execute_tool(tool_script, tool_params)
-                        
-                        # --- NEW LOGIC FOR CONVERSATIONAL RESPONSE ---
-                        conversational_response = self._formulate_conversational_response(
-                            user_input=user_input,
-                            tool_script=tool_script,
-                            parameters=parameters,
-                            stdout=stdout,
-                            stderr=stderr,
-                            exit_code=exit_code
-                        )
-                        self.view.display_message(conversational_response)
-                        # --- END NEW LOGIC ---
-                    else:
-                        self.view.display_message(
-                            f"A intenção '{intent}' foi reconhecida, mas não há nenhuma ferramenta registrada para executá-la."
-                        )
+                if intent == self.INTENT_LIST_TOOLS:
+                    self._handle_list_tools(user_input)
+                elif intent != self.INTENT_UNKNOWN:
+                    resolved_params = self._resolve_parameter_paths(parameters)
+                    self._handle_tool_execution(user_input, intent, resolved_params)
                 else:
-                    clarification_response = self._formulate_clarification_response(user_input)
-                    self.view.display_message(clarification_response)
+                    self._handle_unknown_intent(user_input)
 
             except (KeyboardInterrupt, EOFError):
                 self.view.show_shutdown_message()
                 break
             except Exception as e:
-                print(f"\nOcorreu um erro inesperado no loop principal: {e}", file=sys.stderr)
+                logging.critical(f"Ocorreu um erro inesperado no loop principal: {e}", exc_info=True)
                 break
+
+    def _handle_list_tools(self, user_input: str):
+        """Lida com a intenção de listar as ferramentas disponíveis."""
+        tools = self.model.tool_registry.list_tools()
+        stdout = "\n".join([f"- {name} (script: {info['script']})" for name, info in tools.items()])
+        
+        conversational_response = self._formulate_conversational_response(
+            user_input=user_input,
+            tool_script="list_tools (internal command)",
+            parameters={},
+            stdout=stdout,
+            stderr="",
+            exit_code=0
+        )
+        self.view.display_message(conversational_response)
+        self.model.add_to_history("user", user_input)
+        self.model.add_to_history("agent", conversational_response)
+
+    def _handle_tool_execution(self, user_input: str, intent: str, parameters: Dict[str, Any]):
+        """Lida com a execução de uma ferramenta baseada na intenção."""
+        tool_info = self.model.tool_registry.get_tool_info(intent)
+        if not tool_info:
+            self.view.display_message(f"A intenção '{intent}' foi reconhecida, mas não há nenhuma ferramenta registrada para executá-la.")
+            self.model.add_to_history("user", user_input)
+            self.model.add_to_history("agent", f"Intenção '{intent}' reconhecida, mas sem ferramenta.")
+            return
+
+        tool_script_name = tool_info.get('script')
+        function_name = tool_info.get('function')
+        tool_script_path = os.path.join(os.path.dirname(__file__), tool_script_name)
+
+        if not function_name:
+            logging.error(f"Nenhuma função definida para a ferramenta '{tool_script_name}' no registro.")
+            return
+
+        self.view.display_message(f"Intenção '{intent}' reconhecida. Executando a ferramenta '{tool_script_name}'...")
+        stdout, stderr, exit_code = self.tool_executor.execute_tool(tool_script_path, function_name, parameters)
+        
+        conversational_response = self._formulate_conversational_response(
+            user_input=user_input,
+            tool_script=tool_script_name,
+            parameters=parameters,
+            stdout=stdout,
+            stderr=stderr,
+            exit_code=exit_code
+        )
+        self.view.display_message(conversational_response)
+
+    def _handle_unknown_intent(self, user_input: str):
+        """Lida com uma intenção não reconhecida, pedindo clarificação."""
+        clarification_response = self._formulate_clarification_response(user_input)
+        self.view.display_message(clarification_response)
+        self.model.add_to_history("user", user_input)
+        self.model.add_to_history("agent", clarification_response)
 
 if __name__ == "__main__":
     # O ponto de entrada agora monta a arquitetura MVP

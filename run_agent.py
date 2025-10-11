@@ -1,12 +1,9 @@
-import sys
-import os
-
-# Garante que o diretório 'agent_tools' esteja no path para o import funcionar
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-from core import AgentPresenter
-from view import ConsoleView
-from state import ApplicationState
+# Este script é o ponto de entrada para executar o agente.
+# Ele deve ser executado como um módulo para que as importações relativas funcionem.
+# Exemplo: python -m agent_tools.run_agent
+from .core import AgentPresenter
+from .view import ConsoleView
+from .state import ApplicationState
 
 if __name__ == "__main__":
     # Monta a arquitetura MVP

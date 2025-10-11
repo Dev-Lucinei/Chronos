@@ -3,11 +3,7 @@ import sys
 import os
 from textwrap import dedent
 
-# Garante que o diretório 'agent_tools' esteja no path para o import funcionar
-# ao executar o script diretamente
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-from gemini_api import call_gemini
+from .gemini_api import call_gemini
 
 def create_requirements_spec(task_description: str) -> str:
     """
@@ -31,19 +27,3 @@ def create_requirements_spec(task_description: str) -> str:
     # Chama a API Gemini para gerar a especificação
     yaml_spec = call_gemini(dedent(prompt))
     return yaml_spec
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Cria uma especificação de requisitos estruturada usando a API Gemini."
-    )
-    parser.add_argument(
-        "task_description",
-        type=str,
-        help="A descrição da tarefa em linguagem natural.",
-    )
-    args = parser.parse_args()
-
-    requirement_spec = create_requirements_spec(args.task_description)
-    print("--- Especificação de Requisitos (Gerada pela API) ---")
-    print(requirement_spec)
-    print("--- Fim da Especificação ---")

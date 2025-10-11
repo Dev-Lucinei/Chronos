@@ -4,10 +4,7 @@ import os
 from pathlib import Path
 from textwrap import dedent
 
-# Garante que o diretório 'agent_tools' esteja no path para o import funcionar
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-from gemini_api import call_gemini
+from .gemini_api import call_gemini
 
 def scaffold_test_file(source_file_path: str, framework: str = "pytest") -> str:
     """
@@ -41,23 +38,3 @@ def scaffold_test_file(source_file_path: str, framework: str = "pytest") -> str:
         return test_scaffold
     else:
         return f"# O framework '{framework}' não é suportado nesta versão."
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Cria o esqueleto de um novo arquivo de teste usando a API Gemini."
-    )
-    parser.add_argument("source_file", type=str, help="Caminho para o arquivo de código-fonte.")
-    parser.add_argument(
-        "--framework",
-        type=str,
-        default="pytest",
-        choices=["pytest"],
-        help="O framework de teste a ser usado.",
-    )
-    args = parser.parse_args()
-
-    print(f"--- Esqueleto de Teste para {args.source_file} (Gerado pela API) ---")
-    test_content = scaffold_test_file(args.source_file, args.framework)
-    print(test_content)
-    print("--- Fim do Esqueleto de Teste ---")

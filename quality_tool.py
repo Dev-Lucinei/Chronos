@@ -1,13 +1,9 @@
-import argparse
 import sys
 import os
 from pathlib import Path
 from textwrap import dedent
 
-# Garante que o diretório 'agent_tools' esteja no path para o import funcionar
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
-from gemini_api import call_gemini
+from .gemini_api import call_gemini
 
 # Limite aproximado de caracteres para evitar exceder o limite de tokens da API.
 # Um token é aproximadamente 4 caracteres.
@@ -129,16 +125,3 @@ def analyze_code_quality(path_to_analyze: str) -> str:
             return f"Erro ao ler o arquivo: {e}"
     else:
         return f"Erro: O caminho '{path_to_analyze}' não é um arquivo ou diretório válido."
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Analisa a qualidade do código de um arquivo ou diretório usando a API Gemini."
-    )
-    parser.add_argument("path", type=str, help="Caminho para o arquivo ou diretório de código a ser analisado.")
-    args = parser.parse_args()
-
-    print(f"--- Relatório de Qualidade para {args.path} (Gerado pela API) ---")
-    report = analyze_code_quality(args.path)
-    # Imprime o relatório de forma segura, lidando com possíveis erros de codificação no console
-    print(report.encode(sys.stdout.encoding, errors='replace').decode(sys.stdout.encoding))
-    print("--- Fim do Relatório ---")

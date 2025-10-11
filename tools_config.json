@@ -1,0 +1,50 @@
+{
+    "tools": [
+        {
+            "intent": "analyze_quality",
+            "script": "quality_tool.py",
+            "function": "analyze_code_quality",
+            "path_parameters": {
+                "path_to_analyze": false
+            }
+        },
+        {
+            "intent": "create_plan",
+            "script": "planning_tool.py",
+            "function": "create_action_plan",
+            "path_parameters": {
+                "context_files": true
+            }
+        },
+        {
+            "intent": "generate_docs",
+            "script": "docs_tool.py",
+            "function": "generate_project_documentation",
+            "path_parameters": {
+                "project_path": false
+            }
+        },
+        {
+            "intent": "create_requirements",
+            "script": "requirements_tool.py",
+            "function": "create_requirements_spec",
+            "path_parameters": {}
+        },
+        {
+            "intent": "scaffold_test",
+            "script": "testing_tool.py",
+            "function": "scaffold_test_file",
+            "path_parameters": {
+                "source_file_path": false
+            }
+        },
+        {
+            "intent": "propose_architecture",
+            "script": "architecture_tool.py",
+            "function": "propose_architecture",
+            "path_parameters": {
+                "requirements_file": false
+            }
+        }
+    ]
+}
