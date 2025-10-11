@@ -1,9 +1,8 @@
-import sys
-import os
 from pathlib import Path
 from textwrap import dedent
 
 from .gemini_api import call_gemini
+from .utils import get_project_files
 
 def generate_project_documentation(project_path: str) -> str:
     """
@@ -11,21 +10,9 @@ def generate_project_documentation(project_path: str) -> str:
     varrendo seus arquivos e agregando o conteúdo.
     """
     aggregated_code = ""
-    files_to_document = []
-
-    # Ignorar o ambiente virtual e arquivos __pycache__
-    excluded_dirs = {'venv', '__pycache__', '.git', '.checkpoints'}
 
     try:
-        for root, dirs, files in os.walk(project_path):
-            # Remove diretórios excluídos da busca para não percorrê-los
-            dirs[:] = [d for d in dirs if d not in excluded_dirs]
-
-            for file in files:
-                if file.endswith(".py"):
-                    file_path = Path(root) / file
-                    files_to_document.append(file_path)
-
+        files_to_document = get_project_files(project_path, file_extensions=['.py'])
         if not files_to_document:
             return "Nenhum arquivo .py encontrado no diretório especificado."
 
@@ -45,7 +32,8 @@ def generate_project_documentation(project_path: str) -> str:
         return f"Erro ao ler os arquivos do projeto: {e}"
 
     prompt = f"""
-    Você é um escritor técnico de software sênior. Sua tarefa é gerar uma documentação abrangente e de alto nível para um novo projeto de software, no formato de um arquivo README.md.
+    Você é um escritor técnico de software sênior.
+    Sua tarefa é gerar uma documentação abrangente e de alto nível para um novo projeto de software, no formato de um arquivo README.md.
 
     Analise o conteúdo agregado de todos os arquivos de código-fonte do projeto fornecidos abaixo.
 

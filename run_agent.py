@@ -1,9 +1,7 @@
 # Este script é o ponto de entrada para executar o agente.
-# Ele deve ser executado como um módulo para que as importações relativas funcionem.
-# Exemplo: python -m agent_tools.run_agent
-from .core import AgentPresenter
-from .view import ConsoleView
-from .state import ApplicationState
+from agent_tools.core import AgentPresenter
+from agent_tools.view import ConsoleView
+from agent_tools.state import ApplicationState
 
 if __name__ == "__main__":
     # Monta a arquitetura MVP

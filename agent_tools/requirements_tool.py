@@ -1,6 +1,3 @@
-import argparse
-import sys
-import os
 from textwrap import dedent
 
 from .gemini_api import call_gemini
@@ -10,7 +7,8 @@ def create_requirements_spec(task_description: str) -> str:
     Usa a API Gemini para transformar uma descrição de tarefa em uma especificação YAML estruturada.
     """
     prompt = f"""
-    Você é um assistente de engenharia de software. Sua tarefa é converter uma solicitação de usuário em uma especificação de requisitos detalhada no formato YAML.
+    Você é um assistente de engenharia de software.
+    Sua tarefa é converter uma solicitação de usuário em uma especificação de requisitos detalhada no formato YAML.
 
     Analise a seguinte descrição da tarefa e extraia:
     1.  **primary_goals**: Os principais objetivos ou resultados esperados.

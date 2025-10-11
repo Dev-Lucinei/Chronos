@@ -1,6 +1,3 @@
-import argparse
-import sys
-import os
 from pathlib import Path
 from textwrap import dedent
 
@@ -19,7 +16,8 @@ def scaffold_test_file(source_file_path: str, framework: str = "pytest") -> str:
 
     if framework == "pytest":
         prompt = f"""
-        Você é um engenheiro de software especialista em testes. Sua tarefa é criar um arquivo de teste inicial (scaffold) para o código-fonte Python fornecido.
+        Você é um engenheiro de software especialista em testes.
+        Sua tarefa é criar um arquivo de teste inicial (scaffold) para o código-fonte Python fornecido.
 
         Analise o código-fonte abaixo e, para cada função ou método de classe público, crie uma função de teste correspondente com um `assert False, "Teste não implementado"`.
         - Use o framework pytest.

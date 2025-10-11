@@ -4,15 +4,17 @@ from pathlib import Path
 from textwrap import dedent
 
 from .gemini_api import call_gemini
+from .utils import get_project_files
 
 # Limite aproximado de caracteres para evitar exceder o limite de tokens da API.
 # Um token é aproximadamente 4 caracteres.
-TOKEN_LIMIT_THRESHOLD = 100000
+TOKEN_LIMIT_THRESHOLD = 50000
 
 def _get_single_file_report(file_path: str, source_code: str) -> str:
     """Gera um relatório de qualidade para um único arquivo."""
     prompt = f"""
-    Você é um revisor de código sênior. Sua tarefa é analisar o código-fonte Python fornecido e gerar um relatório de qualidade conciso.
+    Você é um revisor de código sênior.
+    Sua tarefa é analisar o código-fonte Python fornecido e gerar um relatório de qualidade conciso.
 
     No seu relatório, avalie os seguintes pontos:
     1.  **Legibilidade e Clareza:** O código é bem formatado e fácil de entender?
@@ -28,25 +30,6 @@ def _get_single_file_report(file_path: str, source_code: str) -> str:
     """
     return call_gemini(dedent(prompt))
 
-def _get_project_files(path_to_analyze: str) -> tuple[list[tuple[str, str]], int]:
-    """Varre um diretório e retorna uma lista de arquivos Python com seu conteúdo, e o total de caracteres."""
-    project_files = []
-    total_chars = 0
-    for root, _, files in os.walk(path_to_analyze):
-        for file in files:
-            if file.endswith('.py'):
-                file_path = Path(root) / file
-                relative_path = file_path.relative_to(path_to_analyze)
-                try:
-                    content = file_path.read_text(encoding="utf-8", errors="replace")
-                    total_chars += len(content)
-                    project_files.append((str(relative_path), content))
-                except Exception as e:
-                    # Ignora arquivos que não podem ser lidos, mas registra o erro
-                    print(f"DEBUG: Ignorando arquivo {file_path} devido a erro de leitura: {e}", file=sys.stderr)
-                    continue
-    return project_files, total_chars
-
 def analyze_code_quality(path_to_analyze: str) -> str:
     """
     Usa a API Gemini para analisar a qualidade de um arquivo ou diretório, usando uma estratégia de lotes se necessário.
@@ -59,7 +42,18 @@ def analyze_code_quality(path_to_analyze: str) -> str:
     # --- Lógica para Diretório ---
     if os.path.isdir(path_to_analyze):
         print(f"DEBUG: Analisando o diretório '{project_name}'. Calculando tamanho...", file=sys.stderr)
-        project_files, total_chars = _get_project_files(path_to_analyze)
+        
+        found_files = get_project_files(path_to_analyze, file_extensions=['.py'])
+        project_files = []
+        total_chars = 0
+        for file_path in found_files:
+            try:
+                content = file_path.read_text(encoding="utf-8", errors="replace")
+                total_chars += len(content)
+                relative_path = file_path.relative_to(path_to_analyze)
+                project_files.append((str(relative_path), content))
+            except Exception as e:
+                print(f"DEBUG: Ignorando arquivo {file_path} devido a erro de leitura: {e}", file=sys.stderr)
 
         if not project_files:
             return f"Erro: Nenhum arquivo .py encontrado no diretório '{path_to_analyze}'."
@@ -77,7 +71,8 @@ def analyze_code_quality(path_to_analyze: str) -> str:
             
             print("DEBUG: Todos os arquivos analisados. Gerando relatório de síntese final...", file=sys.stderr)
             synthesis_prompt = f"""
-            Você é um arquiteto de software sênior. Abaixo estão relatórios de qualidade de código para múltiplos arquivos de um mesmo projeto. Sua tarefa é sintetizar esses relatórios em uma única análise holística e de alto nível do projeto inteiro.
+            Você é um arquiteto de software sênior. Abaixo estão relatórios de qualidade de código para múltiplos arquivos de um mesmo projeto.
+            Sua tarefa é sintetizar esses relatórios em uma única análise holística e de alto nível do projeto inteiro.
 
             Em sua síntese, foque em:
             1.  **Padrões Arquiteturais:** Identifique a arquitetura geral (se houver) e como os componentes interagem.
@@ -100,7 +95,8 @@ def analyze_code_quality(path_to_analyze: str) -> str:
             print("DEBUG: Projeto pequeno. Analisando de uma só vez...", file=sys.stderr)
             source_code = "\n---\n".join([f"# Arquivo: {path}\n\n{content}" for path, content in project_files])
             prompt = f"""
-            Você é um revisor de código sênior e especialista em arquitetura de software. Sua tarefa é analisar um projeto Python composto por múltiplos arquivos, fornecido abaixo, e gerar um relatório de qualidade holístico.
+            Você é um revisor de código sênior e especialista em arquitetura de software.
+            Sua tarefa é analisar um projeto Python composto por múltiplos arquivos, fornecido abaixo, e gerar um relatório de qualidade holístico.
 
             No seu relatório em Markdown, avalie os seguintes pontos:
             1.  **Visão Geral da Arquitetura:** Descreva a arquitetura geral do projeto. Os componentes estão bem organizados e com responsabilidades claras?

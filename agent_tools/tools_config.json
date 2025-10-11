@@ -43,7 +43,8 @@
             "script": "architecture_tool.py",
             "function": "propose_architecture",
             "path_parameters": {
-                "requirements_file": false
+                "requirements_file": false,
+                "context_files": true
             }
         }
     ]

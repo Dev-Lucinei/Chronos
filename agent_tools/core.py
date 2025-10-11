@@ -1,0 +1,487 @@
+import sys
+import os
+import json
+import re
+import time
+import logging
+from textwrap import dedent
+from typing import Dict, Any, List
+from pathlib import Path
+
+# Importações principais
+from .gemini_api import call_gemini, get_available_models
+from .tool_executor import ToolExecutor
+from .view import ConsoleView
+from .state import ApplicationState
+from .utils import get_project_files
+
+# Importando sistema de otimização
+from .optimization_config import load_optimization_config
+from .data_volume_manager import DataVolumeManager
+from .optimization_models import DataContext, VolumeCategory
+
+# Configuração do logging
+logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
+
+PROMPTS_DIR = os.path.dirname(__file__)
+
+class AgentPresenter:
+    """
+    O "Apresentador" no padrão MVP.
+    Orquestra a lógica da aplicação, mediando entre a View (console) e o Model (estado).
+    """
+    # Constantes para intenções e comandos
+    INTENT_UNKNOWN = "unknown"
+    INTENT_LIST_TOOLS = "list_tools"
+    EXIT_COMMANDS = ["sair", "exit", "quit"]
+    POST_ACTION_DELAY = 2 # Segundos de espera para evitar rate limit
+    CONTEXT_SIZE_THRESHOLD = 50000 # Limite de caracteres para acionar a sumarização
+
+
+    def __init__(self, model: ApplicationState, view: ConsoleView):
+        print("DEBUG: AgentPresenter inicializado.", file=sys.stderr)
+        logging.info("Inicializando o AgentPresenter.")
+        self.model = model
+        self.view = view
+        
+        # Carregar configurações de otimização
+        self.optimization_config = load_optimization_config()
+        self.data_volume_manager = DataVolumeManager(self.optimization_config)
+        
+        # Usa o mesmo interpretador Python que está executando este script.
+        # Isso garante que as ferramentas rodem no mesmo ambiente virtual.
+        current_python_executable = sys.executable
+        self.tool_executor = ToolExecutor(current_python_executable)
+        logging.info(f"ToolExecutor usará o interpretador: {current_python_executable}")
+
+        self._select_reasoning_model()
+        self._register_tools()
+
+    def _select_reasoning_model(self):
+        """Orquestra a seleção interativa do modelo de raciocínio."""
+        logging.debug("Selecionando modelo Gemini para raciocínio interno...")
+        available_models = get_available_models()
+        if not available_models:
+            logging.critical("Nenhum modelo Gemini encontrado. Verifique sua chave de API.")
+            sys.exit(1)
+
+        # Simplificado para usar a lógica da view
+        chosen_model = self.view.prompt_for_model_choice(available_models)
+        self.model.set_reasoning_model(chosen_model)
+        logging.info(f"Modelo Gemini selecionado para raciocínio: {self.model.reasoning_model}")
+
+    def _register_tools(self):
+        """Registra as ferramentas a partir de um arquivo de configuração."""
+        config_path = os.path.join(os.path.dirname(__file__), 'tools_config.json')
+        self.model.tool_registry.load_tools_from_config(config_path)
+        logging.info(f"Ferramentas registradas a partir de {config_path}")
+
+    def _load_prompt(self, filename: str) -> str:
+        """Carrega um template de prompt de um arquivo."""
+        try:
+            with open(os.path.join(PROMPTS_DIR, filename), 'r', encoding='utf-8') as f:
+                return f.read()
+        except FileNotFoundError:
+            logging.error(f"Arquivo de prompt não encontrado: {filename}")
+            return "" # Retorna string vazia para evitar quebras
+
+    def _interpret_user_intent(self, user_input: str) -> dict:
+        """
+        Usa a API Gemini para interpretar a intenção do usuário e extrair parâmetros.
+        """
+        history = self.model.get_formatted_history()
+        prompt_template = self._load_prompt('interpret_intent.prompt')
+        prompt = prompt_template.format(history=history, user_input=user_input)
+        
+        try:
+            response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
+            # Tenta extrair o JSON da resposta do Gemini
+            if "```json" in response_text and "```" in response_text:
+                json_str = response_text.split("```json")[1].split("```")[0].strip()
+                return json.loads(json_str)
+            else:
+                logging.warning(f"Resposta do Gemini não contém JSON esperado: {response_text}")
+                return {"intent": "unknown", "parameters": {}}
+        except Exception as e:
+            logging.error(f"Erro ao interpretar intenção: {e}", exc_info=True)
+            return {"intent": "unknown", "parameters": {}}
+
+    def _formulate_conversational_response(self, user_input: str, tool_script: str, parameters: dict, stdout: str, stderr: str, exit_code: int) -> str:
+        """
+        Usa a API Gemini para gerar uma resposta conversacional a partir do resultado de uma ferramenta.
+        """
+        history = self.model.get_formatted_history()
+        prompt_template = self._load_prompt('formulate_response.prompt')
+        prompt = prompt_template.format(history=history, user_input=user_input, tool_script=tool_script, parameters=parameters, stdout=stdout, stderr=stderr, exit_code=exit_code)
+        
+        try:
+            response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
+            return response_text.strip()
+        except Exception as e:
+            logging.error(f"Erro ao formular resposta conversacional: {e}", exc_info=True)
+            return "Desculpe, não consegui formular uma resposta conversacional para este resultado."
+
+    def _formulate_clarification_response(self, user_input: str) -> str:
+        """Gera uma resposta para interações que não acionam uma ferramenta."""
+        history = self.model.get_formatted_history()
+        prompt_template = self._load_prompt('formulate_clarification.prompt')
+        prompt = prompt_template.format(history=history, user_input=user_input)
+        response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
+        return response_text.strip()
+
+    def _resolve_parameter_paths(self, parameters: dict) -> dict:
+        """
+        Converte todos os parâmetros que representam caminhos de arquivo para caminhos absolutos.
+        """
+        # Lê os metadados de caminhos do registro de ferramentas
+        path_keys = self.model.tool_registry.get_path_parameter_keys()
+
+        for key, is_list in path_keys.items():
+            if key not in parameters:
+                continue
+
+            def resolve_single_path(p: str) -> str:
+                """Tenta resolver um caminho, primeiro relativo ao CWD, depois relativo ao script."""
+                # Tenta o caminho absoluto a partir do diretório de trabalho atual
+                abs_path_from_cwd = os.path.abspath(p)
+                if os.path.exists(abs_path_from_cwd):
+                    return abs_path_from_cwd
+                
+                # Se não encontrar, tenta relativo ao diretório do próprio projeto (agent_tools)
+                project_dir = os.path.dirname(__file__)
+                abs_path_from_project = os.path.join(project_dir, p)
+                if os.path.exists(abs_path_from_project):
+                    return abs_path_from_project
+                
+                # Se ainda não encontrar, retorna o caminho original para que a ferramenta possa reportar o erro
+                return abs_path_from_cwd
+
+            if is_list and isinstance(parameters[key], list):
+                parameters[key] = [resolve_single_path(p) for p in parameters[key]]
+            elif not is_list and isinstance(parameters[key], str):
+                parameters[key] = resolve_single_path(parameters[key])
+        
+        logging.debug(f"Parâmetros com caminhos resolvidos: {parameters}")
+        return parameters
+
+    def _prepare_tool_parameters(self, parameters: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Resolve caminhos de arquivo e processa conteúdo usando sistema de otimização.
+        """
+        resolved_params = self._resolve_parameter_paths(parameters.copy())
+        prepared_params = resolved_params.copy()
+    
+        if "context_files" in resolved_params:
+            files_to_process = []
+            total_size = 0
+            file_types = {}
+            
+            # Coletar arquivos e calcular estatísticas
+            for path_str in resolved_params["context_files"]:
+                path_obj = Path(path_str)
+                if not path_obj.exists():
+                    logging.warning(f"Caminho de contexto não encontrado: {path_str}")
+                    continue
+    
+                if path_obj.is_dir():
+                    dir_files = get_project_files(str(path_obj))
+                    files_to_process.extend(dir_files)
+                else:
+                    files_to_process.append(path_obj)
+            
+            # Calcular estatísticas dos arquivos
+            for file_path in files_to_process:
+                try:
+                    file_size = file_path.stat().st_size
+                    total_size += file_size
+                    
+                    # Contar tipos de arquivo
+                    file_ext = file_path.suffix.lower()
+                    file_types[file_ext] = file_types.get(file_ext, 0) + 1
+                    
+                except Exception as e:
+                    logging.warning(f"Erro ao analisar arquivo {file_path}: {e}")
+            
+            if files_to_process:
+                # Criar contexto de dados
+                data_context = DataContext(
+                    files=files_to_process,
+                    total_size=total_size,
+                    file_types=file_types,
+                    estimated_tokens=total_size // 4  # Aproximação: 4 chars = 1 token
+                )
+                
+                # Verificar se deve aplicar otimizações
+                if data_context.total_size > self.CONTEXT_SIZE_THRESHOLD:
+                    self.view.display_message("Volume de dados grande detectado. Aplicando otimizações...")
+                    
+                    # Analisar volume e selecionar estratégia
+                    analysis = self.data_volume_manager.analyze_data_volume(data_context)
+                    optimization_plan = self.data_volume_manager.select_optimization_strategy(analysis)
+                    
+                    # Executar processamento otimizado
+                    result = self.data_volume_manager.execute_optimized_processing(
+                        optimization_plan, data_context
+                    )
+                    
+                    prepared_params["context_content"] = result.processed_content
+                    
+                    # Informar usuário sobre otimização aplicada
+                    if result.cache_hit:
+                        self.view.display_message("Resultado recuperado do cache.")
+                    else:
+                        compression_info = f"Compressão: {result.compression_ratio:.1%}"
+                        time_info = f"Tempo: {result.processing_time:.1f}s"
+                        strategy_info = f"Estratégia: {result.strategy_used.value}"
+                        self.view.display_message(f"Otimização aplicada - {strategy_info}, {compression_info}, {time_info}")
+                
+                else:
+                    # Volume pequeno - processamento direto
+                    file_contents = []
+                    for file_path in files_to_process:
+                        try:
+                            content = file_path.read_text(encoding="utf-8", errors="replace")
+                            file_contents.append(f"--- Arquivo: {file_path.name} ---\n{content}")
+                        except Exception as e:
+                            logging.error(f"Erro ao ler arquivo '{file_path}': {e}")
+                    
+                    prepared_params["context_content"] = "\n\n".join(file_contents)
+            
+            else:
+                prepared_params["context_content"] = ""
+            
+            # Remove a chave original para não ser passada para a ferramenta
+            if "context_files" in prepared_params:
+                del prepared_params["context_files"]
+    
+        return prepared_params
+
+    def run(self):
+        """
+        Inicia o loop principal de interação do agente.
+        """
+        self.view.show_startup_message()
+        while True:
+            try:
+                user_input = self.view.get_user_input()
+
+                if user_input.lower() in self.EXIT_COMMANDS:
+                    self.cleanup()
+                    self.view.show_shutdown_message()
+                    break
+                
+                if not user_input.strip():
+                    continue
+
+                # Verificar comandos de otimização primeiro
+                if self._handle_optimization_commands(user_input):
+                    continue
+
+                logging.debug(f"Interpretando intenção para: '{user_input}'")
+                intent_data = self._interpret_user_intent(user_input)
+                intent = intent_data.get("intent", self.INTENT_UNKNOWN)
+                parameters = intent_data.get("parameters", {})
+
+                if intent == self.INTENT_LIST_TOOLS:
+                    self._handle_list_tools(user_input)
+                elif intent != self.INTENT_UNKNOWN:
+                    prepared_params = self._prepare_tool_parameters(parameters)
+                    self._handle_tool_execution(user_input, intent, prepared_params)
+                else:
+                    self._handle_unknown_intent(user_input)
+
+                # Adiciona um delay após cada ação para evitar atingir o rate limit da API
+                time.sleep(self.POST_ACTION_DELAY)
+
+            except (KeyboardInterrupt, EOFError):
+                self.cleanup()
+                self.view.show_shutdown_message()
+                break
+            except Exception as e:
+                logging.critical(f"Ocorreu um erro inesperado no loop principal: {e}", exc_info=True)
+                break
+
+    def _handle_list_tools(self, user_input: str):
+        """Lida com a intenção de listar as ferramentas disponíveis."""
+        tools = self.model.tool_registry.list_tools()
+        stdout = "\n".join([f"- {name} (script: {info['script']})" for name, info in tools.items()])
+        
+        conversational_response = self._formulate_conversational_response(
+            user_input=user_input,
+            tool_script="list_tools (internal command)",
+            parameters={},
+            stdout=stdout,
+            stderr="",
+            exit_code=0
+        )
+        self.view.display_message(conversational_response)
+        self.model.add_to_history("user", user_input)
+        self.model.add_to_history("agent", conversational_response)
+
+    def _handle_tool_execution(self, user_input: str, intent: str, parameters: Dict[str, Any]):
+        """Lida com a execução de uma ferramenta baseada na intenção."""
+        tool_info = self.model.tool_registry.get_tool_info(intent)
+        if not tool_info:
+            self.view.display_message(f"A intenção '{intent}' foi reconhecida, mas não há nenhuma ferramenta registrada para executá-la.")
+            self.model.add_to_history("user", user_input)
+            self.model.add_to_history("agent", f"Intenção '{intent}' reconhecida, mas sem ferramenta.")
+            return
+
+        tool_script_name = tool_info.get('script')
+        function_name = tool_info.get('function')
+        tool_script_path = os.path.join(os.path.dirname(__file__), tool_script_name)
+
+        if not function_name:
+            logging.error(f"Nenhuma função definida para a ferramenta '{tool_script_name}' no registro.")
+            return
+
+        self.view.display_message(f"Intenção '{intent}' reconhecida. Executando a ferramenta '{tool_script_name}'...")
+        stdout, stderr, exit_code = self.tool_executor.execute_tool(tool_script_path, function_name, parameters)
+        
+        conversational_response = self._formulate_conversational_response(
+            user_input=user_input,
+            tool_script=tool_script_name,
+            parameters=parameters,
+            stdout=stdout,
+            stderr=stderr,
+            exit_code=exit_code
+        )
+        self.view.display_message(conversational_response)
+        self.model.add_to_history("user", user_input)
+        self.model.add_to_history("agent", conversational_response)
+
+    def _handle_unknown_intent(self, user_input: str):
+        """Lida com uma intenção não reconhecida, pedindo clarificação."""
+        clarification_response = self._formulate_clarification_response(user_input)
+        self.view.display_message(clarification_response)
+        self.model.add_to_history("user", user_input)
+        self.model.add_to_history("agent", clarification_response)
+    
+    def _handle_optimization_commands(self, user_input: str) -> bool:
+        """
+        Lida com comandos especiais de otimização.
+        
+        Args:
+            user_input: Entrada do usuário.
+            
+        Returns:
+            bool: True se foi um comando de otimização, False caso contrário.
+        """
+        command = user_input.lower().strip()
+        
+        if command == "/optimization-stats" or command == "/opt-stats":
+            self._show_optimization_stats()
+            return True
+        
+        elif command == "/cache-stats":
+            self._show_cache_stats()
+            return True
+        
+        elif command == "/clear-cache":
+            self._clear_optimization_cache()
+            return True
+        
+        elif command == "/optimization-help" or command == "/opt-help":
+            self._show_optimization_help()
+            return True
+        
+        return False
+    
+    def _show_optimization_stats(self):
+        """Mostra estatísticas de otimização."""
+        try:
+            stats = self.data_volume_manager.get_optimization_stats()
+            
+            self.view.display_message("=== Estatísticas de Otimização ===")
+            
+            # Estatísticas de performance
+            perf = stats['performance']
+            self.view.display_message(f"Operações totais: {perf['total_operations']}")
+            self.view.display_message(f"Taxa de acerto do cache: {perf['cache_hit_rate']:.1f}%")
+            self.view.display_message(f"Velocidade média: {perf['average_processing_speed']:.1f} bytes/s")
+            self.view.display_message(f"Chamadas de API: {perf['api_calls_made']}")
+            self.view.display_message(f"Erros encontrados: {perf['errors_encountered']}")
+            
+            # Estatísticas de recursos
+            resources = stats['resources']
+            self.view.display_message(f"\nUso de memória: {resources['memory_usage_mb']:.1f} MB")
+            self.view.display_message(f"Uso de CPU: {resources['cpu_usage_percent']:.1f}%")
+            self.view.display_message(f"Operações ativas: {resources['active_operations']}")
+            self.view.display_message(f"Chamadas de API restantes: {resources['api_calls_remaining']}")
+            
+            # Estatísticas de cache
+            cache = stats['cache']
+            self.view.display_message(f"\nCache - Entradas: {cache['total_entries']}")
+            self.view.display_message(f"Cache - Tamanho: {cache['total_size_mb']:.1f} MB")
+            self.view.display_message(f"Cache - Taxa de acerto: {cache['hit_rate']:.1f}%")
+            
+        except Exception as e:
+            self.view.display_message(f"Erro ao obter estatísticas: {e}")
+    
+    def _show_cache_stats(self):
+        """Mostra estatísticas detalhadas do cache."""
+        try:
+            cache_stats = self.data_volume_manager.cache_manager.get_cache_stats()
+            
+            self.view.display_message("=== Estatísticas do Cache ===")
+            self.view.display_message(f"Total de entradas: {cache_stats.total_entries}")
+            self.view.display_message(f"Tamanho total: {cache_stats.total_size_mb:.2f} MB")
+            self.view.display_message(f"Taxa de acerto: {cache_stats.hit_rate:.1f}%")
+            self.view.display_message(f"Entradas expiradas: {cache_stats.expired_entries}")
+            self.view.display_message(f"Uso de memória: {cache_stats.memory_usage_mb:.2f} MB")
+            self.view.display_message(f"Uso de disco: {cache_stats.disk_usage_mb:.2f} MB")
+            
+        except Exception as e:
+            self.view.display_message(f"Erro ao obter estatísticas do cache: {e}")
+    
+    def _clear_optimization_cache(self):
+        """Limpa o cache de otimização."""
+        try:
+            removed_count = self.data_volume_manager.cache_manager.invalidate_cache()
+            self.view.display_message(f"Cache limpo: {removed_count} entradas removidas.")
+            
+        except Exception as e:
+            self.view.display_message(f"Erro ao limpar cache: {e}")
+    
+    def _show_optimization_help(self):
+        """Mostra ajuda sobre comandos de otimização."""
+        help_text = """
+=== Comandos de Otimização ===
+
+/optimization-stats ou /opt-stats
+    Mostra estatísticas gerais de otimização
+
+/cache-stats
+    Mostra estatísticas detalhadas do cache
+
+/clear-cache
+    Limpa todo o cache de otimização
+
+/optimization-help ou /opt-help
+    Mostra esta ajuda
+
+O sistema de otimização é ativado automaticamente quando:
+- Volume de dados > 50.000 caracteres
+- Múltiplos arquivos são processados
+- Operações demoradas são detectadas
+
+Estratégias disponíveis:
+- DIRECT: Processamento direto (volumes pequenos)
+- BATCH: Processamento em lotes (múltiplos arquivos)
+- STREAM: Processamento em stream (arquivos grandes)
+- SUMMARY: Sumarização inteligente (volumes muito grandes)
+        """
+        self.view.display_message(help_text.strip())
+    
+    def cleanup(self):
+        """Limpa recursos do sistema de otimização."""
+        if hasattr(self, 'data_volume_manager'):
+            self.data_volume_manager.cleanup()
+            logging.info("Recursos de otimização limpos")
+
+if __name__ == "__main__":
+    # O ponto de entrada agora monta a arquitetura MVP
+    app_state = ApplicationState()
+    app_view = ConsoleView()
+    presenter = AgentPresenter(model=app_state, view=app_view)
+    presenter.run()
