@@ -1,0 +1,76 @@
+{
+    "tools": [
+        {
+            "intent": "analyze_quality",
+            "script": "tools/quality_tool.py",
+            "function": "analyze_code_quality",
+            "path_parameters": {
+                "path_to_analyze": false
+            }
+        },
+        {
+            "intent": "create_plan",
+            "script": "tools/planning_tool.py",
+            "function": "create_action_plan",
+            "path_parameters": {
+                "context_files": true
+            }
+        },
+        {
+            "intent": "generate_docs",
+            "script": "tools/docs_tool.py",
+            "function": "generate_project_documentation",
+            "path_parameters": {
+                "project_path": false
+            }
+        },
+        {
+            "intent": "create_requirements",
+            "script": "tools/requirements_tool.py",
+            "function": "create_requirements_spec",
+            "path_parameters": {}
+        },
+        {
+            "intent": "scaffold_test",
+            "script": "tools/testing_tool.py",
+            "function": "scaffold_test_file",
+            "path_parameters": {
+                "source_file_path": false
+            }
+        },
+        {
+            "intent": "propose_architecture",
+            "script": "tools/architecture_tool.py",
+            "function": "propose_architecture",
+            "path_parameters": {
+                "requirements_file": false,
+                "context_files": true
+            }
+        },
+        {
+            "intent": "generate_spec",
+            "script": "methodology/spec_tool.py",
+            "function": "generate_spec",
+            "path_parameters": {
+                "description": false
+            }
+        },
+        {
+            "intent": "analyze_impact",
+            "script": "methodology/impact_analysis_tool.py", 
+            "function": "analyze_impact",
+            "path_parameters": {
+                "requirements_content": false,
+                "codebase_context": false
+            }
+        },
+        {
+            "intent": "run_methodology",
+            "script": "methodology/methodology_conductor.py",
+            "function": "run_development_cycle",
+            "path_parameters": {
+                "initial_request": false
+            }
+        }
+    ]
+}

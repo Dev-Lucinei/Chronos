@@ -1,7 +1,10 @@
 # Documentação - Agent Tools Toolkit
 
-**Versão**: 2.1.1  
-**Data**: 10 de Novembro de 2025
+**Versão**: 2.1.0  
+**Data**: 10 de Dezembro de 2025  
+**Status**: ✅ **Documentação Completa das Implementações**
+
+> 📚 **[Índice Geral Completo](INDEX.md)** - Navegação detalhada de toda a documentação
 
 ## 📚 Índice Geral da Documentação
 
@@ -11,24 +14,37 @@ Este diretório contém toda a documentação técnica do Agent Tools Toolkit, o
 
 ```
 docs/
-├── README.md                    # Este índice
-├── methodology_guide.md         # Guia de uso do sistema metodológico
-├── methodology_api.md          # API do sistema metodológico
-└── [futuros documentos]
+├── README.md                           # Este índice
+├── CHANGELOG.md                        # Histórico de mudanças
+├── INSTALLATION.md                     # Instruções de instalação
+├── ROADMAP.md                         # Plano de desenvolvimento
+├── TODO.md                            # Lista de tarefas
+├── RELEASE_NOTES_v2.0.0.md           # Notas da versão 2.0.0
+├── user_guide/
+│   └── methodology_guide.md           # Guia de uso do sistema metodológico
+├── api_reference/
+│   └── methodology_api.md             # API do sistema metodológico
+├── specifications/
+│   ├── artefatos_esquemas.md          # Schemas de dados
+│   ├── METHODOLOGICAL_AGENT_ROADMAP.md # Especificação do agente
+│   ├── METHODOLOGY_CONDUCTOR_DESIGN.md # Design técnico do conductor
+│   └── optimization_system.md         # Sistema de otimização
+└── development/
+    ├── plano_acao.yaml                # Plano de ação do projeto
+    ├── PROJECT_STATUS.md              # Status atual do projeto
+    ├── REORGANIZATION_SUMMARY.md      # Resumo da reorganização
+    └── [outros relatórios de desenvolvimento]
 
-agent_tools/
+src/agent_tools/
 ├── methodology/
-│   └── README.md               # Documentação técnica do sistema metodológico
-└── OPTIMIZATION_SYSTEM.md     # Documentação do sistema de otimização
+│   └── README.md                      # Documentação técnica do sistema metodológico
+└── [código fonte organizado]
 
 [raiz]/
-├── README.md                   # Documentação principal do projeto
-├── CHANGELOG.md               # Histórico de mudanças
-├── ROADMAP.md                 # Plano de desenvolvimento
-├── PROJECT_STATUS.md          # Status atual do projeto
-├── METHODOLOGICAL_AGENT_ROADMAP.md  # Especificação do agente metodológico
-├── METHODOLOGY_CONDUCTOR_DESIGN.md  # Design técnico do conductor
-└── copilot-instructions.md    # Metodologias e frameworks
+├── README.md                          # Documentação principal do projeto
+├── main.py                           # Ponto de entrada
+├── pyproject.toml                    # Configuração do projeto
+└── copilot-instructions.md           # Metodologias e frameworks
 ```
 
 ## 📖 Guias por Categoria

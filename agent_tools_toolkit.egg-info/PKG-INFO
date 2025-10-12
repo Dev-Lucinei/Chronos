@@ -1,0 +1,39 @@
+Metadata-Version: 2.4
+Name: agent-tools-toolkit
+Version: 2.1.0
+Summary: A toolkit of CLI tools to assist developers, powered by generative AI.
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: google-generativeai
+Requires-Dist: python-dotenv
+Requires-Dist: psutil
+
+# Agent Tools Toolkit
+
+A toolkit of CLI tools to assist developers, powered by generative AI.
+
+## Installation
+
+```bash
+pip install -e .
+```
+
+## Features
+
+- AI-powered development tools
+- Optimization utilities
+- Testing frameworks
+- Project management tools
+
+## Usage
+
+After installation, you can use the various tools provided by this toolkit to enhance your development workflow.
+
+## Requirements
+
+- Python >= 3.8
+- Dependencies listed in pyproject.toml
+
+## License
+
+This project is open source.

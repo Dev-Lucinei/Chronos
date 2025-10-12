@@ -1,0 +1,90 @@
+```yaml
+project_plan:
+  phases:
+    - name: "Fase 1: Alinhamento e Definição de Métricas"
+      tasks:
+        - id: "T1.1"
+          description: "Formalizar o 'METHODOLOGICAL_AGENT_ROADMAP.md' como o documento base de requisitos funcionais para o Agente Metodológico."
+          deliverable: "Confirmação de que o `METHODOLOGICAL_AGENT_ROADMAP.md` está versionado e serve como a fonte da verdade para os requisitos."
+          dependencies: []
+        - id: "T1.2"
+          description: "Definir métricas de sucesso (KPIs) para as ferramentas metodológicas chave (ex: `spec_tool`, `validation_tool`), focando em eficiência, precisão e autonomia."
+          deliverable: "Documento `METRICS.md` definindo os KPIs e os métodos de medição para o projeto."
+          dependencies: ["T1.1"]
+
+    - name: "Fase 2: Especificação Técnica e Arquitetura do Agente Metodológico"
+      tasks:
+        - id: "T2.1"
+          description: "Desenhar a arquitetura de alto nível do 'MethodologyConductor', detalhando sua máquina de estados, a lógica de transição entre ferramentas e o tratamento de falhas."
+          deliverable: "Diagrama de arquitetura de sistema (ex: C4 model - Nível de Contêineres) para o orquestrador e suas ferramentas."
+          dependencies: ["T1.1"]
+        - id: "T2.2"
+          description: "Especificar o contrato de API interno para as Ferramentas Metodológicas (ex: `spec_tool`, `impact_analysis_tool`), definindo as assinaturas de função e os schemas de dados de entrada/saída."
+          deliverable: "Documento de design técnico (`INTERNAL_API.md`) detalhando as interfaces das ferramentas."
+          dependencies: ["T2.1"]
+        - id: "T2.3"
+          description: "Definir os modelos de dados para os artefatos gerados pelo agente (ex: schemas para `requirements.md`, `design.md`, `tasks.md`) para garantir consistência."
+          deliverable: "Schemas de dados (JSON Schema ou similar) para os artefatos do processo de desenvolvimento."
+          dependencies: ["T2.2"]
+
+    - name: "Fase 3: Implementação do Protótipo (Ferramentas de Análise e Planejamento)"
+      tasks:
+        - id: "T3.1"
+          description: "Configurar o repositório de código (Git), pipeline de CI/CD (ex: GitHub Actions) e o ambiente de desenvolvimento base (Docker, Python)."
+          deliverable: "Repositório inicializado com estrutura de projeto, linter, formatter e um pipeline de build/test básico."
+          dependencies: ["T2.1", "T2.2", "T2.3"]
+        - id: "T3.2"
+          description: "Implementar o scaffold do 'MethodologyConductor' conforme a arquitetura definida em T2.1."
+          deliverable: "Classe `MethodologyConductor` com a lógica de orquestração inicial."
+          dependencies: ["T3.1"]
+        - id: "T3.3"
+          description: "Implementar a primeira ferramenta metodológica: `spec_tool.py`, conforme especificado no `METHODOLOGICAL_AGENT_ROADMAP.md`."
+          deliverable: "Módulo `spec_tool.py` funcional e com testes unitários."
+          dependencies: ["T3.2"]
+        - id: "T3.4"
+          description: "Implementar a segunda ferramenta metodológica: `impact_analysis_tool.py`, conforme especificado no `METHODOLOGICAL_AGENT_ROADMAP.md`."
+          deliverable: "Módulo `impact_analysis_tool.py` funcional e com testes unitários."
+          dependencies: ["T3.2"]
+        - id: "T3.5"
+          description: "Integrar as ferramentas `spec_tool` e `impact_analysis_tool` ao `MethodologyConductor`, criando um fluxo de ponta a ponta para a fase de Análise."
+          deliverable: "Protótipo funcional que recebe uma descrição e gera requisitos e análise de impacto."
+          dependencies: ["T3.3", "T3.4"]
+
+    - name: "Fase 4: Implementação dos Módulos de Execução e Validação"
+      tasks:
+        - id: "T4.1"
+          description: "Implementar o `sandbox_executor.py`, focando na execução segura de comandos em um ambiente controlado (ex: usando `git stash` para snapshots)."
+          deliverable: "Componente funcional que executa uma tarefa e reporta o resultado (stdout, stderr, diff)."
+          dependencies: ["T3.5"]
+        - id: "T4.2"
+          description: "Implementar o `validation_tool.py`, que compara o resultado da execução com os critérios de aceitação definidos."
+          deliverable: "Componente funcional que valida o sucesso de uma tarefa."
+          dependencies: ["T4.1"]
+        - id: "T4.3"
+          description: "Implementar o `self_correction_tool.py`, que analisa falhas e propõe correções."
+          deliverable: "Componente funcional que gera um plano de correção ao receber um log de erro."
+          dependencies: ["T4.2"]
+        - id: "T4.4"
+          description: "Integrar o ciclo de Execução-Validação-Correção no `MethodologyConductor`."
+          deliverable: "Suíte de testes de integração para o ciclo de execução autônoma."
+          dependencies: ["T4.1", "T4.2", "T4.3"]
+
+    - name: "Fase 5: Validação, Documentação e Empacotamento"
+      tasks:
+        - id: "T5.1"
+          description: "Executar benchmarks para validar a eficácia do agente em relação aos KPIs definidos em T1.2. Coletar dados de performance em repositórios de teste."
+          deliverable: "Relatório de benchmarking com análise quantitativa da performance do agente."
+          dependencies: ["T1.2", "T4.4"]
+        - id: "T5.2"
+          description: "Refinar os algoritmos do agente e os templates de prompt com base nos resultados do benchmarking para otimizar precisão e eficiência."
+          deliverable: "Commit(s) contendo as otimizações implementadas no código-fonte do agente."
+          dependencies: ["T5.1"]
+        - id: "T5.3"
+          description: "Implementar a ferramenta `living_documentation_tool.py` e integrá-la ao final do ciclo para gerar documentação técnica completa e guias de uso."
+          deliverable: "Portal de documentação (gerado via Docusaurus, MkDocs, etc.) publicado."
+          dependencies: ["T5.2"]
+        - id: "T5.4"
+          description: "Empacotar a versão final do Agente Metodológico para distribuição."
+          deliverable: "Artefatos de release prontos para publicação."
+          dependencies: ["T5.3"]
+```
