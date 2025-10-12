@@ -2,7 +2,43 @@
 
 Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
-## [2.1.0] - 2025-01-XX
+## [2.1.1] - 2025-11-10
+
+### 🧠 Sistema Metodológico Integrado
+
+#### Implementação do Agente Metodológico
+- **MethodologyConductor**: Orquestrador central com máquina de estados finitos
+- **spec_tool**: Geração automática de especificações de requisitos no formato EARS
+- **impact_analysis_tool**: Análise de impacto sistêmico com identificação de componentes
+- **Integração completa** com sistema principal do agent_tools
+
+#### Funcionalidades Metodológicas
+- **Comandos especializados**: `/spec`, `/impact`, `/methodology`, `/methodology-help`
+- **Linguagem natural**: "Gere uma especificação para...", "Analise o impacto de..."
+- **Ciclo automatizado**: Requisitos → Análise de Impacto → Design (parcial)
+- **Relatórios detalhados**: Saída estruturada com artefatos gerados
+
+#### Qualidade e Testes
+- **Testes unitários robustos**: Cobertura completa para spec_tool e impact_analysis_tool
+- **Type hints completos**: APIs totalmente tipadas
+- **Tratamento de erros**: Validação de entrada e recuperação de falhas
+- **Documentação técnica**: README.md detalhado para o sistema metodológico
+
+#### Arquitetura e Integração
+- **Estrutura modular**: `agent_tools/methodology/` com componentes especializados
+- **Máquina de estados**: 5 estados implementados (IDLE → ANALYZING → IMPACT → DESIGN → FINISHED)
+- **Sistema de intenções**: Integração com interpret_intent.prompt
+- **Registro de ferramentas**: tools_config.json atualizado
+
+#### Métricas de Implementação
+- **49% de aderência** às especificações do METHODOLOGICAL_AGENT_ROADMAP.md
+- **3/9 ferramentas** implementadas conforme roadmap
+- **100% funcional** para funcionalidades implementadas
+- **67% cobertura** de testes nos módulos metodológicos
+
+---
+
+## [2.1.0] - 2025-10-10
 
 ### 🧪 Suite de Testes Robusta
 

@@ -385,6 +385,22 @@ class AgentPresenter:
             self._show_optimization_help()
             return True
         
+        elif command == "/spec":
+            self._show_spec_help()
+            return True
+        
+        elif command == "/impact":
+            self._show_impact_help()
+            return True
+        
+        elif command == "/methodology":
+            self._show_methodology_help()
+            return True
+        
+        elif command == "/methodology-help":
+            self._show_methodology_commands_help()
+            return True
+        
         return False
     
     def _show_optimization_stats(self):
@@ -485,3 +501,103 @@ if __name__ == "__main__":
     app_view = ConsoleView()
     presenter = AgentPresenter(model=app_state, view=app_view)
     presenter.run()
+    def _show_spec_help(self):
+        """Mostra ajuda sobre geração de especificações."""
+        help_text = """
+=== Geração de Especificações ===
+
+Use: "Gere uma especificação para [descrição da funcionalidade]"
+
+Exemplos:
+- "Gere uma especificação para sistema de login"
+- "Crie requisitos para API de pagamentos"
+- "Especifique um sistema de notificações"
+
+A ferramenta irá gerar:
+- User Stories estruturadas
+- Critérios de aceitação no formato EARS
+- Requisitos não-funcionais
+- Documento em formato Markdown
+"""
+        self.view.display_message(help_text.strip())
+    
+    def _show_impact_help(self):
+        """Mostra ajuda sobre análise de impacto."""
+        help_text = """
+=== Análise de Impacto Sistêmico ===
+
+Use: "Analise o impacto de [mudança/requisito]"
+
+Exemplos:
+- "Analise o impacto de adicionar autenticação OAuth"
+- "Qual o impacto de mudar o banco de dados?"
+- "Avalie o impacto desta nova funcionalidade"
+
+A ferramenta irá analisar:
+- Componentes diretamente impactados
+- Componentes indiretamente afetados
+- Nível de risco (low/medium/high)
+- Estratégia de testes recomendada
+"""
+        self.view.display_message(help_text.strip())
+    
+    def _show_methodology_help(self):
+        """Mostra ajuda sobre o ciclo metodológico completo."""
+        help_text = """
+=== Desenvolvimento Metodológico ===
+
+Use: "Execute metodologia para [projeto/funcionalidade]"
+
+Exemplos:
+- "Execute metodologia para sistema de e-commerce"
+- "Inicie desenvolvimento metodológico para API REST"
+- "Aplique metodologia completa para dashboard"
+
+O ciclo metodológico inclui:
+1. Análise de Requisitos (spec_tool)
+2. Análise de Impacto (impact_analysis_tool)
+3. Planejamento de Design
+4. Decomposição de Tarefas
+5. Execução e Validação
+
+Estados da máquina:
+- ANALYZING_REQUIREMENTS ✅
+- ANALYZING_IMPACT ✅
+- PLANNING_DESIGN ⚠️ (em desenvolvimento)
+- PLANNING_TASKS ⚠️ (em desenvolvimento)
+- EXECUTING ⚠️ (em desenvolvimento)
+"""
+        self.view.display_message(help_text.strip())
+    
+    def _show_methodology_commands_help(self):
+        """Mostra todos os comandos metodológicos disponíveis."""
+        help_text = """
+=== Comandos Metodológicos ===
+
+/spec
+    Ajuda sobre geração de especificações
+
+/impact  
+    Ajuda sobre análise de impacto sistêmico
+
+/methodology
+    Ajuda sobre o ciclo metodológico completo
+
+/methodology-help
+    Mostra esta ajuda
+
+=== Comandos de Linguagem Natural ===
+- "Gere uma especificação para..."
+- "Analise o impacto de..."
+- "Execute metodologia para..."
+- "Crie requisitos para..."
+- "Avalie mudanças em..."
+
+=== Status das Ferramentas ===
+✅ spec_tool - Funcional
+✅ impact_analysis_tool - Funcional  
+⚠️ methodology_conductor - Parcialmente funcional
+🔄 design_tool - Em desenvolvimento
+🔄 task_decomposition_tool - Em desenvolvimento
+"""
+        self.view.display_message(help_text.strip())

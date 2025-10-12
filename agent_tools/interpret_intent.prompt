@@ -14,6 +14,9 @@ As intenções possíveis são:
 - `create_requirements`: Criar uma especificação de requisitos. Parâmetros: `task_description` (string).
 - `scaffold_test`: Gerar um esqueleto de teste para um arquivo. Parâmetros: `source_file_path` (string), `framework` (string, opcional, padrão 'pytest').
 - `propose_architecture`: Propor uma arquitetura de software. Parâmetros: `context_files` (list[string]).
+- `generate_spec`: Gerar especificação de requisitos estruturada. Parâmetros: `description` (string).
+- `analyze_impact`: Analisar impacto de mudanças no sistema. Parâmetros: `requirements_content` (string), `codebase_context` (string, opcional).
+- `run_methodology`: Executar ciclo completo de desenvolvimento metodológico. Parâmetros: `initial_request` (string).
 - `unknown`: Se a intenção não puder ser claramente identificada.
 
 A saída deve ser um objeto JSON com as chaves "intent" e "parameters".
@@ -28,6 +31,14 @@ Exemplos de saída:
 - Usuário: "Crie um plano para desenvolver um sistema de login"
   Saída: ```json
 {{ "intent": "create_plan", "parameters": {{ "task_description": "desenvolver um sistema de login" }} }}
+```
+- Usuário: "Gere uma especificação para sistema de autenticação"
+  Saída: ```json
+{{ "intent": "generate_spec", "parameters": {{ "description": "sistema de autenticação" }} }}
+```
+- Usuário: "Analise o impacto desta mudança no código"
+  Saída: ```json
+{{ "intent": "analyze_impact", "parameters": {{ "requirements_content": "requisitos fornecidos", "codebase_context": "contexto do código atual" }} }}
 ```
 - Usuário: "Olá"
   Saída: ```json

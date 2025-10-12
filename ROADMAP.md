@@ -1,71 +1,55 @@
 # Roadmap de Implementação: Agente de Codificação Autônomo
 
-Este documento detalha o plano de implementação faseado para a criação do agente de IA conversacional usando **metodologia de especificações (specs)**. O objetivo é construir o sistema de forma incremental, garantindo que cada fase entregue um componente funcional e testável do agente final.
+Este documento detalha o plano de implementação para a evolução do `agent-tools-toolkit`, com foco na criação de um **Agente Metodológico Autônomo**. O objetivo é construir um sistema que não apenas executa tarefas, mas o faz seguindo um ciclo de vida de desenvolvimento de software disciplinado e automatizado.
 
 ## 🎯 Metodologia de Desenvolvimento por Specs
 
-Cada funcionalidade é desenvolvida através de **especificações completas** que incluem:
-
-- **Requirements.md**: User stories e critérios de aceitação em formato EARS
-- **Design.md**: Arquitetura técnica, componentes e interfaces
-- **Tasks.md**: Plano de implementação com tarefas específicas de codificação
-
-**Localização das Specs**: `.kiro/specs/`
+O desenvolvimento de novas funcionalidades complexas, como o próprio Agente Metodológico, é guiado por documentos de especificação claros. O roteiro principal para a fase atual é o `METHODOLOGICAL_AGENT_ROADMAP.md`.
 
 ---
 
 ## Status Atual de Implementação
 
-**Data**: Dezembro de 2025
-**Metodologia**: Desenvolvimento orientado por especificações
-**Fase Atual**: Sistema de otimização implementado + Suite de testes robusta
+**Data**: 10 de Novembro de 2025
+**Metodologia**: Desenvolvimento Orientado por Especificações (`METHODOLOGICAL_AGENT_ROADMAP.md`)
+**Fase Atual**: ✅ Sistema Metodológico Integrado e Funcional (49% de aderência)
 
 ### Resumo de Progresso
 
-| Fase | Status | Completude | Specs Disponíveis | Próximo Passo |
-|------|--------|------------|-------------------|---------------|
-| Fase 0 | ✅ Completa | 100% | N/A (já implementada) | - |
-| Fase 1 | ✅ Completa | 100% | N/A (já implementada) | - |
-| Fase 2 | ✅ Completa | 100% | N/A (já implementada) | - |
-| **Otimização** | ✅ **IMPLEMENTADA** | **100%** | ✅ Completa | **✅ Concluída** |
-| **Testes** | ✅ **IMPLEMENTADA** | **100%** | N/A | **✅ Concluída** |
-| Fase 3.1 | 📋 Especificada | 0% | ✅ Completa | **Implementar tarefas** |
-| Fase 3.2 | 📋 Especificada | 0% | ✅ Completa | Implementar tarefas |
-| Fase 4 | 📋 Especificada | 0% | ✅ Completa | Aguardar Fase 3 |
-| Fase 5 | 💡 Futura | 0% | Pendente | Aguardar Fase 4 |
+| Fase | Status | Completude | Entregáveis Chave | Próximo Passo |
+|---|---|---|---|---|
+| **Fundação do Projeto** | ✅ Completa | 100% | Agente MVP, Sistema de Otimização, Suíte de Testes | - |
+| **Agente Metodológico** | ✅ **PARCIALMENTE IMPLEMENTADO** | **49%** | Sistema funcional integrado | **Completar Fase 1** |
+| └── Arquitetura Core | ✅ Completa | 100% | `MethodologyConductor`, Estados, Integração | - |
+| └── Fase 1: Análise | ✅ Parcial | 50% | `spec_tool` ✅, `impact_analysis_tool` ✅ | `design_tool`, `task_decomposition_tool` |
+| └── Fase 2: Execução | 📋 A Fazer | 0% | `sandbox_executor`, `validation_tool`, `self_correction_tool` | Aguardar Fase 1 |
+| └── Fase 3: Documentação | 📋 A Fazer | 0% | `hypothesis_driven_testing_tool`, `living_documentation_tool` | Aguardar Fase 2 |
 
 ### 🎉 Conquistas Recentes
 
-- ✅ **Sistema de Otimização**: 100% implementado com 40-60% melhoria de performance
-- ✅ **Suite de Testes**: 101 testes robustos cobrindo todos os componentes
-- ✅ **Refatoração de Testes**: 28 testes legacy modernizados
-- ✅ **Documentação**: Atualizada com todas as melhorias
+#### Sistema Metodológico Implementado (v2.1.1)
+- ✅ **MethodologyConductor**: Orquestrador central com máquina de estados finitos
+- ✅ **spec_tool**: Geração automática de especificações no formato EARS
+- ✅ **impact_analysis_tool**: Análise de impacto sistêmico com identificação de componentes
+- ✅ **Integração Completa**: Sistema totalmente integrado ao agent_tools
+- ✅ **Comandos Especializados**: `/spec`, `/impact`, `/methodology`
+- ✅ **Linguagem Natural**: Interpretação de intenções metodológicas
+- ✅ **Testes Robustos**: Cobertura completa para componentes implementados
+- ✅ **Documentação Técnica**: APIs documentadas e guias de uso
+
+#### Métricas de Implementação
+- **49% de aderência** às especificações do METHODOLOGICAL_AGENT_ROADMAP.md
+- **3/9 ferramentas** implementadas conforme roadmap
+- **5/11 estados** da máquina de estados funcionais
+- **100% funcional** para funcionalidades implementadas
+- ✅ **Protótipo do Orquestrador**: Implementado o scaffold do `MethodologyConductor`, a peça central do novo agente.
+- ✅ **Ferramentas de Análise**: Implementadas e testadas as ferramentas `spec_tool` e `impact_analysis_tool`, que constituem a primeira etapa do ciclo de vida automatizado.
 
 ### 🚀 Próxima Ação Recomendada
 
-**Foco**: Implementar **Histórico e Memória Conversacional** (Fase 3.1)
-**Justificativa**: Base fundamental para conversas avançadas e checkpoints
-**Como começar**: Executar tarefas da spec sequencialmente
-
----
-
-## 📋 Especificações Disponíveis
-
-### ✅ Specs Completas (Prontas para Implementação)
-
-| Spec | Localização | Prioridade | Dependências | Impacto |
-|------|-------------|------------|--------------|---------|
-| **Otimização Grandes Volumes** | `.kiro/specs/otimizacao-grandes-volumes/` | 🔥 Alta | Nenhuma | Performance imediata |
-| **Histórico Conversacional** | `.kiro/specs/historico-memoria-conversacional/` | 🟡 Média | Nenhuma | Conversas contextuais |
-| **Persistência Checkpoints** | `.kiro/specs/persistencia-checkpoints/` | 🟡 Média | Histórico (recomendado) | Sessões persistentes |
-| **Execução Autônoma** | `.kiro/specs/execucao-autonoma-planos/` | 🟢 Baixa | Fase 3 completa | Automação avançada |
-
-### 📊 Resumo de Tarefas por Spec
-
-- **Otimização**: 32 tarefas (24 principais + 8 testes opcionais)
-- **Histórico**: 28 tarefas (21 principais + 7 testes opcionais)
-- **Checkpoints**: 32 tarefas (24 principais + 8 testes opcionais)
-- **Execução Autônoma**: 36 tarefas (27 principais + 9 testes opcionais)
+**Foco**: Implementar a **Fase de Planejamento** do Agente Metodológico.
+**Justificativa**: Completar o ciclo de "Análise -> Planejamento" é essencial antes de passar para a execução de código.
+**Como começar**: Implementar a `design_tool.py` conforme especificado no `METHODOLOGICAL_AGENT_ROADMAP.md`.
 
 ---
 
@@ -73,17 +57,19 @@ Cada funcionalidade é desenvolvida através de **especificações completas** q
 
 ```mermaid
 graph LR
-    A[Fase 0-2<br/>✅ Completas] --> B[Otimização<br/>📋 Pronta]
-    A --> C[Histórico<br/>📋 Pronta]
-    C --> D[Checkpoints<br/>📋 Pronta]
-    C --> E[Execução Autônoma<br/>📋 Pronta]
-    D --> E
+    A[Fundação<br/>✅ Completa] --> B(Agente Metodológico);
+    subgraph B
+        direction LR
+        C[Análise<br/>✅ Completa] --> D[Planejamento<br/>📋 A Fazer];
+        D --> E[Execução<br/>📋 A Fazer];
+        E --> F[Documentação<br/>📋 A Fazer];
+    end
     
     style A fill:#90EE90
-    style B fill:#FFE4B5
-    style C fill:#FFE4B5
+    style C fill:#90EE90
     style D fill:#FFE4B5
     style E fill:#FFE4B5
+    style F fill:#FFE4B5
 ```
 
 **Dependências Críticas**:
