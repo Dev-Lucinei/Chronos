@@ -1,0 +1,39 @@
+{
+  "direct_impact": [
+    "src/controllers/ProjectGuideController.py",
+    "src/models/ProjectTask.py",
+    "database/migrations/YYYY_MM_DD_create_project_tasks_table.py",
+    "src/routes/api.py",
+    "frontend/src/views/CompletionGuideView.vue",
+    "frontend/src/components/TaskItem.vue",
+    "frontend/src/services/api/guideService.js",
+    "config/project_tasks_seed.json"
+  ],
+  "indirect_impact": [
+    "tests/features/test_project_guide_api.py",
+    "tests/unit/test_project_guide_controller.py",
+    "frontend/tests/unit/CompletionGuideView.spec.js",
+    "frontend/src/router/index.js",
+    "docs/api/guide.md",
+    "src/middleware/AuthenticationMiddleware.py"
+  ],
+  "risk_level": "medium",
+  "risk_factors": [
+    "Criação de nova tabela no banco de dados e script de migração para persistência do estado das tarefas.",
+    "Integração com o sistema de autenticação existente para garantir o acesso restrito à funcionalidade.",
+    "Gestão de estado no frontend para garantir a reatividade da UI (atualização da barra de progresso e status da tarefa) em tempo real."
+  ],
+  "testing_strategy": "A estratégia será dividida em três camadas: 1) Testes de Unidade: Validar o `ProjectGuideController` (lógica de busca e atualização de tarefas) e o componente Vue `CompletionGuideView` (renderização condicional e emissão de eventos) de forma isolada, com dependências mockadas. 2) Testes de Integração: Verificar a interação completa da API, desde a rota, passando pelo controller, até o acesso e modificação no banco de dados, garantindo que o middleware de autenticação bloqueie usuários não autorizados. 3) Testes End-to-End (E2E): Simular o fluxo completo do usuário, incluindo login, acesso à página do guia, verificação da renderização correta das tarefas e do indicador de progresso, clique em um checkbox, e confirmação de que o estado persiste após o recarregamento da página.",
+  "critical_dependencies": [
+    "Sistema de Autenticação e Autorização",
+    "Banco de Dados (para persistência do status das tarefas)",
+    "API Gateway/Router principal da aplicação"
+  ],
+  "estimated_effort_hours": 32,
+  "implementation_phases": [
+    "Fase 1: Backend e Persistência de Dados (criação do modelo, migração, endpoints de API para GET e PUT, e testes de integração).",
+    "Fase 2: Desenvolvimento do Frontend (criação da view, componentes, integração com a API, e estilização).",
+    "Fase 3: Testes E2E e Documentação (criação do cenário de teste completo, documentação da nova API e validação dos critérios de aceitação)."
+  ],
+  "rollback_strategy": "Implementar a funcionalidade sob um 'feature flag'. Em caso de falha crítica em produção, o flag pode ser desativado imediatamente, ocultando a nova página sem a necessidade de um re-deploy. Se a falha estiver na migração do banco de dados, o rollback consistirá na reversão do commit da feature e na execução do script 'down' da migração para remover a nova tabela."
+}
