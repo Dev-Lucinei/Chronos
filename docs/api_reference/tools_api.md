@@ -6,7 +6,7 @@
 
 ## 📋 Visão Geral
 
-O Agent Tools Toolkit possui 8 ferramentas individuais totalmente funcionais, cada uma especializada em uma tarefa específica de desenvolvimento de software. Todas as ferramentas são executadas através do `ToolExecutor` e integradas ao sistema principal.
+O Agent Tools Toolkit possui 14 ferramentas totalmente funcionais (6 básicas e 8 metodológicas), cada uma especializada em uma tarefa específica. Todas são executadas através do `ToolExecutor` e integradas ao sistema principal.
 
 ## 🛠️ Ferramentas Disponíveis
 
@@ -445,22 +445,41 @@ Além das ferramentas individuais, o sistema também inclui ferramentas metodol�
 
 ### 🔬 **Spec Tool**
 **Arquivo**: `src/agent_tools/methodology/spec_tool.py`  
-**Função**: `generate_spec`  
-**Intent**: `generate_spec`
 
 Gera especificações de requisitos no formato metodológico.
 
 ### 📊 **Impact Analysis Tool**
 **Arquivo**: `src/agent_tools/methodology/impact_analysis_tool.py`  
-**Função**: `analyze_impact`  
-**Intent**: `analyze_impact`
 
 Analisa impacto de mudanças no código-base.
 
-### 🎭 **Methodology Conductor**
+###  **Design Tool**
+**Arquivo**: `src/agent_tools/methodology/design_tool.py`
+
+Gera documentos de design técnico baseados em requisitos.
+
+### 📝 **Task Decomposition Tool**
+**Arquivo**: `src/agent_tools/methodology/task_decomposition_tool.py`
+
+Decompõe um design em tarefas de desenvolvimento executáveis.
+
+### 🔒 **Sandbox Executor**
+**Arquivo**: `src/agent_tools/methodology/sandbox_executor.py`
+
+Executa código de forma segura em um ambiente isolado.
+
+### ✅ **Validation Tool**
+**Arquivo**: `src/agent_tools/methodology/validation_tool.py`
+
+Valida implementações de código contra requisitos e boas práticas.
+
+### 🔧 **Self Correction Tool**
+**Arquivo**: `src/agent_tools/methodology/self_correction_tool.py`
+
+Tenta corrigir automaticamente erros detectados no código.
+
+### 🔄 **Methodology Conductor**
 **Arquivo**: `src/agent_tools/methodology/methodology_conductor.py`  
-**Função**: `run_development_cycle`  
-**Intent**: `run_methodology`
 
 Orquestra o ciclo completo de desenvolvimento metodológico.
 
@@ -507,6 +526,6 @@ Agente: [Executa docs_tool e retorna documentação]
 
 ---
 
-**✅ Todas as 8 ferramentas estão implementadas e funcionais!**
+**✅ Todas as 14 ferramentas estão implementadas e funcionais!**
 
 *Para mais detalhes sobre implementação, consulte o [Guia de Implementações](../developer_guide/IMPLEMENTATION_GUIDE.md).*

@@ -319,7 +319,7 @@ def create_safe_config() -> SandboxConfig:
         max_cpu_percent=50,
         allowed_imports=[
             'json', 'math', 'random', 'datetime', 'time',
-            'collections', 'itertools', 'functools', 're',
+            'collections', 'itertools', 'functools', 're', 'pathlib',
             'string', 'typing', 'dataclasses', 'enum'
         ],
         blocked_imports=[
