@@ -66,10 +66,54 @@
         },
         {
             "intent": "run_methodology",
-            "script": "methodology/methodology_conductor.py",
+            "script": "methodology/conductor.py",
             "function": "run_development_cycle",
             "path_parameters": {
                 "initial_request": false
+            }
+        },
+        {
+            "intent": "propose_design",
+            "script": "methodology/design_tool.py",
+            "function": "propose_design",
+            "path_parameters": {
+                "requirements_content": false,
+                "impact_analysis": false
+            }
+        },
+        {
+            "intent": "decompose_tasks",
+            "script": "methodology/task_decomposition_tool.py",
+            "function": "decompose_into_tasks",
+            "path_parameters": {
+                "design_document": false
+            }
+        },
+        {
+            "intent": "execute_safely",
+            "script": "methodology/sandbox_executor.py",
+            "function": "execute_safely",
+            "path_parameters": {
+                "code": false,
+                "context": false
+            }
+        },
+        {
+            "intent": "validate_implementation",
+            "script": "methodology/validation_tool.py",
+            "function": "validate_implementation",
+            "path_parameters": {
+                "task_description": false,
+                "implementation_code": false
+            }
+        },
+        {
+            "intent": "auto_correct",
+            "script": "methodology/self_correction_tool.py",
+            "function": "auto_correct",
+            "path_parameters": {
+                "error_info": false,
+                "original_code": false
             }
         }
     ]

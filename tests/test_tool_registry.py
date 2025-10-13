@@ -4,7 +4,7 @@ Testes para o ToolRegistry.
 
 import pytest
 
-from agent_tools.state import ToolRegistry
+from agent_tools.core.state import ToolRegistry
 
 
 class TestToolRegistry:

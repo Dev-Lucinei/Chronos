@@ -1,3 +1,69 @@
+"""
+Agent Presenter - Coordenador Principal do Sistema de IA.
+
+Este módulo implementa o AgentPresenter, que atua como o "Apresentador" no padrão MVP,
+orquestrando a lógica da aplicação e mediando entre a View (console) e o Model (estado).
+
+O AgentPresenter é responsável por:
+- Interpretar intenções do usuário usando IA
+- Executar ferramentas apropriadas
+- Gerenciar o sistema de otimização de grandes volumes
+- Coordenar fluxos metodológicos
+- Manter histórico de conversação
+- Aplicar otimizações automáticas quando necessário
+
+Funcionalidades principais:
+- Sistema de otimização automática para grandes volumes de dados
+- Interpretação de linguagem natural para comandos
+- Execução de ferramentas especializadas
+- Cache inteligente e gerenciamento de recursos
+- Suporte a fluxos metodológicos completos
+"""
+
+"""
+Agent Presenter - Coordenador Principal do Sistema de IA.
+
+Este módulo implementa o AgentPresenter, que atua como o "Apresentador" no padrão MVP,
+orquestrando a lógica da aplicação e mediando entre a View (console) e o Model (estado).
+
+O AgentPresenter é responsável por:
+- Interpretar intenções do usuário usando IA
+- Executar ferramentas apropriadas
+- Gerenciar o sistema de otimização de grandes volumes
+- Coordenar fluxos metodológicos
+- Manter histórico de conversação
+- Aplicar otimizações automáticas quando necessário
+
+Funcionalidades principais:
+- Sistema de otimização automática para grandes volumes de dados
+- Interpretação de linguagem natural para comandos
+- Execução de ferramentas especializadas
+- Cache inteligente e gerenciamento de recursos
+- Suporte a fluxos metodológicos completos
+"""
+
+"""
+Agent Presenter - Coordenador Principal do Sistema de IA.
+
+Este módulo implementa o AgentPresenter, que atua como o "Apresentador" no padrão MVP,
+orquestrando a lógica da aplicação e mediando entre a View (console) e o Model (estado).
+
+O AgentPresenter é responsável por:
+- Interpretar intenções do usuário usando IA
+- Executar ferramentas apropriadas
+- Gerenciar o sistema de otimização de grandes volumes
+- Coordenar fluxos metodológicos
+- Manter histórico de conversação
+- Aplicar otimizações automáticas quando necessário
+
+Funcionalidades principais:
+- Sistema de otimização automática para grandes volumes de dados
+- Interpretação de linguagem natural para comandos
+- Execução de ferramentas especializadas
+- Cache inteligente e gerenciamento de recursos
+- Suporte a fluxos metodológicos completos
+"""
+
 import sys
 import os
 import json
@@ -141,18 +207,23 @@ class AgentPresenter:
                 continue
 
             def resolve_single_path(p: str) -> str:
-                """Tenta resolver um caminho, primeiro relativo ao CWD, depois relativo ao script."""
+                """Tenta resolver um caminho em várias localizações: CWD, src/, e relativo ao projeto."""
                 # Tenta o caminho absoluto a partir do diretório de trabalho atual
                 abs_path_from_cwd = os.path.abspath(p)
                 if os.path.exists(abs_path_from_cwd):
                     return abs_path_from_cwd
                 
-                # Se não encontrar, tenta relativo ao diretório do próprio projeto (agent_tools)
+                # Se não encontrar, tenta dentro do diretório 'src'
+                src_path = os.path.abspath(os.path.join(os.getcwd(), 'src', p))
+                if os.path.exists(src_path):
+                    return src_path
+
+                # Como fallback, tenta relativo ao diretório do próprio projeto (agent_tools)
                 project_dir = os.path.dirname(__file__)
                 abs_path_from_project = os.path.join(project_dir, p)
                 if os.path.exists(abs_path_from_project):
                     return abs_path_from_project
-                
+
                 # Se ainda não encontrar, retorna o caminho original para que a ferramenta possa reportar o erro
                 return abs_path_from_cwd
 

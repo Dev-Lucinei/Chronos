@@ -18,3 +18,7 @@ dependencies = [
 where = ["src"]
 include = ["agent_tools*"]
 exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

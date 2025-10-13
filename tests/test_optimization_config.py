@@ -8,11 +8,11 @@ import tempfile
 from pathlib import Path
 from unittest.mock import patch, mock_open
 
-from agent_tools.optimization_config import (
+from agent_tools.optimization.config import (
     load_optimization_config, save_optimization_config, 
     validate_config, get_default_config, merge_configs
 )
-from agent_tools.optimization_models import OptimizationConfig
+from agent_tools.optimization.models import OptimizationConfig
 
 
 class TestLoadOptimizationConfig:

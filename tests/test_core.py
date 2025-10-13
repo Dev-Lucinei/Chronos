@@ -7,9 +7,9 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from agent_tools.core import AgentPresenter
-from agent_tools.state import ApplicationState
-from agent_tools.view import ConsoleView
+from agent_tools.core.agent_presenter import AgentPresenter
+from agent_tools.core.state import ApplicationState
+from agent_tools.core.view import ConsoleView
 
 
 class TestAgentPresenter:
@@ -31,7 +31,7 @@ class TestAgentPresenter:
 
         return presenter, app_state, mock_view
 
-    @patch('agent_tools.core.call_gemini')
+    @patch('agent_tools.core.agent_presenter.call_gemini')
     def test_handles_unknown_intent(self, mock_call_gemini, mock_mvp):
         """Testa tratamento de intenção desconhecida."""
         presenter, _, mock_view = mock_mvp
@@ -47,7 +47,7 @@ class TestAgentPresenter:
 
         mock_view.display_message.assert_any_call("Olá! Em que posso ajudar?")
 
-    @patch('agent_tools.core.call_gemini')
+    @patch('agent_tools.core.agent_presenter.call_gemini')
     def test_handles_list_tools_conversationally(self, mock_call_gemini, mock_mvp):
         """Testa listagem de ferramentas de forma conversacional."""
         presenter, app_state, mock_view = mock_mvp

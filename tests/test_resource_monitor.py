@@ -7,9 +7,9 @@ import time
 import threading
 from datetime import datetime, timedelta
 from unittest.mock import patch, MagicMock
-
-from agent_tools.resource_monitor import ResourceMonitor, APIUsageStats, MemoryStats
-from agent_tools.optimization_models import OptimizationConfig
+ 
+from agent_tools.optimization.resource_monitor import ResourceMonitor, APIUsageStats, MemoryStats
+from agent_tools.optimization.models import OptimizationConfig
 
 
 class TestAPIUsageStats:
@@ -104,7 +104,7 @@ class TestAPIUsageStats:
 class TestMemoryStats:
     """Testes para MemoryStats."""
     
-    @patch('agent_tools.resource_monitor.psutil')
+    @patch('agent_tools.optimization.resource_monitor.psutil')
     def test_update_memory_stats(self, mock_psutil):
         """Testa atualização de estatísticas de memória."""
         # Mock do psutil
@@ -208,7 +208,7 @@ class TestResourceMonitor:
         assert stats.total_calls == initial_calls + 1
         assert resource_monitor.performance_metrics.api_calls_made == 1
     
-    @patch('agent_tools.resource_monitor.psutil')
+    @patch('agent_tools.optimization.resource_monitor.psutil')
     def test_track_memory_usage(self, mock_psutil, resource_monitor):
         """Testa tracking de uso de memória."""
         # Mock do psutil
@@ -280,7 +280,7 @@ class TestResourceMonitor:
     
     def test_get_resource_usage(self, resource_monitor):
         """Testa obtenção de uso de recursos."""
-        with patch('agent_tools.resource_monitor.psutil.cpu_percent', return_value=25.0):
+        with patch('agent_tools.optimization.resource_monitor.psutil.cpu_percent', return_value=25.0):
             usage = resource_monitor.get_resource_usage()
             
             assert isinstance(usage.memory_usage_mb, float)
@@ -339,7 +339,7 @@ class TestResourceMonitor:
         resource_monitor.stop_monitoring()
         assert resource_monitor._monitoring is False
     
-    @patch('agent_tools.resource_monitor.logging')
+    @patch('agent_tools.optimization.resource_monitor.logging')
     def test_log_resource_status(self, mock_logging, resource_monitor):
         """Testa logging de status de recursos."""
         resource_monitor.config.enable_performance_logging = True
@@ -385,7 +385,7 @@ class TestResourceMonitor:
         assert resource_monitor.should_throttle_requests() is False
 
 
-class TestMemoryStats:
+class TestMemoryStatsIndependent:
     """Testes para MemoryStats."""
     
     def test_initialization(self):

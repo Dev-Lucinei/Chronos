@@ -66,7 +66,19 @@ def analyze_impact(requirements_content: str, codebase_context: str) -> Dict[str
 
     try:
         response_text = call_gemini(prompt)
-        return json.loads(response_text)
+        
+        # Limpar resposta se estiver envolvida em blocos de código markdown
+        cleaned_response = response_text.strip()
+        if cleaned_response.startswith('```json'):
+            cleaned_response = cleaned_response[7:]  # Remove ```json
+        if cleaned_response.startswith('```'):
+            cleaned_response = cleaned_response[3:]   # Remove ```
+        if cleaned_response.endswith('```'):
+            cleaned_response = cleaned_response[:-3]  # Remove ``` final
+        
+        cleaned_response = cleaned_response.strip()
+        
+        return json.loads(cleaned_response)
     except json.JSONDecodeError as e:
         raise RuntimeError(f"A resposta da API não foi um JSON válido: {response_text}") from e
     except Exception as e:

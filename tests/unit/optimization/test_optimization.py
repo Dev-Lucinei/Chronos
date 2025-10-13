@@ -14,56 +14,56 @@ def test_imports():
     print("Testando importações do sistema de otimização...")
     
     try:
-        from agent_tools.optimization_models import OptimizationConfig, DataContext, VolumeCategory
-        print("✓ optimization_models importado com sucesso")
+        from agent_tools.optimization.models import OptimizationConfig, DataContext, VolumeCategory
+        print("✓ optimization.models importado com sucesso")
     except Exception as e:
-        print(f"✗ Erro ao importar optimization_models: {e}")
-        return False
+        print(f"✗ Erro ao importar optimization.models: {e}")
+        assert False, f"Falha ao importar optimization.models: {e}"
     
     try:
-        from agent_tools.optimization_config import load_optimization_config
-        print("✓ optimization_config importado com sucesso")
+        from agent_tools.optimization.config import load_optimization_config
+        print("✓ optimization.config importado com sucesso")
     except Exception as e:
-        print(f"✗ Erro ao importar optimization_config: {e}")
-        return False
+        print(f"✗ Erro ao importar optimization.config: {e}")
+        assert False, f"Falha ao importar optimization.config: {e}"
     
     try:
-        from agent_tools.resource_monitor import ResourceMonitor
-        print("✓ resource_monitor importado com sucesso")
+        from agent_tools.optimization.resource_monitor import ResourceMonitor
+        print("✓ optimization.resource_monitor importado com sucesso")
     except Exception as e:
-        print(f"✗ Erro ao importar resource_monitor: {e}")
-        return False
+        print(f"✗ Erro ao importar optimization.resource_monitor: {e}")
+        assert False, f"Falha ao importar optimization.resource_monitor: {e}"
     
     try:
-        from agent_tools.cache_manager import CacheManager
-        print("✓ cache_manager importado com sucesso")
+        from agent_tools.optimization.cache_manager import CacheManager
+        print("✓ optimization.cache_manager importado com sucesso")
     except Exception as e:
-        print(f"✗ Erro ao importar cache_manager: {e}")
-        return False
+        print(f"✗ Erro ao importar optimization.cache_manager: {e}")
+        assert False, f"Falha ao importar optimization.cache_manager: {e}"
     
     try:
-        from agent_tools.processing_strategies import ProcessingStrategy
-        print("✓ processing_strategies importado com sucesso")
+        from agent_tools.optimization.processing_strategies import ProcessingStrategy
+        print("✓ optimization.processing_strategies importado com sucesso")
     except Exception as e:
-        print(f"✗ Erro ao importar processing_strategies: {e}")
-        return False
+        print(f"✗ Erro ao importar optimization.processing_strategies: {e}")
+        assert False, f"Falha ao importar optimization.processing_strategies: {e}"
     
     try:
-        from agent_tools.data_volume_manager import DataVolumeManager
-        print("✓ data_volume_manager importado com sucesso")
+        from agent_tools.optimization.data_volume_manager import DataVolumeManager
+        print("✓ optimization.data_volume_manager importado com sucesso")
     except Exception as e:
-        print(f"✗ Erro ao importar data_volume_manager: {e}")
-        return False
+        print(f"✗ Erro ao importar optimization.data_volume_manager: {e}")
+        assert False, f"Falha ao importar optimization.data_volume_manager: {e}"
     
-    return True
+    assert True
 
 def test_basic_functionality():
     """Testa funcionalidade básica do sistema."""
     print("\nTestando funcionalidade básica...")
     
     try:
-        from agent_tools.optimization_config import load_optimization_config
-        from agent_tools.optimization_models import DataContext, VolumeCategory
+        from agent_tools.optimization.config import load_optimization_config
+        from agent_tools.optimization.models import DataContext, VolumeCategory
         from pathlib import Path
         
         # Carregar configuração
@@ -84,13 +84,13 @@ def test_basic_functionality():
         cache_key = data_context.get_cache_key()
         print(f"✓ Chave de cache gerada: {cache_key[:8]}...")
         
-        return True
+        assert True
         
     except Exception as e:
         print(f"✗ Erro no teste básico: {e}")
         import traceback
         traceback.print_exc()
-        return False
+        assert False, f"Falha no teste básico: {e}"
 
 def main():
     """Função principal de teste."""

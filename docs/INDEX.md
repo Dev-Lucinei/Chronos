@@ -35,6 +35,17 @@
 | [cache_system_api.md](api_reference/cache_system_api.md) | API do sistema de cache | Desenvolvedores |
 | [tools_api.md](api_reference/tools_api.md) | API das 11 ferramentas | Desenvolvedores |
 
+### 🧠 **Sistema Metodológico** (`methodology/`)
+| Documento | Descrição | Público |
+|-----------|-----------|---------|
+| [advanced_tools.md](methodology/advanced_tools.md) | Ferramentas metodológicas avançadas | Desenvolvedores |
+| [usage_guide.md](methodology/usage_guide.md) | Guia completo de uso das ferramentas | Desenvolvedores |
+
+### 💬 **Sistema de Chat** (`chat/`)
+| Documento | Descrição | Público |
+|-----------|-----------|---------|
+| [ferramentas_chat.md](chat/ferramentas_chat.md) | Uso das ferramentas via chat interativo | Usuários |
+
 ### 👨‍💻 **Guia do Desenvolvedor** (`developer_guide/`)
 | Documento | Descrição | Público |
 |-----------|-----------|---------|
@@ -47,6 +58,13 @@
 | [METHODOLOGICAL_AGENT_ROADMAP.md](specifications/METHODOLOGICAL_AGENT_ROADMAP.md) | Roadmap do agente metodológico | Arquitetos |
 | [METHODOLOGY_CONDUCTOR_DESIGN.md](specifications/METHODOLOGY_CONDUCTOR_DESIGN.md) | Design do condutor metodológico | Desenvolvedores |
 | [optimization_system.md](specifications/optimization_system.md) | Especificação do sistema de otimização | Desenvolvedores |
+
+### ⚡ **Sistema de Otimização** (`optimization/`)
+| Documento | Descrição | Público |
+|-----------|-----------|---------|
+| [README.md](optimization/README.md) | Visão geral do sistema de otimização | Todos |
+| [batch_processor.md](optimization/batch_processor.md) | Documentação técnica do BatchProcessor | Desenvolvedores |
+| [batch_processor_api.md](optimization/batch_processor_api.md) | Referência completa da API | Desenvolvedores |
 
 ### 🔨 **Documentos de Desenvolvimento** (`development/`)
 | Documento | Descrição | Público |

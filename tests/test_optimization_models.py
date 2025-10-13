@@ -4,7 +4,7 @@ Testes para os modelos de dados de otimização.
 
 from datetime import datetime, timedelta
 
-from agent_tools.optimization_models import (
+from agent_tools.optimization.models import (
     OptimizationConfig, DataContext, VolumeCategory, ProcessingType,
     VolumeAnalysis, ResourceRequirements,
     ProcessingResult, CacheEntry, PerformanceMetrics
