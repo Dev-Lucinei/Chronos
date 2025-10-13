@@ -170,12 +170,132 @@ class AgentPresenter:
                 return {"intent": "unknown", "parameters": {}}
         except Exception as e:
             logging.error(f"Erro ao interpretar intenção: {e}", exc_info=True)
+            
+            # Fallback: tentar interpretação offline quando API não está disponível
+            error_str = str(e).lower()
+            should_fallback = any(keyword in error_str for keyword in [
+                "quota", "429", "cota", "timeout", "503", "connection", 
+                "rate limit", "exceeded", "unavailable", "failed to connect"
+            ])
+            
+            if should_fallback:
+                logging.info("API Gemini indisponível. Tentando interpretação offline...")
+                offline_result = self._interpret_intent_offline(user_input)
+                logging.info(f"Resultado offline: {offline_result}")
+                return offline_result
+            
             return {"intent": "unknown", "parameters": {}}
+
+    def _interpret_intent_offline(self, user_input: str) -> dict:
+        """
+        Interpretação offline de intenções usando regras simples quando a API não está disponível.
+        """
+        user_lower = user_input.lower()
+        
+        # Mapeamento de palavras-chave para intenções
+        intent_patterns = {
+            'decompose_tasks': ['decomp', 'tarefa', 'task', 'plano', 'implementa'],
+            'generate_spec': ['spec', 'requisito', 'especifica'],
+            'propose_design': ['design', 'arquitetura', 'estrutura'],
+            'analyze_impact': ['impacto', 'análise', 'impact'],
+            'execute_safely': ['execut', 'rodar', 'run', 'código'],
+            'validate_implementation': ['valid', 'verific', 'check'],
+            'auto_correct': ['corrig', 'fix', 'erro'],
+            'analyze_quality': ['qualidade', 'quality', 'analis'],
+            'create_plan': ['plano', 'plan', 'criar'],
+            'generate_docs': ['doc', 'documentação'],
+            'run_methodology': ['metodologia', 'ciclo', 'completo']
+        }
+        
+        # Tentar identificar intenção por palavras-chave
+        for intent, keywords in intent_patterns.items():
+            if any(keyword in user_lower for keyword in keywords):
+                logging.info(f"Intenção identificada offline: {intent}")
+                
+                # Extrair parâmetros básicos baseados na intenção
+                parameters = {}
+                
+                if intent == 'decompose_tasks':
+                    # Tentar extrair conteúdo de arquivo ou design
+                    import re
+                    
+                    # Procurar por nomes de arquivo em diferentes formatos
+                    file_patterns = [
+                        r"['\"]([^'\"]+\.md)['\"]",  # 'arquivo.md' ou "arquivo.md"
+                        r"arquivo\s+['\"]?([^'\"\\s]+\.md)['\"]?",  # arquivo arquivo.md
+                        r"file\s+['\"]?([^'\"\\s]+\.md)['\"]?",  # file arquivo.md
+                        r"([A-Z_]+\.md)",  # ARQUIVO_MAIUSCULO.md
+                        r"(\w+\.md)"  # qualquer_arquivo.md
+                    ]
+                    
+                    filename = None
+                    for pattern in file_patterns:
+                        file_match = re.search(pattern, user_input, re.IGNORECASE)
+                        if file_match:
+                            filename = file_match.group(1)
+                            break
+                    
+                    if filename:
+                        try:
+                            with open(filename, 'r', encoding='utf-8') as f:
+                                parameters['design_document'] = f.read()
+                            logging.info(f"Arquivo {filename} carregado para decompose_tasks ({len(parameters['design_document'])} caracteres)")
+                        except Exception as e:
+                            logging.warning(f"Não foi possível carregar arquivo {filename}: {e}")
+                            parameters['design_document'] = f"# Design do arquivo {filename}\n\nConteúdo não pôde ser carregado automaticamente.\nErro: {e}"
+                    
+                    # Se não encontrou arquivo, usar conteúdo da mensagem
+                    if 'design_document' not in parameters:
+                        # Procurar por conteúdo após ":"
+                        if ':' in user_input:
+                            content = user_input.split(':', 1)[1].strip()
+                            if len(content) > 50:  # Se há conteúdo substancial
+                                parameters['design_document'] = content
+                            else:
+                                parameters['design_document'] = "# Design Básico\n\nPor favor, forneça mais detalhes sobre o design a ser decomposto."
+                        else:
+                            parameters['design_document'] = "# Design Básico\n\nPor favor, forneça mais detalhes sobre o design a ser decomposto."
+                
+                elif intent == 'execute_safely':
+                    # Extrair código para execução
+                    import re
+                    code_match = re.search(r'código[:\s]*(.+)', user_input, re.IGNORECASE)
+                    if code_match:
+                        parameters['code'] = code_match.group(1).strip()
+                    else:
+                        parameters['code'] = 'print("Hello World")'
+                
+                return {"intent": intent, "parameters": parameters}
+        
+        # Se não conseguiu identificar, retorna unknown
+        logging.warning("Não foi possível identificar intenção offline")
+        return {"intent": "unknown", "parameters": {}}
 
     def _formulate_conversational_response(self, user_input: str, tool_script: str, parameters: dict, stdout: str, stderr: str, exit_code: int) -> str:
         """
         Usa a API Gemini para gerar uma resposta conversacional a partir do resultado de uma ferramenta.
+        Para ferramentas metodológicas, retorna o resultado completo ao invés de resumir.
         """
+        # Lista de ferramentas metodológicas que devem mostrar resultado completo
+        methodology_tools = [
+            'methodology/spec_tool.py',
+            'methodology/impact_analysis_tool.py', 
+            'methodology/design_tool.py',
+            'methodology/task_decomposition_tool.py',
+            'methodology/sandbox_executor.py',
+            'methodology/validation_tool.py',
+            'methodology/self_correction_tool.py',
+            'methodology/conductor.py'
+        ]
+        
+        # Se for ferramenta metodológica e execução bem-sucedida, retorna resultado completo
+        if any(tool in tool_script for tool in methodology_tools) and exit_code == 0:
+            if stderr:
+                return f"⚠️ Ferramenta executada com avisos:\n{stderr}\n\n📋 Resultado:\n\n{stdout}"
+            else:
+                return f"✅ Ferramenta executada com sucesso!\n\n📋 Resultado:\n\n{stdout}"
+        
+        # Para outras ferramentas ou em caso de erro, usa resposta conversacional
         history = self.model.get_formatted_history()
         prompt_template = self._load_prompt('formulate_response.prompt')
         prompt = prompt_template.format(history=history, user_input=user_input, tool_script=tool_script, parameters=parameters, stdout=stdout, stderr=stderr, exit_code=exit_code)
@@ -349,7 +469,17 @@ class AgentPresenter:
                     continue
 
                 logging.debug(f"Interpretando intenção para: '{user_input}'")
+                
+                # Tentar interpretação normal primeiro
                 intent_data = self._interpret_user_intent(user_input)
+                
+                # Se retornou unknown, tentar interpretação offline como backup
+                if intent_data.get("intent") == "unknown":
+                    logging.info("Tentando interpretação offline como backup...")
+                    offline_result = self._interpret_intent_offline(user_input)
+                    if offline_result.get("intent") != "unknown":
+                        logging.info(f"Interpretação offline bem-sucedida: {offline_result.get('intent')}")
+                        intent_data = offline_result
                 intent = intent_data.get("intent", self.INTENT_UNKNOWN)
                 parameters = intent_data.get("parameters", {})
 

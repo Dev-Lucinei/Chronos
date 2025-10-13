@@ -49,6 +49,79 @@ O objetivo é atuar como um "kit de ferramentas de agente de IA" ou um "assisten
 
 ### 🧠 **Sistema Metodológico Completo Implementado**
 
+#### 🎯 **Chat Interativo com Ferramentas Metodológicas - ATUALIZADO v2.0!**
+
+O projeto inclui um **sistema de chat interativo** revolucionário que permite usar todas as ferramentas através de **linguagem natural em português**:
+
+##### ✨ **Novas Funcionalidades v2.0:**
+
+- **🌍 Capacidade Universal**: Processa qualquer tipo de documento técnico
+- **🛡️ Sistema Offline**: Funciona mesmo com API Gemini indisponível  
+- **📁 Carregamento Automático**: Detecta e carrega arquivos automaticamente
+- **📋 Resultado Completo**: Mostra documentos completos ao invés de resumos
+- **🔄 Fallback Inteligente**: Múltiplas camadas de recuperação
+
+##### 🚀 **Como Usar o Chat:**
+
+```bash
+# Iniciar chat interativo
+python src/agent_tools/run_agent.py
+
+# Exemplos de comandos que funcionam:
+"Usar decompose_tasks com o arquivo 'meu_projeto.md'"
+"Decompor este design em tarefas: [seu conteúdo]"
+"Executar este código: print('hello world')"
+"Validar esta implementação de fibonacci"
+"Criar design técnico para sistema de vendas"
+"Desenvolver uma calculadora completa"
+```
+
+##### 📋 **14 Ferramentas Disponíveis via Chat:**
+
+**Ferramentas Básicas (6):**
+- 🔍 **Quality Tool** - Análise de qualidade de código
+- 📋 **Planning Tool** - Criação de planos de ação  
+- 📚 **Docs Tool** - Geração de documentação
+- 📝 **Requirements Tool** - Criação de especificações
+- 🧪 **Testing Tool** - Geração de esqueletos de teste
+- 🏗️ **Architecture Tool** - Proposta de arquitetura
+
+**Ferramentas Metodológicas (8):**
+- 📋 **Spec Tool** - Geração de especificações estruturadas
+- 🔍 **Impact Analysis** - Análise de impacto de mudanças
+- 🎨 **Design Tool** - Geração de documentos de design técnico
+- 📝 **Task Decomposition** - **Decomposição em tarefas executáveis** ⭐
+- 🔒 **Sandbox Executor** - Execução segura de código
+- ✅ **Validation Tool** - Validação automática de implementações
+- 🔧 **Self Correction** - Auto-correção de código
+- 🔄 **Methodology Conductor** - Orquestração de fluxos completos
+
+##### 🎯 **Ferramenta decompose_tasks - Destaque v2.0:**
+
+A ferramenta **decompose_tasks** recebeu melhorias significativas:
+
+```bash
+# Funciona com qualquer documento
+"Usar decompose_tasks com o arquivo 'PLANO_FINAL_CONSOLIDADO.md'"
+
+# Resultado: Plano completo de implementação com:
+# - Fases estruturadas
+# - Tarefas executáveis  
+# - Estimativas de tempo
+# - Dependências claras
+# - Critérios de aceitação
+```
+
+**Capacidades Universais:**
+- ✅ Sistemas web (React, Vue, Angular)
+- ✅ APIs e microserviços (REST, GraphQL)
+- ✅ Aplicações mobile (React Native, Flutter)
+- ✅ Sistemas corporativos (ERP, CRM)
+- ✅ Projetos de IA/ML
+- ✅ Qualquer especificação técnica
+
+📖 **[Guia Completo do Chat](docs/chat/ferramentas_chat.md)** | **[Exemplos de Uso](EXEMPLO_DECOMPOSE_TASKS_CHAT.md)**
+
 O projeto inclui um **Sistema Metodológico Avançado** totalmente funcional com 7 ferramentas integradas, **todas disponíveis via chat interativo**:
 
 #### ✅ **Ferramentas de Planejamento**
@@ -85,23 +158,16 @@ python src/agent_tools/run_agent.py
 - "Desenvolva uma calculadora completa"
 
 📖 **[Guia Completo do Chat](COMANDOS_CHAT.md)** | **[Documentação Detalhada](docs/chat/ferramentas_chat.md)**
-2. **Impact Analysis Tool** (`analyze_impact`): Identifica componentes afetados e estima riscos
-3. **Methodology Conductor** (`run_development_cycle`): Orquestra o ciclo completo
 
-#### �️ **8  Ferramentas Individuais Funcionais**
+#### ⚙️ **14 Ferramentas Integradas**
 
-1. **Quality Tool** (`analyze_quality`): Análise de qualidade de código
-2. **Planning Tool** (`create_plan`): Criação de planos de ação
-3. **Docs Tool** (`generate_docs`): Geração de documentação
-4. **Requirements Tool** (`create_requirements`): Criação de requisitos
-5. **Testing Tool** (`scaffold_test`): Scaffolding de testes
-6. **Architecture Tool** (`propose_architecture`): Propostas de arquitetura
-7. **Context Tool** (`analyze_context`): Análise de contexto
-8. **Chat Tool** (`start_chat`): Interface de chat interativa
+O toolkit é composto por 14 ferramentas, divididas em dois conjuntos principais:
+- **6 Ferramentas Básicas**: `analyze_quality`, `create_plan`, `generate_docs`, `create_requirements`, `scaffold_test`, `propose_architecture`.
+- **8 Ferramentas Metodológicas**: `generate_spec`, `analyze_impact`, `propose_design`, `decompose_tasks`, `execute_safely`, `validate_implementation`, `auto_correct`, `run_methodology`.
 
 #### 📊 **Status: 100% Funcional**
 
-- ✅ **11 ferramentas** implementadas e testadas
+- ✅ **14 ferramentas** implementadas e testadas
 - ✅ **Sistema de cache** integrado
 - ✅ **Estrutura profissional** reorganizada
 - ✅ **Documentação completa** disponível
