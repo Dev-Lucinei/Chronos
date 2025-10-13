@@ -1,0 +1,141 @@
+```yaml
+project_plan:
+  phases:
+    - name: "Fase 1: Análise e Planejamento Técnico"
+      tasks:
+        - id: "P1.T1"
+          description: "Analisar os requisitos funcionais e não funcionais para cada nova ferramenta (generate_code, refactor_code, `run_tests`, `simulate_api_responses`, `execute_ci_cd_pipeline`, `monitor_performance`). Definir escopo, entradas, saídas e comportamentos esperados."
+          deliverable: "Documento de Especificação Técnica (Markdown) para cada ferramenta."
+          dependencies: []
+        - id: "P1.T2"
+          description: "Definir a assinatura (interface) e o contrato de dados para cada ferramenta. Especificar os parâmetros de entrada e os formatos de retorno."
+          deliverable: "Arquivo de definição de tipos (e.g., `types.py`) com Data Classes ou Pydantic models para as interfaces das ferramentas."
+          dependencies:
+            - "P1.T1"
+        - id: "P1.T3"
+          description: "Pesquisar e selecionar as bibliotecas de terceiros necessárias (e.g., para manipulação de AST, runners de teste, clientes de API, etc.)."
+          deliverable: "Lista de dependências candidatas com análise de prós e contras."
+          dependencies:
+            - "P1.T1"
+        - id: "P1.T4"
+          description: "Configurar o ambiente de desenvolvimento local, incluindo a instalação das dependências base e a configuração de hooks de pré-commit."
+          deliverable: "Branch de feature (`feature/implement-agent-tools`) criada a partir da `develop` com o ambiente configurado e validado."
+          dependencies:
+            - "P1.T3"
+
+    - name: "Fase 2: Implementação das Ferramentas de Código e Ambiente"
+      tasks:
+        - id: "P2.T1"
+          description: "Implementar a lógica principal da ferramenta 'generate_code', incluindo a integração com um modelo de linguagem ou motor de template."
+          deliverable: "Módulo Python (`tools/code_generator.py`) com a implementação da ferramenta e testes unitários iniciais."
+          dependencies:
+            - "P1.T2"
+        - id: "P2.T2"
+          description: "Implementar a lógica principal da ferramenta 'refactor_code', utilizando bibliotecas de manipulação de Árvore de Sintaxe Abstrata (AST)."
+          deliverable: "Módulo Python (`tools/code_refactorer.py`) com a implementação e testes unitários."
+          dependencies:
+            - "P1.T2"
+        - id: "P2.T3"
+          description: "Implementar a ferramenta 'update_dependencies', interagindo com o gerenciador de pacotes do projeto (e.g., pip, poetry)."
+          deliverable: "Módulo Python (`tools/dependency_manager.py`) com a implementação e testes unitários."
+          dependencies:
+            - "P1.T2"
+        - id: "P2.T4"
+          description: "Implementar a ferramenta 'update_config_files' para manipulação segura de arquivos de configuração (e.g., YAML, JSON, .ini)."
+          deliverable: "Módulo Python (`tools/config_updater.py`) com a implementação e testes unitários."
+          dependencies:
+            - "P1.T2"
+        - id: "P2.T5"
+          description: "Desenvolver a ferramenta 'create_sandbox_environment' para criar ambientes isolados (e.g., usando venv, Docker)."
+          deliverable: "Script ou módulo (`tools/sandbox_creator.py`) capaz de provisionar e destruir um ambiente limpo."
+          dependencies:
+            - "P1.T4"
+
+    - name: "Fase 3: Implementação das Ferramentas de Teste e Automação"
+      tasks:
+        - id: "P3.T1"
+          description: "Implementar a ferramenta 'run_tests' como um wrapper para o executor de testes do projeto (e.g., pytest), capturando saídas e resultados."
+          deliverable: "Módulo Python (`tools/test_runner.py`) que invoca o framework de testes e retorna um resultado estruturado."
+          dependencies:
+            - "P1.T2"
+        - id: "P3.T2"
+          description: "Implementar a ferramenta 'simulate_api_responses' para mockar endpoints de API, retornando respostas pré-definidas ou geradas dinamicamente."
+          deliverable: "Módulo Python (`tools/api_simulator.py`) com funcionalidades de mock e testes de integração."
+          dependencies:
+            - "P1.T2"
+        - id: "P3.T3"
+          description: "Implementar o esqueleto da ferramenta 'execute_ci_cd_pipeline', que irá interagir com a API do sistema de CI/CD (e.g., GitLab, GitHub Actions)."
+          deliverable: "Módulo Python (`tools/ci_cd_executor.py`) com a lógica de autenticação e disparo de pipelines."
+          dependencies:
+            - "P1.T2"
+        - id: "P3.T4"
+          description: "Implementar os hooks da ferramenta 'monitor_performance', definindo as métricas a serem coletadas (latência, uso de CPU/memória) e o formato de exportação."
+          deliverable: "Módulo Python (`tools/performance_monitor.py`) com stubs para instrumentação de código."
+          dependencies:
+            - "P1.T2"
+
+    - name: "Fase 4: Testes Integrados e Validação"
+      tasks:
+        - id: "P4.T1"
+          description: "Desenvolver testes de integração que combinem múltiplas ferramentas. Exemplo: `create_sandbox` -> `generate_code` -> `run_tests`."
+          deliverable: "Conjunto de scripts de teste de integração na pasta `tests/integration/`."
+          dependencies:
+            - "P2.T1"
+            - "P2.T2"
+            - "P2.T3"
+            - "P2.T4"
+            - "P2.T5"
+            - "P3.T1"
+        - id: "P4.T2"
+          description: "Refatorar o código das ferramentas com base nos resultados dos testes e na revisão de código por pares. Garantir a aderência aos padrões de qualidade."
+          deliverable: "Pull Request revisado e com os problemas de qualidade de código resolvidos."
+          dependencies:
+            - "P4.T1"
+        - id: "P4.T3"
+          description: "Realizar testes de carga e estresse nas ferramentas mais críticas ('generate_code', 'run_tests') para identificar gargalos de performance."
+          deliverable: "Relatório de performance com métricas de tempo de execução e consumo de recursos."
+          dependencies:
+            - "P4.T2"
+
+    - name: "Fase 5: Documentação, Integração Final e Implantação"
+      tasks:
+        - id: "P5.T1"
+          description: "Integrar todas as ferramentas no ponto de entrada principal do projeto 'agent_tools', garantindo que sejam detectáveis e executáveis pelo agente."
+          deliverable: "Código de integração no core do agente, com as novas ferramentas registradas."
+          dependencies:
+            - "P4.T2"
+        - id: "P5.T2"
+          description: "Escrever a documentação técnica para cada ferramenta, incluindo sua finalidade, parâmetros e exemplos de uso no `README.md` ou na documentação do projeto."
+          deliverable: "Seção de 'Ferramentas' atualizada na documentação do projeto."
+          dependencies:
+            - "P5.T1"
+        - id: "P5.T3"
+          description: "Atualizar o pipeline de CI/CD para executar os novos testes de integração a cada commit na branch principal."
+          deliverable: "Arquivo de configuração do pipeline (e.g., `.gitlab-ci.yml`, `workflow.yml`) modificado e validado."
+          dependencies:
+            - "P4.T1"
+        - id: "P5.T4"
+          description: "Realizar o merge da branch de feature na branch `develop` ou `main` após a aprovação final do Pull Request."
+          deliverable: "Merge commit na branch de destino."
+          dependencies:
+            - "P5.2"
+            - "P5.3"
+        - id: "P5.T5"
+          description: "Gerar uma nova tag de versão e realizar o deploy da nova versão em um ambiente de homologação (staging)."
+          deliverable: "Confirmação de deploy bem-sucedido no ambiente de staging."
+          dependencies:
+            - "P5.T4"
+
+    - name: "Fase 6: Pós-lançamento e Monitoramento"
+      tasks:
+        - id: "P6.T1"
+          description: "Monitorar ativamente o comportamento das novas ferramentas no ambiente de produção, utilizando logs e as métricas da ferramenta 'monitor_performance'."
+          deliverable: "Dashboard de monitoramento configurado ou relatório de logs da primeira semana de uso."
+          dependencies:
+            - "P5.T5"
+        - id: "P6.T2"
+          description: "Coletar feedback dos usuários e relatórios de bugs relacionados às novas ferramentas."
+          deliverable: "Itens criados e priorizados no backlog do projeto (e.g., no Jira, GitHub Issues)."
+          dependencies:
+            - "P6.T1"
+```

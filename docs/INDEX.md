@@ -17,7 +17,8 @@
 - [API das Ferramentas](api_reference/tools_api.md) - 11 ferramentas funcionais
 
 ### 📊 **Status e Progresso**
-- [Status das Implementações](development/IMPLEMENTATION_STATUS.md) - Estado atual
+- [**PLANO MESTRE**](MASTER_IMPLEMENTATION_PLAN.md) - **DOCUMENTO ÚNICO CONSOLIDADO** 🔥
+- [Status das Implementações](development/IMPLEMENTATION_STATUS.md) - Estado técnico detalhado
 - [Resumo da Organização](development/ORGANIZATION_SUMMARY.md) - Reorganização
 
 ## 📁 Estrutura Completa da Documentação
@@ -52,8 +53,7 @@
 |-----------|-----------|---------|
 | [IMPLEMENTATION_STATUS.md](development/IMPLEMENTATION_STATUS.md) | Status detalhado das implementações | Todos |
 | [ORGANIZATION_SUMMARY.md](development/ORGANIZATION_SUMMARY.md) | Resumo da reorganização profissional | Todos |
-| [plano_acao.yaml](development/plano_acao.yaml) | Plano de ação do projeto | Desenvolvedores |
-| [PROJECT_STATUS.md](development/PROJECT_STATUS.md) | Status atual do projeto | Todos |
+| [**MASTER_IMPLEMENTATION_PLAN.md**](MASTER_IMPLEMENTATION_PLAN.md) | **PLANO ÚNICO CONSOLIDADO** | **Todos** |
 | [REORGANIZATION_SUMMARY.md](development/REORGANIZATION_SUMMARY.md) | Resumo da reorganização | Desenvolvedores |
 | [REFACTORED_TESTS_SUMMARY.md](development/REFACTORED_TESTS_SUMMARY.md) | Resumo da refatoração de testes | Desenvolvedores |
 | [TEST_SUITE_SUMMARY.md](development/TEST_SUITE_SUMMARY.md) | Resumo da suíte de testes | Desenvolvedores |
@@ -66,8 +66,7 @@
 | [README.md](README.md) | Índice da documentação | Todos |
 | [CHANGELOG.md](CHANGELOG.md) | Histórico de mudanças | Todos |
 | [INSTALLATION.md](INSTALLATION.md) | Instruções de instalação | Usuários |
-| [ROADMAP.md](ROADMAP.md) | Roadmap geral do projeto | Todos |
-| [TODO.md](TODO.md) | Lista de tarefas pendentes | Desenvolvedores |
+| [**MASTER_IMPLEMENTATION_PLAN.md**](MASTER_IMPLEMENTATION_PLAN.md) | **PLANO CONSOLIDADO** | **Todos** |
 | [RELEASE_NOTES_v2.0.0.md](RELEASE_NOTES_v2.0.0.md) | Notas da versão 2.0.0 | Todos |
 
 ## 🎯 Guias por Cenário de Uso
@@ -98,15 +97,11 @@
 
 ### 📊 **Quero acompanhar o progresso**
 
-#### Status Atual
-1. [Status das Implementações](development/IMPLEMENTATION_STATUS.md) - Estado detalhado
-2. [Status do Projeto](development/PROJECT_STATUS.md) - Visão geral
+#### Status e Planejamento
+1. [**PLANO MESTRE**](MASTER_IMPLEMENTATION_PLAN.md) - **DOCUMENTO ÚNICO** 🎯
+2. [Status das Implementações](development/IMPLEMENTATION_STATUS.md) - Estado técnico detalhado
 3. [Resumo da Organização](development/ORGANIZATION_SUMMARY.md) - Reorganização
-
-#### Histórico e Planejamento
-1. [Changelog](CHANGELOG.md) - Mudanças recentes
-2. [Roadmap](ROADMAP.md) - Plano de desenvolvimento
-3. [Plano de Ação](development/plano_acao.yaml) - Plano detalhado
+4. [Changelog](CHANGELOG.md) - Mudanças recentes
 
 ## 🔍 Busca por Tópicos
 
@@ -140,13 +135,13 @@
 ### 📈 **Cobertura**
 - **Total de documentos**: 25 arquivos
 - **Categorias**: 5 (user_guide, api_reference, developer_guide, specifications, development)
-- **Documentos por categoria**:
+- **Documentos por categoria (aproximado)**:
   - user_guide: 1 documento
   - api_reference: 3 documentos
   - developer_guide: 1 documento
   - specifications: 4 documentos
-  - development: 9 documentos
-  - raiz: 7 documentos
+  - development: 3 documentos (+ arquivados)
+  - raiz: 5 documentos
 
 ### 🎯 **Público-Alvo**
 - **Usuários**: 8 documentos
@@ -211,7 +206,7 @@
 
 ### 💡 **Sugestões**
 - **Melhorias na documentação**: Abra issue com label "documentation"
-- **Novos recursos**: Consulte [Roadmap](ROADMAP.md)
+- **Novos recursos**: Consulte [Plano Mestre](MASTER_IMPLEMENTATION_PLAN.md)
 - **Bugs**: Reporte no GitHub Issues
 
 ---

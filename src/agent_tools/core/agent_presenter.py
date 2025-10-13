@@ -329,7 +329,10 @@ class AgentPresenter:
 
         tool_script_name = tool_info.get('script')
         function_name = tool_info.get('function')
-        tool_script_path = os.path.join(os.path.dirname(__file__), tool_script_name)
+        
+        # Corrigido: Construir o caminho a partir da raiz do pacote 'agent_tools', não do diretório 'core'
+        package_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+        tool_script_path = os.path.join(package_root, tool_script_name)
 
         if not function_name:
             logging.error(f"Nenhuma função definida para a ferramenta '{tool_script_name}' no registro.")

@@ -8,13 +8,17 @@ Este projeto é um conjunto de ferramentas CLI (Command-Line Interface) projetad
 
 O projeto inclui um **sistema completo de otimização** totalmente implementado e testado:
 
-#### 🚀 **Cache Inteligente**
+#### 🚀 **Cache Inteligente Avançado**
 
 - **Cache Híbrido**: Memória + disco com promoção automática
-- **Chaves MD5**: Baseadas no conteúdo dos arquivos
+- **Persistência Robusta**: Serialização otimizada com metadados completos
+- **Chaves MD5**: Baseadas no conteúdo e timestamps dos arquivos
 - **TTL Configurável**: Expiração automática (padrão: 24h)
-- **Limpeza Automática**: Remove entradas expiradas
-- **Estatísticas**: Monitoramento completo de uso
+- **Limpeza Inteligente**: LRU (Least Recently Used) + expiração automática
+- **Backup/Restauração**: Sistema completo de backup comprimido
+- **Compactação**: Otimização automática do armazenamento em disco
+- **Migração**: Suporte a atualizações de formato de cache
+- **Estatísticas Avançadas**: Monitoramento detalhado de uso e performance
 
 #### ⚡ **Otimizações Automáticas**
 
@@ -168,7 +172,27 @@ O sistema de otimização é **completamente automático** e transparente:
 - `/opt-stats` - Estatísticas gerais de otimização
 - `/cache-stats` - Estatísticas detalhadas do cache
 - `/clear-cache` - Limpa cache de otimização
+- `/compact-cache` - Compacta cache em disco
+- `/backup-cache <arquivo>` - Cria backup do cache
+- `/restore-cache <arquivo>` - Restaura cache do backup
 - `/opt-help` - Ajuda sobre comandos de otimização
+
+### Funcionalidades Avançadas do Cache
+
+#### 🔄 **Persistência Inteligente**
+- **Metadados Completos**: Versão, timestamps, contadores de acesso
+- **Recuperação Automática**: Detecção e remoção de arquivos corrompidos
+- **Compressão Otimizada**: Protocolo pickle de alta performance
+
+#### 🧹 **Gerenciamento Automático**
+- **LRU (Least Recently Used)**: Remove automaticamente entradas menos utilizadas
+- **Limpeza Programada**: Remove entradas expiradas em background
+- **Controle de Tamanho**: Limites configuráveis de memória e disco
+
+#### 💾 **Backup e Migração**
+- **Backup Comprimido**: Arquivos .tar.gz com compressão automática
+- **Restauração Completa**: Recuperação total do estado do cache
+- **Migração de Formato**: Suporte a atualizações futuras do sistema
 
 ### Configuração
 
