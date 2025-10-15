@@ -198,8 +198,8 @@ class AgentPresenter:
             'generate_spec': ['spec', 'requisito', 'especifica'],
             'propose_design': ['design', 'arquitetura', 'estrutura'],
             'analyze_impact': ['impacto', 'análise', 'impact'],
-            'execute_safely': ['execut', 'rodar', 'run', 'código'],
-            'validate_implementation': ['valid', 'verific', 'check'],
+            'execute_safely': ['execut', 'rodar', 'run'],
+            'validate_implementation': ['valid', 'verific', 'check', 'validation_tool', 'aderencia', 'aderência', 'analise.*código', 'analisar.*código', 'valide.*implementação'],
             'auto_correct': ['corrig', 'fix', 'erro'],
             'analyze_quality': ['qualidade', 'quality', 'analis'],
             'create_plan': ['plano', 'plan', 'criar'],
@@ -264,6 +264,54 @@ class AgentPresenter:
                         parameters['code'] = code_match.group(1).strip()
                     else:
                         parameters['code'] = 'print("Hello World")'
+                
+                elif intent == 'validate_implementation':
+                    # Extrair arquivo mencionado e descrição da tarefa
+                    import re
+                    
+                    # Procurar por arquivos .py mencionados em diferentes formatos
+                    file_patterns = [
+                        r'`([^`]+\.py)`',           # `arquivo.py`
+                        r'"([^"]+\.py)"',           # "arquivo.py"
+                        r"'([^']+\.py)'",           # 'arquivo.py'
+                        r'\b(\w+\.py)\b',           # arquivo.py (word boundary)
+                        r'código\s+["\']?([^"\'\\s]+\.py)["\']?',  # código arquivo.py
+                        r'arquivo\s+["\']?([^"\'\\s]+\.py)["\']?'   # arquivo arquivo.py
+                    ]
+                    
+                    filename = None
+                    for pattern in file_patterns:
+                        file_match = re.search(pattern, user_input, re.IGNORECASE)
+                        if file_match:
+                            filename = file_match.group(1)
+                            break
+                    
+                    if filename:
+                        parameters['implementation_code'] = filename  # Será processado por _detect_and_load_file_parameters
+                        
+                        # Extrair descrição da tarefa do comando
+                        task_desc = f"Validar implementação da ferramenta {filename}"
+                        
+                        # Adicionar contexto baseado no comando do usuário
+                        if 'requisitos' in user_input.lower():
+                            task_desc += " conforme requisitos documentados"
+                        if 'aderencia' in user_input.lower() or 'aderência' in user_input.lower():
+                            task_desc += " verificando aderência aos padrões"
+                        if 'documentado' in user_input.lower():
+                            task_desc += " conforme especificação documentada"
+                        
+                        # Extrair requisitos mencionados
+                        requirements_match = re.search(r'requisitos.*?"([^"]+)"', user_input, re.IGNORECASE)
+                        if requirements_match:
+                            parameters['requirements'] = requirements_match.group(1)
+                        elif 'docs\\methodology\\advanced_tools.md' in user_input:
+                            parameters['requirements'] = "Requisitos documentados em docs/methodology/advanced_tools.md"
+                        
+                        parameters['task_description'] = task_desc
+                    else:
+                        # Se não encontrou arquivo, usar descrição genérica
+                        parameters['implementation_code'] = "# Código não especificado"
+                        parameters['task_description'] = "Validar implementação conforme requisitos"
                 
                 return {"intent": intent, "parameters": parameters}
         
@@ -444,8 +492,102 @@ class AgentPresenter:
             # Remove a chave original para não ser passada para a ferramenta
             if "context_files" in prepared_params:
                 del prepared_params["context_files"]
+        
+        # Detectar e carregar arquivos mencionados como parâmetros
+        prepared_params = self._detect_and_load_file_parameters(prepared_params)
     
         return prepared_params
+
+    def _detect_and_load_file_parameters(self, parameters: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Detecta se parâmetros contêm nomes de arquivo e carrega o conteúdo automaticamente.
+        
+        Args:
+            parameters: Dicionário de parâmetros da ferramenta
+            
+        Returns:
+            Dicionário com conteúdo de arquivos carregado quando apropriado
+        """
+        processed_params = parameters.copy()
+        
+        # Para validate_implementation, verificar se implementation_code é um arquivo
+        if 'implementation_code' in processed_params:
+            code_param = processed_params['implementation_code']
+            
+            # Detectar se é um nome de arquivo
+            if (isinstance(code_param, str) and 
+                len(code_param) < 200 and  # Nomes de arquivo são curtos
+                ('.' in code_param and code_param.endswith('.py')) and
+                '\n' not in code_param):  # Código real tem quebras de linha
+                
+                # Tentar ler o arquivo
+                file_content = self._try_load_file_content(code_param)
+                if file_content:
+                    processed_params['implementation_code'] = file_content
+                    logging.info(f"Arquivo {code_param} carregado automaticamente ({len(file_content)} caracteres)")
+                else:
+                    logging.warning(f"Não foi possível carregar o arquivo {code_param}")
+        
+        # Para outras ferramentas que podem receber arquivos como parâmetros
+        file_parameter_patterns = {
+            'source_file_path': ['.py', '.js', '.ts', '.java', '.cpp', '.c'],
+            'requirements_file': ['.md', '.txt', '.yaml', '.yml'],
+            'design_document': ['.md', '.txt'],
+            'code': ['.py', '.js', '.ts']
+        }
+        
+        for param_name, extensions in file_parameter_patterns.items():
+            if param_name in processed_params:
+                param_value = processed_params[param_name]
+                
+                if (isinstance(param_value, str) and 
+                    len(param_value) < 200 and
+                    any(param_value.endswith(ext) for ext in extensions) and
+                    '\n' not in param_value):
+                    
+                    file_content = self._try_load_file_content(param_value)
+                    if file_content:
+                        processed_params[param_name] = file_content
+                        logging.info(f"Arquivo {param_value} carregado para {param_name}")
+        
+        return processed_params
+    
+    def _try_load_file_content(self, filename: str) -> str:
+        """
+        Tenta carregar o conteúdo de um arquivo em vários locais possíveis.
+        
+        Args:
+            filename: Nome do arquivo a ser carregado
+            
+        Returns:
+            Conteúdo do arquivo ou None se não encontrado
+        """
+        # Lista de caminhos possíveis para procurar o arquivo
+        search_paths = [
+            filename,  # Caminho direto
+            f"src/agent_tools/methodology/{filename}",
+            f"src/agent_tools/tools/{filename}",
+            f"src/agent_tools/{filename}",
+            f"src/{filename}",
+            f"agent_tools/methodology/{filename}",
+            f"agent_tools/tools/{filename}",
+            f"methodology/{filename}",
+            f"tools/{filename}"
+        ]
+        
+        for file_path in search_paths:
+            try:
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    content = f.read()
+                    logging.debug(f"Arquivo encontrado em: {file_path}")
+                    return content
+            except FileNotFoundError:
+                continue
+            except Exception as e:
+                logging.warning(f"Erro ao ler arquivo {file_path}: {e}")
+                continue
+        
+        return None
 
     def run(self):
         """

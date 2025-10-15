@@ -108,11 +108,21 @@ def _validate_code_safety(code: str, config: SandboxConfig) -> Dict[str, Any]:
     
     # Verificar imports bloqueados
     for blocked in config.blocked_imports:
-        if f"import {blocked}" in code or f"from {blocked}" in code:
-            return {
-                'safe': False,
-                'reason': f"Import bloqueado detectado: {blocked}"
-            }
+        # Verificar padrões mais específicos para evitar falsos positivos
+        # Usar word boundaries para evitar matches parciais
+        import_patterns = [
+            f"import {blocked}\\b",  # import seguido de word boundary
+            f"from {blocked}\\b",    # from seguido de word boundary
+            f"\\b{blocked}\\(",      # função chamada com word boundary
+        ]
+        
+        import re
+        for pattern in import_patterns:
+            if re.search(pattern, code):
+                return {
+                    'safe': False,
+                    'reason': f"Import bloqueado detectado: {blocked}"
+                }
     
     # Verificar palavras-chave perigosas
     dangerous_keywords = [

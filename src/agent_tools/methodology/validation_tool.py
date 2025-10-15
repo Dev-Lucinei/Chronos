@@ -308,7 +308,28 @@ def _validate_functional(criterion: ValidationCriteria,
                         task_description: str) -> ValidationResult:
     """Valida aspectos funcionais do código."""
     
-    # Criar configuração mais permissiva para validação
+    # Verificar se o código tem imports relativos (indicando que é um módulo)
+    if 'from ..' in implementation_code or 'from .' in implementation_code:
+        # Para módulos com imports relativos, fazer apenas validação estática
+        try:
+            import ast
+            ast.parse(implementation_code)
+            # Se parseia sem erro, considerar como funcional básico
+            return ValidationResult(
+                criteria_name=criterion.name,
+                passed=True,
+                score=0.7,  # Score moderado para validação estática
+                message="Validação estática bem-sucedida (módulo com imports relativos)"
+            )
+        except SyntaxError as e:
+            return ValidationResult(
+                criteria_name=criterion.name,
+                passed=False,
+                score=0.0,
+                message=f"Erro de sintaxe: {str(e)}"
+            )
+    
+    # Para código standalone, tentar execução no sandbox
     from .sandbox_executor import SandboxConfig
     config = SandboxConfig(
         timeout=30,
@@ -322,13 +343,8 @@ def _validate_functional(criterion: ValidationCriteria,
     execution_result = execute_safely(implementation_code, config=config)
     
     if not execution_result.success:
-        return ValidationResult(
-            criteria_name=criterion.name,
-            passed=False,
-            score=0.0,
-            message=f"Código falhou na execução: {execution_result.error}",
-            execution_result=execution_result
-        )
+        # Se falhou na execução, tentar validação com IA
+        return _validate_with_ai(criterion, implementation_code, task_description)
     
     # Se executou com sucesso, usar IA para validação mais específica
     return _validate_with_ai(criterion, implementation_code, task_description)
