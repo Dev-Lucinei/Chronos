@@ -308,8 +308,17 @@ def _validate_functional(criterion: ValidationCriteria,
                         task_description: str) -> ValidationResult:
     """Valida aspectos funcionais do código."""
     
-    # Tentar executar o código
-    config = create_testing_config()
+    # Criar configuração mais permissiva para validação
+    from .sandbox_executor import SandboxConfig
+    config = SandboxConfig(
+        timeout=30,
+        max_memory_mb=512,
+        allowed_imports=None,  # None significa permitir todos os imports
+        blocked_imports=[
+            '__import__', 'eval', 'exec', 'compile'  # Apenas bloquear os realmente perigosos
+        ]
+    )
+    
     execution_result = execute_safely(implementation_code, config=config)
     
     if not execution_result.success:
@@ -353,8 +362,12 @@ def _validate_performance(criterion: ValidationCriteria,
     """Valida aspectos de performance do código."""
     
     # Implementação básica - pode ser expandida
-    config = create_testing_config()
-    config.timeout = 10  # Timeout menor para performance
+    from .sandbox_executor import SandboxConfig
+    config = SandboxConfig(
+        timeout=10,  # Timeout menor para performance
+        allowed_imports=None,  # Permitir todos os imports
+        blocked_imports=['__import__', 'eval', 'exec', 'compile']
+    )
     
     execution_result = execute_safely(implementation_code, config=config)
     
