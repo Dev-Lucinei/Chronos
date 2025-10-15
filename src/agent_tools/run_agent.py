@@ -1,7 +1,7 @@
 # Este script é o ponto de entrada para executar o agente.
-from src.agent_tools.core.agent_presenter import AgentPresenter
-from src.agent_tools.core.view import ConsoleView
-from src.agent_tools.core.state import ApplicationState
+from .core.agent_presenter import AgentPresenter
+from .core.view import ConsoleView
+from .core.state import ApplicationState
 
 
 def main():

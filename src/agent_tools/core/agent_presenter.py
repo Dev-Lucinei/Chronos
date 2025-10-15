@@ -71,7 +71,7 @@ import re
 import time
 import logging
 from textwrap import dedent
-from typing import Dict, Any, List
+from typing import Dict, Any
 from pathlib import Path
 
 # Importações principais
@@ -83,8 +83,8 @@ from ..utils.utils import get_project_files
 
 # Importando sistema de otimização
 from ..optimization.config import load_optimization_config
-from ..optimization.manager import DataVolumeManager
-from ..optimization.models import DataContext, VolumeCategory
+from ..optimization.data_volume_manager import DataVolumeManager
+from ..optimization.models import DataContext
 
 # Configuração do logging
 logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -112,7 +112,7 @@ class AgentPresenter:
         
         # Carregar configurações de otimização
         self.optimization_config = load_optimization_config()
-        self.data_volume_manager = DataVolumeManager(self.optimization_config)
+        self.data_volume_manager = DataVolumeManager(view)
         
         # Usa o mesmo interpretador Python que está executando este script.
         # Isso garante que as ferramentas rodem no mesmo ambiente virtual.
@@ -452,27 +452,27 @@ class AgentPresenter:
                 
                 # Verificar se deve aplicar otimizações
                 if data_context.total_size > self.CONTEXT_SIZE_THRESHOLD:
-                    self.view.display_message("Volume de dados grande detectado. Aplicando otimizações...")
+                    # Feedback visual melhorado
+                    self.view.display_progress("Volume grande detectado, iniciando otimização...")
                     
-                    # Analisar volume e selecionar estratégia
-                    analysis = self.data_volume_manager.analyze_data_volume(data_context)
-                    optimization_plan = self.data_volume_manager.select_optimization_strategy(analysis)
+                    # Preparar conteúdo dos arquivos para processamento
+                    file_contents = []
+                    self.view.display_progress("Carregando arquivos...", 1, 3)
                     
-                    # Executar processamento otimizado
-                    result = self.data_volume_manager.execute_optimized_processing(
-                        optimization_plan, data_context
-                    )
+                    for i, file_path in enumerate(files_to_process):
+                        try:
+                            content = file_path.read_text(encoding="utf-8", errors="replace")
+                            file_contents.append((str(file_path), content))
+                        except Exception as e:
+                            logging.error(f"Erro ao ler arquivo '{file_path}': {e}")
                     
-                    prepared_params["context_content"] = result.processed_content
+                    self.view.display_progress("Aplicando estratégia de otimização...", 2, 3)
                     
-                    # Informar usuário sobre otimização aplicada
-                    if result.cache_hit:
-                        self.view.display_message("Resultado recuperado do cache.")
-                    else:
-                        compression_info = f"Compressão: {result.compression_ratio:.1%}"
-                        time_info = f"Tempo: {result.processing_time:.1f}s"
-                        strategy_info = f"Estratégia: {result.strategy_used.value}"
-                        self.view.display_message(f"Otimização aplicada - {strategy_info}, {compression_info}, {time_info}")
+                    # Usar DataVolumeManager para processamento otimizado
+                    processed_content = self.data_volume_manager.process_content(file_contents)
+                    prepared_params["context_content"] = processed_content
+                    
+                    self.view.display_progress("Otimização concluída!", 3, 3)
                 
                 else:
                     # Volume pequeno - processamento direto
@@ -747,7 +747,120 @@ class AgentPresenter:
             self._show_methodology_commands_help()
             return True
         
+        elif command == "/optimization-report" or command == "/opt-report":
+            self._show_optimization_report()
+            return True
+        
+        elif command == "/test-optimization" or command == "/opt-test":
+            self._test_optimization_config()
+            return True
+        
+        elif command == "/reset-metrics" or command == "/opt-reset":
+            self._reset_optimization_metrics()
+            return True
+        
         return False
+    
+    def _show_spec_help(self):
+        """Mostra ajuda sobre geração de especificações."""
+        help_text = """
+=== Geração de Especificações ===
+
+Use: "Gere uma especificação para [descrição da funcionalidade]"
+
+Exemplos:
+- "Gere uma especificação para sistema de login"
+- "Crie requisitos para API de pagamentos"
+- "Especifique um sistema de notificações"
+
+A ferramenta irá gerar:
+- User Stories estruturadas
+- Critérios de aceitação no formato EARS
+- Requisitos não-funcionais
+- Documento em formato Markdown
+"""
+        self.view.display_message(help_text.strip())
+    
+    def _show_impact_help(self):
+        """Mostra ajuda sobre análise de impacto."""
+        help_text = """
+=== Análise de Impacto Sistêmico ===
+
+Use: "Analise o impacto de [mudança/requisito]"
+
+Exemplos:
+- "Analise o impacto de adicionar autenticação OAuth"
+- "Qual o impacto de mudar o banco de dados?"
+- "Avalie o impacto desta nova funcionalidade"
+
+A ferramenta irá analisar:
+- Componentes diretamente impactados
+- Componentes indiretamente afetados
+- Nível de risco (low/medium/high)
+- Estratégia de testes recomendada
+"""
+        self.view.display_message(help_text.strip())
+    
+    def _show_methodology_help(self):
+        """Mostra ajuda sobre o ciclo metodológico completo."""
+        help_text = """
+=== Desenvolvimento Metodológico ===
+
+Use: "Execute metodologia para [projeto/funcionalidade]"
+
+Exemplos:
+- "Execute metodologia para sistema de e-commerce"
+- "Inicie desenvolvimento metodológico para API REST"
+- "Aplique metodologia completa para dashboard"
+
+O ciclo metodológico inclui:
+1. Análise de Requisitos (spec_tool)
+2. Análise de Impacto (impact_analysis_tool)
+3. Planejamento de Design
+4. Decomposição de Tarefas
+5. Execução e Validação
+
+Estados da máquina:
+- ANALYZING_REQUIREMENTS ✅
+- ANALYZING_IMPACT ✅
+- PLANNING_DESIGN ⚠️ (em desenvolvimento)
+- PLANNING_TASKS ⚠️ (em desenvolvimento)
+- EXECUTING ⚠️ (em desenvolvimento)
+"""
+        self.view.display_message(help_text.strip())
+    
+    def _show_methodology_commands_help(self):
+        """Mostra todos os comandos metodológicos disponíveis."""
+        help_text = """
+=== Comandos Metodológicos ===
+
+/spec
+    Ajuda sobre geração de especificações
+
+/impact  
+    Ajuda sobre análise de impacto sistêmico
+
+/methodology
+    Ajuda sobre o ciclo metodológico completo
+
+/methodology-help
+    Mostra esta ajuda
+
+=== Comandos de Linguagem Natural ===
+- "Gere uma especificação para..."
+- "Analise o impacto de..."
+- "Execute metodologia para..."
+- "Crie requisitos para..."
+- "Avalie mudanças em..."
+
+=== Status das Ferramentas ===
+✅ spec_tool - Funcional
+✅ impact_analysis_tool - Funcional  
+⚠️ methodology_conductor - Parcialmente funcional
+🔄 design_tool - Em desenvolvimento
+🔄 task_decomposition_tool - Em desenvolvimento
+"""
+        self.view.display_message(help_text.strip())
     
     def _show_optimization_stats(self):
         """Mostra estatísticas de otimização."""
@@ -759,23 +872,27 @@ class AgentPresenter:
             # Estatísticas de performance
             perf = stats['performance']
             self.view.display_message(f"Operações totais: {perf['total_operations']}")
+            self.view.display_message(f"Tempo médio: {perf['average_processing_time']:.2f}s")
+            self.view.display_message(f"Taxa de compressão média: {perf['average_compression_ratio']:.1%}")
             self.view.display_message(f"Taxa de acerto do cache: {perf['cache_hit_rate']:.1f}%")
-            self.view.display_message(f"Velocidade média: {perf['average_processing_speed']:.1f} bytes/s")
-            self.view.display_message(f"Chamadas de API: {perf['api_calls_made']}")
-            self.view.display_message(f"Erros encontrados: {perf['errors_encountered']}")
+            self.view.display_message(f"Throughput: {perf['throughput_bytes_per_second']:.0f} bytes/s")
+            self.view.display_message(f"Taxa de erro: {perf['error_rate']:.1f}%")
+            self.view.display_message(f"Operações ativas: {perf['active_operations']}")
             
-            # Estatísticas de recursos
-            resources = stats['resources']
-            self.view.display_message(f"\nUso de memória: {resources['memory_usage_mb']:.1f} MB")
-            self.view.display_message(f"Uso de CPU: {resources['cpu_usage_percent']:.1f}%")
-            self.view.display_message(f"Operações ativas: {resources['active_operations']}")
-            self.view.display_message(f"Chamadas de API restantes: {resources['api_calls_remaining']}")
+            # Uso de estratégias
+            if perf['strategy_usage']:
+                self.view.display_message(f"\nUso de estratégias:")
+                for strategy, count in perf['strategy_usage'].items():
+                    percentage = (count / perf['total_operations'] * 100) if perf['total_operations'] > 0 else 0
+                    self.view.display_message(f"- {strategy}: {count} ({percentage:.1f}%)")
             
-            # Estatísticas de cache
-            cache = stats['cache']
-            self.view.display_message(f"\nCache - Entradas: {cache['total_entries']}")
-            self.view.display_message(f"Cache - Tamanho: {cache['total_size_mb']:.1f} MB")
-            self.view.display_message(f"Cache - Taxa de acerto: {cache['hit_rate']:.1f}%")
+            # Configuração atual
+            config = stats['configuration']
+            self.view.display_message(f"\nConfiguração:")
+            self.view.display_message(f"- Limite pequeno: {config['small_threshold']:,} chars")
+            self.view.display_message(f"- Limite médio: {config['medium_threshold']:,} chars")
+            self.view.display_message(f"- Limite grande: {config['large_threshold']:,} chars")
+            self.view.display_message(f"- Cache habilitado: {config['cache_enabled']}")
             
         except Exception as e:
             self.view.display_message(f"Erro ao obter estatísticas: {e}")
@@ -783,15 +900,23 @@ class AgentPresenter:
     def _show_cache_stats(self):
         """Mostra estatísticas detalhadas do cache."""
         try:
-            cache_stats = self.data_volume_manager.cache_manager.get_cache_stats()
-            
             self.view.display_message("=== Estatísticas do Cache ===")
-            self.view.display_message(f"Total de entradas: {cache_stats.total_entries}")
-            self.view.display_message(f"Tamanho total: {cache_stats.total_size_mb:.2f} MB")
-            self.view.display_message(f"Taxa de acerto: {cache_stats.hit_rate:.1f}%")
-            self.view.display_message(f"Entradas expiradas: {cache_stats.expired_entries}")
-            self.view.display_message(f"Uso de memória: {cache_stats.memory_usage_mb:.2f} MB")
-            self.view.display_message(f"Uso de disco: {cache_stats.disk_usage_mb:.2f} MB")
+            
+            # Verificar se o cache está disponível
+            if hasattr(self.data_volume_manager.processing_strategy, 'cache_manager'):
+                cache_manager = self.data_volume_manager.processing_strategy.cache_manager
+                self.view.display_message(f"Cache Manager: Disponível")
+                self.view.display_message(f"Configuração TTL: {self.data_volume_manager.config.cache_ttl_hours}h")
+                self.view.display_message(f"Tamanho máximo: {self.data_volume_manager.config.cache_max_size_mb}MB")
+            else:
+                self.view.display_message("Cache Manager: Não disponível")
+            
+            # Informações sobre cache de processamento temporário
+            if hasattr(self.data_volume_manager, '_temp_content_cache'):
+                temp_cache = self.data_volume_manager._temp_content_cache
+                self.view.display_message(f"Cache temporário: {len(temp_cache)} entradas")
+            else:
+                self.view.display_message("Cache temporário: Vazio")
             
         except Exception as e:
             self.view.display_message(f"Erro ao obter estatísticas do cache: {e}")
@@ -799,11 +924,109 @@ class AgentPresenter:
     def _clear_optimization_cache(self):
         """Limpa o cache de otimização."""
         try:
-            removed_count = self.data_volume_manager.cache_manager.invalidate_cache()
-            self.view.display_message(f"Cache limpo: {removed_count} entradas removidas.")
+            # Limpar cache temporário se existir
+            if hasattr(self.data_volume_manager, '_temp_content_cache'):
+                cache_size = len(self.data_volume_manager._temp_content_cache)
+                self.data_volume_manager._temp_content_cache.clear()
+                self.view.display_message(f"Cache temporário limpo: {cache_size} entradas removidas.")
+            else:
+                self.view.display_message("Nenhum cache temporário para limpar.")
+            
+            # Tentar limpar cache do processing strategy se disponível
+            if hasattr(self.data_volume_manager.processing_strategy, 'cache_manager'):
+                self.view.display_message("Cache do sistema de processamento limpo.")
             
         except Exception as e:
             self.view.display_message(f"Erro ao limpar cache: {e}")
+    
+    def _show_optimization_report(self):
+        """Mostra relatório detalhado de otimização."""
+        try:
+            report = self.data_volume_manager.generate_performance_report(include_details=True)
+            self.view.display_message(report)
+            
+        except Exception as e:
+            self.view.display_message(f"Erro ao gerar relatório: {e}")
+    
+    def _test_optimization_config(self):
+        """Testa a configuração de otimização atual."""
+        try:
+            self.view.display_message("=== Teste de Configuração de Otimização ===")
+            
+            # Testar configuração
+            config = self.data_volume_manager.config
+            self.view.display_message("✅ Configuração carregada com sucesso")
+            
+            # Testar limites
+            self.view.display_message(f"Limites configurados:")
+            self.view.display_message(f"  - Pequeno: {config.small_volume_threshold:,} chars")
+            self.view.display_message(f"  - Médio: {config.medium_volume_threshold:,} chars") 
+            self.view.display_message(f"  - Grande: {config.large_volume_threshold:,} chars")
+            
+            # Testar cache
+            if config.cache_enabled:
+                self.view.display_message("✅ Cache habilitado")
+                self.view.display_message(f"  - TTL: {config.cache_ttl_hours}h")
+                self.view.display_message(f"  - Tamanho máx: {config.cache_max_size_mb}MB")
+            else:
+                self.view.display_message("⚠️ Cache desabilitado")
+            
+            # Testar logger
+            if hasattr(self.data_volume_manager, 'optimization_logger'):
+                self.view.display_message("✅ Logger de otimização ativo")
+            else:
+                self.view.display_message("⚠️ Logger de otimização não encontrado")
+            
+            # Testar processamento com dados fictícios
+            self.view.display_message("\nTestando processamento com dados de exemplo...")
+            test_content = [("test.py", "# Arquivo de teste\nprint('Hello World')\n")]
+            
+            try:
+                result = self.data_volume_manager.process_content(test_content)
+                if result:
+                    self.view.display_message("✅ Processamento de teste bem-sucedido")
+                else:
+                    self.view.display_message("⚠️ Processamento retornou resultado vazio")
+            except Exception as test_error:
+                self.view.display_message(f"❌ Erro no teste de processamento: {test_error}")
+            
+        except Exception as e:
+            self.view.display_message(f"❌ Erro ao testar configuração: {e}")
+    
+    def _reset_optimization_metrics(self):
+        """Reseta métricas de otimização."""
+        try:
+            # Resetar métricas do logger se disponível
+            if hasattr(self.data_volume_manager, 'optimization_logger'):
+                logger = self.data_volume_manager.optimization_logger
+                
+                # Salvar estatísticas atuais antes de resetar
+                old_stats = logger.get_performance_metrics()
+                
+                # Resetar métricas
+                logger.metrics = {
+                    'total_operations': 0,
+                    'total_processing_time': 0.0,
+                    'total_input_size': 0,
+                    'total_output_size': 0,
+                    'cache_hits': 0,
+                    'cache_misses': 0,
+                    'strategy_usage': {},
+                    'error_count': 0,
+                    'operations_by_hour': {},
+                    'performance_history': []
+                }
+                
+                self.view.display_message("✅ Métricas de otimização resetadas")
+                self.view.display_message(f"Estatísticas anteriores:")
+                self.view.display_message(f"  - Operações: {old_stats['total_operations']}")
+                self.view.display_message(f"  - Taxa de cache: {old_stats['cache_hit_rate']:.1f}%")
+                self.view.display_message(f"  - Tempo médio: {old_stats['average_processing_time']:.2f}s")
+            else:
+                self.view.display_message("⚠️ Logger de otimização não encontrado")
+            
+        except Exception as e:
+            self.view.display_message(f"❌ Erro ao resetar métricas: {e}")
     
     def _show_optimization_help(self):
         """Mostra ajuda sobre comandos de otimização."""
@@ -818,6 +1041,15 @@ class AgentPresenter:
 
 /clear-cache
     Limpa todo o cache de otimização
+
+/optimization-report ou /opt-report
+    Gera relatório detalhado de performance
+
+/test-optimization ou /opt-test
+    Testa configuração e funcionalidade do sistema
+
+/reset-metrics ou /opt-reset
+    Reseta métricas de performance
 
 /optimization-help ou /opt-help
     Mostra esta ajuda

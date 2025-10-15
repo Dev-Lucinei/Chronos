@@ -1444,10 +1444,332 @@ class SummaryProcessor:
             analysis['language'] = 'python'
         elif any(keyword in content.lower() for keyword in ['function', 'var ', 'const ', 'let ']):
             analysis['language'] = 'javascript'
-        elif any(keyword in content for keyword in ['<html>', '<div>', '<script>']):
-            analysis['language'] = 'html'
+        elif any(keyword in content.lower() for keyword in ['public class', 'private ', 'package ']):
+            analysis['language'] = 'java'
+        elif any(keyword in content.lower() for keyword in ['#include', 'int main', 'std::']):
+            analysis['language'] = 'cpp'
+        elif '```' in content or content.count('#') > analysis['total_lines'] * 0.1:
+            analysis['language'] = 'markdown'
+        
+        # Normalizar complexity score
+        if analysis['total_lines'] > 0:
+            analysis['complexity_score'] = min(1.0, analysis['complexity_score'] / analysis['total_lines'] * 10)
         
         return analysis
+    
+    def _calculate_adaptive_compression_ratio(self, content_analysis: Dict[str, Any], 
+                                            base_ratio: float) -> float:
+        """
+        Calcula ratio de compressão adaptativo baseado na análise do conteúdo.
+        
+        Args:
+            content_analysis: Análise do conteúdo.
+            base_ratio: Ratio base de compressão.
+            
+        Returns:
+            float: Ratio adaptativo.
+        """
+        adaptive_ratio = base_ratio
+        
+        # Ajustar baseado na complexidade
+        if content_analysis['complexity_score'] > 0.5:
+            # Conteúdo complexo - comprimir menos
+            adaptive_ratio = min(0.8, adaptive_ratio * 1.3)
+        elif content_analysis['complexity_score'] < 0.2:
+            # Conteúdo simples - pode comprimir mais
+            adaptive_ratio = max(0.2, adaptive_ratio * 0.8)
+        
+        # Ajustar baseado no tipo de linguagem
+        if content_analysis['language'] == 'python':
+            # Python tem estrutura clara - pode comprimir moderadamente
+            adaptive_ratio = adaptive_ratio * 1.1
+        elif content_analysis['language'] == 'markdown':
+            # Markdown pode ser comprimido mais agressivamente
+            adaptive_ratio = adaptive_ratio * 0.7
+        
+        # Ajustar baseado na proporção de documentação
+        doc_ratio = content_analysis['documentation_lines'] / max(1, content_analysis['total_lines'])
+        if doc_ratio > 0.3:
+            # Muito texto - pode comprimir mais
+            adaptive_ratio = adaptive_ratio * 0.8
+        
+        return max(0.1, min(0.9, adaptive_ratio))
+    
+    def _create_specialized_prompt(self, content: str, content_analysis: Dict[str, Any], 
+                                 target_length: int) -> str:
+        """
+        Cria prompt especializado baseado no tipo de conteúdo.
+        
+        Args:
+            content: Conteúdo original.
+            content_analysis: Análise do conteúdo.
+            target_length: Tamanho alvo do resumo.
+            
+        Returns:
+            str: Prompt especializado.
+        """
+        language = content_analysis['language']
+        complexity = content_analysis['complexity_score']
+        
+        if language == 'python':
+            prompt = f"""
+Analise e resuma o seguinte código Python, preservando elementos críticos:
+
+INSTRUÇÕES ESPECÍFICAS:
+- Mantenha todas as definições de função e classe (assinaturas)
+- Preserve imports importantes
+- Mantenha docstrings principais
+- Resuma comentários longos mantendo informações técnicas
+- Preserve estruturas de controle importantes
+- Tamanho alvo: aproximadamente {target_length} caracteres
+
+CÓDIGO:
+{content}
+
+RESUMO TÉCNICO:"""
+        
+        elif language == 'markdown':
+            prompt = f"""
+Resuma o seguinte documento Markdown preservando estrutura e informações importantes:
+
+INSTRUÇÕES:
+- Mantenha títulos e estrutura hierárquica
+- Preserve blocos de código importantes
+- Resuma parágrafos longos mantendo pontos principais
+- Mantenha links e referências importantes
+- Tamanho alvo: aproximadamente {target_length} caracteres
+
+DOCUMENTO:
+{content}
+
+RESUMO ESTRUTURADO:"""
+        
+        elif complexity > 0.5:
+            prompt = f"""
+Resuma o seguinte conteúdo técnico complexo preservando informações críticas:
+
+INSTRUÇÕES:
+- Mantenha definições e estruturas importantes
+- Preserve lógica de negócio principal
+- Resuma explicações mantendo conceitos técnicos
+- Mantenha exemplos importantes
+- Tamanho alvo: aproximadamente {target_length} caracteres
+
+CONTEÚDO:
+{content}
+
+RESUMO TÉCNICO:"""
+        
+        else:
+            prompt = f"""
+Resuma o seguinte conteúdo mantendo informações essenciais:
+
+INSTRUÇÕES:
+- Preserve pontos principais e conceitos importantes
+- Mantenha estrutura lógica
+- Resuma explicações longas
+- Tamanho alvo: aproximadamente {target_length} caracteres
+
+CONTEÚDO:
+{content}
+
+RESUMO:"""
+        
+        return prompt
+    
+    def _post_process_summary(self, summary: str, summary_config: SummaryConfig,
+                            content_analysis: Dict[str, Any]) -> str:
+        """
+        Pós-processa o resumo para garantir qualidade e formato.
+        
+        Args:
+            summary: Resumo gerado.
+            summary_config: Configuração de sumarização.
+            content_analysis: Análise do conteúdo original.
+            
+        Returns:
+            str: Resumo pós-processado.
+        """
+        # Remover possíveis artefatos do prompt
+        summary = summary.strip()
+        
+        # Remover repetições de cabeçalhos
+        lines = summary.split('\n')
+        cleaned_lines = []
+        prev_line = ""
+        
+        for line in lines:
+            # Evitar linhas duplicadas consecutivas
+            if line.strip() != prev_line.strip():
+                cleaned_lines.append(line)
+            prev_line = line
+        
+        summary = '\n'.join(cleaned_lines)
+        
+        # Adicionar cabeçalho informativo se configurado
+        if summary_config.add_metadata_header:
+            header = self._create_summary_header(content_analysis, len(summary))
+            summary = header + "\n\n" + summary
+        
+        return summary
+    
+    def _create_summary_header(self, content_analysis: Dict[str, Any], summary_size: int) -> str:
+        """
+        Cria cabeçalho informativo para o resumo.
+        
+        Args:
+            content_analysis: Análise do conteúdo.
+            summary_size: Tamanho do resumo.
+            
+        Returns:
+            str: Cabeçalho do resumo.
+        """
+        compression_ratio = summary_size / max(1, content_analysis['total_lines'] * 50)  # Estimar tamanho original
+        
+        header = f"""=== RESUMO AUTOMÁTICO ===
+Linguagem: {content_analysis['language']}
+Linhas originais: {content_analysis['total_lines']}
+Complexidade: {content_analysis['complexity_score']:.2f}
+Compressão: {compression_ratio:.2f}
+========================"""
+        
+        return header
+    
+    def _intelligent_fallback_summary(self, content: str, summary_config: SummaryConfig) -> str:
+        """
+        Fallback inteligente quando API não está disponível.
+        
+        Args:
+            content: Conteúdo original.
+            summary_config: Configuração de sumarização.
+            
+        Returns:
+            str: Resumo usando heurísticas locais.
+        """
+        lines = content.split('\n')
+        target_lines = max(10, int(len(lines) * summary_config.compression_ratio))
+        
+        # Extrair linhas importantes usando heurísticas
+        important_lines = []
+        
+        for i, line in enumerate(lines):
+            line_stripped = line.strip()
+            importance_score = 0
+            
+            # Definições têm alta importância
+            if line_stripped.startswith(('def ', 'class ', 'import ', 'from ')):
+                importance_score = 10
+            
+            # Comentários importantes
+            elif line_stripped.startswith('#') and any(keyword in line_stripped.upper() 
+                                                     for keyword in ['TODO', 'FIXME', 'IMPORTANT']):
+                importance_score = 8
+            
+            # Docstrings
+            elif '"""' in line or "'''" in line:
+                importance_score = 7
+            
+            # Linhas com palavras-chave importantes
+            elif any(keyword in line_stripped.lower() 
+                    for keyword in ['error', 'exception', 'warning', 'critical', 'main']):
+                importance_score = 6
+            
+            # Linhas não vazias têm importância básica
+            elif line_stripped:
+                importance_score = 1
+            
+            if importance_score > 0:
+                important_lines.append((importance_score, i, line))
+        
+        # Ordenar por importância e selecionar as melhores
+        important_lines.sort(key=lambda x: x[0], reverse=True)
+        selected_lines = important_lines[:target_lines]
+        
+        # Reordenar por posição original
+        selected_lines.sort(key=lambda x: x[1])
+        
+        # Construir resumo
+        summary_lines = [line for _, _, line in selected_lines]
+        
+        # Adicionar indicadores de omissão
+        final_summary = []
+        prev_line_num = -1
+        
+        for _, line_num, line in selected_lines:
+            if line_num > prev_line_num + 1:
+                final_summary.append("    # ... (conteúdo omitido) ...")
+            final_summary.append(line)
+            prev_line_num = line_num
+        
+        return '\n'.join(final_summary)
+    
+    def _combine_preserved_and_summarized(self, preserved_elements: Dict[str, List[str]], 
+                                        summarized_content: str,
+                                        summary_config: SummaryConfig) -> str:
+        """
+        Combina elementos preservados com conteúdo sumarizado de forma inteligente.
+        
+        Args:
+            preserved_elements: Elementos importantes preservados.
+            summarized_content: Conteúdo sumarizado.
+            summary_config: Configuração de sumarização.
+            
+        Returns:
+            str: Conteúdo final combinado.
+        """
+        combined_parts = []
+        
+        # Adicionar cabeçalho se configurado
+        if summary_config.add_metadata_header:
+            combined_parts.append("=== CONTEÚDO PROCESSADO COM PRESERVAÇÃO INTELIGENTE ===\n")
+        
+        # Adicionar imports primeiro
+        if preserved_elements.get('imports'):
+            combined_parts.append("# === IMPORTS PRESERVADOS ===")
+            combined_parts.extend(preserved_elements['imports'])
+            combined_parts.append("")
+        
+        # Adicionar constantes
+        if preserved_elements.get('constants'):
+            combined_parts.append("# === CONSTANTES ===")
+            combined_parts.extend(preserved_elements['constants'])
+            combined_parts.append("")
+        
+        # Adicionar classes preservadas
+        if preserved_elements.get('classes'):
+            combined_parts.append("# === CLASSES PRESERVADAS ===")
+            combined_parts.extend(preserved_elements['classes'])
+            combined_parts.append("")
+        
+        # Adicionar funções preservadas
+        if preserved_elements.get('functions'):
+            combined_parts.append("# === FUNÇÕES PRESERVADAS ===")
+            combined_parts.extend(preserved_elements['functions'])
+            combined_parts.append("")
+        
+        # Adicionar blocos de código importantes
+        if preserved_elements.get('code_blocks'):
+            combined_parts.append("# === BLOCOS DE CÓDIGO IMPORTANTES ===")
+            for block in preserved_elements['code_blocks'][:5]:  # Limitar a 5 blocos mais importantes
+                if isinstance(block, dict):
+                    combined_parts.append(f"# Bloco {block['type']} (importância: {block['importance']:.2f})")
+                    combined_parts.append(block['content'])
+                else:
+                    combined_parts.append(str(block))
+                combined_parts.append("")
+        
+        # Adicionar conteúdo sumarizado
+        if summarized_content.strip():
+            combined_parts.append("# === CONTEÚDO SUMARIZADO ===")
+            combined_parts.append(summarized_content)
+            combined_parts.append("")
+        
+        # Adicionar comentários importantes no final
+        if preserved_elements.get('comments'):
+            combined_parts.append("# === COMENTÁRIOS IMPORTANTES ===")
+            combined_parts.extend(preserved_elements['comments'])
+        
+        return '\n'.join(combined_parts)
     
     def _calculate_adaptive_compression_ratio(self, content_analysis: Dict[str, Any], 
                                             base_ratio: float) -> float:
@@ -1860,3 +2182,195 @@ class ProcessingStrategy:
             processing_time=0.0,
             strategy_used=ProcessingType.DIRECT
         )
+        """
+        Fallback inteligente quando API falha.
+        
+        Args:
+            content: Conteúdo original.
+            summary_config: Configuração de sumarização.
+            
+        Returns:
+            str: Resumo usando heurísticas locais.
+        """
+        lines = content.split('\n')
+        target_lines = max(5, int(len(lines) * summary_config.compression_ratio))
+        
+        # Extrair linhas importantes usando heurísticas
+        important_lines = []
+        
+        for i, line in enumerate(lines):
+            line_stripped = line.strip()
+            importance_score = 0
+            
+            # Definições têm alta importância
+            if line_stripped.startswith(('def ', 'class ', 'import ', 'from ')):
+                importance_score = 10
+            
+            # Comentários importantes
+            elif line_stripped.startswith('#') and any(keyword in line_stripped.upper() 
+                                                     for keyword in ['TODO', 'FIXME', 'IMPORTANT']):
+                importance_score = 8
+            
+            # Docstrings
+            elif '"""' in line or "'''" in line:
+                importance_score = 7
+            
+            # Linhas com palavras-chave importantes
+            elif any(keyword in line_stripped.lower() 
+                    for keyword in ['error', 'exception', 'warning', 'critical', 'main']):
+                importance_score = 6
+            
+            # Linhas não vazias têm importância básica
+            elif line_stripped:
+                importance_score = 1
+            
+            if importance_score > 0:
+                important_lines.append((importance_score, i, line))
+        
+        # Ordenar por importância e selecionar as melhores
+        important_lines.sort(key=lambda x: x[0], reverse=True)
+        selected_lines = important_lines[:target_lines]
+        
+        # Reordenar por posição original
+        selected_lines.sort(key=lambda x: x[1])
+        
+        # Construir resumo
+        summary_lines = [line for _, _, line in selected_lines]
+        
+        # Adicionar indicadores de omissão
+        final_summary = []
+        prev_line_num = -1
+        
+        for _, line_num, line in selected_lines:
+            if line_num > prev_line_num + 1:
+                final_summary.append("    # ... (conteúdo omitido) ...")
+            final_summary.append(line)
+            prev_line_num = line_num
+        
+        return '\n'.join(final_summary)
+    
+    def _combine_preserved_and_summarized(self, preserved_elements: Dict[str, List[str]], 
+                                        summarized_content: str,
+                                        summary_config: SummaryConfig) -> str:
+        """
+        Combina elementos preservados com conteúdo sumarizado.
+        
+        Args:
+            preserved_elements: Elementos importantes preservados.
+            summarized_content: Conteúdo sumarizado.
+            summary_config: Configuração de sumarização.
+            
+        Returns:
+            str: Conteúdo final combinado.
+        """
+        combined_parts = []
+        
+        # Adicionar imports primeiro
+        if preserved_elements.get('imports'):
+            combined_parts.append("# === IMPORTS PRESERVADOS ===")
+            combined_parts.extend(preserved_elements['imports'])
+            combined_parts.append("")
+        
+        # Adicionar constantes
+        if preserved_elements.get('constants'):
+            combined_parts.append("# === CONSTANTES ===")
+            combined_parts.extend(preserved_elements['constants'])
+            combined_parts.append("")
+        
+        # Adicionar classes preservadas
+        if preserved_elements.get('classes'):
+            combined_parts.append("# === CLASSES PRESERVADAS ===")
+            combined_parts.extend(preserved_elements['classes'])
+            combined_parts.append("")
+        
+        # Adicionar funções preservadas
+        if preserved_elements.get('functions'):
+            combined_parts.append("# === FUNÇÕES PRESERVADAS ===")
+            combined_parts.extend(preserved_elements['functions'])
+            combined_parts.append("")
+        
+        # Adicionar blocos de código importantes
+        if preserved_elements.get('code_blocks'):
+            combined_parts.append("# === BLOCOS DE CÓDIGO IMPORTANTES ===")
+            for block in preserved_elements['code_blocks'][:3]:  # Limitar a 3 blocos mais importantes
+                if isinstance(block, dict):
+                    combined_parts.append(f"# Bloco {block['type']} (importância: {block['importance']:.2f})")
+                    combined_parts.append(block['content'])
+                else:
+                    combined_parts.append(str(block))
+                combined_parts.append("")
+        
+        # Adicionar conteúdo sumarizado
+        if summarized_content.strip():
+            combined_parts.append("# === CONTEÚDO SUMARIZADO ===")
+            combined_parts.append(summarized_content)
+            combined_parts.append("")
+        
+        # Adicionar comentários importantes no final
+        if preserved_elements.get('comments'):
+            combined_parts.append("# === COMENTÁRIOS IMPORTANTES ===")
+            combined_parts.extend(preserved_elements['comments'])
+        
+        return '\n'.join(combined_parts)
+
+
+class ProcessingStrategyFactory:
+    """Factory para criar estratégias de processamento baseadas no contexto."""
+    
+    def __init__(self, config: OptimizationConfig):
+        self.config = config
+        self.batch_processor = BatchProcessor(config)
+        self.stream_processor = StreamProcessor(config)
+        self.summary_processor = SummaryProcessor(config)
+    
+    def create_strategy(self, processing_type: ProcessingType):
+        """
+        Cria estratégia de processamento baseada no tipo.
+        
+        Args:
+            processing_type: Tipo de processamento desejado.
+            
+        Returns:
+            Processador apropriado.
+        """
+        if processing_type == ProcessingType.BATCH:
+            return self.batch_processor
+        elif processing_type == ProcessingType.STREAM:
+            return self.stream_processor
+        elif processing_type == ProcessingType.SUMMARY:
+            return self.summary_processor
+        else:
+            # Fallback para processamento direto
+            return None
+    
+    def get_recommended_strategy(self, data_context: DataContext) -> ProcessingType:
+        """
+        Recomenda estratégia baseada no contexto dos dados.
+        
+        Args:
+            data_context: Contexto dos dados para processar.
+            
+        Returns:
+            ProcessingType: Estratégia recomendada.
+        """
+        total_size = data_context.total_size
+        num_files = len(data_context.files)
+        
+        # Lógica de decisão baseada em heurísticas
+        if total_size > self.config.large_volume_threshold:
+            if num_files == 1:
+                # Arquivo único muito grande - usar streaming
+                return ProcessingType.STREAM
+            else:
+                # Múltiplos arquivos grandes - usar sumarização
+                return ProcessingType.SUMMARY
+        elif total_size > self.config.medium_volume_threshold:
+            if num_files > 10:
+                # Muitos arquivos médios - usar lotes
+                return ProcessingType.BATCH
+            else:
+                # Poucos arquivos médios - usar sumarização leve
+                return ProcessingType.SUMMARY
+        else:
+            # Volume pequeno - processamento direto
+            return ProcessingType.DIRECT

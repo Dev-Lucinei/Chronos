@@ -23,6 +23,37 @@ class ConsoleView:
         safe_message = full_message.encode(sys.stderr.encoding, errors='replace').decode(sys.stderr.encoding)
         print(safe_message, file=sys.stderr)
 
+    def display_progress(self, message: str, step: int = None, total: int = None):
+        """Exibe uma mensagem de progresso formatada."""
+        if step is not None and total is not None:
+            progress_info = f"[{step}/{total}]"
+            full_message = f"🔄 {progress_info} {message}"
+        else:
+            full_message = f"🔄 {message}"
+        
+        safe_message = full_message.encode(sys.stdout.encoding, errors='replace').decode(sys.stdout.encoding)
+        print(safe_message)
+
+    def display_optimization_info(self, strategy: str, details: str = None):
+        """Exibe informações sobre otimização aplicada."""
+        if details:
+            full_message = f"⚡ Otimização: {strategy} - {details}"
+        else:
+            full_message = f"⚡ Otimização: {strategy}"
+        
+        safe_message = full_message.encode(sys.stdout.encoding, errors='replace').decode(sys.stdout.encoding)
+        print(safe_message)
+
+    def display_performance_metrics(self, metrics: dict):
+        """Exibe métricas de performance de forma formatada."""
+        self.display_message("📊 Métricas de Performance:", is_agent=False)
+        for key, value in metrics.items():
+            if isinstance(value, float):
+                formatted_value = f"{value:.2f}"
+            else:
+                formatted_value = str(value)
+            self.display_message(f"  • {key}: {formatted_value}", is_agent=False)
+
     def display_tool_list(self, tools: dict):
         """Exibe a lista de ferramentas disponíveis."""
         self.display_message("As seguintes ferramentas estão disponíveis:", is_agent=False)
