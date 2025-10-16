@@ -1,0 +1,17 @@
+{
+  "direct_impact": [
+    "src/agent_tools/mcp_server.py",
+    "~/.gemini/settings.json",
+    "src/agent_tools/tools/",
+    "src/agent_tools/methodology/",
+    "pyproject.toml"
+  ],
+  "indirect_impact": [
+    "tests/test_mcp_server.py",
+    "tests/integration/test_gemini_cli_with_mcp.py",
+    "README.md",
+    "docs/mcp_integration.md"
+  ],
+  "risk_level": "high",
+  "testing_strategy": "Criar testes de unidade para a lógica de descoberta de ferramentas e geração de schema no `mcp_server.py`. Desenvolver testes de integração para os endpoints da API, validando chamadas de ferramentas bem-sucedidas e cenários de erro (ex: ferramenta não encontrada, argumentos inválidos). Implementar testes de ponta a ponta (E2E) que iniciem o servidor e executem o Gemini-CLI para verificar o fluxo completo de invocação de uma ferramenta. Realizar testes de carga para validar o requisito de latência de 500ms e testes de segurança para a configuração TLS/SSL."
+}

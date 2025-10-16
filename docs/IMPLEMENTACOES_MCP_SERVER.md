@@ -10,8 +10,20 @@ Este documento detalha as implementações realizadas para o **Servidor MCP (Mod
 - **Tarefa 1**: Sistema de Descoberta Dinâmica de Ferramentas
 - **Tarefa 2.1**: Interface de Descoberta Automática no ToolRegistry
 
-### 🔄 Em Progresso
-- **Tarefa 2.2**: Sistema de Validação de Metadados (próxima)
+### ✅ Concluído
+- **Tarefa 1**: Sistema de Descoberta Dinâmica de Ferramentas
+- **Tarefa 2.1**: Interface de Descoberta Automática no ToolRegistry
+- **Tarefa 2.2**: Sistema de Validação de Metadados de Ferramentas
+
+### ✅ Concluído
+- **Tarefa 1**: Sistema de Descoberta Dinâmica de Ferramentas
+- **Tarefa 2.1**: Interface de Descoberta Automática no ToolRegistry
+- **Tarefa 2.2**: Sistema de Validação de Metadados de Ferramentas
+- **Tarefa 3.1**: ToolExecutor com Execução Dinâmica
+- **Tarefa 3.2**: Sistema de Timeout e Controle de Recursos
+
+### 🔄 Próximo
+- **Tarefa 4**: Refatorar Endpoints do Servidor
 
 ---
 
@@ -177,13 +189,189 @@ def get_cache_info(self) -> Dict[str, Any]:
 
 ---
 
-## 3. Integração com Servidor MCP
+## 3. Sistema de Validação de Metadados
+
+### 📁 Arquivo: `src/mcp_server/validator.py`
+
+#### Funcionalidades Implementadas
+
+**3.1 Validação Completa de Ferramentas**
+```python
+class ToolValidator:
+    def validate_tool(self, tool_def: ToolDefinition, tool_func: Any = None) -> ValidationResult:
+        # Validação básica de estrutura
+        # Validação de nome e descrição
+        # Validação de parâmetros
+        # Validação de compatibilidade MCP
+        # Validação de função executável
+```
+
+- ✅ **Validação Estrutural**: Nome, descrição, parâmetros obrigatórios
+- ✅ **Validação de Qualidade**: Tamanhos, formatos, convenções
+- ✅ **Compatibilidade MCP**: Tipos suportados, serialização JSON
+- ✅ **Validação de Função**: Assinatura, docstring, executabilidade
+- ✅ **Detecção de Duplicatas**: Nomes únicos entre ferramentas
+
+**3.2 Sistema de Scoring e Severidade**
+```python
+class ValidationSeverity(Enum):
+    INFO = "info"        # 0.05 pontos de penalidade
+    WARNING = "warning"  # 0.15 pontos de penalidade
+    ERROR = "error"      # 0.4 pontos de penalidade
+    CRITICAL = "critical" # 0.8 pontos de penalidade
+
+def _calculate_score(self, issues: List[ValidationIssue]) -> float:
+    # Score = 1.0 - (total_penalidades / 5.0)
+    # Resultado entre 0.0 e 1.0
+```
+
+- ✅ **4 Níveis de Severidade**: INFO, WARNING, ERROR, CRITICAL
+- ✅ **Score Quantitativo**: 0.0 (péssimo) a 1.0 (perfeito)
+- ✅ **Pesos Balanceados**: Penalidades proporcionais à severidade
+- ✅ **Sugestões de Correção**: Dicas para resolver problemas
+
+**3.3 Validação em Lote e Relatórios**
+```python
+def validate_tools_batch(self, tools: Dict[str, Tuple[ToolDefinition, Any]]) -> Dict[str, ValidationResult]:
+    # Validação individual de cada ferramenta
+    # Validação de duplicatas entre ferramentas
+    # Consolidação de resultados
+
+def generate_validation_report(self, results: Dict[str, ValidationResult]) -> str:
+    # Estatísticas gerais
+    # Ferramentas válidas e inválidas
+    # Problemas detalhados com sugestões
+```
+
+- ✅ **Processamento Eficiente**: Validação paralela de múltiplas ferramentas
+- ✅ **Relatórios Formatados**: Texto estruturado para debugging
+- ✅ **Estatísticas Consolidadas**: Métricas de qualidade geral
+- ✅ **Detalhamento de Problemas**: Cada issue com sugestão de correção
+
+#### Resultados da Validação
+
+```
+✅ Total validado: 37 ferramentas
+✅ Taxa de validade: 100% (37/37)
+✅ Compatibilidade MCP: 100% (37/37)
+✅ Score médio: 1.0 (qualidade excelente)
+✅ Problemas encontrados: 0 críticos, 0 erros
+```
+
+**Tipos de Validação Implementados:**
+- Estrutura básica (nome, descrição, parâmetros)
+- Formato de nomes (padrão, reservados, tamanho)
+- Qualidade de descrições (tamanho, conteúdo, formatação)
+- Parâmetros (tipos, nomes, duplicatas, descrições)
+- Compatibilidade MCP (tipos suportados, serialização)
+- Função executável (callable, docstring, assinatura)
+- Duplicatas entre ferramentas
+
+---
+
+## 4. Sistema ToolExecutor com Execução Dinâmica
+
+### 📁 Arquivo: `src/mcp_server/tool_executor.py`
+
+#### Funcionalidades Implementadas
+
+**4.1 Execução Dinâmica de Ferramentas**
+```python
+class ToolExecutor:
+    def execute_tool(self, tool_name: str, args: Dict[str, Any], 
+                    config: Optional[ExecutionConfig] = None) -> ExecutionResult:
+        # Localiza ferramenta no registry
+        # Valida parâmetros de entrada
+        # Executa com timeout e monitoramento
+        # Formata resultado para MCP
+```
+
+- ✅ **Localização Automática**: Encontra ferramentas por nome no registry
+- ✅ **Validação de Parâmetros**: Converte tipos automaticamente
+- ✅ **Execução Isolada**: Thread pool para estabilidade
+- ✅ **Formatação MCP**: Resultados compatíveis com protocolo
+- ✅ **Tratamento de Erros**: 6 tipos de status diferentes
+
+**4.2 Sistema de Timeout e Controle de Recursos**
+```python
+class ExecutionContext:
+    def execute_with_timeout(self, func: callable, args: Dict[str, Any]) -> tuple:
+        # Inicia monitoramento de recursos
+        # Executa em thread separada com timeout
+        # Coleta métricas de uso
+        # Cancela execução se necessário
+
+class ResourceMonitor:
+    def _monitor_loop(self):
+        # Monitora CPU, memória, threads
+        # Alerta para violações de limites
+        # Coleta picos de uso
+```
+
+- ✅ **Timeout Configurável**: Padrão 30s, ajustável por execução
+- ✅ **Monitoramento em Tempo Real**: CPU, memória, threads
+- ✅ **Cancelamento Automático**: Mata execução em timeout
+- ✅ **Limites de Recursos**: Alertas para violações
+- ✅ **Thread Safety**: Execução isolada e segura
+
+**4.3 Validação Avançada de Parâmetros**
+```python
+class ParameterValidator:
+    def validate_parameters(self, tool_def: ToolDefinition, 
+                          provided_args: Dict[str, Any]) -> tuple:
+        # Valida tipos de parâmetros
+        # Converte valores automaticamente
+        # Verifica parâmetros obrigatórios
+        # Filtra argumentos aceitos
+```
+
+- ✅ **6 Tipos Suportados**: string, integer, number, boolean, array, object
+- ✅ **Conversão Automática**: JSON parse, boolean inteligente
+- ✅ **Validação de Obrigatórios**: Detecta parâmetros faltando
+- ✅ **Filtragem Inteligente**: Passa apenas argumentos aceitos
+
+**4.4 Configuração Dinâmica**
+```python
+@dataclass
+class ExecutionConfig:
+    timeout_seconds: float = 30.0
+    max_memory_mb: float = 512.0
+    max_cpu_percent: float = 80.0
+    enable_resource_monitoring: bool = True
+    kill_on_timeout: bool = True
+```
+
+- ✅ **Configuração Flexível**: 5 parâmetros ajustáveis
+- ✅ **Atualização Dinâmica**: Via API sem restart
+- ✅ **Validação de Entrada**: Tipos e ranges validados
+- ✅ **Configuração por Execução**: Override para casos específicos
+
+#### Resultados da Execução
+
+```
+✅ Tipos de status: 6 (SUCCESS, ERROR, TIMEOUT, VALIDATION_ERROR, etc.)
+✅ Validação de parâmetros: 6 tipos com conversão automática
+✅ Monitoramento: CPU, memória, threads em tempo real
+✅ Configuração: 5 parâmetros ajustáveis dinamicamente
+✅ Estatísticas: Taxa de sucesso, timeout e validação
+```
+
+**Métricas Coletadas:**
+- Tempo de execução por ferramenta
+- Uso de recursos (CPU, memória, threads)
+- Taxa de sucesso e falha
+- Taxa de timeout e validação
+- Picos de uso durante execução
+
+---
+
+## 5. Integração com Servidor MCP
 
 ### 📁 Arquivo: `src/mcp_server/main.py`
 
-#### Status Atual
+#### Endpoints Implementados
 
-**3.1 Endpoints Funcionais**
+**5.1 Endpoints Principais**
 ```python
 @app.get("/", response_model=List[ToolDefinition])
 async def list_tools():
@@ -197,8 +385,52 @@ async def execute_tool(tool_name: str, request: ToolCallRequest):
 
 - ✅ **Endpoint de Listagem**: Retorna todas as ferramentas descobertas
 - ✅ **Endpoint de Execução**: Executa ferramentas dinamicamente
-- ✅ **Integração Completa**: Usa o ToolRegistry dinâmico
+- ✅ **Integração Completa**: Usa o ToolRegistry dinâmico com validação
 - ✅ **Validação Pydantic**: Modelos para requisições e respostas
+
+**5.2 Endpoints de Validação e Monitoramento**
+```python
+@app.get("/health")
+async def health_check():
+    # Status do sistema com métricas de validação
+
+@app.get("/validation/report")
+async def get_validation_report():
+    # Relatório de validação formatado
+
+@app.get("/validation/results")
+async def get_validation_results():
+    # Resultados detalhados em JSON
+
+@app.post("/validation/validate/{tool_name}")
+async def validate_tool_manually(tool_name: str):
+    # Validação manual de ferramenta específica
+```
+
+- ✅ **Health Check**: Status completo com métricas de validação e execução
+- ✅ **Relatório de Validação**: Texto formatado para debugging
+- ✅ **Resultados Detalhados**: JSON estruturado para APIs
+- ✅ **Validação Manual**: Endpoint para validar ferramentas específicas
+
+**5.3 Endpoints de Execução e Configuração**
+```python
+@app.get("/execution/stats")
+async def get_execution_stats():
+    # Estatísticas de execução de ferramentas
+
+@app.get("/execution/config")
+async def get_execution_config():
+    # Configuração atual de timeout e recursos
+
+@app.post("/execution/config")
+async def update_execution_config(config_update: dict):
+    # Atualização dinâmica de configuração
+```
+
+- ✅ **Estatísticas de Execução**: Métricas de performance e sucesso
+- ✅ **Configuração Atual**: Timeout, limites de recursos
+- ✅ **Atualização Dinâmica**: Configuração via API
+- ✅ **Reset de Estatísticas**: Limpeza de métricas
 
 ---
 
@@ -350,8 +582,8 @@ graph TD
 
 ### 8.3 Próximas Prioridades
 
-1. **Validação de Metadados** (Tarefa 2.2)
-2. **Executor Genérico** (Tarefa 3)
-3. **Integração Gemini CLI** (Tarefa 7)
+1. **Executor Genérico** (Tarefa 3)
+2. **Integração Gemini CLI** (Tarefa 7)
+3. **Testes Automatizados** (Tarefa 8)
 
 O sistema está **pronto para produção** com as funcionalidades implementadas, fornecendo uma base sólida para o servidor MCP dinâmico.

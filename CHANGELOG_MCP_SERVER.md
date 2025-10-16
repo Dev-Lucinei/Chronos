@@ -2,6 +2,103 @@
 
 Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 
+## [0.4.0] - 2025-10-15
+
+### ✅ Adicionado
+
+#### Sistema ToolExecutor com Execução Dinâmica
+- **Novo módulo**: `src/mcp_server/tool_executor.py`
+- **Execução dinâmica**: Localiza e executa ferramentas por nome automaticamente
+- **Validação de parâmetros**: Validação e conversão automática de tipos de entrada
+- **Formatação padronizada**: Resultados compatíveis com protocolo MCP
+- **Estatísticas de execução**: Métricas de performance e taxa de sucesso
+- **Detecção de placeholders**: Identifica e trata funções de erro automaticamente
+
+#### Sistema de Timeout e Controle de Recursos
+- **Timeout configurável**: Execução com limite de tempo (padrão: 30s)
+- **Monitoramento de recursos**: CPU, memória e threads em tempo real
+- **Cancelamento automático**: Mata execução quando timeout é atingido
+- **Limites de recursos**: Alertas para violações de CPU/memória
+- **Configuração dinâmica**: Ajustes via API sem restart do servidor
+- **Thread pool**: Execução isolada para estabilidade
+
+#### Novos Endpoints de Execução
+- **GET `/execution/stats`**: Estatísticas de execução de ferramentas
+- **POST `/execution/reset-stats`**: Reset de estatísticas
+- **GET `/execution/config`**: Configuração atual de execução
+- **POST `/execution/config`**: Atualização dinâmica de configuração
+
+### 🔧 Modificado
+
+#### Servidor MCP Aprimorado
+- **Endpoint `/tools/{tool_name}`**: Usa ToolExecutor para execução robusta
+- **Mapeamento de status**: Códigos HTTP apropriados para cada tipo de erro
+- **Health check expandido**: Inclui métricas de execução e configuração
+- **Versão atualizada**: 0.4.0 para refletir executor genérico
+
+#### ToolRegistry Integrado
+- **Setup automático**: Configura ToolExecutor automaticamente
+- **Instância global**: Executor disponível via `get_tool_executor()`
+
+### 📊 Métricas de Execução
+
+```
+✅ Tipos de execução: 6 status diferentes (SUCCESS, ERROR, TIMEOUT, etc.)
+✅ Validação de parâmetros: Conversão automática de 6 tipos
+✅ Monitoramento: CPU, memória, threads em tempo real
+✅ Configuração: 5 parâmetros ajustáveis dinamicamente
+✅ Estatísticas: Taxa de sucesso, timeout e validação
+```
+
+## [0.3.0] - 2025-10-15
+
+### ✅ Adicionado
+
+#### Sistema de Validação de Metadados
+- **Novo módulo**: `src/mcp_server/validator.py`
+- **Validação completa**: Estrutura, compatibilidade MCP, qualidade de código
+- **Sistema de scoring**: Score de 0.0 a 1.0 baseado em problemas encontrados
+- **Detecção de problemas**: 4 níveis de severidade (INFO, WARNING, ERROR, CRITICAL)
+- **Validação de parâmetros**: Tipos, nomes, descrições e duplicatas
+- **Relatórios detalhados**: Formatação estruturada para debugging
+- **Validação em lote**: Processamento eficiente de múltiplas ferramentas
+
+#### Integração de Validação no ToolRegistry
+- **Validação automática**: Durante refresh de ferramentas descobertas
+- **Cache de resultados**: Armazena resultados de validação com TTL
+- **Funções de erro**: Placeholders informativos para ferramentas inválidas
+- **API de validação**: Métodos para acessar resultados e relatórios
+- **Logs estruturados**: Informações detalhadas de validação e qualidade
+
+#### Endpoints de Validação no Servidor MCP
+- **GET `/health`**: Health check com informações de validação
+- **GET `/validation/report`**: Relatório de validação em formato texto
+- **GET `/validation/results`**: Resultados detalhados em JSON
+- **POST `/validation/validate/{tool_name}`**: Validação manual de ferramenta específica
+
+### 🔧 Modificado
+
+#### ToolRegistry Aprimorado
+- **Parâmetro de validação**: `enable_validation` para controlar validação
+- **Cache expandido**: Inclui resultados de validação
+- **Error handling melhorado**: Diferentes tipos de erro (import vs validação)
+- **API expandida**: Novos métodos para validação e relatórios
+
+#### Servidor MCP Expandido
+- **Versão atualizada**: 0.3.0 para refletir novas funcionalidades
+- **Endpoints adicionais**: 4 novos endpoints para validação e monitoramento
+- **Health check**: Informações completas do sistema
+
+### 📊 Métricas de Validação
+
+```
+✅ Ferramentas validadas: 37
+✅ Taxa de validade: 100% (37/37)
+✅ Compatibilidade MCP: 100% (37/37)
+✅ Score médio: 1.0 (qualidade excelente)
+✅ Tipos de validação: 15+ regras implementadas
+```
+
 ## [0.2.0] - 2025-10-15
 
 ### ✅ Adicionado

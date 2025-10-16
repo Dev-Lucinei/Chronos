@@ -12,6 +12,8 @@ dependencies = [
     "google-generativeai",
     "python-dotenv",
     "psutil",
+    "fastapi",
+    "uvicorn[standard]",
 ]
 
 [tool.setuptools.packages.find]

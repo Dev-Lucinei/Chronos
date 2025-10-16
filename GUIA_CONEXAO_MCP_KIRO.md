@@ -12,9 +12,9 @@
 
 ### 1. Iniciar o Servidor MCP
 
-**Script funcional (recomendado):**
+**Servidor MCP (único necessário):**
 ```bash
-python start_mcp_simple.py
+python mcp_server_real.py
 ```
 
 **Teste de funcionamento:**

@@ -3,140 +3,127 @@ project_plan:
   metadata:
     created_date: 2023-10-27
     complexity_level: medium
-    estimated_duration: 5 semanas
-
+    estimated_duration: 2 semanas
   phases:
-    - name: "Fase 1: Descoberta e Planejamento"
-      description: "Definir o escopo, público-alvo, estrutura e formato do guia para garantir que atenda às necessidades dos usuários."
-      estimated_duration: "1 semana"
+    - name: "Fase 1: Análise e Planejamento"
+      description: "Compreender o estado atual dos scripts, definir a estrutura de destino e preparar o ambiente de desenvolvimento para a refatoração."
+      estimated_duration: "3 dias"
       tasks:
         - id: "T1.1"
-          description: "Identificar e listar todas as ferramentas que serão abordadas no guia."
-          deliverable: "Lista final de ferramentas a serem documentadas."
+          description: "Mapear e analisar os scripts existentes na pasta 'scripts', identificando suas responsabilidades, entradas e saídas."
+          deliverable: "Documento de análise com diagrama de fluxo dos scripts atuais."
           estimated_hours: 6
           dependencies: []
           priority: high
         - id: "T1.2"
-          description: "Definir o público-alvo principal e secundário do guia (ex: desenvolvedores júnior, analistas de dados, etc.)."
-          deliverable: "Documento de personas do público-alvo."
+          description: "Definir e documentar a nova estrutura de pastas e a convenção de nomenclatura para os arquivos de documentação gerados."
+          deliverable: "Especificação da estrutura de destino da documentação."
           estimated_hours: 4
-          dependencies: []
+          dependencies: [T1.1]
           priority: high
         - id: "T1.3"
-          description: "Entrevistar 3-5 usuários chave para entender seus fluxos de trabalho, desafios e o que consideram um 'guia prático'."
-          deliverable: "Resumo das entrevistas com pontos de dor e casos de uso comuns."
-          estimated_hours: 10
-          dependencies: ["T1.1", "T1.2"]
+          description: "Configurar um ambiente de teste e criar uma branch de desenvolvimento no Git para isolar as alterações da refatoração."
+          deliverable: "Branch Git 'refactor/docs-scripts' criada e ambiente configurado."
+          estimated_hours: 2
+          dependencies: []
           priority: high
         - id: "T1.4"
-          description: "Criar um esboço detalhado do guia (índice/sumário) com seções e subseções."
-          deliverable: "Estrutura do guia (TOC) aprovada."
-          estimated_hours: 8
-          dependencies: ["T1.3"]
-          priority: high
-        - id: "T1.5"
-          description: "Selecionar a plataforma de publicação do guia (ex: Confluence, GitBook, Wiki interna, PDF)."
-          deliverable: "Decisão e justificativa da plataforma escolhida."
-          estimated_hours: 4
-          dependencies: ["T1.2"]
+          description: "Executar os scripts atuais para gerar uma versão de 'baseline' da documentação para comparação posterior."
+          deliverable: "Arquivo compactado contendo a estrutura e os arquivos de documentação atuais."
+          estimated_hours: 1
+          dependencies: [T1.1]
           priority: medium
 
-    - name: "Fase 2: Criação do Conteúdo Principal"
-      description: "Desenvolvimento do conteúdo base do guia, focando na documentação técnica e funcionalidades de cada ferramenta."
-      estimated_duration: "2 semanas"
+    - name: "Fase 2: Implementação da Refatoração"
+      description: "Modificar os scripts para separar responsabilidades, implementar a nova lógica de organização e melhorar a manutenibilidade do código."
+      estimated_duration: "5 dias"
       tasks:
         - id: "T2.1"
-          description: "Escrever a seção 'Primeiros Passos' (instalação, configuração inicial, login)."
-          deliverable: "Rascunho do capítulo 'Primeiros Passos'."
+          description: "Refatorar os scripts para separar a lógica de geração de conteúdo da lógica de manipulação de arquivos (I/O)."
+          deliverable: "Scripts com funções/módulos distintos para geração de conteúdo e escrita de arquivos."
           estimated_hours: 8
-          dependencies: ["T1.4"]
+          dependencies: [T1.1]
           priority: high
         - id: "T2.2"
-          description: "Documentar as funcionalidades principais da Ferramenta A."
-          deliverable: "Rascunho do capítulo da Ferramenta A."
-          estimated_hours: 16
-          dependencies: ["T1.4"]
+          description: "Implementar a nova lógica para criar a estrutura de diretórios e nomear os arquivos de acordo com a especificação (T1.2)."
+          deliverable: "Módulo ou função responsável pela organização dos arquivos de saída."
+          estimated_hours: 10
+          dependencies: [T1.2, T2.1]
           priority: high
         - id: "T2.3"
-          description: "Documentar as funcionalidades principais da Ferramenta B."
-          deliverable: "Rascunho do capítulo da Ferramenta B."
-          estimated_hours: 16
-          dependencies: ["T1.4"]
+          description: "Integrar a lógica de geração de conteúdo com o novo sistema de organização de arquivos."
+          deliverable: "Versão funcional dos scripts que geram a documentação na nova estrutura."
+          estimated_hours: 6
+          dependencies: [T2.2]
           priority: high
         - id: "T2.4"
-          description: "Criar screenshots, GIFs e diagramas necessários para ilustrar os conceitos."
-          deliverable: "Pasta de ativos visuais para o guia."
-          estimated_hours: 12
-          dependencies: ["T2.2", "T2.3"]
+          description: "Adicionar tratamento de erros e logging para monitorar a execução dos scripts e facilitar a depuração."
+          deliverable: "Scripts com mecanismos de log e tratamento de exceções robustos."
+          estimated_hours: 4
+          dependencies: [T2.3]
           priority: medium
         - id: "T2.5"
-          description: "Escrever a seção sobre como as ferramentas se integram."
-          deliverable: "Rascunho do capítulo de Integrações."
-          estimated_hours: 8
-          dependencies: ["T2.2", "T2.3"]
-          priority: medium
+          description: "Atualizar a documentação interna dos scripts (docstrings, comentários) para refletir as alterações da refatoração."
+          deliverable: "Código-fonte dos scripts com documentação atualizada."
+          estimated_hours: 3
+          dependencies: [T2.3]
+          priority: low
 
-    - name: "Fase 3: Elaboração de Exemplos Práticos e Validação"
-      description: "Tornar o guia 'prático' através de tutoriais, exemplos de uso real e validação técnica."
-      estimated_duration: "1 semana"
+    - name: "Fase 3: Testes e Validação"
+      description: "Verificar se os scripts refatorados funcionam corretamente, se a nova estrutura é gerada como esperado e se não houve regressão no conteúdo."
+      estimated_duration: "2 dias"
       tasks:
         - id: "T3.1"
-          description: "Desenvolver 3 tutoriais passo a passo para os casos de uso mais comuns identificados na Fase 1."
-          deliverable: "Rascunho dos tutoriais práticos."
-          estimated_hours: 18
-          dependencies: ["T1.3", "T2.5"]
+          description: "Desenvolver um script de validação para comparar o conteúdo dos documentos da 'baseline' (T1.4) com os novos documentos gerados."
+          deliverable: "Script de teste que verifica a integridade do conteúdo."
+          estimated_hours: 5
+          dependencies: [T1.4, T2.3]
           priority: high
         - id: "T3.2"
-          description: "Criar uma seção de 'Boas Práticas' e 'Dicas e Truques'."
-          deliverable: "Rascunho do capítulo de Boas Práticas."
-          estimated_hours: 8
-          dependencies: ["T1.3"]
-          priority: medium
-        - id: "T3.3"
-          description: "Realizar revisão técnica interna com um especialista (SME) para garantir a precisão do conteúdo."
-          deliverable: "Documento de feedback da revisão técnica."
-          estimated_hours: 6
-          dependencies: ["T2.1", "T2.2", "T2.3", "T3.1"]
+          description: "Executar os scripts refatorados no ambiente de teste e executar o script de validação."
+          deliverable: "Relatório de execução dos testes, indicando sucesso ou falhas."
+          estimated_hours: 2
+          dependencies: [T3.1]
           priority: high
+        - id: "T3.3"
+          description: "Realizar uma revisão manual da estrutura de documentação gerada para garantir que corresponde à especificação (T1.2)."
+          deliverable: "Checklist de revisão manual preenchido e aprovado."
+          estimated_hours: 2
+          dependencies: [T3.2]
+          priority: medium
         - id: "T3.4"
-          description: "Incorporar o feedback da revisão técnica no rascunho do guia."
-          deliverable: "Versão do guia com correções técnicas aplicadas."
-          estimated_hours: 8
-          dependencies: ["T3.3"]
+          description: "Corrigir quaisquer bugs ou inconsistências encontrados durante os testes automáticos e a revisão manual."
+          deliverable: "Commits com as correções aplicadas na branch de desenvolvimento."
+          estimated_hours: 4
+          dependencies: [T3.3]
           priority: high
 
-    - name: "Fase 4: Revisão de Usabilidade e Publicação"
-      description: "Finalizar o guia com base no feedback dos usuários finais, realizar a editoração e publicar."
-      estimated_duration: "1 semana"
+    - name: "Fase 4: Finalização e Entrega"
+      description: "Integrar as mudanças na base de código principal, atualizar a documentação do projeto e comunicar a conclusão da tarefa."
+      estimated_duration: "2 dias"
       tasks:
         - id: "T4.1"
-          description: "Conduzir uma sessão de validação com 2-3 usuários do público-alvo para testar a clareza e utilidade do guia."
-          deliverable: "Relatório de feedback da validação de usabilidade."
-          estimated_hours: 10
-          dependencies: ["T3.4"]
+          description: "Atualizar o arquivo README.md do projeto ou outra documentação relevante para explicar como usar os scripts atualizados."
+          deliverable: "Documentação do projeto atualizada com as novas instruções."
+          estimated_hours: 3
+          dependencies: [T3.4]
           priority: high
         - id: "T4.2"
-          description: "Incorporar o feedback da validação de usabilidade, focando em clareza e exemplos."
-          deliverable: "Versão final do conteúdo do guia."
-          estimated_hours: 8
-          dependencies: ["T4.1"]
+          description: "Criar um Pull Request (PR) detalhado para a branch principal, descrevendo as mudanças, o motivo da refatoração e os resultados dos testes."
+          deliverable: "Link para o Pull Request no repositório Git."
+          estimated_hours: 1
+          dependencies: [T4.1]
           priority: high
         - id: "T4.3"
-          description: "Revisão ortográfica e gramatical completa do documento."
-          deliverable: "Guia revisado e sem erros de escrita."
-          estimated_hours: 6
-          dependencies: ["T4.2"]
-          priority: medium
-        - id: "T4.4"
-          description: "Formatar e publicar o guia na plataforma definida na Fase 1."
-          deliverable: "Guia publicado e acessível via link."
-          estimated_hours: 8
-          dependencies: ["T1.5", "T4.3"]
+          description: "Endereçar o feedback recebido durante o code review do Pull Request."
+          deliverable: "Commits adicionais na branch, resolvendo as solicitações de alteração."
+          estimated_hours: 3
+          dependencies: [T4.2]
           priority: high
-        - id: "T4.5"
-          description: "Criar e enviar o comunicado oficial de lançamento do guia para todos os stakeholders e usuários."
-          deliverable: "E-mail/comunicado de lançamento enviado."
-          estimated_hours: 2
-          dependencies: ["T4.4"]
+        - id: "T4.4"
+          description: "Realizar o merge do Pull Request na branch principal e remover a branch de desenvolvimento."
+          deliverable: "Confirmação do merge bem-sucedido."
+          estimated_hours: 1
+          dependencies: [T4.3]
           priority: high
 ```

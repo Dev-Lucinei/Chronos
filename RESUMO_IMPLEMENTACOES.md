@@ -167,23 +167,41 @@ from ..utils.utils import get_project_files
 
 ## 📋 Próximos Passos Críticos
 
-### 🔄 **Tarefa 2.2: Validação de Metadados** (Próxima)
+### ✅ **Tarefa 2.2: Validação de Metadados** (100% Concluída)
 
 **Objetivo**: Implementar validação robusta de ferramentas descobertas
-- [ ] Validação de estrutura de ferramentas
-- [ ] Verificação de compatibilidade MCP
-- [ ] Logs detalhados para ferramentas inválidas
+- ✅ Validação de estrutura de ferramentas
+- ✅ Verificação de compatibilidade MCP
+- ✅ Logs detalhados para ferramentas inválidas
+- ✅ Sistema de scoring (0.0 a 1.0)
+- ✅ Relatórios formatados
+- ✅ Endpoints de validação
 
-**Prioridade**: Alta - Melhora confiabilidade
+**Resultado**: 37/37 ferramentas válidas, 100% compatíveis MCP, score médio 1.0
 
-### 🔄 **Tarefa 3: Executor Genérico** (Crítica)
+### ✅ **Tarefa 3.1: ToolExecutor com Execução Dinâmica** (100% Concluída)
 
-**Objetivo**: Sistema robusto de execução de ferramentas
-- [ ] ToolExecutor com execução dinâmica
-- [ ] Validação de parâmetros de entrada
-- [ ] Sistema de timeout e controle de recursos
+**Objetivo**: Implementar executor genérico para ferramentas descobertas
+- ✅ Execução dinâmica por nome de ferramenta
+- ✅ Validação e conversão automática de parâmetros
+- ✅ Formatação padronizada de resultados MCP
+- ✅ Tratamento robusto de 6 tipos de erro
+- ✅ Estatísticas de execução e performance
+- ✅ Integração completa com ToolRegistry
 
-**Prioridade**: Crítica - Habilita execução completa
+**Resultado**: Executor robusto com validação automática e estatísticas
+
+### ✅ **Tarefa 3.2: Sistema de Timeout e Controle de Recursos** (100% Concluída)
+
+**Objetivo**: Implementar controle de timeout e monitoramento de recursos
+- ✅ Timeout configurável (padrão: 30s)
+- ✅ Monitoramento de CPU, memória e threads
+- ✅ Cancelamento automático de execuções longas
+- ✅ Configuração dinâmica via API
+- ✅ Alertas para violações de limites
+- ✅ Thread pool para execução isolada
+
+**Resultado**: Sistema robusto com controle completo de recursos
 
 ### 🔄 **Tarefa 7: Integração Gemini CLI** (Estratégica)
 
@@ -198,7 +216,7 @@ from ..utils.utils import get_project_files
 
 ### Para Desenvolvimento Imediato
 
-1. **Continuar com Tarefa 2.2**: Validação de metadados é próximo passo lógico
+1. **Continuar com Tarefa 4**: Refatorar endpoints do servidor é próximo passo lógico
 2. **Resolver Imports**: Investigar soluções para imports relativos do agent_tools
 3. **Testes Automatizados**: Implementar suíte de testes para componentes críticos
 

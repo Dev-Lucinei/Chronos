@@ -86,6 +86,9 @@ from ..optimization.config import load_optimization_config
 from ..optimization.data_volume_manager import DataVolumeManager
 from ..optimization.models import DataContext
 
+# Importando sistema conversacional
+from ..conversation import ConversationManager, ConversationConfig
+
 # Configuração do logging
 logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -113,6 +116,11 @@ class AgentPresenter:
         # Carregar configurações de otimização
         self.optimization_config = load_optimization_config()
         self.data_volume_manager = DataVolumeManager(view)
+        
+        # Inicializar sistema conversacional
+        conversation_config = ConversationConfig()
+        self.conversation_manager = ConversationManager(conversation_config)
+        self.current_session_id = self.conversation_manager.generate_session_id()
         
         # Usa o mesmo interpretador Python que está executando este script.
         # Isso garante que as ferramentas rodem no mesmo ambiente virtual.
@@ -155,9 +163,57 @@ class AgentPresenter:
         """
         Usa a API Gemini para interpretar a intenção do usuário e extrair parâmetros.
         """
-        history = self.model.get_formatted_history()
+        # Processar entrada com contexto conversacional
+        resolved_input = self.conversation_manager.process_user_input(
+            user_input, self.current_session_id
+        )
+        
+        # Obter contexto conversacional enriquecido
+        conversation_context = self.conversation_manager.get_conversation_context(
+            self.current_session_id
+        )
+        
+        # Preparar histórico contextual
+        contextual_history = self.conversation_manager.get_contextual_history(
+            self.current_session_id, limit=5
+        )
+        
+        # Formatar histórico para o prompt
+        history_parts = []
+        for entry in contextual_history:
+            role_prefix = "Usuário" if entry.role == "user" else "Agente"
+            history_parts.append(f"{role_prefix}: {entry.content}")
+        
+        formatted_history = "\n".join(history_parts) if history_parts else "Nenhum histórico"
+        
+        # Obter entidades ativas para contexto
+        active_entities = self.conversation_manager.get_active_entities(
+            self.current_session_id, limit=5
+        )
+        
+        entities_context = ""
+        if active_entities:
+            entity_descriptions = []
+            for entity in active_entities:
+                entity_descriptions.append(f"- {entity.name} ({entity.type.value})")
+            entities_context = f"Entidades ativas: {', '.join([e.name for e in active_entities])}"
+        
+        # Usar entrada resolvida para interpretação
+        input_to_process = resolved_input.resolved_text
+        
+        # Log de resoluções aplicadas
+        if resolved_input.has_resolutions():
+            self.logger.info(f"Resoluções aplicadas: {len(resolved_input.resolutions)}")
+            for resolution in resolved_input.get_confident_resolutions():
+                self.logger.debug(f"Resolução: '{resolution.original_phrase}' -> '{resolution.resolved_phrase}'")
+        
         prompt_template = self._load_prompt('interpret_intent.prompt')
-        prompt = prompt_template.format(history=history, user_input=user_input)
+        prompt = prompt_template.format(
+            history=formatted_history,
+            user_input=input_to_process,
+            entities_context=entities_context,
+            conversation_summary=conversation_context.get_context_summary()
+        )
         
         try:
             response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
@@ -682,7 +738,26 @@ class AgentPresenter:
             return
 
         self.view.display_message(f"Intenção '{intent}' reconhecida. Executando a ferramenta '{tool_script_name}'...")
+        
+        # Registrar execução da ferramenta no histórico conversacional
+        self.conversation_manager.add_tool_execution(
+            tool_name=tool_script_name,
+            parameters=parameters,
+            result="",  # Será atualizado após execução
+            session_id=self.current_session_id
+        )
+        
         stdout, stderr, exit_code = self.tool_executor.execute_tool(tool_script_path, function_name, parameters)
+        
+        # Atualizar com resultado da execução
+        if stdout or stderr:
+            result_text = stdout if exit_code == 0 else f"Erro: {stderr}"
+            self.conversation_manager.add_tool_execution(
+                tool_name=f"{tool_script_name}_result",
+                parameters={},
+                result=result_text,
+                session_id=self.current_session_id
+            )
         
         conversational_response = self._formulate_conversational_response(
             user_input=user_input,
@@ -692,6 +767,18 @@ class AgentPresenter:
             stderr=stderr,
             exit_code=exit_code
         )
+        
+        # Adicionar resposta ao histórico conversacional
+        self.conversation_manager.add_agent_response(
+            response=conversational_response,
+            session_id=self.current_session_id,
+            metadata={
+                'tool_executed': tool_script_name,
+                'exit_code': exit_code,
+                'has_error': exit_code != 0
+            }
+        )
+        
         self.view.display_message(conversational_response)
         self.model.add_to_history("user", user_input)
         self.model.add_to_history("agent", conversational_response)
@@ -757,6 +844,27 @@ class AgentPresenter:
         
         elif command == "/reset-metrics" or command == "/opt-reset":
             self._reset_optimization_metrics()
+            return True
+        
+        # Comandos conversacionais
+        elif command == "/history":
+            self._show_conversation_history()
+            return True
+        
+        elif command == "/clear":
+            self._clear_conversation()
+            return True
+        
+        elif command == "/summary":
+            self._show_conversation_summary()
+            return True
+        
+        elif command == "/entities":
+            self._show_tracked_entities()
+            return True
+        
+        elif command == "/conversation-stats" or command == "/conv-stats":
+            self._show_conversation_stats()
             return True
         
         return False
@@ -1028,6 +1136,154 @@ Estados da máquina:
         except Exception as e:
             self.view.display_message(f"❌ Erro ao resetar métricas: {e}")
     
+    def _show_conversation_history(self):
+        """Mostra histórico da conversa atual."""
+        try:
+            history = self.conversation_manager.get_contextual_history(
+                self.current_session_id, limit=10
+            )
+            
+            if not history:
+                self.view.display_message("Nenhum histórico de conversa disponível.")
+                return
+            
+            self.view.display_message("=== Histórico da Conversa ===")
+            
+            for i, entry in enumerate(history, 1):
+                role_icon = "👤" if entry.role == "user" else "🤖" if entry.role == "agent" else "⚙️"
+                timestamp = entry.timestamp.strftime("%H:%M:%S")
+                
+                # Truncar conteúdo longo
+                content = entry.content
+                if len(content) > 100:
+                    content = content[:97] + "..."
+                
+                self.view.display_message(f"{i}. {role_icon} [{timestamp}] {content}")
+                
+                # Mostrar entidades se houver
+                if entry.entities:
+                    entity_names = [e.name for e in entry.entities[:3]]
+                    entities_str = ", ".join(entity_names)
+                    if len(entry.entities) > 3:
+                        entities_str += f" (e mais {len(entry.entities) - 3})"
+                    self.view.display_message(f"   📎 Entidades: {entities_str}")
+            
+        except Exception as e:
+            self.view.display_message(f"❌ Erro ao mostrar histórico: {e}")
+    
+    def _clear_conversation(self):
+        """Limpa a conversa atual."""
+        try:
+            success = self.conversation_manager.clear_conversation(self.current_session_id)
+            
+            if success:
+                # Gerar novo ID de sessão
+                self.current_session_id = self.conversation_manager.generate_session_id()
+                self.view.display_message("✅ Conversa limpa. Nova sessão iniciada.")
+            else:
+                self.view.display_message("⚠️ Nenhuma conversa ativa para limpar.")
+            
+        except Exception as e:
+            self.view.display_message(f"❌ Erro ao limpar conversa: {e}")
+    
+    def _show_conversation_summary(self):
+        """Mostra resumo da conversa atual."""
+        try:
+            summary = self.conversation_manager.get_session_summary(self.current_session_id)
+            
+            self.view.display_message("=== Resumo da Conversa ===")
+            self.view.display_message(summary)
+            
+            # Mostrar foco atual
+            current_focus = self.conversation_manager.get_current_focus(self.current_session_id)
+            if current_focus:
+                self.view.display_message(f"\n🎯 Foco atual: {current_focus.name} ({current_focus.type.value})")
+            
+        except Exception as e:
+            self.view.display_message(f"❌ Erro ao gerar resumo: {e}")
+    
+    def _show_tracked_entities(self):
+        """Mostra entidades rastreadas na conversa."""
+        try:
+            entities = self.conversation_manager.get_active_entities(
+                self.current_session_id, limit=15
+            )
+            
+            if not entities:
+                self.view.display_message("Nenhuma entidade rastreada na conversa atual.")
+                return
+            
+            self.view.display_message("=== Entidades Rastreadas ===")
+            
+            # Agrupar por tipo
+            entities_by_type = {}
+            for entity in entities:
+                entity_type = entity.type.value
+                if entity_type not in entities_by_type:
+                    entities_by_type[entity_type] = []
+                entities_by_type[entity_type].append(entity)
+            
+            # Mostrar por tipo
+            type_icons = {
+                'file': '📄',
+                'project': '📁',
+                'tool': '🔧',
+                'concept': '💡',
+                'command': '⚙️',
+                'result': '📊'
+            }
+            
+            for entity_type, type_entities in entities_by_type.items():
+                icon = type_icons.get(entity_type, '📌')
+                self.view.display_message(f"\n{icon} {entity_type.upper()}:")
+                
+                for entity in type_entities:
+                    relevance = f"{entity.relevance_score:.2f}"
+                    mentions = f"{entity.mention_count}x"
+                    
+                    aliases_str = ""
+                    if entity.aliases:
+                        aliases_str = f" (aliases: {', '.join(entity.aliases[:2])})"
+                    
+                    self.view.display_message(
+                        f"  • {entity.name} - relevância: {relevance}, menções: {mentions}{aliases_str}"
+                    )
+            
+        except Exception as e:
+            self.view.display_message(f"❌ Erro ao mostrar entidades: {e}")
+    
+    def _show_conversation_stats(self):
+        """Mostra estatísticas da conversa."""
+        try:
+            stats = self.conversation_manager.get_conversation_statistics(self.current_session_id)
+            
+            self.view.display_message("=== Estatísticas da Conversa ===")
+            
+            if 'error' in stats:
+                self.view.display_message(f"❌ {stats['error']}")
+                return
+            
+            self.view.display_message(f"ID da sessão: {stats['session_id']}")
+            self.view.display_message(f"Total de interações: {stats['total_interactions']}")
+            self.view.display_message(f"Entradas no histórico: {stats['history_entries']}")
+            self.view.display_message(f"Tokens estimados: {stats['total_tokens']:,}")
+            self.view.display_message(f"Entidades ativas: {stats['active_entities']}")
+            self.view.display_message(f"Entidades relevantes: {stats['relevant_entities']}")
+            
+            # Informações de tempo
+            from datetime import datetime
+            created = datetime.fromisoformat(stats['created_at'])
+            last_activity = datetime.fromisoformat(stats['last_activity'])
+            
+            self.view.display_message(f"Criada em: {created.strftime('%H:%M:%S')}")
+            self.view.display_message(f"Última atividade: {last_activity.strftime('%H:%M:%S')}")
+            
+            if stats['has_summary']:
+                self.view.display_message("✅ Possui resumo de conversa")
+            
+        except Exception as e:
+            self.view.display_message(f"❌ Erro ao mostrar estatísticas: {e}")
+    
     def _show_optimization_help(self):
         """Mostra ajuda sobre comandos de otimização."""
         help_text = """
@@ -1054,6 +1310,23 @@ Estados da máquina:
 /optimization-help ou /opt-help
     Mostra esta ajuda
 
+=== Comandos Conversacionais ===
+
+/history
+    Mostra histórico da conversa atual
+
+/clear
+    Limpa a conversa e inicia nova sessão
+
+/summary
+    Mostra resumo da conversa atual
+
+/entities
+    Lista entidades rastreadas na conversa
+
+/conversation-stats ou /conv-stats
+    Estatísticas detalhadas da conversa
+
 O sistema de otimização é ativado automaticamente quando:
 - Volume de dados > 50.000 caracteres
 - Múltiplos arquivos são processados
@@ -1068,10 +1341,17 @@ Estratégias disponíveis:
         self.view.display_message(help_text.strip())
     
     def cleanup(self):
-        """Limpa recursos do sistema de otimização."""
+        """Limpa recursos do sistema de otimização e conversacional."""
         if hasattr(self, 'data_volume_manager'):
             self.data_volume_manager.cleanup()
             logging.info("Recursos de otimização limpos")
+        
+        if hasattr(self, 'conversation_manager'):
+            # Limpar sessões antigas (mais de 1 hora)
+            cleaned = self.conversation_manager.cleanup_old_sessions(max_age_hours=1)
+            if cleaned > 0:
+                logging.info(f"Limpeza conversacional: {cleaned} sessões antigas removidas")
+            logging.info("Recursos conversacionais limpos")
 
 if __name__ == "__main__":
     # O ponto de entrada agora monta a arquitetura MVP

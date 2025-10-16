@@ -371,6 +371,13 @@ O sistema de otimização é **completamente automático** e transparente:
 - **Cache Híbrido**: Memória + disco com TTL configurável
 - **Processamento Paralelo**: Lotes otimizados com controle de concorrência
 - **Feedback Visual**: Progresso em tempo real para operações longas
+
+### 🧠 **Sistema de Memória Conversacional (NOVO!)**
+- **Contexto Inteligente**: Lembra de conversas anteriores e resolve referências
+- **Tracking de Entidades**: Rastreia arquivos, projetos e ferramentas mencionados
+- **Resolução de Referências**: Entende "esse arquivo", "aquele projeto", "também"
+- **Otimização Automática**: Sumarização inteligente preservando informações importantes
+- **Comandos de Controle**: /history, /clear, /summary, /entities, /conv-stats
 - `/clear-cache` - Limpa cache de otimização
 - `/compact-cache` - Compacta cache em disco
 - `/backup-cache <arquivo>` - Cria backup do cache

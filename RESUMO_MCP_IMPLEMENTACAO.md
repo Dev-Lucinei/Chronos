@@ -45,10 +45,9 @@ Integração completa do Agent Tools Toolkit com o Kiro IDE através do Model Co
 - `mcp_server_real.py` - Servidor MCP principal (protocolo oficial)
 - `test_mcp_server.py` - Script de testes das ferramentas
 
-### Servidores Alternativos
-- `start_mcp_minimal.py` - Servidor HTTP alternativo (porta 8001)
-- `start_mcp_simple.py` - Servidor com discovery automático
-- `fix_imports_and_start.py` - Servidor com correção de imports
+### Arquivos de Desenvolvimento (removidos após implementação)
+- Scripts alternativos de servidor foram removidos após validação
+- Mantidos apenas os arquivos essenciais para produção
 
 ### Documentação
 - `docs/MCP_INTEGRATION.md` - Documentação técnica completa
@@ -56,8 +55,8 @@ Integração completa do Agent Tools Toolkit com o Kiro IDE através do Model Co
 - `CHANGELOG_MCP.md` - Log de mudanças da implementação
 
 ### Implementações Auxiliares
-- `src/mcp_server_minimal/` - Servidor HTTP simplificado
 - Correções em `src/mcp_server/discovery.py` - Watchdog opcional
+- Implementações alternativas removidas após validação
 
 ## 🔧 Problemas Resolvidos
 
