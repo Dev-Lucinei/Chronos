@@ -25,8 +25,14 @@ import inspect
 import importlib.util
 from pathlib import Path
 from typing import Dict, List, Optional, Callable, Any
-from watchdog.observers import Observer
-from watchdog.events import FileSystemEventHandler
+try:
+    from watchdog.observers import Observer
+    from watchdog.events import FileSystemEventHandler
+    WATCHDOG_AVAILABLE = True
+except ImportError:
+    Observer = None
+    FileSystemEventHandler = None
+    WATCHDOG_AVAILABLE = False
 import threading
 import time
 import logging
@@ -118,16 +124,23 @@ class ToolDiscovery:
             # Primeiro, tenta usar análise estática para extrair informações básicas
             static_info = self._extract_static_info(module_path)
             
+            # Adiciona caminhos necessários ao sys.path
+            original_path = sys.path.copy()
+            self._setup_import_paths(module_path)
+            
+            # Determina o nome do módulo baseado no caminho
+            relative_path = os.path.relpath(module_path, os.path.join(os.getcwd(), "src"))
+            module_name = relative_path.replace(os.sep, ".").replace(".py", "")
+            
             # Carrega o módulo dinamicamente
-            spec = importlib.util.spec_from_file_location("temp_module", module_path)
+            spec = importlib.util.spec_from_file_location(module_name, module_path)
             if not spec or not spec.loader:
                 return tools
                 
             module = importlib.util.module_from_spec(spec)
             
-            # Adiciona caminhos necessários ao sys.path
-            original_path = sys.path.copy()
-            self._setup_import_paths(module_path)
+            # Define o nome do módulo para resolver imports relativos
+            sys.modules[module_name] = module
             
             try:
                 spec.loader.exec_module(module)
@@ -150,6 +163,9 @@ class ToolDiscovery:
             finally:
                 # Restaura o sys.path original
                 sys.path[:] = original_path
+                # Remove o módulo do sys.modules para evitar conflitos
+                if module_name in sys.modules:
+                    del sys.modules[module_name]
                         
         except Exception as e:
             logger.error(f"Erro ao extrair metadados de {module_path}: {e}")
@@ -192,7 +208,7 @@ class ToolDiscovery:
     
     def _setup_import_paths(self, module_path: str) -> None:
         """
-        Configura os caminhos de importação necessários.
+        Configura os caminhos de importação necessários para resolver imports relativos.
         
         Args:
             module_path: Caminho do módulo
@@ -206,6 +222,11 @@ class ToolDiscovery:
         src_dir = os.path.join(project_root, "src")
         if os.path.exists(src_dir) and src_dir not in sys.path:
             sys.path.insert(0, src_dir)
+            
+        # Adiciona o diretório agent_tools para resolver imports relativos
+        agent_tools_dir = os.path.join(src_dir, "agent_tools")
+        if os.path.exists(agent_tools_dir) and agent_tools_dir not in sys.path:
+            sys.path.insert(0, agent_tools_dir)
             
         # Adiciona o diretório do módulo
         module_dir = os.path.dirname(module_path)
@@ -468,6 +489,10 @@ class ToolDiscovery:
         """
         Inicia o monitoramento de mudanças no sistema de arquivos.
         """
+        if not WATCHDOG_AVAILABLE:
+            logger.warning("Watchdog não disponível, monitoramento de arquivos desabilitado")
+            return
+            
         if self._observer:
             return
             
@@ -486,6 +511,9 @@ class ToolDiscovery:
         """
         Para o monitoramento de mudanças no sistema de arquivos.
         """
+        if not WATCHDOG_AVAILABLE:
+            return
+            
         if self._observer:
             self._observer.stop()
             self._observer.join()
@@ -525,31 +553,37 @@ class ToolDiscovery:
                     logger.error(f"Erro ao executar callback de refresh: {e}")
 
 
-class ToolChangeHandler(FileSystemEventHandler):
-    """Handler para eventos de mudança no sistema de arquivos."""
-    
-    def __init__(self, callback: Callable[[str], None]):
-        """
-        Inicializa o handler.
+if WATCHDOG_AVAILABLE:
+    class ToolChangeHandler(FileSystemEventHandler):
+        """Handler para eventos de mudança no sistema de arquivos."""
         
-        Args:
-            callback: Função a ser chamada quando um arquivo é modificado
-        """
-        self.callback = callback
-        self._last_modified: Dict[str, float] = {}
-    
-    def on_modified(self, event):
-        """
-        Chamado quando um arquivo é modificado.
-        
-        Args:
-            event: Evento de modificação
-        """
-        if not event.is_directory and event.src_path.endswith('.py'):
-            # Evita múltiplas chamadas para o mesmo arquivo
-            now = time.time()
-            last_mod = self._last_modified.get(event.src_path, 0)
+        def __init__(self, callback: Callable[[str], None]):
+            """
+            Inicializa o handler.
             
-            if now - last_mod > 2:  # Aguarda 2 segundos entre modificações
-                self._last_modified[event.src_path] = now
-                self.callback(event.src_path)
+            Args:
+                callback: Função a ser chamada quando um arquivo é modificado
+            """
+            self.callback = callback
+            self._last_modified: Dict[str, float] = {}
+        
+        def on_modified(self, event):
+            """
+            Chamado quando um arquivo é modificado.
+            
+            Args:
+                event: Evento de modificação
+            """
+            if not event.is_directory and event.src_path.endswith('.py'):
+                # Evita múltiplas chamadas para o mesmo arquivo
+                now = time.time()
+                last_mod = self._last_modified.get(event.src_path, 0)
+                
+                if now - last_mod > 2:  # Aguarda 2 segundos entre modificações
+                    self._last_modified[event.src_path] = now
+                    self.callback(event.src_path)
+else:
+    class ToolChangeHandler:
+        """Handler stub quando watchdog não está disponível."""
+        def __init__(self, callback: Callable[[str], None]):
+            self.callback = callback
