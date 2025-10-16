@@ -1,0 +1,316 @@
+﻿{
+    "Summary":  {
+                    "TotalLines":  277,
+                    "TotalClasses":  0,
+                    "TotalFunctions":  10,
+                    "AverageComplexity":  3.2,
+                    "TotalFiles":  5
+                },
+    "Timestamp":  "2025-10-16 00:03:21",
+    "PurposeDistribution":  {
+                                "Count":  5,
+                                "Purpose":  ""
+                            },
+    "TopComplexFiles":  [
+                            {
+                                "Name":  "find_duplicates.py",
+                                "Path":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\agent_tools\\scripts\\find_duplicates.py",
+                                "Classes":  [
+
+                                            ],
+                                "Size":  8225,
+                                "Purpose":  "Executable script",
+                                "LastModified":  "2025-10-13 16:04:36",
+                                "Functions":  [
+                                                  "calculate_file_hash",
+                                                  "calculate_content_hash",
+                                                  "should_skip_file",
+                                                  "find_duplicate_files",
+                                                  "compare_duplicate_files",
+                                                  "analyze_duplicates",
+                                                  "suggest_cleanup",
+                                                  "main"
+                                              ],
+                                "RelativePath":  "find_duplicates.py",
+                                "Metrics":  {
+                                                "TotalLines":  243,
+                                                "CommentLines":  16,
+                                                "NonEmptyLines":  192,
+                                                "ComplexityScore":  10
+                                            },
+                                "Imports":  [
+                                                {
+                                                    "Line":  "import os",
+                                                    "Type":  "import"
+                                                },
+                                                {
+                                                    "Line":  "import sys",
+                                                    "Type":  "import"
+                                                },
+                                                {
+                                                    "Line":  "import hashlib",
+                                                    "Type":  "import"
+                                                },
+                                                {
+                                                    "Line":  "import argparse",
+                                                    "Type":  "import"
+                                                },
+                                                {
+                                                    "Line":  "from pathlib import Path",
+                                                    "Type":  "from"
+                                                },
+                                                {
+                                                    "Line":  "from collections import defaultdict",
+                                                    "Type":  "from"
+                                                },
+                                                {
+                                                    "Line":  "from typing import Dict, List, Set",
+                                                    "Type":  "from"
+                                                }
+                                            ]
+                            },
+                            {
+                                "Name":  "core.py",
+                                "Path":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\agent_tools\\scripts\\backups\\backup_20251015_231842\\agent_tools\\core.py",
+                                "Classes":  [
+
+                                            ],
+                                "Size":  250,
+                                "Purpose":  "Executable script",
+                                "LastModified":  "2025-10-15 23:17:06",
+                                "Functions":  [
+                                                  "main"
+                                              ],
+                                "RelativePath":  "backups\\backup_20251015_231842\\agent_tools\\core.py",
+                                "Metrics":  {
+                                                "TotalLines":  10,
+                                                "CommentLines":  2,
+                                                "NonEmptyLines":  8,
+                                                "ComplexityScore":  2
+                                            },
+                                "Imports":  [
+
+                                            ]
+                            },
+                            {
+                                "Name":  "core.py",
+                                "Path":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\agent_tools\\scripts\\agent_tools\\core.py",
+                                "Classes":  [
+
+                                            ],
+                                "Size":  250,
+                                "Purpose":  "Executable script",
+                                "LastModified":  "2025-10-15 23:17:06",
+                                "Functions":  [
+                                                  "main"
+                                              ],
+                                "RelativePath":  "agent_tools\\core.py",
+                                "Metrics":  {
+                                                "TotalLines":  10,
+                                                "CommentLines":  2,
+                                                "NonEmptyLines":  8,
+                                                "ComplexityScore":  2
+                                            },
+                                "Imports":  [
+
+                                            ]
+                            },
+                            {
+                                "Name":  "__init__.py",
+                                "Path":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\agent_tools\\scripts\\backups\\backup_20251015_231842\\agent_tools\\__init__.py",
+                                "Classes":  [
+
+                                            ],
+                                "Size":  161,
+                                "Purpose":  "Package initialization",
+                                "LastModified":  "2025-10-15 23:17:02",
+                                "Functions":  [
+
+                                              ],
+                                "RelativePath":  "backups\\backup_20251015_231842\\agent_tools\\__init__.py",
+                                "Metrics":  {
+                                                "TotalLines":  7,
+                                                "CommentLines":  3,
+                                                "NonEmptyLines":  5,
+                                                "ComplexityScore":  1
+                                            },
+                                "Imports":  [
+
+                                            ]
+                            },
+                            {
+                                "Name":  "__init__.py",
+                                "Path":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\agent_tools\\scripts\\agent_tools\\__init__.py",
+                                "Classes":  [
+
+                                            ],
+                                "Size":  161,
+                                "Purpose":  "Package initialization",
+                                "LastModified":  "2025-10-15 23:17:02",
+                                "Functions":  [
+
+                                              ],
+                                "RelativePath":  "agent_tools\\__init__.py",
+                                "Metrics":  {
+                                                "TotalLines":  7,
+                                                "CommentLines":  3,
+                                                "NonEmptyLines":  5,
+                                                "ComplexityScore":  1
+                                            },
+                                "Imports":  [
+
+                                            ]
+                            }
+                        ],
+    "Scripts":  [
+                    {
+                        "Name":  "find_duplicates.py",
+                        "Path":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\agent_tools\\scripts\\find_duplicates.py",
+                        "Classes":  [
+
+                                    ],
+                        "Size":  8225,
+                        "Purpose":  "Executable script",
+                        "LastModified":  "2025-10-13 16:04:36",
+                        "Functions":  [
+                                          "calculate_file_hash",
+                                          "calculate_content_hash",
+                                          "should_skip_file",
+                                          "find_duplicate_files",
+                                          "compare_duplicate_files",
+                                          "analyze_duplicates",
+                                          "suggest_cleanup",
+                                          "main"
+                                      ],
+                        "RelativePath":  "find_duplicates.py",
+                        "Metrics":  {
+                                        "TotalLines":  243,
+                                        "CommentLines":  16,
+                                        "NonEmptyLines":  192,
+                                        "ComplexityScore":  10
+                                    },
+                        "Imports":  [
+                                        {
+                                            "Line":  "import os",
+                                            "Type":  "import"
+                                        },
+                                        {
+                                            "Line":  "import sys",
+                                            "Type":  "import"
+                                        },
+                                        {
+                                            "Line":  "import hashlib",
+                                            "Type":  "import"
+                                        },
+                                        {
+                                            "Line":  "import argparse",
+                                            "Type":  "import"
+                                        },
+                                        {
+                                            "Line":  "from pathlib import Path",
+                                            "Type":  "from"
+                                        },
+                                        {
+                                            "Line":  "from collections import defaultdict",
+                                            "Type":  "from"
+                                        },
+                                        {
+                                            "Line":  "from typing import Dict, List, Set",
+                                            "Type":  "from"
+                                        }
+                                    ]
+                    },
+                    {
+                        "Name":  "core.py",
+                        "Path":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\agent_tools\\scripts\\agent_tools\\core.py",
+                        "Classes":  [
+
+                                    ],
+                        "Size":  250,
+                        "Purpose":  "Executable script",
+                        "LastModified":  "2025-10-15 23:17:06",
+                        "Functions":  [
+                                          "main"
+                                      ],
+                        "RelativePath":  "agent_tools\\core.py",
+                        "Metrics":  {
+                                        "TotalLines":  10,
+                                        "CommentLines":  2,
+                                        "NonEmptyLines":  8,
+                                        "ComplexityScore":  2
+                                    },
+                        "Imports":  [
+
+                                    ]
+                    },
+                    {
+                        "Name":  "__init__.py",
+                        "Path":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\agent_tools\\scripts\\agent_tools\\__init__.py",
+                        "Classes":  [
+
+                                    ],
+                        "Size":  161,
+                        "Purpose":  "Package initialization",
+                        "LastModified":  "2025-10-15 23:17:02",
+                        "Functions":  [
+
+                                      ],
+                        "RelativePath":  "agent_tools\\__init__.py",
+                        "Metrics":  {
+                                        "TotalLines":  7,
+                                        "CommentLines":  3,
+                                        "NonEmptyLines":  5,
+                                        "ComplexityScore":  1
+                                    },
+                        "Imports":  [
+
+                                    ]
+                    },
+                    {
+                        "Name":  "core.py",
+                        "Path":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\agent_tools\\scripts\\backups\\backup_20251015_231842\\agent_tools\\core.py",
+                        "Classes":  [
+
+                                    ],
+                        "Size":  250,
+                        "Purpose":  "Executable script",
+                        "LastModified":  "2025-10-15 23:17:06",
+                        "Functions":  [
+                                          "main"
+                                      ],
+                        "RelativePath":  "backups\\backup_20251015_231842\\agent_tools\\core.py",
+                        "Metrics":  {
+                                        "TotalLines":  10,
+                                        "CommentLines":  2,
+                                        "NonEmptyLines":  8,
+                                        "ComplexityScore":  2
+                                    },
+                        "Imports":  [
+
+                                    ]
+                    },
+                    {
+                        "Name":  "__init__.py",
+                        "Path":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\agent_tools\\scripts\\backups\\backup_20251015_231842\\agent_tools\\__init__.py",
+                        "Classes":  [
+
+                                    ],
+                        "Size":  161,
+                        "Purpose":  "Package initialization",
+                        "LastModified":  "2025-10-15 23:17:02",
+                        "Functions":  [
+
+                                      ],
+                        "RelativePath":  "backups\\backup_20251015_231842\\agent_tools\\__init__.py",
+                        "Metrics":  {
+                                        "TotalLines":  7,
+                                        "CommentLines":  3,
+                                        "NonEmptyLines":  5,
+                                        "ComplexityScore":  1
+                                    },
+                        "Imports":  [
+
+                                    ]
+                    }
+                ]
+}

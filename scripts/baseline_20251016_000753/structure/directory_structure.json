@@ -1,0 +1,305 @@
+﻿{
+    "Timestamp":  "2025-10-16 00:07:53",
+    "Directories":  [
+                        {
+                            "Path":  ".kiro",
+                            "Created":  "2025-10-15 19:09:16",
+                            "Name":  ".kiro",
+                            "Modified":  "2025-10-15 19:09:16"
+                        },
+                        {
+                            "Path":  "agent_tools",
+                            "Created":  "2025-10-15 23:16:55",
+                            "Name":  "agent_tools",
+                            "Modified":  "2025-10-15 23:17:05"
+                        },
+                        {
+                            "Path":  "backups",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "backups",
+                            "Modified":  "2025-10-15 23:18:42"
+                        },
+                        {
+                            "Path":  "logs",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "logs",
+                            "Modified":  "2025-10-16 00:03:21"
+                        },
+                        {
+                            "Path":  "scripts",
+                            "Created":  "2025-10-15 20:29:19",
+                            "Name":  "scripts",
+                            "Modified":  "2025-10-15 23:23:15"
+                        },
+                        {
+                            "Path":  ".kiro\\specs",
+                            "Created":  "2025-10-15 19:09:16",
+                            "Name":  "specs",
+                            "Modified":  "2025-10-15 19:09:16"
+                        },
+                        {
+                            "Path":  ".kiro\\specs\\project-refactoring",
+                            "Created":  "2025-10-15 19:09:16",
+                            "Name":  "project-refactoring",
+                            "Modified":  "2025-10-15 20:23:39"
+                        },
+                        {
+                            "Path":  "backups\\backup_20251015_231842",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "backup_20251015_231842",
+                            "Modified":  "2025-10-15 23:18:42"
+                        },
+                        {
+                            "Path":  "backups\\backup_20251015_231842\\agent_tools",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "agent_tools",
+                            "Modified":  "2025-10-15 23:18:42"
+                        },
+                        {
+                            "Path":  "logs\\backups",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "backups",
+                            "Modified":  "2025-10-15 23:18:42"
+                        },
+                        {
+                            "Path":  "logs\\operations",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "operations",
+                            "Modified":  "2025-10-15 23:18:42"
+                        },
+                        {
+                            "Path":  "logs\\validation",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "validation",
+                            "Modified":  "2025-10-15 23:18:42"
+                        }
+                    ],
+    "Files":  [
+                  {
+                      "Name":  "action_plan.yaml",
+                      "Hash":  "04C33ADF1E3DE231FDE7F8FA3B522E6E",
+                      "Modified":  "2025-10-15 18:34:29",
+                      "Path":  "action_plan.yaml",
+                      "Extension":  ".yaml",
+                      "Created":  "2025-10-15 18:58:45",
+                      "Size":  6965
+                  },
+                  {
+                      "Name":  "cleanup_old_structure.ps1",
+                      "Hash":  "B0D14E8114F9D7467EE4F3BFF7AD91CC",
+                      "Modified":  "2025-10-12 00:34:33",
+                      "Path":  "cleanup_old_structure.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-12 00:34:12",
+                      "Size":  5263
+                  },
+                  {
+                      "Name":  "find_duplicates.py",
+                      "Hash":  "2F82133521EC36DA3BF5962DA5E0741C",
+                      "Modified":  "2025-10-13 16:04:36",
+                      "Path":  "find_duplicates.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 02:13:21",
+                      "Size":  8225
+                  },
+                  {
+                      "Name":  "move_agent_tools_remaining.ps1",
+                      "Hash":  "3E16C76752F2C145C8A6692FE37D6E84",
+                      "Modified":  "2025-10-12 00:33:53",
+                      "Path":  "move_agent_tools_remaining.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-12 00:33:23",
+                      "Size":  7385
+                  },
+                  {
+                      "Name":  "move_remaining_files.ps1",
+                      "Hash":  "3D5F21D9AC65DB6646371F34B11C995E",
+                      "Modified":  "2025-10-12 00:32:16",
+                      "Path":  "move_remaining_files.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-12 00:31:48",
+                      "Size":  6720
+                  },
+                  {
+                      "Name":  "pyproject.toml",
+                      "Hash":  "507D41453E807784C976FEE9E4FC5FC1",
+                      "Modified":  "2025-10-15 23:15:50",
+                      "Path":  "pyproject.toml",
+                      "Extension":  ".toml",
+                      "Created":  "2025-10-15 23:15:46",
+                      "Size":  1012
+                  },
+                  {
+                      "Name":  "README.md",
+                      "Hash":  "EFBC6BFDC9649612B32451DA8AD7C124",
+                      "Modified":  "2025-10-11 23:45:17",
+                      "Path":  "README.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 23:44:42",
+                      "Size":  7191
+                  },
+                  {
+                      "Name":  "reorganize_all.ps1",
+                      "Hash":  "F7DE1A2B527BD7C5A229B51417D896A5",
+                      "Modified":  "2025-10-15 22:45:04",
+                      "Path":  "reorganize_all.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-11 23:43:58",
+                      "Size":  8686
+                  },
+                  {
+                      "Name":  "reorganize_simple.ps1",
+                      "Hash":  "3E715014DAB97B17244E7C27D427A392",
+                      "Modified":  "2025-10-12 00:01:50",
+                      "Path":  "reorganize_simple.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-12 00:01:18",
+                      "Size":  8045
+                  },
+                  {
+                      "Name":  "design.md",
+                      "Hash":  "648BC921A829DE2EC9547AFA3AC5FF45",
+                      "Modified":  "2025-10-15 19:34:14",
+                      "Path":  ".kiro\\specs\\project-refactoring\\design.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 19:32:57",
+                      "Size":  14279
+                  },
+                  {
+                      "Name":  "requirements.md",
+                      "Hash":  "512B87035D431AFCFA007D102BDD4859",
+                      "Modified":  "2025-10-15 19:25:48",
+                      "Path":  ".kiro\\specs\\project-refactoring\\requirements.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 19:09:16",
+                      "Size":  8316
+                  },
+                  {
+                      "Name":  "tasks.md",
+                      "Hash":  "1BFA012248BDE75C922A61AB650E050E",
+                      "Modified":  "2025-10-15 23:21:10",
+                      "Path":  ".kiro\\specs\\project-refactoring\\tasks.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 20:23:39",
+                      "Size":  7652
+                  },
+                  {
+                      "Name":  "core.py",
+                      "Hash":  "FDA1D3FDB1B123C9D56700FB74052055",
+                      "Modified":  "2025-10-15 23:17:06",
+                      "Path":  "agent_tools\\core.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 23:17:05",
+                      "Size":  250
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "1C2F6F99C5C751847EA543262F312E2F",
+                      "Modified":  "2025-10-15 23:17:02",
+                      "Path":  "agent_tools\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 23:17:00",
+                      "Size":  161
+                  },
+                  {
+                      "Name":  "pyproject.toml",
+                      "Hash":  "507D41453E807784C976FEE9E4FC5FC1",
+                      "Modified":  "2025-10-15 23:15:50",
+                      "Path":  "backups\\backup_20251015_231842\\pyproject.toml",
+                      "Extension":  ".toml",
+                      "Created":  "2025-10-15 23:18:42",
+                      "Size":  1012
+                  },
+                  {
+                      "Name":  "README.md",
+                      "Hash":  "EFBC6BFDC9649612B32451DA8AD7C124",
+                      "Modified":  "2025-10-11 23:45:17",
+                      "Path":  "backups\\backup_20251015_231842\\README.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 23:18:42",
+                      "Size":  7191
+                  },
+                  {
+                      "Name":  "core.py",
+                      "Hash":  "FDA1D3FDB1B123C9D56700FB74052055",
+                      "Modified":  "2025-10-15 23:17:06",
+                      "Path":  "backups\\backup_20251015_231842\\agent_tools\\core.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 23:18:42",
+                      "Size":  250
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "1C2F6F99C5C751847EA543262F312E2F",
+                      "Modified":  "2025-10-15 23:17:02",
+                      "Path":  "backups\\backup_20251015_231842\\agent_tools\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 23:18:42",
+                      "Size":  161
+                  },
+                  {
+                      "Name":  "script_analysis.json",
+                      "Hash":  "F0A8703F24654A23D8B6A472F3848F47",
+                      "Modified":  "2025-10-16 00:03:21",
+                      "Path":  "logs\\script_analysis.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-16 00:03:21",
+                      "Size":  16516
+                  },
+                  {
+                      "Name":  "analyze_scripts.ps1",
+                      "Hash":  "7467A3C85563588E65A3A9861DD8C80C",
+                      "Modified":  "2025-10-15 23:58:05",
+                      "Path":  "scripts\\analyze_scripts.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-15 23:22:16",
+                      "Size":  8659
+                  },
+                  {
+                      "Name":  "generate_baseline.ps1",
+                      "Hash":  "2CD38019973D970148AC90C521DA06F9",
+                      "Modified":  "2025-10-16 00:04:02",
+                      "Path":  "scripts\\generate_baseline.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-15 23:23:15",
+                      "Size":  8251
+                  },
+                  {
+                      "Name":  "logging_utils.ps1",
+                      "Hash":  "06A3CE871A6075C08ECE926E7FB30313",
+                      "Modified":  "2025-10-15 23:10:19",
+                      "Path":  "scripts\\logging_utils.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-15 22:45:10",
+                      "Size":  6065
+                  },
+                  {
+                      "Name":  "reorganize_project.ps1",
+                      "Hash":  "4B7769939957C59055C07F569680E36D",
+                      "Modified":  "2025-10-12 00:31:44",
+                      "Path":  "scripts\\reorganize_project.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-11 23:40:57",
+                      "Size":  12570
+                  },
+                  {
+                      "Name":  "update_imports.ps1",
+                      "Hash":  "B4ACDE856675B2A128304B8B2AB44070",
+                      "Modified":  "2025-10-11 23:42:56",
+                      "Path":  "scripts\\update_imports.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-11 23:42:08",
+                      "Size":  10220
+                  },
+                  {
+                      "Name":  "validate_structure.ps1",
+                      "Hash":  "E4426E895D356182ABEA71363F8FC29A",
+                      "Modified":  "2025-10-11 23:43:52",
+                      "Path":  "scripts\\validate_structure.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-11 23:43:00",
+                      "Size":  11035
+                  }
+              ],
+    "RootPath":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\agent_tools\\scripts"
+}

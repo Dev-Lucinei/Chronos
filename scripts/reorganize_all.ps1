@@ -51,6 +51,7 @@ function Invoke-ScriptWithCheck {
 $startTime = Get-Date
 
 Write-Host "`n📋 PLANO DE EXECUÇÃO:" -ForegroundColor Magenta
+Write-Host "   0. 🔧 Configurar ambiente e segurança" -ForegroundColor White
 Write-Host "   1. 🏗️  Reorganizar estrutura de arquivos" -ForegroundColor White
 Write-Host "   2. 🔄 Atualizar imports nos arquivos Python" -ForegroundColor White
 if (-not $SkipValidation) {
@@ -58,22 +59,14 @@ if (-not $SkipValidation) {
 }
 Write-Host "   4. 📊 Relatório final" -ForegroundColor White
 
-# Fazer backup do estado atual (apenas em execução real)
-if (-not $DryRun) {
-    Write-Host "`n💾 Criando backup do estado atual..." -ForegroundColor Yellow
-    $backupDir = "backup_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
-    
-    try {
-        # Criar backup dos arquivos principais
-        New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
-        Copy-Item "pyproject.toml" "$backupDir/" -ErrorAction SilentlyContinue
-        Copy-Item "README.md" "$backupDir/" -ErrorAction SilentlyContinue
-        Copy-Item "agent_tools" "$backupDir/" -Recurse -ErrorAction SilentlyContinue
-        
-        Write-Host "✅ Backup criado em: $backupDir" -ForegroundColor Green
-    } catch {
-        Write-Host "⚠️  Aviso: Não foi possível criar backup completo" -ForegroundColor Yellow
-    }
+# ETAPA 0: Configurar ambiente e segurança
+Write-Host "`n🔧 ETAPA 0: CONFIGURAÇÃO DO AMBIENTE E SEGURANÇA" -ForegroundColor Magenta
+$step0Success = Invoke-ScriptWithCheck ".\scripts\setup_environment.ps1" "Configuração do ambiente"
+
+if (-not $step0Success) {
+    Write-Host "`n❌ FALHA CRÍTICA: Configuração do ambiente falhou!" -ForegroundColor Red
+    Write-Host "   Não é possível continuar sem ambiente seguro. Verifique os erros acima." -ForegroundColor Yellow
+    exit 1
 }
 
 # ETAPA 1: Reorganizar estrutura
@@ -110,7 +103,7 @@ $endTime = Get-Date
 $duration = $endTime - $startTime
 
 # Calcular status geral
-$overallSuccess = $step1Success -and $step2Success -and $step3Success
+$overallSuccess = $step0Success -and $step1Success -and $step2Success -and $step3Success
 $statusIcon = if ($overallSuccess) { "🎉" } else { "⚠️ " }
 $statusText = if ($overallSuccess) { "SUCESSO COMPLETO" } else { "CONCLUÍDO COM AVISOS" }
 $statusColor = if ($overallSuccess) { "Green" } else { "Yellow" }
@@ -120,6 +113,7 @@ Write-Host "⏱️  Tempo total: $($duration.ToString('mm\:ss'))" -ForegroundCol
 Write-Host "📁 Modo executado: $(if ($DryRun) { 'DRY RUN (simulação)' } else { 'EXECUÇÃO REAL' })" -ForegroundColor White
 
 Write-Host "`n📋 RESULTADOS POR ETAPA:" -ForegroundColor White
+Write-Host "   0. Ambiente: $(if ($step0Success) { '✅ Sucesso' } else { '❌ Falha' })" -ForegroundColor $(if ($step0Success) { "Green" } else { "Red" })
 Write-Host "   1. Reorganização: $(if ($step1Success) { '✅ Sucesso' } else { '❌ Falha' })" -ForegroundColor $(if ($step1Success) { "Green" } else { "Red" })
 Write-Host "   2. Imports: $(if ($step2Success) { '✅ Sucesso' } else { '❌ Falha' })" -ForegroundColor $(if ($step2Success) { "Green" } else { "Red" })
 if (-not $SkipValidation) {

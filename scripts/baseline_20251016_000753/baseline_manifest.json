@@ -1,0 +1,20 @@
+﻿{
+    "Environment":  {
+                        "GitCommit":  "N/A",
+                        "PowerShellVersion":  "5.1.19041.6456",
+                        "GitBranch":  "N/A",
+                        "OS":  null,
+                        "WorkingDirectory":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\agent_tools\\scripts"
+                    },
+    "Version":  "1.0",
+    "Files":  {
+                  "Structure":  "structure/directory_structure.json"
+              },
+    "Timestamp":  "2025-10-16 00:07:53",
+    "Description":  "Baseline documentation of Agent Tools Toolkit before refactoring",
+    "Statistics":  {
+                       "TotalFiles":  25,
+                       "PythonFiles":  5,
+                       "TotalDirectories":  12
+                   }
+}
