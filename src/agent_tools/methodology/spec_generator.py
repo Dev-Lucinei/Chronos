@@ -11,7 +11,7 @@ import os
 from textwrap import dedent
 from typing import Dict
 
-from ..gemini_api import call_gemini
+from ..api.gemini_api import call_gemini
 
 def generate_spec(description: str) -> Dict[str, str]:
     """

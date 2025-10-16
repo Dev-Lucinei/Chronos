@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "meuServidorMCP": {
-      "httpUrl": "http://localhost:8000/mcp"
+    "agent-tools-mcp": {
+      "httpUrl": "http://localhost:8000"
     }
   }
 }

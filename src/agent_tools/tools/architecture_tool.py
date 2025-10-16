@@ -8,9 +8,17 @@ from typing import Optional
 
 from ..api.gemini_api import call_gemini
 from ..utils.utils import get_project_files
-from ..optimization.data_volume_manager import DataVolumeManager
-from ..optimization.models import ProcessingType
 from ..core.view import ConsoleView
+
+# Importação lazy para evitar problemas de inicialização
+def get_data_volume_manager():
+    try:
+        from ..optimization.data_volume_manager import DataVolumeManager
+        from ..optimization.models import ProcessingType
+        return DataVolumeManager, ProcessingType
+    except ImportError as e:
+        # Fallback se houver problemas de importação
+        return None, None
 
 def propose_architecture(requirements_spec: str = None, context_content: str = None, 
                         project_path: str = None) -> str:
@@ -115,6 +123,12 @@ def analyze_existing_architecture(project_path: str) -> str:
 
         # Usar estratégia otimizada para análise arquitetural
         console_view = ConsoleView()
+        DataVolumeManager, ProcessingType = get_data_volume_manager()
+        
+        if DataVolumeManager is None:
+            # Fallback simples se não conseguir importar
+            return _simple_context_processing(requirements_spec, context_content, project_path)
+        
         volume_manager = DataVolumeManager(console_view)
         
         # Configuração para análise arquitetural
@@ -179,7 +193,14 @@ def _process_architecture_context(requirements_spec: Optional[str],
                 if file_contents:
                     # Usar estratégia otimizada
                     console_view = ConsoleView()
-                    volume_manager = DataVolumeManager(console_view)
+                    DataVolumeManager, ProcessingType = get_data_volume_manager()
+                    
+                    if DataVolumeManager is None:
+                        # Fallback simples
+                        processed_code = "\n".join([f"# {file}\n{content[:1000]}..." 
+                                                  for file, content in files_content[:5]])
+                    else:
+                        volume_manager = DataVolumeManager(console_view)
                     
                     processed_code = volume_manager.process_content_with_strategy(
                         file_contents, ProcessingType.SUMMARY, {
@@ -251,3 +272,30 @@ def _generate_architecture_analysis(processed_content: str, project_name: str) -
     """
 
     return call_gemini(dedent(prompt))
+
+def _simple_context_processing(requirements_spec: str = None, context_content: str = None, 
+                              project_path: str = None) -> str:
+    """
+    Processamento simples de contexto quando DataVolumeManager não está disponível.
+    """
+    context_parts = []
+    
+    if requirements_spec:
+        context_parts.append(f"## 📋 Requisitos\n{requirements_spec}")
+    
+    if context_content:
+        context_parts.append(f"## 📄 Contexto Adicional\n{context_content}")
+    
+    if project_path:
+        try:
+            project_files = get_project_files(project_path)
+            if project_files:
+                # Processamento simples - apenas os primeiros arquivos
+                sample_files = project_files[:5]
+                context_parts.append(f"## 💻 Estrutura do Projeto\n")
+                context_parts.append(f"Arquivos encontrados: {len(project_files)}")
+                context_parts.append(f"Amostra: {', '.join(sample_files)}")
+        except Exception as e:
+            context_parts.append(f"## ⚠️ Erro ao Analisar Projeto\n{str(e)}")
+    
+    return "\n\n".join(context_parts) if context_parts else "Contexto limitado fornecido."

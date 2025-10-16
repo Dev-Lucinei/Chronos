@@ -40,6 +40,20 @@ def analyze_code_quality(path_to_analyze: str) -> str:
     if not os.path.exists(path_to_analyze):
         return f"Erro: O caminho '{path_to_analyze}' não foi encontrado."
 
+    # --- Lógica para Arquivo Único ---
+    if os.path.isfile(path_to_analyze):
+        print(f"📄 Analisando arquivo único: {project_name}", file=sys.stderr)
+        try:
+            source_code = Path(path_to_analyze).read_text(encoding="utf-8", errors="replace")
+            # Para arquivos únicos muito grandes, usar estratégia de stream
+            if len(source_code) > 300_000: # Usar um valor fixo ou do config
+                config = OptimizationConfig() # Carregar config padrão
+                return _analyze_large_single_file(project_name, source_code, config)
+            else:
+                return _get_single_file_report(project_name, source_code)
+        except Exception as e:
+            return f"Erro ao ler o arquivo: {e}"
+
     # Configuração otimizada para análise de qualidade
     config = OptimizationConfig(
         small_volume_threshold=15_000,  # Mais conservador para análise detalhada
@@ -53,69 +67,53 @@ def analyze_code_quality(path_to_analyze: str) -> str:
     
     processing_strategy = ProcessingStrategy(config)
 
-    # --- Lógica para Diretório ---
-    if os.path.isdir(path_to_analyze):
-        print(f"🔍 Analisando projeto '{project_name}' com estratégias inteligentes...", file=sys.stderr)
-        
-        found_files = get_project_files(path_to_analyze, file_extensions=['.py'])
-        if not found_files:
-            return f"Erro: Nenhum arquivo .py encontrado no diretório '{path_to_analyze}'."
-
-        # Calcular métricas do projeto
-        total_chars = 0
-        file_types = {}
-        
-        for file_path in found_files:
-            try:
-                content = file_path.read_text(encoding="utf-8", errors="replace")
-                total_chars += len(content)
-                ext = file_path.suffix.lower()
-                file_types[ext] = file_types.get(ext, 0) + 1
-            except Exception as e:
-                print(f"⚠️ Ignorando arquivo {file_path}: {e}", file=sys.stderr)
-
-        print(f"📊 Projeto: {len(found_files)} arquivos, {total_chars:,} caracteres", file=sys.stderr)
-
-        # Criar contexto de dados
-        data_context = DataContext(
-            files=found_files,
-            total_size=total_chars,
-            file_types=file_types,
-            estimated_tokens=total_chars // 4
-        )
-
-        # Selecionar estratégia automaticamente
-        selected_strategy = processing_strategy.select_strategy(data_context)
-        print(f"🎯 Estratégia selecionada: {selected_strategy.value}", file=sys.stderr)
-
-        # Processar baseado na estratégia
-        if selected_strategy == ProcessingType.DIRECT:
-            return _analyze_small_project(found_files, path_to_analyze, project_name)
-        
-        elif selected_strategy == ProcessingType.BATCH:
-            return _analyze_with_batch_strategy(found_files, path_to_analyze, project_name, config)
-        
-        elif selected_strategy == ProcessingType.SUMMARY:
-            return _analyze_with_summary_strategy(found_files, path_to_analyze, project_name, config)
-        
-        else:  # STREAM - tratar como BATCH para múltiplos arquivos
-            return _analyze_with_batch_strategy(found_files, path_to_analyze, project_name, config)
-
-    # --- Lógica para Arquivo Único ---
-    elif os.path.isfile(path_to_analyze):
-        print(f"📄 Analisando arquivo único: {project_name}", file=sys.stderr)
-        try:
-            source_code = Path(path_to_analyze).read_text(encoding="utf-8", errors="replace")
-            
-            # Para arquivos únicos muito grandes, usar estratégia de stream
-            if len(source_code) > config.large_volume_threshold:
-                return _analyze_large_single_file(project_name, source_code, config)
-            else:
-                return _get_single_file_report(project_name, source_code)
-        except Exception as e:
-            return f"Erro ao ler o arquivo: {e}"
-    else:
+    # --- Lógica para Diretório (agora o único caso restante) ---
+    if not os.path.isdir(path_to_analyze):
         return f"Erro: O caminho '{path_to_analyze}' não é um arquivo ou diretório válido."
+
+    print(f"🔍 Analisando projeto '{project_name}' com estratégias inteligentes...", file=sys.stderr)
+    
+    found_files = get_project_files(path_to_analyze, file_extensions=['.py'])
+    if not found_files:
+        return f"Erro: Nenhum arquivo .py encontrado no diretório '{path_to_analyze}'."
+
+    # Calcular métricas do projeto
+    total_chars = 0
+    file_types = {}
+    
+    for file_path in found_files:
+        try:
+            content = file_path.read_text(encoding="utf-8", errors="replace")
+            total_chars += len(content)
+            ext = file_path.suffix.lower()
+            file_types[ext] = file_types.get(ext, 0) + 1
+        except Exception as e:
+            print(f"⚠️ Ignorando arquivo {file_path}: {e}", file=sys.stderr)
+
+    print(f"📊 Projeto: {len(found_files)} arquivos, {total_chars:,} caracteres", file=sys.stderr)
+
+    # Criar contexto de dados
+    data_context = DataContext(
+        files=found_files,
+        total_size=total_chars,
+        file_types=file_types,
+        estimated_tokens=total_chars // 4
+    )
+
+    # Selecionar estratégia automaticamente
+    selected_strategy = processing_strategy.select_strategy(data_context)
+    print(f"🎯 Estratégia selecionada: {selected_strategy.value}", file=sys.stderr)
+
+    # Processar baseado na estratégia
+    if selected_strategy == ProcessingType.DIRECT:
+        return _analyze_small_project(found_files, path_to_analyze, project_name)
+    elif selected_strategy == ProcessingType.BATCH:
+        return _analyze_with_batch_strategy(found_files, path_to_analyze, project_name, config)
+    elif selected_strategy == ProcessingType.SUMMARY:
+        return _analyze_with_summary_strategy(found_files, path_to_analyze, project_name, config)
+    else:
+        # STREAM para múltiplos arquivos é tratado como BATCH neste contexto
+        return _analyze_with_batch_strategy(found_files, path_to_analyze, project_name, config)
 
 
 def _analyze_small_project(files: list, project_path: str, project_name: str) -> str:
