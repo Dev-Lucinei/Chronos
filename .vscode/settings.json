@@ -1,3 +1,26 @@
 {
-    "python-envs.pythonProjects": []
+  "chat.mcp.gallery.enabled": true,
+  "google.gemini.tools.toolMode": "ENABLED",
+  "google.gemini.tools.customToolSource": {
+    "mcpServer": {
+      "command": ["python", "mcp_server_real.py"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "GEMINI_API_KEY": "AIzaSyAJEsfBU09xeSxPfJdsdOBKE63fIrx5Ktg",
+        "FASTMCP_LOG_LEVEL": "INFO",
+        "PYTHONPATH": "src;src/agent_tools;."
+      }
+    }
+  },
+  "mcp.servers": {
+    "agent-tools-toolkit": {
+      "command": "python",
+      "args": ["mcp_server_real.py"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "GEMINI_API_KEY": "AIzaSyAJEsfBU09xeSxPfJdsdOBKE63fIrx5Ktg",
+        "FASTMCP_LOG_LEVEL": "INFO"
+      }
+    }
+  }
 }

@@ -45,6 +45,11 @@ Integração completa do Agent Tools Toolkit com o Kiro IDE através do Model Co
 - `mcp_server_real.py` - Servidor MCP principal (protocolo oficial)
 - `test_mcp_server.py` - Script de testes das ferramentas
 
+### Configuração VS Code
+- `.vscode/mcp.json` - Configuração MCP para VS Code
+- `.vscode/settings.json` - Configurações específicas do workspace
+- `CONFIGURACAO_VSCODE_MCP.md` - Guia de configuração personalizado
+
 ### Arquivos de Desenvolvimento (removidos após implementação)
 - Scripts alternativos de servidor foram removidos após validação
 - Mantidos apenas os arquivos essenciais para produção
@@ -80,9 +85,9 @@ Integração completa do Agent Tools Toolkit com o Kiro IDE através do Model Co
 - **Solução**: Configuração adequada com separador `;`
 - **Status**: ✅ Resolvido
 
-## 🎯 Uso no Kiro IDE
+## 🎯 Uso no Kiro IDE e VS Code
 
-### Como Usar
+### Como Usar no Kiro IDE
 No chat do Kiro IDE, você pode usar comandos naturais como:
 
 ```
@@ -91,10 +96,24 @@ Analise a qualidade do código no diretório src
 Ecoe uma mensagem de teste
 ```
 
+### Como Usar no VS Code
+Com as extensões compatíveis (Google Gemini, Cline, etc.):
+
+```
+Use echo_tool para testar "VS Code MCP funcionando!"
+Analise a qualidade do código no diretório src
+Gere documentação para este projeto
+```
+
 ### Verificação de Status
+**Kiro IDE:**
 1. Command Palette → "MCP Server View"
 2. Verificar se "agent-tools-toolkit" aparece como conectado
-3. Testar ferramentas no chat
+
+**VS Code:**
+1. Painel Google Gemini ou extensão MCP
+2. Verificar conexão com servidor MCP
+3. Testar ferramentas disponíveis
 
 ## 📊 Métricas de Sucesso
 
