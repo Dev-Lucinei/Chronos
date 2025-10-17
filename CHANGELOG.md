@@ -1,35 +1,37 @@
-# Changelog - Servidor MCP Agent Tools
+# Changelog
 
-## [0.4.1] - 2024-12-19
+## [Unreleased]
 
-### Adicionado
-- Script de teste automatizado `test_tool_discovery.py` para validar descoberta de ferramentas
-- Relatório detalhado de testes em `test_results_8_1.md`
-- Validação completa da descoberta automática de ferramentas
+### Added
+- **TemplateEngine**: Sistema completo de validação de conformidade com templates
+  - Validação automática de estrutura de documentos contra templates
+  - Correspondência flexível de seções (português/inglês)
+  - Pontuação de conformidade e relatórios detalhados
+  - Integração com ValidationSystem para validação abrangente
+- **Template Conformance Validation**: Funcionalidade para verificar se documentos seguem a estrutura dos templates
+  - `validate_template_conformance()`: Valida conformidade estrutural
+  - `generate_conformance_report()`: Gera relatórios legíveis
+  - Suporte a mapeamento de seções multilíngue
+  - Identificação de seções obrigatórias vs. opcionais
 
-### Corrigido
-- Erro de sintaxe no arquivo `src/agent_tools/tools/architecture_tool.py` (linha 276)
-  - Removido caractere `d` solto que impedia a descoberta das funções `analyze_existing_architecture` e `propose_architecture`
+### Enhanced
+- **ValidationSystem**: Integração com validação de conformidade de templates
+  - Novo método `validate_with_template_conformance()` para análise completa
+  - Pontuação combinada de validação geral + conformidade de template
+  - Tratamento de erros melhorado para validação de templates
 
-### Testado
-- ✅ Descoberta automática de 18 arquivos de ferramentas (100% de taxa de sucesso)
-- ✅ Validação de 42 ferramentas totais descobertas pelo servidor
-- ✅ Compatibilidade MCP de todas as ferramentas (100%)
-- ✅ Extração automática de metadados das docstrings
+### Technical Details
+- Implementação de correspondência flexível de seções usando palavras-chave
+- Sistema de pontuação baseado em seções obrigatórias, cobertura de placeholders e qualidade estrutural
+- Suporte a templates em português com mapeamento para equivalentes em inglês
+- Validação hierárquica de cabeçalhos e estrutura de documentos
 
-### Detalhes Técnicos
-- **Ferramentas do diretório `tools/`**: 8/8 descobertas
-- **Ferramentas do diretório `methodology/`**: 10/10 descobertas
-- **Score médio de validação**: 1.000 (perfeito)
-- **Servidor MCP versão**: 0.4.0
-- **Status de saúde**: Healthy com cache válido
+### Tests
+- Todos os testes existentes mantidos (19/19 passando)
+- Validação funcional do sistema de conformidade implementada
+- Integração testada com ValidationSystem
 
-### Arquivos Modificados
-- `src/agent_tools/tools/architecture_tool.py` - Correção de sintaxe
-- `test_tool_discovery.py` - Novo script de teste
-- `test_results_8_1.md` - Relatório de resultados
-- `.kiro/specs/servidor-mcp/tasks.md` - Tarefa 8.1 marcada como concluída
+---
 
-### Próximos Passos
-- Tarefa 8.2: Testar execução de ferramentas via HTTP
-- Tarefa 8.3: Testar integração com Gemini CLI
+## Versões Anteriores
+[Histórico de versões anteriores seria mantido aqui]

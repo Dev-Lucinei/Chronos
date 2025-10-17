@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from .models import DocumentInfo, DocumentType, ValidationStatus
+from .template_engine import TemplateEngine
 
 
 @dataclass
@@ -72,11 +73,12 @@ class TerminologyReport:
 class ValidationSystem:
     """System for validating documentation quality and consistency."""
     
-    def __init__(self, project_root: str):
+    def __init__(self, project_root: str, template_engine: Optional[TemplateEngine] = None):
         """Initialize validation system."""
         self.project_root = Path(project_root)
         self.terminology_dict = self._load_terminology_dict()
         self.validation_rules = self._load_validation_rules()
+        self.template_engine = template_engine or TemplateEngine()
     
     def _load_terminology_dict(self) -> Dict[str, Set[str]]:
         """Load project terminology dictionary."""
@@ -162,6 +164,9 @@ class ValidationSystem:
         
         if doc_type:
             issues.extend(self._validate_document_type_specific(content, doc_type, checked_rules))
+            # Add template conformance validation
+            conformance_issues = self._validate_template_conformance(content, doc_type, checked_rules)
+            issues.extend(conformance_issues)
         
         # Calculate score
         score = self._calculate_validation_score(issues, len(content))
@@ -572,3 +577,81 @@ class ValidationSystem:
             "present_sections": present_sections,
             "assessment": f"Document has {len(present_sections)}/{len(required)} required sections"
         }
+    
+    def _validate_template_conformance(self, content: str, doc_type: DocumentType, 
+                                     checked_rules: List[str]) -> List[ValidationIssue]:
+        """Validate document conformance with its template."""
+        issues = []
+        checked_rules.append("template_conformance")
+        
+        try:
+            conformance_result = self.template_engine.validate_template_conformance(content, doc_type)
+            
+            # Convert conformance errors to validation issues
+            for error in conformance_result.get('errors', []):
+                issues.append(ValidationIssue(
+                    "error",
+                    error,
+                    rule="template_conformance"
+                ))
+            
+            # Convert conformance warnings to validation issues
+            for warning in conformance_result.get('warnings', []):
+                issues.append(ValidationIssue(
+                    "warning", 
+                    warning,
+                    rule="template_conformance"
+                ))
+            
+            # Add info about conformance score if it's low
+            conformance_score = conformance_result.get('conformance_score', 100.0)
+            if conformance_score < 70:
+                issues.append(ValidationIssue(
+                    "warning",
+                    f"Low template conformance score: {conformance_score:.1f}%",
+                    rule="template_conformance_score"
+                ))
+            elif conformance_score < 50:
+                issues.append(ValidationIssue(
+                    "error",
+                    f"Very low template conformance score: {conformance_score:.1f}%",
+                    rule="template_conformance_score"
+                ))
+            
+        except Exception as e:
+            issues.append(ValidationIssue(
+                "warning",
+                f"Could not validate template conformance: {str(e)}",
+                rule="template_conformance_error"
+            ))
+        
+        return issues
+    
+    def validate_with_template_conformance(self, doc_path: str, doc_type: DocumentType) -> Dict[str, Any]:
+        """Validate document including detailed template conformance analysis."""
+        # Get standard validation report
+        validation_report = self.validate_document(doc_path, doc_type)
+        
+        # Get detailed template conformance
+        try:
+            full_path = self.project_root / doc_path
+            with open(full_path, 'r', encoding='utf-8', errors='ignore') as f:
+                content = f.read()
+            
+            conformance_result = self.template_engine.validate_template_conformance(content, doc_type)
+            conformance_report = self.template_engine.generate_conformance_report(content, doc_type)
+            
+            return {
+                'validation_report': validation_report,
+                'conformance_result': conformance_result,
+                'conformance_report': conformance_report,
+                'overall_score': (validation_report.score + conformance_result['conformance_score']) / 2
+            }
+            
+        except Exception as e:
+            return {
+                'validation_report': validation_report,
+                'conformance_result': {'error': str(e)},
+                'conformance_report': f"Error generating conformance report: {str(e)}",
+                'overall_score': validation_report.score
+            }
