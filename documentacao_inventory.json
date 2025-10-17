@@ -1,0 +1,1594 @@
+{
+  "technical_docs": [
+    {
+      "path": "COMMIT_TOOL_EXECUTOR.md",
+      "title": "Commit: Sistema ToolExecutor com Timeout e Recursos - v0.4.0",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-15T23:49:14.144545",
+      "size": 10799,
+      "quality_score": 100.0,
+      "dependencies": [
+        "src/mcp_server/README.md",
+        "CHANGELOG_MCP_SERVER.md",
+        "RESUMO_IMPLEMENTACOES.md",
+        "docs/IMPLEMENTACOES_MCP_SERVER.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "COMMIT_VALIDATION_SYSTEM.md",
+      "title": "Commit: Sistema de Validação de Metadados - v0.3.0",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-15T21:55:43.091009",
+      "size": 8944,
+      "quality_score": 100.0,
+      "dependencies": [
+        "src/mcp_server/README.md",
+        "CHANGELOG_MCP_SERVER.md",
+        "RESUMO_IMPLEMENTACOES.md",
+        "docs/IMPLEMENTACOES_MCP_SERVER.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "copilot-instructions.md",
+      "title": "Desenvolvimento: Agent-Tools-Toolkit",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-11T06:24:26.635216",
+      "size": 60924,
+      "quality_score": 100.0,
+      "dependencies": [
+        "[ROADMAP.md",
+        "LIVING_DOCS.md",
+        "/.kiro/specs/",
+        "requirements.md",
+        "kiro/specs/otimizacao-grandes-volumes/design.md",
+        "kiro/specs/otimizacao-grandes-volumes/tasks.md",
+        "3/library/argparse.html",
+        "METHODOLOGY_REFERENCE.md",
+        "plan.md",
+        "kiro/specs/otimizacao-grandes-volumes/requirements.md",
+        "requirements.txt",
+        "PROJECT_STATUS.md",
+        "tasks.md",
+        "ROADMAP.md",
+        "design.md",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "debug_correct_result.md",
+      "title": "Plano de Implementação: Agent Tools Toolkit - Módulo de Otimização",
+      "doc_type": "architecture",
+      "category": "technical",
+      "last_modified": "2025-10-13T18:37:46.001747",
+      "size": 11533,
+      "quality_score": 94.0,
+      "dependencies": [
+        "CONFIGURATION.md",
+        "CHANGELOG.md",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "debug_decompose_result.md",
+      "title": "Plano de Implementação",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-13T19:14:41.168945",
+      "size": 10248,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "GEMINI_CLI_INTEGRATION_TEST_RESULTS.md",
+      "title": "Resultados dos Testes de Integração Gemini CLI + MCP",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-16T21:51:26.777839",
+      "size": 5905,
+      "quality_score": 100.0,
+      "dependencies": [
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "IMPLEMENTATION_SUMMARY.md",
+      "title": "📋 Resumo Executivo - Implementações Realizadas",
+      "doc_type": "architecture",
+      "category": "technical",
+      "last_modified": "2025-10-15T20:12:02.664521",
+      "size": 10750,
+      "quality_score": 94.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "INDICE_DOCUMENTACAO_COMPLETA.md",
+      "title": "📚 ÍNDICE COMPLETO - DOCUMENTAÇÃO DE MELHORIAS E IMPLEMENTAÇÕES",
+      "doc_type": "architecture",
+      "category": "technical",
+      "last_modified": "2025-10-13T19:08:45.841610",
+      "size": 12568,
+      "quality_score": 94.0,
+      "dependencies": [
+        "INDICE_DOCUMENTACAO_COMPLETA.md",
+        "SOLUCAO_COMPLETA_DECOMPOSE_TASKS.md",
+        "resultado_app_mobile.md",
+        "resultado_sistema_corporativo.md",
+        "README.md",
+        "debug_decompose_result.md",
+        "resultado_sistema_de_blog.md",
+        "exemplo_sistema_blog.md",
+        "debug_correct_result.md",
+        "DOCUMENTACAO_MELHORIAS_IMPLEMENTADAS.md",
+        "CHANGELOG_DECOMPOSE_TASKS.md",
+        "EXEMPLO_DECOMPOSE_TASKS_CHAT.md",
+        "resultado_api_de_e-commerce.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "PLANO_FINAL_CONSOLIDADO.md",
+      "title": "🎯 PLANO FINAL CONSOLIDADO - Agent Tools Toolkit",
+      "doc_type": "architecture",
+      "category": "technical",
+      "last_modified": "2025-10-13T07:58:32.715821",
+      "size": 7874,
+      "quality_score": 100.0,
+      "dependencies": [
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "resultado_api_de_e-commerce.md",
+      "title": "Plano de Implementação: API de E-commerce",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-13T18:54:22.776020",
+      "size": 11358,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "resultado_app_mobile.md",
+      "title": "Plano de Implementação: Aplicativo de Fitness",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-13T18:55:14.523732",
+      "size": 11823,
+      "quality_score": 94.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "resultado_blog_exemplo.md",
+      "title": "Plano de Implementação: Sistema de Blog Pessoal",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-13T18:57:00.158966",
+      "size": 12000,
+      "quality_score": 94.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "resultado_sistema_corporativo.md",
+      "title": "Plano de Implementação: Sistema de RH",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-13T18:56:06.178569",
+      "size": 11978,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "resultado_sistema_de_blog.md",
+      "title": "Plano de Implementação: Sistema de Blog Pessoal",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-13T18:53:32.251444",
+      "size": 13169,
+      "quality_score": 100.0,
+      "dependencies": [
+        "robots.txt"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "RESUMO_EXECUTIVO_IMPLEMENTACOES.md",
+      "title": "Resumo Executivo - Implementações Realizadas",
+      "doc_type": "architecture",
+      "category": "technical",
+      "last_modified": "2025-10-15T01:23:06.898590",
+      "size": 7458,
+      "quality_score": 100.0,
+      "dependencies": [
+        "VALIDATION_TOOL_FIX.md",
+        "CHANGELOG.md",
+        "IMPLEMENTACOES_REALIZADAS.md",
+        "AGENT_PARAMETER_FIX.md",
+        "docs/TECHNICAL_IMPLEMENTATION_GUIDE.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "RESUMO_EXECUTIVO_MELHORIAS.md",
+      "title": "📊 RESUMO EXECUTIVO - MELHORIAS IMPLEMENTADAS",
+      "doc_type": "architecture",
+      "category": "technical",
+      "last_modified": "2025-10-13T19:09:29.156410",
+      "size": 8387,
+      "quality_score": 100.0,
+      "dependencies": [
+        "SOLUCAO_COMPLETA_DECOMPOSE_TASKS.md",
+        "INDICE_DOCUMENTACAO_COMPLETA.md",
+        "CHANGELOG_DECOMPOSE_TASKS.md",
+        "DOCUMENTACAO_MELHORIAS_IMPLEMENTADAS.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "RESUMO_IMPLEMENTACOES.md",
+      "title": "Resumo Executivo - Implementações do Servidor MCP Dinâmico",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-15T23:46:27.936188",
+      "size": 9698,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".gemini\\gemini.md",
+      "title": "Gemini",
+      "doc_type": "architecture",
+      "category": "technical",
+      "last_modified": "2025-10-15T01:02:35.648127",
+      "size": 4784,
+      "quality_score": 98.0,
+      "dependencies": [
+        "PLANO_FINAL_CONSOLIDADO.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\steering\\structure.md",
+      "title": "Estrutura do Projeto",
+      "doc_type": "architecture",
+      "category": "technical",
+      "last_modified": "2025-10-14T18:55:23.391227",
+      "size": 5190,
+      "quality_score": 100.0,
+      "dependencies": [
+        "requirements.txt",
+        "INSTALLATION.md",
+        "INDEX.md",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "docs\\index.md",
+      "title": "Agent Tools Toolkit - Portal de Documentação",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-16T18:01:48.439965",
+      "size": 1004,
+      "quality_score": 65.0,
+      "dependencies": [
+        "usuario/",
+        "executivo/",
+        "tecnica/",
+        "contribuicao/",
+        "especificacoes/"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "scripts\\REFACTORING_PROGRESS.md",
+      "title": "Agent Tools Toolkit - Progresso da Refatoração",
+      "doc_type": "api",
+      "category": "technical",
+      "last_modified": "2025-10-16T00:28:00.949681",
+      "size": 7041,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    }
+  ],
+  "user_docs": [
+    {
+      "path": "GUIA_CONEXAO_MCP_KIRO.md",
+      "title": "Guia: Conectando Servidor MCP no Kiro IDE",
+      "doc_type": "tutorial",
+      "category": "user",
+      "last_modified": "2025-10-16T16:02:23.397609",
+      "size": 3145,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "SOLUCAO_PROBLEMAS.md",
+      "title": "🔧 Solução de Problemas - Ferramentas Metodológicas",
+      "doc_type": "troubleshooting",
+      "category": "user",
+      "last_modified": "2025-10-13T06:36:11.001364",
+      "size": 5766,
+      "quality_score": 100.0,
+      "dependencies": [
+        "requirements.txt"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    }
+  ],
+  "spec_docs": [
+    {
+      "path": "analise_projeto_design.md",
+      "title": "Design Técnico",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-13T07:26:40.406186",
+      "size": 12062,
+      "quality_score": 100.0,
+      "dependencies": [
+        "analysis_report.md",
+        "templates/analysis_report.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "analise_projeto_spec.md",
+      "title": "Requisitos: Análise do Projeto Agent Tools Toolkit",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-13T07:24:09.151420",
+      "size": 2999,
+      "quality_score": 84.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "analise_projeto_tasks.md",
+      "title": "Plano de Implementação",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-13T07:28:10.207009",
+      "size": 10943,
+      "quality_score": 100.0,
+      "dependencies": [
+        "analysis_report.md",
+        "requirements.txt",
+        "Markdown",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "COMANDOS_CHAT.md",
+      "title": "💬 Comandos de Chat - Guia Rápido",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-13T06:52:46.138477",
+      "size": 3863,
+      "quality_score": 96.0,
+      "dependencies": [
+        "docs/chat/ferramentas_chat.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "consolidacao_design.md",
+      "title": "Design Técnico",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-13T07:56:11.669289",
+      "size": 12461,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "debug_real_result.md",
+      "title": "Plano de Implementação: Agent Tools Toolkit - Sistema de Otimização",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-13T17:44:54.190470",
+      "size": 12607,
+      "quality_score": 94.0,
+      "dependencies": [
+        "CONFIG_GUIDE.md",
+        "requirements.txt",
+        "TROUBLESHOOTING.md",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "decomposed_mcp_microtasks.md",
+      "title": "Plano de Implementação",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-14T23:15:14.213295",
+      "size": 10674,
+      "quality_score": 100.0,
+      "dependencies": [
+        "GEMINI_CLI_MCP_INTEGRATION.md",
+        "requirements.txt",
+        "docs/GEMINI_CLI_MCP_INTEGRATION.md",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "DOCUMENTACAO_MELHORIAS_IMPLEMENTADAS.md",
+      "title": "📋 DOCUMENTAÇÃO COMPLETA - MELHORIAS E IMPLEMENTAÇÕES",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-13T19:03:03.217028",
+      "size": 16085,
+      "quality_score": 100.0,
+      "dependencies": [
+        "SOLUCAO_COMPLETA_DECOMPOSE_TASKS.md",
+        "PLANO_FINAL_CONSOLIDADO.md",
+        "DOCUMENTO.md",
+        "meu_projeto.md",
+        "debug_decompose_result.md",
+        "SOLUCAO_DECOMPOSE_TASKS.md",
+        "ARQUIVO_MAIUSCULO.md",
+        "qualquer_arquivo.md",
+        "meu_documento.md",
+        "EXEMPLO_DECOMPOSE_TASKS_CHAT.md",
+        "arquivo.md",
+        "DOCUMENTACAO_MELHORIAS_IMPLEMENTADAS.md",
+        "exemplo_sistema_blog.md",
+        "debug_correct_result.md",
+        "projeto.md",
+        "PROJETO_FINAL.md",
+        "[^'\\\"]+\\.md",
+        "qualquer_nome.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "EXEMPLO_DECOMPOSE_TASKS_CHAT.md",
+      "title": "🎯 Como Usar decompose_tasks no Chat - CORRIGIDO",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-13T17:36:22.013986",
+      "size": 3439,
+      "quality_score": 100.0,
+      "dependencies": [
+        "completo"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "GUIA_CONSOLIDADO_TAREFAS_FINAIS.md",
+      "title": "Plano de Implementação",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-13T07:57:43.424985",
+      "size": 12119,
+      "quality_score": 100.0,
+      "dependencies": [
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "requirements.txt",
+      "title": "Requirements",
+      "doc_type": "requirements",
+      "category": "specs",
+      "last_modified": "2025-10-15T18:28:12.551519",
+      "size": 80,
+      "quality_score": 5.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "requirements_mcp_implementation.md",
+      "title": "Requisitos: Integração de Ferramentas Python com Gemini-CLI via MCP",
+      "doc_type": "requirements",
+      "category": "specs",
+      "last_modified": "2025-10-13T23:01:18.377695",
+      "size": 3695,
+      "quality_score": 84.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "SOLUCAO_COMPLETA_DECOMPOSE_TASKS.md",
+      "title": "🎉 SOLUÇÃO COMPLETA - decompose_tasks no Chat",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-13T18:14:31.323661",
+      "size": 6105,
+      "quality_score": 100.0,
+      "dependencies": [
+        "SOLUCAO_DECOMPOSE_TASKS.md",
+        "PLANO_FINAL_CONSOLIDADO.md",
+        "arquivo.md",
+        "EXEMPLO_DECOMPOSE_TASKS_CHAT.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "SOLUCAO_DECOMPOSE_TASKS.md",
+      "title": "🔧 Solução para Problema com decompose_tasks no Chat",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-13T17:30:29.717034",
+      "size": 4350,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "STATUS_FINAL_PROJETO.md",
+      "title": "🎉 Status Final do Projeto - Agent Tools Toolkit",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-13T06:54:17.187258",
+      "size": 9402,
+      "quality_score": 100.0,
+      "dependencies": [
+        "docs/optimization/batch_processor_api.md",
+        "docs/methodology/usage_guide.md",
+        "docs/optimization/batch_processor.md",
+        "STATUS_FINAL_PROJETO.md",
+        "COMANDOS_CHAT.md",
+        "README.md",
+        "docs/INDEX.md",
+        "docs/optimization/README.md",
+        "SOLUCAO_PROBLEMAS.md",
+        "COMO_USAR_FERRAMENTAS.md",
+        "docs/chat/ferramentas_chat.md",
+        "docs/methodology/advanced_tools.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\copilot-instructions-improvement\\design.md",
+      "title": "Design",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-10T13:33:52.917064",
+      "size": 5453,
+      "quality_score": 90.0,
+      "dependencies": [
+        "requirements.md",
+        "copilot-instructions.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\copilot-instructions-improvement\\requirements.md",
+      "title": "Requisitos",
+      "doc_type": "requirements",
+      "category": "specs",
+      "last_modified": "2025-10-10T13:35:42.235785",
+      "size": 3593,
+      "quality_score": 94.0,
+      "dependencies": [
+        "copilot-instructions.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\copilot-instructions-improvement\\tasks.md",
+      "title": "Plano de Implementação",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-11T03:03:15.283707",
+      "size": 4017,
+      "quality_score": 84.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\execucao-autonoma-planos\\design.md",
+      "title": "Design - Execução Autônoma de Planos",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-11T02:29:48.822806",
+      "size": 21008,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\execucao-autonoma-planos\\requirements.md",
+      "title": "Requisitos - Execução Autônoma de Planos",
+      "doc_type": "requirements",
+      "category": "specs",
+      "last_modified": "2025-10-11T02:23:23.573433",
+      "size": 3162,
+      "quality_score": 91.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\execucao-autonoma-planos\\tasks.md",
+      "title": "Plano de Implementação - Execução Autônoma de Planos",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-11T02:32:40.743701",
+      "size": 11153,
+      "quality_score": 84.0,
+      "dependencies": [
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\historico-memoria-conversacional\\design.md",
+      "title": "Design - Histórico e Memória Conversacional",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-11T02:26:51.852832",
+      "size": 13192,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\historico-memoria-conversacional\\requirements.md",
+      "title": "Requisitos - Histórico e Memória Conversacional",
+      "doc_type": "requirements",
+      "category": "specs",
+      "last_modified": "2025-10-11T02:22:55.092108",
+      "size": 2731,
+      "quality_score": 84.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\historico-memoria-conversacional\\tasks.md",
+      "title": "Plano de Implementação - Histórico e Memória Conversacional",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-15T21:36:30.121941",
+      "size": 8225,
+      "quality_score": 84.0,
+      "dependencies": [
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\organizacao-documentacao-profissional\\design.md",
+      "title": "Design Document - Organização Profissional da Documentação",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-16T16:01:06.538360",
+      "size": 7706,
+      "quality_score": 84.0,
+      "dependencies": [
+        "index.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\organizacao-documentacao-profissional\\requirements.md",
+      "title": "Requirements Document - Organização Profissional da Documentação",
+      "doc_type": "requirements",
+      "category": "specs",
+      "last_modified": "2025-10-16T15:59:00.196845",
+      "size": 5074,
+      "quality_score": 94.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\organizacao-documentacao-profissional\\tasks.md",
+      "title": "Plano de Implementação - Organização Profissional da Documentação",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-16T22:15:32.740402",
+      "size": 10433,
+      "quality_score": 84.0,
+      "dependencies": [
+        "index.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\otimizacao-grandes-volumes\\design.md",
+      "title": "Design",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-11T02:38:47.371595",
+      "size": 9645,
+      "quality_score": 97.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\otimizacao-grandes-volumes\\requirements.md",
+      "title": "Requisitos",
+      "doc_type": "requirements",
+      "category": "specs",
+      "last_modified": "2025-10-11T02:10:38.300760",
+      "size": 3669,
+      "quality_score": 94.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\otimizacao-grandes-volumes\\tasks.md",
+      "title": "Plano de Implementação",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-15T20:06:45.699220",
+      "size": 8808,
+      "quality_score": 84.0,
+      "dependencies": [
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\persistencia-checkpoints\\design.md",
+      "title": "Design - Persistência de Checkpoints",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-11T02:28:05.529262",
+      "size": 14567,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\persistencia-checkpoints\\requirements.md",
+      "title": "Requisitos - Persistência de Checkpoints",
+      "doc_type": "requirements",
+      "category": "specs",
+      "last_modified": "2025-10-11T02:23:08.334489",
+      "size": 2507,
+      "quality_score": 81.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\persistencia-checkpoints\\tasks.md",
+      "title": "Plano de Implementação - Persistência de Checkpoints",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-11T02:31:37.120671",
+      "size": 9788,
+      "quality_score": 84.0,
+      "dependencies": [
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\servidor-mcp\\design.md",
+      "title": "Design Document",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-15T18:14:30.611876",
+      "size": 7796,
+      "quality_score": 97.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\servidor-mcp\\requirements.md",
+      "title": "Requirements Document",
+      "doc_type": "requirements",
+      "category": "specs",
+      "last_modified": "2025-10-15T18:02:07.176209",
+      "size": 5325,
+      "quality_score": 94.0,
+      "dependencies": [
+        "docs/GEMINI_CLI_MCP_INTEGRATION.md",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\servidor-mcp\\tasks.md",
+      "title": "Implementation Plan",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-16T21:52:21.185117",
+      "size": 7101,
+      "quality_score": 84.0,
+      "dependencies": [
+        "docs/GEMINI_CLI_MCP_INTEGRATION.md",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "scripts\\.kiro\\specs\\project-refactoring\\design.md",
+      "title": "Design Document - Project Refactoring System",
+      "doc_type": "design",
+      "category": "specs",
+      "last_modified": "2025-10-15T19:34:14.382128",
+      "size": 14279,
+      "quality_score": 90.0,
+      "dependencies": [
+        "execution_log.txt"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "scripts\\.kiro\\specs\\project-refactoring\\requirements.md",
+      "title": "Requisitos",
+      "doc_type": "requirements",
+      "category": "specs",
+      "last_modified": "2025-10-15T19:25:48.421108",
+      "size": 8316,
+      "quality_score": 94.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "scripts\\.kiro\\specs\\project-refactoring\\tasks.md",
+      "title": "Plano de Implementação",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-15T23:21:10.175231",
+      "size": 7652,
+      "quality_score": 90.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "src\\agent_tools\\methodology\\requirements_auto_correct.txt",
+      "title": "Dependências para auto_correct_tool.py",
+      "doc_type": "requirements",
+      "category": "specs",
+      "last_modified": "2025-10-15T20:05:44.427090",
+      "size": 1520,
+      "quality_score": 84.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "tests\\test_results_task_8_2.md",
+      "title": "Resultados dos Testes HTTP - Task 8.2",
+      "doc_type": "tasks",
+      "category": "specs",
+      "last_modified": "2025-10-16T21:38:58.742529",
+      "size": 6572,
+      "quality_score": 94.0,
+      "dependencies": [
+        "tests/test_results_task_8_2.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    }
+  ],
+  "executive_docs": [
+    {
+      "path": "commit.md",
+      "title": "Commit",
+      "doc_type": "executive_report",
+      "category": "executive",
+      "last_modified": "2025-10-15T04:51:30.942205",
+      "size": 2436,
+      "quality_score": 61.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "IMPLEMENTACOES_REALIZADAS.md",
+      "title": "Documentação das Implementações Realizadas",
+      "doc_type": "executive_report",
+      "category": "executive",
+      "last_modified": "2025-10-15T01:19:23.729083",
+      "size": 13867,
+      "quality_score": 100.0,
+      "dependencies": [
+        "VALIDATION_TOOL_FIX.md",
+        "AGENT_PARAMETER_FIX.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "test_results_8_1.md",
+      "title": "Teste - Tarefa 8.1: Descoberta Automática de Ferramentas",
+      "doc_type": "executive_report",
+      "category": "executive",
+      "last_modified": "2025-10-16T19:52:45.938127",
+      "size": 4427,
+      "quality_score": 92.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\specs\\ROADMAP_SPECS_OVERVIEW.md",
+      "title": "Visão Geral das Specs do ROADMAP",
+      "doc_type": "roadmap",
+      "category": "executive",
+      "last_modified": "2025-10-11T02:32:57.881067",
+      "size": 5875,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    }
+  ],
+  "contributing_docs": [],
+  "misc_docs": [
+    {
+      "path": "AGENT_PARAMETER_FIX.md",
+      "title": "Correção do Problema de Parâmetros do Agente",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-15T00:49:57.656594",
+      "size": 5457,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "CHANGELOG.md",
+      "title": "Changelog - Servidor MCP Agent Tools",
+      "doc_type": "changelog",
+      "category": "misc",
+      "last_modified": "2025-10-16T19:56:37.727087",
+      "size": 1525,
+      "quality_score": 74.0,
+      "dependencies": [
+        "kiro/specs/servidor-mcp/tasks.md",
+        "test_results_8_1.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "CHANGELOG_DECOMPOSE_TASKS.md",
+      "title": "📋 CHANGELOG - decompose_tasks v2.0",
+      "doc_type": "changelog",
+      "category": "misc",
+      "last_modified": "2025-10-13T19:03:53.817013",
+      "size": 7013,
+      "quality_score": 100.0,
+      "dependencies": [
+        "documento.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "CHANGELOG_MCP.md",
+      "title": "Changelog - Integração MCP",
+      "doc_type": "changelog",
+      "category": "misc",
+      "last_modified": "2025-10-16T15:45:38.060254",
+      "size": 2950,
+      "quality_score": 94.0,
+      "dependencies": [
+        "GUIA_CONEXAO_MCP_KIRO.md",
+        "docs/MCP_INTEGRATION.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "CHANGELOG_MCP_SERVER.md",
+      "title": "Changelog - Servidor MCP Dinâmico",
+      "doc_type": "changelog",
+      "category": "misc",
+      "last_modified": "2025-10-15T23:45:36.157600",
+      "size": 11771,
+      "quality_score": 100.0,
+      "dependencies": [
+        "requirements.txt",
+        "docs/IMPLEMENTACOES_MCP_SERVER.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "CHANGELOG_OPTIMIZATION.md",
+      "title": "📝 Changelog - Sistema de Otimização",
+      "doc_type": "changelog",
+      "category": "misc",
+      "last_modified": "2025-10-13T03:44:07.260155",
+      "size": 8239,
+      "quality_score": 94.0,
+      "dependencies": [
+        "MIGRATION_GUIDE.md",
+        "docs/MIGRATION_GUIDE.md",
+        "docs/OPTIMIZATION_SYSTEM.md",
+        "OPTIMIZATION_SYSTEM.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "CHANGELOG_OPTIMIZATION_SYSTEM.md",
+      "title": "📋 Changelog - Sistema de Otimização para Grandes Volumes",
+      "doc_type": "changelog",
+      "category": "misc",
+      "last_modified": "2025-10-15T20:09:07.717194",
+      "size": 9392,
+      "quality_score": 100.0,
+      "dependencies": [
+        "docs/OPTIMIZATION_IMPLEMENTATION_REPORT.md",
+        "CHANGELOG_OPTIMIZATION_SYSTEM.md",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "CHANGELOG_VSCODE_MCP.md",
+      "title": "Changelog - Configuração MCP para VS Code",
+      "doc_type": "changelog",
+      "category": "misc",
+      "last_modified": "2025-10-16T19:07:37.936517",
+      "size": 3299,
+      "quality_score": 100.0,
+      "dependencies": [
+        "CONFIGURACAO_VSCODE_MCP.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "COMO_USAR_FERRAMENTAS.md",
+      "title": "🚀 Como Usar as Ferramentas Metodológicas",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-13T06:15:03.639837",
+      "size": 6075,
+      "quality_score": 100.0,
+      "dependencies": [
+        "docs/methodology/usage_guide.md",
+        "docs/methodology/advanced_tools.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "CONFIGURACAO_VSCODE_MCP.md",
+      "title": "Configuração MCP no VS Code - Guia Personalizado",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-16T18:52:25.647304",
+      "size": 4460,
+      "quality_score": 97.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "consolidacao_final_spec.md",
+      "title": "Requisitos: Guia Unificado de Finalização do Projeto",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-13T07:51:45.770833",
+      "size": 3345,
+      "quality_score": 94.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "CORRECOES_AUTO_CORRECT_TOOL.md",
+      "title": "Correções Implementadas no auto_correct_tool.py",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-15T20:14:39.387760",
+      "size": 13219,
+      "quality_score": 100.0,
+      "dependencies": [
+        "CORRECOES_AUTO_CORRECT_TOOL.md",
+        "requirements_auto_correct.txt",
+        "src/agent_tools/methodology/requirements_auto_correct.txt"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "exemplo_sistema_blog.md",
+      "title": "Sistema de Blog Pessoal",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-13T18:50:56.340408",
+      "size": 701,
+      "quality_score": 59.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "novas_ferramentas.md",
+      "title": "Novas Ferramentas",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-13T06:30:08.570500",
+      "size": 5524,
+      "quality_score": 90.0,
+      "dependencies": [
+        "requirements.txt"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "README.md",
+      "title": "`agent-tools-toolkit`",
+      "doc_type": "readme",
+      "category": "misc",
+      "last_modified": "2025-10-15T21:32:39.715709",
+      "size": 42185,
+      "quality_score": 100.0,
+      "dependencies": [
+        "METHODOLOGICAL_AGENT_ROADMAP.md",
+        "docs/OPTIMIZATION_IMPLEMENTATION_REPORT.md",
+        "docs/methodology_api.md",
+        "src/mcp_server/README.md",
+        "TEST_SUITE_SUMMARY.md",
+        "docs/MIGRATION_GUIDE.md",
+        "architecture.md",
+        "EXEMPLO_DECOMPOSE_TASKS_CHAT.md",
+        "docs/IMPLEMENTACOES_MCP_SERVER.md",
+        "OPTIMIZATION_SYSTEM.md",
+        "CONTRIBUTING.md",
+        "copilot-instructions.md",
+        "CHANGELOG.md",
+        ".kiro/specs/otimizacao-grandes-volumes/",
+        "docs/OPTIMIZATION_USER_GUIDE.md",
+        "docs/methodology_guide.md",
+        "PROJECT_STATUS.md",
+        "README_GENERATED.md",
+        "REFACTORED_TESTS_SUMMARY.md",
+        "test_optimization.py",
+        "docs/OPTIMIZATION_SYSTEM.md",
+        "COMANDOS_CHAT.md",
+        "meu_projeto.md",
+        "CHANGELOG_OPTIMIZATION_SYSTEM.md",
+        "CHANGELOG_MCP_SERVER.md",
+        "LICENSE",
+        "quality_report.md",
+        "METHODOLOGY_CONDUCTOR_DESIGN.md",
+        "STATUS_FINAL_PROJETO.md",
+        "agent_tools/methodology/README.md",
+        "PLANO_FINAL_CONSOLIDADO.md",
+        "plan.md",
+        "requirements.txt",
+        "ROADMAP.md",
+        "docs/chat/ferramentas_chat.md",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "RESUMO_MCP_IMPLEMENTACAO.md",
+      "title": "Resumo da Implementação MCP - Agent Tools Toolkit",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-16T19:07:16.896312",
+      "size": 4943,
+      "quality_score": 100.0,
+      "dependencies": [
+        "GUIA_CONEXAO_MCP_KIRO.md",
+        "CONFIGURACAO_VSCODE_MCP.md",
+        "CHANGELOG_MCP.md",
+        "docs/MCP_INTEGRATION.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "VALIDATION_TOOL_FIX.md",
+      "title": "Correção da Ferramenta validation_tool.py",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-14T22:51:17.297524",
+      "size": 2683,
+      "quality_score": 84.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\steering\\product.md",
+      "title": "Visão Geral do Produto",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-14T18:43:24.045251",
+      "size": 1809,
+      "quality_score": 64.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": ".kiro\\steering\\tech.md",
+      "title": "Pilha de Tecnologia",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-14T02:43:53.746959",
+      "size": 1975,
+      "quality_score": 84.0,
+      "dependencies": [
+        "requirements.txt"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "agent_tools_toolkit.egg-info\\dependency_links.txt",
+      "title": "Dependency Links",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-11T19:20:24.601892",
+      "size": 1,
+      "quality_score": 0.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "agent_tools_toolkit.egg-info\\SOURCES.txt",
+      "title": "Sources",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-11T19:20:24.646578",
+      "size": 1193,
+      "quality_score": 54.0,
+      "dependencies": [
+        "-info/requires.txt",
+        "-info/dependency_links.txt",
+        "-info/SOURCES.txt",
+        "-info/top_level.txt",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "agent_tools_toolkit.egg-info\\top_level.txt",
+      "title": "Top Level",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-11T19:20:24.605460",
+      "size": 12,
+      "quality_score": 4.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "docs\\contribuicao\\index.md",
+      "title": "Diretrizes de Contribuição",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-16T18:01:48.478964",
+      "size": 608,
+      "quality_score": 69.0,
+      "dependencies": [
+        "../usuario/",
+        "../executivo/",
+        "templates/",
+        "../tecnica/",
+        "../especificacoes/",
+        "processos/",
+        "diretrizes/",
+        "../index.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "docs\\contributing\\index.md",
+      "title": "Contributing Guidelines",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-16T18:07:18.871584",
+      "size": 505,
+      "quality_score": 60.0,
+      "dependencies": [
+        "../index.md",
+        "../specs/",
+        "../executive/",
+        "../user/",
+        "guidelines/",
+        "templates/",
+        "../technical/",
+        "processes/"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "docs\\especificacoes\\index.md",
+      "title": "Especificações",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-16T18:01:48.463964",
+      "size": 579,
+      "quality_score": 72.0,
+      "dependencies": [
+        "../contribuicao/",
+        "../usuario/",
+        "../executivo/",
+        "requisitos/",
+        "../tecnica/",
+        "design/",
+        "tarefas/",
+        "../index.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "docs\\executivo\\index.md",
+      "title": "Documentação Executiva",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-16T18:01:48.470965",
+      "size": 613,
+      "quality_score": 69.0,
+      "dependencies": [
+        "../contribuicao/",
+        "../usuario/",
+        "resumos/",
+        "roadmap/",
+        "../tecnica/",
+        "../especificacoes/",
+        "relatorios/",
+        "../index.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "docs\\tecnica\\index.md",
+      "title": "Documentação Técnica",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-16T18:02:11.871426",
+      "size": 543,
+      "quality_score": 67.0,
+      "dependencies": [
+        "../contribuicao/index.md",
+        "../usuario/index.md",
+        "../index.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "docs\\tecnica\\implementacao\\teste_descoberta_ferramentas.md",
+      "title": "Teste de Descoberta Automática de Ferramentas - Tarefa 8.1",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-16T19:57:41.480357",
+      "size": 5547,
+      "quality_score": 100.0,
+      "dependencies": [
+        "CHANGELOG.md",
+        "test_results_8_1.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "docs\\usuario\\index.md",
+      "title": "Documentação do Usuário",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-16T18:01:48.455965",
+      "size": 657,
+      "quality_score": 69.0,
+      "dependencies": [
+        "../contribuicao/",
+        "../executivo/",
+        "../tecnica/",
+        "../especificacoes/",
+        "tutoriais/",
+        "../index.md",
+        "solucao-problemas/",
+        "guias/"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "scripts\\README.md",
+      "title": "Scripts de Reorganização do Projeto",
+      "doc_type": "readme",
+      "category": "misc",
+      "last_modified": "2025-10-11T23:45:17.386436",
+      "size": 7191,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "scripts\\backups\\backup_20251015_231842\\README.md",
+      "title": "Scripts de Reorganização do Projeto",
+      "doc_type": "readme",
+      "category": "misc",
+      "last_modified": "2025-10-11T23:45:17.386436",
+      "size": 7191,
+      "quality_score": 100.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "src\\agent_tools\\methodology\\README.md",
+      "title": "Sistema Metodológico - Agent Tools Toolkit",
+      "doc_type": "readme",
+      "category": "misc",
+      "last_modified": "2025-10-11T22:29:47.836930",
+      "size": 8458,
+      "quality_score": 100.0,
+      "dependencies": [
+        "METHODOLOGICAL_AGENT_ROADMAP.md",
+        "METHODOLOGY_CONDUCTOR_DESIGN.md",
+        "../../METHODOLOGICAL_AGENT_ROADMAP.md",
+        "copilot-instructions.md",
+        "../../METHODOLOGY_CONDUCTOR_DESIGN.md",
+        "../../copilot-instructions.md",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "src\\agent_tools_toolkit.egg-info\\dependency_links.txt",
+      "title": "Dependency Links",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-13T22:01:40.125698",
+      "size": 1,
+      "quality_score": 0.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "src\\agent_tools_toolkit.egg-info\\requires.txt",
+      "title": "Requires",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-13T22:01:40.127636",
+      "size": 41,
+      "quality_score": 0.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "src\\agent_tools_toolkit.egg-info\\SOURCES.txt",
+      "title": "Sources",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-13T22:01:40.167265",
+      "size": 2450,
+      "quality_score": 54.0,
+      "dependencies": [
+        "-info/requires.txt",
+        "-info/dependency_links.txt",
+        "-info/SOURCES.txt",
+        "-info/top_level.txt",
+        "README.md"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "src\\agent_tools_toolkit.egg-info\\top_level.txt",
+      "title": "Top Level",
+      "doc_type": "misc",
+      "category": "misc",
+      "last_modified": "2025-10-13T22:01:40.128933",
+      "size": 12,
+      "quality_score": 4.0,
+      "dependencies": [],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    },
+    {
+      "path": "src\\mcp_server\\README.md",
+      "title": "Servidor MCP Dinâmico - Agent Tools",
+      "doc_type": "readme",
+      "category": "misc",
+      "last_modified": "2025-10-15T23:48:13.963204",
+      "size": 12634,
+      "quality_score": 100.0,
+      "dependencies": [
+        "LICENSE",
+        "requirements.txt"
+      ],
+      "validation_status": "not_validated",
+      "validation_issues": []
+    }
+  ],
+  "total_files": 105,
+  "total_size": 787928,
+  "scan_timestamp": "2025-10-16T22:16:17.610481"
+}

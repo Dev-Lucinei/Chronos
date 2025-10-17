@@ -2,25 +2,34 @@
 
 Diretrizes e recursos para contribuidores do projeto
 
-## Seções
-
-### [Diretrizes](diretrizes/)
-Documentação relacionada a diretrizes
-
-### [Templates](templates/)
-Documentação relacionada a templates
-
-### [Processos](processos/)
-Documentação relacionada a processos
-
 ## Navegação
 
-- [← Voltar ao Portal Principal](../index.md)
-- [Documentação Técnica](../tecnica/)
-- [Documentação do Usuário](../usuario/)
-- [Especificações](../especificacoes/)
-- [Documentação Executiva](../executivo/)
+### 📚 [Documentação Técnica](tecnica/)
+- Referência da API
+- Documentação de Arquitetura  
+- Detalhes de Implementação
+
+### 👥 [Documentação do Usuário](usuario/)
+- Guias do Usuário
+- Tutoriais
+- Solução de Problemas
+
+### 📋 [Especificações](especificacoes/)
+- Requisitos
+- Documentos de Design
+- Lista de Tarefas
+
+### 📊 [Documentação Executiva](executivo/)
+- Relatórios de Status
+- Resumos Executivos
+- Roadmap do Projeto
+
+### 🤝 [Contribuição](contribuicao/)
+- Diretrizes de Contribuição
+- Configuração de Desenvolvimento
+- Padrões de Código
 
 ---
 
-*Última atualização: 16/10/2025*
+*Última atualização: 2025-10-17*
+*Total de documentos: 0*

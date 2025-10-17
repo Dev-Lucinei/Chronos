@@ -22,5 +22,16 @@
         "FASTMCP_LOG_LEVEL": "INFO"
       }
     }
-  }
+  },
+  "python-envs.pythonProjects": [],
+  "chat.mcp.serverSampling": {
+    "K@-75/.vscode/mcp.json: agent-tools-toolkit": {
+      "allowedModels": []
+    }
+  },
+  "python.testing.pytestArgs": [
+    "tests"
+  ],
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestEnabled": true
 }

@@ -1,0 +1,659 @@
+{
+  "moves": [
+    {
+      "source_path": "COMMIT_TOOL_EXECUTOR.md",
+      "target_path": "docs/tecnica/api/COMMIT_TOOL_EXECUTOR.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": "COMMIT_VALIDATION_SYSTEM.md",
+      "target_path": "docs/tecnica/api/COMMIT_VALIDATION_SYSTEM.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": "copilot-instructions.md",
+      "target_path": "docs/tecnica/api/copilot-instructions.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": "debug_correct_result.md",
+      "target_path": "docs/tecnica/arquitetura/debug_correct_result.md",
+      "reason": "Move architecture to technical category"
+    },
+    {
+      "source_path": "debug_decompose_result.md",
+      "target_path": "docs/tecnica/api/debug_decompose_result.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": "GEMINI_CLI_INTEGRATION_TEST_RESULTS.md",
+      "target_path": "docs/tecnica/api/GEMINI_CLI_INTEGRATION_TEST_RESULTS.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": "IMPLEMENTATION_SUMMARY.md",
+      "target_path": "docs/tecnica/arquitetura/IMPLEMENTATION_SUMMARY.md",
+      "reason": "Move architecture to technical category"
+    },
+    {
+      "source_path": "INDICE_DOCUMENTACAO_COMPLETA.md",
+      "target_path": "docs/tecnica/arquitetura/INDICE_DOCUMENTACAO_COMPLETA.md",
+      "reason": "Move architecture to technical category"
+    },
+    {
+      "source_path": "PLANO_FINAL_CONSOLIDADO.md",
+      "target_path": "docs/tecnica/arquitetura/PLANO_FINAL_CONSOLIDADO.md",
+      "reason": "Move architecture to technical category"
+    },
+    {
+      "source_path": "resultado_api_de_e-commerce.md",
+      "target_path": "docs/tecnica/api/resultado_api_de_e-commerce.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": "resultado_app_mobile.md",
+      "target_path": "docs/tecnica/api/resultado_app_mobile.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": "resultado_blog_exemplo.md",
+      "target_path": "docs/tecnica/api/resultado_blog_exemplo.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": "resultado_sistema_corporativo.md",
+      "target_path": "docs/tecnica/api/resultado_sistema_corporativo.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": "resultado_sistema_de_blog.md",
+      "target_path": "docs/tecnica/api/resultado_sistema_de_blog.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": "RESUMO_EXECUTIVO_IMPLEMENTACOES.md",
+      "target_path": "docs/tecnica/arquitetura/RESUMO_EXECUTIVO_IMPLEMENTACOES.md",
+      "reason": "Move architecture to technical category"
+    },
+    {
+      "source_path": "RESUMO_EXECUTIVO_MELHORIAS.md",
+      "target_path": "docs/tecnica/arquitetura/RESUMO_EXECUTIVO_MELHORIAS.md",
+      "reason": "Move architecture to technical category"
+    },
+    {
+      "source_path": "RESUMO_IMPLEMENTACOES.md",
+      "target_path": "docs/tecnica/api/RESUMO_IMPLEMENTACOES.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": ".gemini\\gemini.md",
+      "target_path": "docs/tecnica/arquitetura/gemini.md",
+      "reason": "Move architecture to technical category"
+    },
+    {
+      "source_path": ".kiro\\steering\\structure.md",
+      "target_path": "docs/tecnica/arquitetura/structure.md",
+      "reason": "Move architecture to technical category"
+    },
+    {
+      "source_path": "docs\\index.md",
+      "target_path": "docs/tecnica/api/index.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": "scripts\\REFACTORING_PROGRESS.md",
+      "target_path": "docs/tecnica/api/REFACTORING_PROGRESS.md",
+      "reason": "Move api to technical category"
+    },
+    {
+      "source_path": "GUIA_CONEXAO_MCP_KIRO.md",
+      "target_path": "docs/usuario/tutoriais/GUIA_CONEXAO_MCP_KIRO.md",
+      "reason": "Move tutorial to user category"
+    },
+    {
+      "source_path": "SOLUCAO_PROBLEMAS.md",
+      "target_path": "docs/usuario/solucao-problemas/SOLUCAO_PROBLEMAS.md",
+      "reason": "Move troubleshooting to user category"
+    },
+    {
+      "source_path": "analise_projeto_design.md",
+      "target_path": "docs/especificacoes/design/analise_projeto_design.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": "analise_projeto_spec.md",
+      "target_path": "docs/especificacoes/design/analise_projeto_spec.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": "analise_projeto_tasks.md",
+      "target_path": "docs/especificacoes/design/analise_projeto_tasks.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": "COMANDOS_CHAT.md",
+      "target_path": "docs/especificacoes/tarefas/COMANDOS_CHAT.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": "consolidacao_design.md",
+      "target_path": "docs/especificacoes/design/consolidacao_design.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": "debug_real_result.md",
+      "target_path": "docs/especificacoes/tarefas/debug_real_result.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": "decomposed_mcp_microtasks.md",
+      "target_path": "docs/especificacoes/tarefas/decomposed_mcp_microtasks.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": "DOCUMENTACAO_MELHORIAS_IMPLEMENTADAS.md",
+      "target_path": "docs/especificacoes/tarefas/DOCUMENTACAO_MELHORIAS_IMPLEMENTADAS.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": "EXEMPLO_DECOMPOSE_TASKS_CHAT.md",
+      "target_path": "docs/especificacoes/tarefas/EXEMPLO_DECOMPOSE_TASKS_CHAT.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": "GUIA_CONSOLIDADO_TAREFAS_FINAIS.md",
+      "target_path": "docs/especificacoes/tarefas/GUIA_CONSOLIDADO_TAREFAS_FINAIS.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": "requirements.txt",
+      "target_path": "docs/especificacoes/requisitos/requirements.txt",
+      "reason": "Move requirements to specs category"
+    },
+    {
+      "source_path": "requirements_mcp_implementation.md",
+      "target_path": "docs/especificacoes/requisitos/requirements_mcp_implementation.md",
+      "reason": "Move requirements to specs category"
+    },
+    {
+      "source_path": "SOLUCAO_COMPLETA_DECOMPOSE_TASKS.md",
+      "target_path": "docs/especificacoes/tarefas/SOLUCAO_COMPLETA_DECOMPOSE_TASKS.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": "SOLUCAO_DECOMPOSE_TASKS.md",
+      "target_path": "docs/especificacoes/tarefas/SOLUCAO_DECOMPOSE_TASKS.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": "STATUS_FINAL_PROJETO.md",
+      "target_path": "docs/especificacoes/design/STATUS_FINAL_PROJETO.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\copilot-instructions-improvement\\design.md",
+      "target_path": "docs/especificacoes/design/design.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\copilot-instructions-improvement\\requirements.md",
+      "target_path": "docs/especificacoes/requisitos/requirements.md",
+      "reason": "Move requirements to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\copilot-instructions-improvement\\tasks.md",
+      "target_path": "docs/especificacoes/tarefas/tasks.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\execucao-autonoma-planos\\design.md",
+      "target_path": "docs/especificacoes/design/design.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\execucao-autonoma-planos\\requirements.md",
+      "target_path": "docs/especificacoes/requisitos/requirements.md",
+      "reason": "Move requirements to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\execucao-autonoma-planos\\tasks.md",
+      "target_path": "docs/especificacoes/tarefas/tasks.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\historico-memoria-conversacional\\design.md",
+      "target_path": "docs/especificacoes/design/design.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\historico-memoria-conversacional\\requirements.md",
+      "target_path": "docs/especificacoes/requisitos/requirements.md",
+      "reason": "Move requirements to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\historico-memoria-conversacional\\tasks.md",
+      "target_path": "docs/especificacoes/tarefas/tasks.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\organizacao-documentacao-profissional\\design.md",
+      "target_path": "docs/especificacoes/design/design.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\organizacao-documentacao-profissional\\requirements.md",
+      "target_path": "docs/especificacoes/requisitos/requirements.md",
+      "reason": "Move requirements to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\organizacao-documentacao-profissional\\tasks.md",
+      "target_path": "docs/especificacoes/tarefas/tasks.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\otimizacao-grandes-volumes\\design.md",
+      "target_path": "docs/especificacoes/design/design.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\otimizacao-grandes-volumes\\requirements.md",
+      "target_path": "docs/especificacoes/requisitos/requirements.md",
+      "reason": "Move requirements to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\otimizacao-grandes-volumes\\tasks.md",
+      "target_path": "docs/especificacoes/tarefas/tasks.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\persistencia-checkpoints\\design.md",
+      "target_path": "docs/especificacoes/design/design.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\persistencia-checkpoints\\requirements.md",
+      "target_path": "docs/especificacoes/requisitos/requirements.md",
+      "reason": "Move requirements to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\persistencia-checkpoints\\tasks.md",
+      "target_path": "docs/especificacoes/tarefas/tasks.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\servidor-mcp\\design.md",
+      "target_path": "docs/especificacoes/design/design.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\servidor-mcp\\requirements.md",
+      "target_path": "docs/especificacoes/requisitos/requirements.md",
+      "reason": "Move requirements to specs category"
+    },
+    {
+      "source_path": ".kiro\\specs\\servidor-mcp\\tasks.md",
+      "target_path": "docs/especificacoes/tarefas/tasks.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": "scripts\\.kiro\\specs\\project-refactoring\\design.md",
+      "target_path": "docs/especificacoes/design/design.md",
+      "reason": "Move design to specs category"
+    },
+    {
+      "source_path": "scripts\\.kiro\\specs\\project-refactoring\\requirements.md",
+      "target_path": "docs/especificacoes/requisitos/requirements.md",
+      "reason": "Move requirements to specs category"
+    },
+    {
+      "source_path": "scripts\\.kiro\\specs\\project-refactoring\\tasks.md",
+      "target_path": "docs/especificacoes/tarefas/tasks.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": "src\\agent_tools\\methodology\\requirements_auto_correct.txt",
+      "target_path": "docs/especificacoes/requisitos/requirements_auto_correct.txt",
+      "reason": "Move requirements to specs category"
+    },
+    {
+      "source_path": "tests\\test_results_task_8_2.md",
+      "target_path": "docs/especificacoes/tarefas/test_results_task_8_2.md",
+      "reason": "Move tasks to specs category"
+    },
+    {
+      "source_path": "commit.md",
+      "target_path": "docs/executivo/relatorios/commit.md",
+      "reason": "Move executive_report to executive category"
+    },
+    {
+      "source_path": "IMPLEMENTACOES_REALIZADAS.md",
+      "target_path": "docs/executivo/relatorios/IMPLEMENTACOES_REALIZADAS.md",
+      "reason": "Move executive_report to executive category"
+    },
+    {
+      "source_path": "test_results_8_1.md",
+      "target_path": "docs/executivo/relatorios/test_results_8_1.md",
+      "reason": "Move executive_report to executive category"
+    },
+    {
+      "source_path": ".kiro\\specs\\ROADMAP_SPECS_OVERVIEW.md",
+      "target_path": "docs/executivo/roteiro/ROADMAP_SPECS_OVERVIEW.md",
+      "reason": "Move roadmap to executive category"
+    },
+    {
+      "source_path": "AGENT_PARAMETER_FIX.md",
+      "target_path": "docs/diversos/AGENT_PARAMETER_FIX.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "CHANGELOG.md",
+      "target_path": "docs/diversos/CHANGELOG.md",
+      "reason": "Move changelog to misc category"
+    },
+    {
+      "source_path": "CHANGELOG_DECOMPOSE_TASKS.md",
+      "target_path": "docs/diversos/CHANGELOG_DECOMPOSE_TASKS.md",
+      "reason": "Move changelog to misc category"
+    },
+    {
+      "source_path": "CHANGELOG_MCP.md",
+      "target_path": "docs/diversos/CHANGELOG_MCP.md",
+      "reason": "Move changelog to misc category"
+    },
+    {
+      "source_path": "CHANGELOG_MCP_SERVER.md",
+      "target_path": "docs/diversos/CHANGELOG_MCP_SERVER.md",
+      "reason": "Move changelog to misc category"
+    },
+    {
+      "source_path": "CHANGELOG_OPTIMIZATION.md",
+      "target_path": "docs/diversos/CHANGELOG_OPTIMIZATION.md",
+      "reason": "Move changelog to misc category"
+    },
+    {
+      "source_path": "CHANGELOG_OPTIMIZATION_SYSTEM.md",
+      "target_path": "docs/diversos/CHANGELOG_OPTIMIZATION_SYSTEM.md",
+      "reason": "Move changelog to misc category"
+    },
+    {
+      "source_path": "CHANGELOG_VSCODE_MCP.md",
+      "target_path": "docs/diversos/CHANGELOG_VSCODE_MCP.md",
+      "reason": "Move changelog to misc category"
+    },
+    {
+      "source_path": "COMO_USAR_FERRAMENTAS.md",
+      "target_path": "docs/diversos/COMO_USAR_FERRAMENTAS.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "CONFIGURACAO_VSCODE_MCP.md",
+      "target_path": "docs/diversos/CONFIGURACAO_VSCODE_MCP.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "consolidacao_final_spec.md",
+      "target_path": "docs/diversos/consolidacao_final_spec.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "CORRECOES_AUTO_CORRECT_TOOL.md",
+      "target_path": "docs/diversos/CORRECOES_AUTO_CORRECT_TOOL.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "exemplo_sistema_blog.md",
+      "target_path": "docs/diversos/exemplo_sistema_blog.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "novas_ferramentas.md",
+      "target_path": "docs/diversos/novas_ferramentas.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "README.md",
+      "target_path": "docs/diversos/README.md",
+      "reason": "Move readme to misc category"
+    },
+    {
+      "source_path": "RESUMO_MCP_IMPLEMENTACAO.md",
+      "target_path": "docs/diversos/RESUMO_MCP_IMPLEMENTACAO.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "VALIDATION_TOOL_FIX.md",
+      "target_path": "docs/diversos/VALIDATION_TOOL_FIX.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": ".kiro\\steering\\product.md",
+      "target_path": "docs/diversos/product.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": ".kiro\\steering\\tech.md",
+      "target_path": "docs/diversos/tech.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "agent_tools_toolkit.egg-info\\dependency_links.txt",
+      "target_path": "docs/diversos/dependency_links.txt",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "agent_tools_toolkit.egg-info\\SOURCES.txt",
+      "target_path": "docs/diversos/SOURCES.txt",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "agent_tools_toolkit.egg-info\\top_level.txt",
+      "target_path": "docs/diversos/top_level.txt",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "docs\\contribuicao\\index.md",
+      "target_path": "docs/diversos/index.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "docs\\contributing\\index.md",
+      "target_path": "docs/diversos/index.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "docs\\especificacoes\\index.md",
+      "target_path": "docs/diversos/index.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "docs\\executivo\\index.md",
+      "target_path": "docs/diversos/index.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "docs\\tecnica\\index.md",
+      "target_path": "docs/diversos/index.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "docs\\tecnica\\implementacao\\teste_descoberta_ferramentas.md",
+      "target_path": "docs/diversos/teste_descoberta_ferramentas.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "docs\\usuario\\index.md",
+      "target_path": "docs/diversos/index.md",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "scripts\\README.md",
+      "target_path": "docs/diversos/README.md",
+      "reason": "Move readme to misc category"
+    },
+    {
+      "source_path": "scripts\\backups\\backup_20251015_231842\\README.md",
+      "target_path": "docs/diversos/README.md",
+      "reason": "Move readme to misc category"
+    },
+    {
+      "source_path": "src\\agent_tools\\methodology\\README.md",
+      "target_path": "docs/diversos/README.md",
+      "reason": "Move readme to misc category"
+    },
+    {
+      "source_path": "src\\agent_tools_toolkit.egg-info\\dependency_links.txt",
+      "target_path": "docs/diversos/dependency_links.txt",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "src\\agent_tools_toolkit.egg-info\\requires.txt",
+      "target_path": "docs/diversos/requires.txt",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "src\\agent_tools_toolkit.egg-info\\SOURCES.txt",
+      "target_path": "docs/diversos/SOURCES.txt",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "src\\agent_tools_toolkit.egg-info\\top_level.txt",
+      "target_path": "docs/diversos/top_level.txt",
+      "reason": "Move misc to misc category"
+    },
+    {
+      "source_path": "src\\mcp_server\\README.md",
+      "target_path": "docs/diversos/README.md",
+      "reason": "Move readme to misc category"
+    }
+  ],
+  "merges": [
+    {
+      "source_paths": [
+        "src\\agent_tools_toolkit.egg-info\\dependency_links.txt"
+      ],
+      "target_path": "docs/diversos/dependency_links.txt",
+      "merge_strategy": "content_merge",
+      "reason": "Merge duplicate documents"
+    },
+    {
+      "source_paths": [
+        "src\\agent_tools_toolkit.egg-info\\top_level.txt"
+      ],
+      "target_path": "docs/diversos/top_level.txt",
+      "merge_strategy": "content_merge",
+      "reason": "Merge duplicate documents"
+    },
+    {
+      "source_paths": [
+        "scripts\\backups\\backup_20251015_231842\\README.md"
+      ],
+      "target_path": "docs/diversos/README.md",
+      "merge_strategy": "content_merge",
+      "reason": "Merge duplicate documents"
+    },
+    {
+      "source_paths": [
+        "analise_projeto_tasks.md",
+        "decomposed_mcp_microtasks.md",
+        "GUIA_CONSOLIDADO_TAREFAS_FINAIS.md",
+        ".kiro\\specs\\copilot-instructions-improvement\\tasks.md",
+        ".kiro\\specs\\otimizacao-grandes-volumes\\tasks.md",
+        "scripts\\.kiro\\specs\\project-refactoring\\tasks.md"
+      ],
+      "target_path": "docs/tecnica/api/debug_decompose_result.md",
+      "merge_strategy": "content_merge",
+      "reason": "Merge duplicate documents"
+    },
+    {
+      "source_paths": [
+        "IMPLEMENTATION_SUMMARY.md"
+      ],
+      "target_path": "docs/tecnica/arquitetura/RESUMO_EXECUTIVO_IMPLEMENTACOES.md",
+      "merge_strategy": "content_merge",
+      "reason": "Merge duplicate documents"
+    },
+    {
+      "source_paths": [
+        "resultado_blog_exemplo.md"
+      ],
+      "target_path": "docs/tecnica/api/resultado_sistema_de_blog.md",
+      "merge_strategy": "content_merge",
+      "reason": "Merge duplicate documents"
+    },
+    {
+      "source_paths": [
+        "consolidacao_design.md"
+      ],
+      "target_path": "docs/especificacoes/design/analise_projeto_design.md",
+      "merge_strategy": "content_merge",
+      "reason": "Merge duplicate documents"
+    },
+    {
+      "source_paths": [
+        ".kiro\\specs\\copilot-instructions-improvement\\design.md"
+      ],
+      "target_path": "docs/especificacoes/design/design.md",
+      "merge_strategy": "content_merge",
+      "reason": "Merge duplicate documents"
+    },
+    {
+      "source_paths": [
+        ".kiro\\specs\\otimizacao-grandes-volumes\\requirements.md",
+        "scripts\\.kiro\\specs\\project-refactoring\\requirements.md"
+      ],
+      "target_path": "docs/especificacoes/requisitos/requirements.md",
+      "merge_strategy": "content_merge",
+      "reason": "Merge duplicate documents"
+    },
+    {
+      "source_paths": [
+        "src\\agent_tools_toolkit.egg-info\\SOURCES.txt"
+      ],
+      "target_path": "docs/diversos/SOURCES.txt",
+      "merge_strategy": "content_merge",
+      "reason": "Merge duplicate documents"
+    }
+  ],
+  "deletions": [],
+  "new_files": [
+    {
+      "path": "docs/index.md",
+      "content_template": "indice_principal",
+      "doc_type": "readme",
+      "reason": "Portal principal da documentação"
+    },
+    {
+      "path": "docs/tecnica/index.md",
+      "content_template": "indice_tecnico",
+      "doc_type": "readme",
+      "reason": "Índice da documentação técnica"
+    },
+    {
+      "path": "docs/usuario/index.md",
+      "content_template": "indice_usuario",
+      "doc_type": "readme",
+      "reason": "Índice da documentação do usuário"
+    },
+    {
+      "path": "docs/especificacoes/index.md",
+      "content_template": "indice_specs",
+      "doc_type": "readme",
+      "reason": "Índice das especificações"
+    },
+    {
+      "path": "docs/executivo/index.md",
+      "content_template": "indice_executivo",
+      "doc_type": "readme",
+      "reason": "Índice da documentação executiva"
+    },
+    {
+      "path": "docs/contribuicao/index.md",
+      "content_template": "indice_contribuicao",
+      "doc_type": "readme",
+      "reason": "Índice das diretrizes de contribuição"
+    }
+  ],
+  "estimated_time_minutes": 340,
+  "backup_required": true,
+  "created_timestamp": "2025-10-16T22:16:19.318977"
+}

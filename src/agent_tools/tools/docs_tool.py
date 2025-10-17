@@ -54,7 +54,6 @@ def generate_project_documentation(project_path: str) -> str:
 
         # Usar DataVolumeManager otimizado
         console_view = ConsoleView()
-        volume_manager = DataVolumeManager(console_view)
         volume_manager = DataVolumeManager(view=console_view)
         
         # Configurar para documentação (preservar estruturas importantes)

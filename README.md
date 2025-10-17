@@ -188,79 +188,79 @@ O toolkit é composto por 14 ferramentas, divididas em dois conjuntos principais
 
 **Status**: 49% implementado (3/9 ferramentas do roadmap) - Base sólida e funcional
 
-### 🌐 **Servidor MCP Dinâmico - NOVO!**
+### 🌐 **Integração MCP com Gemini CLI - COMPLETA!**
 
-O projeto agora inclui um **Servidor MCP (Model Context Protocol) Dinâmico** que expõe automaticamente todas as ferramentas para integração com Gemini CLI e outras ferramentas compatíveis.
+O projeto agora inclui uma **integração completa com o Gemini CLI** através do protocolo MCP (Model Context Protocol), permitindo usar todas as ferramentas do agent_tools diretamente através de prompts de linguagem natural no Gemini CLI.
 
-#### 🚀 **Descoberta Automática de Ferramentas**
+#### 🚀 **Servidor MCP Dinâmico**
 
-- **Escaneamento Dinâmico**: Descobre automaticamente 34+ ferramentas do agent_tools
+- **Descoberta Automática**: Escaneia e registra automaticamente todas as ferramentas disponíveis
+- **Execução Genérica**: Sistema unificado para executar qualquer ferramenta via HTTP
 - **Cache Inteligente**: Sistema de cache com TTL para performance otimizada
-- **Monitoramento de Arquivos**: Detecta mudanças e atualiza automaticamente
-- **Análise Híbrida**: Combinação de análise estática (AST) e carregamento dinâmico
-- **Fallback Robusto**: Funciona mesmo com problemas de import
+- **Tratamento de Erros**: Sistema robusto de captura e formatação de erros
+- **Logging Estruturado**: Logs detalhados para auditoria e debugging
 
-#### ⚡ **Performance e Capacidades**
-
-```
-✅ Total de ferramentas: 35 (1 manual + 34 dinâmicas)
-✅ Ferramentas funcionais: 10 (com execução completa)
-✅ Ferramentas com metadados: 24 (placeholders para imports com erro)
-✅ Tempo de descoberta: ~2-3 segundos
-✅ Cache hit rate: >95%
-```
-
-#### 🔧 **Uso Rápido**
+#### ⚡ **Configuração Rápida**
 
 ```bash
-# Iniciar servidor MCP
-uvicorn src.mcp_server.main:app --port 8000 --reload
+# 1. Iniciar servidor MCP
+python start_mcp_server.py
 
-# Testar descoberta
-curl http://localhost:8000/
+# 2. Configurar Gemini CLI (~/.gemini/settings.json)
+{
+  "mcp_servers": {
+    "agent_tools": {
+      "base_url": "http://127.0.0.1:8000",
+      "endpoints": {
+        "list_tools": "/",
+        "execute_tool": "/tools/{tool_name}"
+      }
+    }
+  }
+}
 
-# Executar ferramenta
-curl -X POST http://localhost:8000/tools/echo_tool \
-  -H "Content-Type: application/json" \
-  -d '{"args": {"text": "Hello MCP!"}}'
+# 3. Usar no Gemini CLI
+gemini "Use planning_tool para criar plano de sistema de e-commerce"
 ```
 
-#### 📋 **Ferramentas Disponíveis via MCP**
+#### 📋 **Ferramentas Disponíveis via Gemini CLI**
 
-**Funcionais (10):**
-- `create_action_plan` - Geração de planos de ação
-- `analyze_code_quality` - Análise de qualidade de código
-- `generate_spec` - Geração de especificações
-- `decompose_into_tasks` - Decomposição em tarefas
-- `validate_implementation` - Validação de implementações
-- E mais...
+**Ferramentas Básicas:**
+- `quality_tool` - Análise de qualidade de código
+- `docs_tool` - Geração de documentação
+- `planning_tool` - Planejamento de projetos
+- `architecture_tool` - Design de arquitetura
+- `requirements_tool` - Criação de requisitos
+- `testing_tool` - Geração de testes
 
-**Com Metadados (24):**
-- `propose_architecture` - Proposta de arquitetura
-- `analyze_existing_architecture` - Análise de arquitetura
-- `generate_project_documentation` - Documentação de projeto
-- E mais...
+**Ferramentas Metodológicas:**
+- `spec_tool` - Geração de especificações estruturadas
+- `impact_analysis` - Análise de impacto de mudanças
+- `task_decomposition` - Decomposição em tarefas executáveis
+- `conductor` - Orquestração completa de fluxos
 
-#### 🎯 **Integração Gemini CLI**
+#### 🎯 **Fluxo de Integração**
 
-O servidor MCP permite usar todas as ferramentas do agent_tools diretamente no Gemini CLI:
+1. **Descoberta**: Gemini CLI consulta `/` para listar ferramentas
+2. **Execução**: Envia requisições POST para `/tools/{tool_name}`
+3. **Processamento**: Servidor valida parâmetros e executa ferramenta
+4. **Resposta**: Retorna resultados formatados em JSON
 
-```bash
-# Configurar Gemini CLI para usar o servidor MCP
-# (Documentação completa em desenvolvimento)
+#### 🔧 **Recursos Avançados**
 
-# Usar ferramentas via Gemini CLI
-gemini "Use create_action_plan para planejar implementação de autenticação"
-gemini "Analise a qualidade do código em src/components/"
-```
+- **Timeout Configurável**: Controle de tempo limite para execuções longas
+- **Validação de Parâmetros**: Verificação automática baseada em metadados
+- **Health Check**: Endpoint `/health` para monitoramento
+- **Refresh Manual**: Endpoint para atualizar registry de ferramentas
+- **Métricas**: Estatísticas de uso e performance
 
 #### 📖 **Documentação Completa**
 
-- **[README do Servidor MCP](src/mcp_server/README.md)** - Guia completo de uso
-- **[Documentação Técnica](docs/IMPLEMENTACOES_MCP_SERVER.md)** - Detalhes de implementação
-- **[Changelog](CHANGELOG_MCP_SERVER.md)** - Histórico de mudanças
+- **[Guia de Integração Gemini CLI](docs/GEMINI_CLI_MCP_INTEGRATION.md)** - Documentação técnica completa
+- **[Troubleshooting e FAQ](docs/GEMINI_CLI_MCP_INTEGRATION.md#troubleshooting)** - Solução de problemas comuns
+- **[Processo de Adição de Ferramentas](docs/GEMINI_CLI_MCP_INTEGRATION.md#processo-de-adição-de-novas-ferramentas)** - Como adicionar novas ferramentas
 
-**Status**: ✅ **Funcional** (v0.2.0) - Descoberta dinâmica e cache implementados
+**Status**: ✅ **Implementação Completa** - Servidor MCP funcional com integração Gemini CLI
 
 ## Pré-requisitos
 
@@ -583,6 +583,69 @@ Você pode testar se a API está configurada corretamente executando o módulo `
 
 Se tudo estiver configurado corretamente, você deverá ver uma lista dos modelos Gemini disponíveis.
 
+## 🚀 Início Rápido - Integração MCP com Gemini CLI
+
+Para usar as ferramentas diretamente no Gemini CLI através do protocolo MCP:
+
+### 1. Iniciar o Servidor MCP
+
+```bash
+# Iniciar servidor na porta 8000
+python start_mcp_server.py
+
+# Verificar se está funcionando
+curl http://127.0.0.1:8000/health
+```
+
+### 2. Configurar Gemini CLI
+
+Edite o arquivo de configuração do Gemini CLI:
+
+**Windows**: `%USERPROFILE%\.gemini\settings.json`
+**Linux/macOS**: `~/.gemini/settings.json`
+
+```json
+{
+  "mcp_servers": {
+    "agent_tools": {
+      "base_url": "http://127.0.0.1:8000",
+      "endpoints": {
+        "list_tools": "/",
+        "execute_tool": "/tools/{tool_name}"
+      },
+      "timeout": 300
+    }
+  }
+}
+```
+
+### 3. Usar no Gemini CLI
+
+```bash
+# Listar ferramentas disponíveis
+gemini "Quais ferramentas estão disponíveis?"
+
+# Usar ferramentas específicas
+gemini "Use planning_tool para criar um plano de sistema de blog"
+gemini "Use quality_tool para analisar o código em src/"
+gemini "Use docs_tool para gerar documentação do projeto"
+```
+
+### 4. Exemplos de Uso Avançado
+
+```bash
+# Fluxo completo de desenvolvimento
+gemini "Use spec_tool para criar especificação de API REST"
+gemini "Use impact_analysis para analisar impacto de adicionar autenticação"
+gemini "Use task_decomposition para decompor em tarefas executáveis"
+
+# Análise e validação
+gemini "Use quality_tool para analisar qualidade do código"
+gemini "Use testing_tool para gerar esqueleto de testes"
+```
+
+Para documentação completa da integração MCP, consulte: **[docs/GEMINI_CLI_MCP_INTEGRATION.md](docs/GEMINI_CLI_MCP_INTEGRATION.md)**
+
 ## Exemplos de Uso End-to-End
 
 ### Workflow 1: Do Conceito à Documentação
@@ -836,6 +899,90 @@ agent-tools-toolkit/
 └── README.md                        # Este arquivo
 ```
 
+## 🛠️ Configuração do Ambiente de Desenvolvimento
+
+### Configuração Completa para Desenvolvimento
+
+```bash
+# 1. Clone e configure o ambiente
+git clone <url_do_repositorio>
+cd agent-tools-toolkit
+python -m venv venv
+source venv/bin/activate  # Linux/macOS
+# ou .\venv\Scripts\activate  # Windows
+
+# 2. Instalar dependências de desenvolvimento
+pip install -r requirements.txt
+pip install pytest pytest-cov pytest-watch black flake8
+
+# 3. Configurar variáveis de ambiente
+cp .env.example .env
+# Editar .env com sua GEMINI_API_KEY
+
+# 4. Verificar instalação
+python -m pytest tests/ -v
+python src/agent_tools/run_agent.py
+```
+
+### Configuração do Servidor MCP para Desenvolvimento
+
+```bash
+# 1. Instalar dependências do servidor MCP
+pip install fastapi uvicorn
+
+# 2. Iniciar servidor em modo desenvolvimento
+python start_mcp_server.py
+# ou para hot reload:
+uvicorn src.mcp_server.main:app --port 8000 --reload
+
+# 3. Testar endpoints
+curl http://127.0.0.1:8000/health
+curl http://127.0.0.1:8000/
+```
+
+### Configuração do Gemini CLI para Desenvolvimento
+
+```bash
+# 1. Instalar Gemini CLI (se necessário)
+# Seguir instruções oficiais do Google
+
+# 2. Configurar para desenvolvimento local
+mkdir -p ~/.gemini
+cat > ~/.gemini/settings.json << EOF
+{
+  "mcp_servers": {
+    "agent_tools_dev": {
+      "base_url": "http://127.0.0.1:8000",
+      "endpoints": {
+        "list_tools": "/",
+        "execute_tool": "/tools/{tool_name}"
+      },
+      "timeout": 300,
+      "retry_attempts": 3
+    }
+  }
+}
+EOF
+
+# 3. Testar integração
+gemini "Listar ferramentas disponíveis"
+```
+
+### Estrutura de Desenvolvimento
+
+```
+agent-tools-toolkit/
+├── .env                             # Configurações locais (criar)
+├── .env.example                     # Template de configuração
+├── start_mcp_server.py              # Script de inicialização do servidor
+├── src/
+│   ├── agent_tools/                 # Código principal
+│   └── mcp_server/                  # Servidor MCP
+├── tests/                           # Suite de testes
+├── docs/                            # Documentação
+└── .kiro/specs/servidor-mcp/        # Especificação da implementação
+```
+
 ## =🚀 Desenvolvimento e Testes
 
 ### Executando Testes Durante Desenvolvimento
@@ -852,6 +999,27 @@ ptw tests/ -- -v
 
 # Executar com cobertura
 python -m pytest tests/ --cov=agent_tools --cov-report=html
+```
+
+### Testando a Integração MCP
+
+```bash
+# 1. Iniciar servidor MCP
+python start_mcp_server.py &
+
+# 2. Testar descoberta de ferramentas
+curl http://127.0.0.1:8000/ | jq
+
+# 3. Testar execução de ferramenta
+curl -X POST http://127.0.0.1:8000/tools/echo_tool \
+  -H "Content-Type: application/json" \
+  -d '{"parameters": {"text": "Hello MCP!"}}'
+
+# 4. Testar health check
+curl http://127.0.0.1:8000/health
+
+# 5. Parar servidor
+pkill -f start_mcp_server.py
 ```
 
 ### Adicionando Novos Testes
@@ -894,6 +1062,7 @@ class TestNovaClasse:
 - ✅ **Docstrings obrigatórias** para classes e métodos públicos
 - ✅ **Type hints** para melhor documentação
 - ✅ **Tratamento de erros** adequado
+- ✅ **Testes de integração MCP** para novas ferramentas
 
 ## Contribuindo
 
@@ -927,6 +1096,13 @@ Este projeto está disponível sob a licença MIT. Consulte o arquivo LICENSE pa
 **Desenvolvido com ❤️ e IA**
 
 ## 📚 Documentação Completa
+
+### 🌐 Integração MCP com Gemini CLI (IMPLEMENTADO!)
+
+- **[Guia de Integração Gemini CLI](docs/GEMINI_CLI_MCP_INTEGRATION.md)** - Documentação técnica completa da integração
+- **[Troubleshooting e FAQ](docs/GEMINI_CLI_MCP_INTEGRATION.md#troubleshooting)** - Solução de problemas comuns
+- **[Processo de Adição de Ferramentas](docs/GEMINI_CLI_MCP_INTEGRATION.md#processo-de-adição-de-novas-ferramentas)** - Como adicionar novas ferramentas
+- **[Especificação Técnica](.kiro/specs/servidor-mcp/)** - Requisitos, design e implementação
 
 ### 🚀 Sistema de Otimização (IMPLEMENTADO!)
 

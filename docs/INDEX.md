@@ -31,5 +31,5 @@ Bem-vindo ao portal abrangente de documentação do Agent Tools Toolkit. Este po
 
 ---
 
-*Última atualização: 16/10/2025*
-*Total de documentos: Calculando...*
+*Última atualização: 2025-10-17*
+*Total de documentos: 0*

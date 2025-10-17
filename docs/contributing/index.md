@@ -2,28 +2,34 @@
 
 Guidelines and resources for project contributors
 
-## Sections
+## Navegação
 
-### [Guidelines](guidelines/)
+### 📚 [Documentação Técnica](tecnica/)
+- Referência da API
+- Documentação de Arquitetura  
+- Detalhes de Implementação
 
-Documentation related to guidelines
+### 👥 [Documentação do Usuário](usuario/)
+- Guias do Usuário
+- Tutoriais
+- Solução de Problemas
 
-### [Templates](templates/)
+### 📋 [Especificações](especificacoes/)
+- Requisitos
+- Documentos de Design
+- Lista de Tarefas
 
-Documentation related to templates
+### 📊 [Documentação Executiva](executivo/)
+- Relatórios de Status
+- Resumos Executivos
+- Roadmap do Projeto
 
-### [Processes](processes/)
-
-Documentation related to processes
-
-## Navigation
-
-- [← Back to Main Portal](../index.md)
-- [Technical](../technical/)
-- [User](../user/)
-- [Specs](../specs/)
-- [Executive](../executive/)
+### 🤝 [Contribuição](contribuicao/)
+- Diretrizes de Contribuição
+- Configuração de Desenvolvimento
+- Padrões de Código
 
 ---
 
-*Last updated: 2025-10-16*
+*Última atualização: 2025-10-17*
+*Total de documentos: 0*

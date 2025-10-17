@@ -115,7 +115,7 @@ class AgentPresenter:
         
         # Carregar configurações de otimização
         self.optimization_config = load_optimization_config()
-        self.data_volume_manager = DataVolumeManager(view)
+        self.data_volume_manager = DataVolumeManager(self.view)
         
         # Inicializar sistema conversacional
         conversation_config = ConversationConfig()
