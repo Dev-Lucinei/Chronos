@@ -15,6 +15,7 @@ from .models import (
 )
 from .tool_registry import tool_registry
 from .tool_executor import get_tool_executor, ExecutionStatus, ExecutionConfig
+from .tool_descriptions import validate_tool_parameters, generate_tool_help
 
 app = FastAPI(
     title="Agent Tools MCP Server",
@@ -27,6 +28,38 @@ async def list_tools():
     """Endpoint raiz que lista as ferramentas disponíveis (MCP)."""
     return tool_registry.get_all_definitions()
 
+@app.get("/tools/enhanced")
+async def list_enhanced_tools():
+    """Endpoint que lista ferramentas com descrições aprimoradas e exemplos."""
+    from .tool_descriptions import get_all_enhanced_tools, get_tool_usage_examples, get_tool_return_format
+    
+    enhanced_tools = []
+    all_tools = tool_registry.get_all_definitions()
+    
+    for tool_def in all_tools:
+        tool_info = {
+            "name": tool_def.name,
+            "description": tool_def.description,
+            "parameters": [
+                {
+                    "name": param.name,
+                    "type": param.type,
+                    "description": param.description
+                }
+                for param in tool_def.parameters
+            ],
+            "is_enhanced": tool_def.name in get_all_enhanced_tools(),
+            "examples": get_tool_usage_examples(tool_def.name),
+            "return_format": get_tool_return_format(tool_def.name)
+        }
+        enhanced_tools.append(tool_info)
+    
+    return {
+        "tools": enhanced_tools,
+        "total_tools": len(enhanced_tools),
+        "enhanced_count": len([t for t in enhanced_tools if t["is_enhanced"]])
+    }
+
 @app.post("/tools/{tool_name}", response_model=ToolExecutionResponse)
 async def execute_tool(tool_name: str, request: ToolCallRequest):
     """Endpoint genérico para executar qualquer ferramenta registrada usando ToolExecutor."""
@@ -34,6 +67,14 @@ async def execute_tool(tool_name: str, request: ToolCallRequest):
     
     if not executor:
         raise HTTPException(status_code=500, detail="Executor de ferramentas não configurado.")
+    
+    # Validar parâmetros se a ferramenta tem descrição aprimorada
+    is_valid, validation_errors = validate_tool_parameters(tool_name, request.args)
+    if not is_valid:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Parâmetros inválidos para '{tool_name}': {'; '.join(validation_errors)}"
+        )
     
     # Executa ferramenta usando o executor
     execution_result = executor.execute_tool(tool_name, request.args)
@@ -198,6 +239,37 @@ async def reset_execution_stats():
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Erro ao resetar estatísticas: {e}")
+
+@app.get("/tools/{tool_name}/help")
+async def get_tool_help(tool_name: str):
+    """Endpoint para obter ajuda detalhada sobre uma ferramenta específica."""
+    try:
+        # Verificar se a ferramenta existe
+        tool_def = tool_registry.get_tool_definition(tool_name)
+        if not tool_def:
+            raise HTTPException(status_code=404, detail=f"Ferramenta '{tool_name}' não encontrada.")
+        
+        # Gerar ajuda detalhada
+        help_content = generate_tool_help(tool_name)
+        
+        return {
+            "tool_name": tool_name,
+            "help_content": help_content,
+            "basic_description": tool_def.description,
+            "parameters": [
+                {
+                    "name": param.name,
+                    "type": param.type,
+                    "description": param.description
+                }
+                for param in tool_def.parameters
+            ]
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Erro ao gerar ajuda: {e}")
 
 @app.get("/execution/config")
 async def get_execution_config():
