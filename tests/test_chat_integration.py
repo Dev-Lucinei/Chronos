@@ -7,10 +7,9 @@ funciona no contexto do chat interativo
 import sys
 import os
 import json
-sys.path.insert(0, 'src')
 
-from src.agent_tools.core.tool_executor import ToolExecutor
-from src.agent_tools.core.state import ToolRegistry
+from agent_tools.core.tool_executor import ToolExecutor
+from agent_tools.core.state import ToolRegistry
 
 def test_tool_registry():
     """Testa se a ferramenta está registrada corretamente"""

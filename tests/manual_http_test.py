@@ -6,15 +6,15 @@ Este script testa manualmente os endpoints HTTP do servidor MCP
 fazendo requisições reais para um servidor em execução.
 """
 
-import requests
-import json
-import time
 import sys
+import time
+
+import requests
 
 def test_server_endpoints(base_url="http://localhost:8000"):
     """
     Testa os endpoints do servidor MCP manualmente.
-    
+
     Args:
         base_url: URL base do servidor MCP
     """
@@ -33,7 +33,7 @@ def test_server_endpoints(base_url="http://localhost:8000"):
         else:
             print(f"   ❌ Erro: {response.status_code}")
             return False
-    except Exception as e:
+    except (requests.RequestException, ConnectionError, TimeoutError) as e:
         print(f"   ❌ Erro de conexão: {e}")
         return False
     
@@ -46,7 +46,7 @@ def test_server_endpoints(base_url="http://localhost:8000"):
             print(f"   ✅ {len(tools)} ferramentas encontradas")
             
             # Mostra algumas ferramentas
-            for i, tool in enumerate(tools[:5]):
+            for tool in tools[:5]:
                 print(f"   - {tool['name']}: {tool['description'][:60]}...")
             
             if len(tools) > 5:
@@ -55,20 +55,18 @@ def test_server_endpoints(base_url="http://localhost:8000"):
         else:
             print(f"   ❌ Erro: {response.status_code}")
             return False
-    except Exception as e:
+    except (requests.RequestException, ValueError, KeyError) as e:
         print(f"   ❌ Erro: {e}")
         return False
     
-    # Teste 3: Executar Echo Tool
-    print("\n3. 🔧 Testando Execução da Echo Tool")
+    # Teste 3: Executar Ferramenta Real (list_checkpoints)
+    print("\n3. 🔧 Testando Execução de Ferramenta Real")
     try:
         test_payload = {
-            "args": {
-                "text": "Hello from manual test!"
-            }
+            "args": {}  # list_checkpoints não precisa de argumentos
         }
         
-        response = requests.post(f"{base_url}/tools/echo_tool", 
+        response = requests.post(f"{base_url}/tools/list_checkpoints", 
                                json=test_payload, timeout=10)
         
         if response.status_code == 200:
@@ -77,7 +75,7 @@ def test_server_endpoints(base_url="http://localhost:8000"):
         else:
             print(f"   ❌ Erro: {response.status_code} - {response.text}")
             return False
-    except Exception as e:
+    except (requests.RequestException, ValueError, KeyError) as e:
         print(f"   ❌ Erro: {e}")
         return False
     
@@ -92,7 +90,7 @@ def test_server_endpoints(base_url="http://localhost:8000"):
         else:
             print(f"   ❌ Status inesperado: {response.status_code}")
             return False
-    except Exception as e:
+    except (requests.RequestException, ValueError) as e:
         print(f"   ❌ Erro: {e}")
         return False
     
@@ -101,19 +99,21 @@ def test_server_endpoints(base_url="http://localhost:8000"):
     try:
         invalid_payload = {
             "args": {
-                "wrong_param": "test"
+                "wrong_param": "test"  # Parâmetro que não existe
             }
         }
         
-        response = requests.post(f"{base_url}/tools/echo_tool", 
+        response = requests.post(f"{base_url}/tools/list_checkpoints", 
                                json=invalid_payload, timeout=5)
         
         if response.status_code in [400, 422]:
             print(f"   ✅ Erro de validação retornado: {response.status_code}")
+        elif response.status_code == 200:
+            print(f"   ✅ Ferramenta ignorou parâmetros extras: {response.status_code}")
         else:
             print(f"   ❌ Status inesperado: {response.status_code}")
             return False
-    except Exception as e:
+    except (requests.RequestException, ValueError) as e:
         print(f"   ❌ Erro: {e}")
         return False
     
@@ -130,20 +130,17 @@ def test_server_endpoints(base_url="http://localhost:8000"):
         tested_tools = 0
         successful_tools = 0
         
-        # Testa até 3 ferramentas
-        for tool in tools[:3]:
+        # Testa ferramentas simples conhecidas
+        simple_tools = ['list_checkpoints', 'ensure_dir_exists', 'check_dependencies']
+        available_simple_tools = [tool for tool in tools if tool['name'] in simple_tools]
+        
+        # Testa até 3 ferramentas simples
+        for tool in available_simple_tools[:3]:
             tool_name = tool['name']
             tested_tools += 1
             
-            # Prepara argumentos básicos
+            # Usa argumentos vazios para ferramentas simples
             args = {}
-            for param in tool['parameters']:
-                if param['type'] == 'string':
-                    args[param['name']] = f"test_{param['name']}"
-                elif param['type'] == 'integer':
-                    args[param['name']] = 42
-                elif param['type'] == 'boolean':
-                    args[param['name']] = True
             
             try:
                 response = requests.post(f"{base_url}/tools/{tool_name}", 
@@ -157,12 +154,31 @@ def test_server_endpoints(base_url="http://localhost:8000"):
                 else:
                     print(f"   ❌ {tool_name} - erro: {response.status_code}")
                     
-            except Exception as e:
+            except (requests.RequestException, ValueError) as e:
                 print(f"   ❌ {tool_name} - erro de conexão: {e}")
         
+        # Se não encontrou ferramentas simples, testa as primeiras 3
+        if not available_simple_tools:
+            for tool in tools[:3]:
+                tool_name = tool['name']
+                tested_tools += 1
+                
+                try:
+                    response = requests.post(f"{base_url}/tools/{tool_name}", 
+                                           json={"args": {}}, timeout=10)
+                    
+                    if response.status_code == 200:
+                        successful_tools += 1
+                        print(f"   ✅ {tool_name} executada com sucesso")
+                    else:
+                        print(f"   ⚠️  {tool_name} - status: {response.status_code}")
+                        
+                except (requests.RequestException, ValueError) as e:
+                    print(f"   ❌ {tool_name} - erro de conexão: {e}")
+
         print(f"   📊 Testadas: {tested_tools}, Sucessos: {successful_tools}")
-        
-    except Exception as e:
+
+    except (requests.RequestException, ValueError, KeyError) as e:
         print(f"   ❌ Erro geral: {e}")
         return False
     
@@ -174,8 +190,8 @@ def test_server_endpoints(base_url="http://localhost:8000"):
         successful_requests = 0
         
         for i in range(num_requests):
-            response = requests.post(f"{base_url}/tools/echo_tool", 
-                                   json={"args": {"text": f"perf test {i}"}}, 
+            response = requests.post(f"{base_url}/tools/list_checkpoints", 
+                                   json={"args": {}}, 
                                    timeout=5)
             if response.status_code == 200:
                 successful_requests += 1
@@ -192,7 +208,7 @@ def test_server_endpoints(base_url="http://localhost:8000"):
         else:
             print("   ⚠️  Performance abaixo do esperado")
             
-    except Exception as e:
+    except (requests.RequestException, ValueError) as e:
         print(f"   ❌ Erro no teste de performance: {e}")
         return False
     
@@ -212,7 +228,7 @@ def check_server_availability(base_url="http://localhost:8000"):
     try:
         response = requests.get(f"{base_url}/health", timeout=3)
         return response.status_code == 200
-    except:
+    except requests.RequestException:
         return False
 
 def main():

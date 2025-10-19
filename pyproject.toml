@@ -18,7 +18,7 @@ dependencies = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["agent_tools*"]
+include = ["agent_tools*", "mcp_server*"]
 exclude = ["tests*"]
 
 [tool.pytest.ini_options]

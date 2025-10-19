@@ -15,8 +15,8 @@ import threading
 from unittest.mock import Mock, patch, MagicMock
 from typing import Dict, Any
 
-from src.mcp_server.tool_registry import ToolRegistry
-from src.mcp_server.models import ToolDefinition, ToolParameter
+from mcp_server.tool_registry import ToolRegistry
+from mcp_server.models import ToolDefinition, ToolParameter
 
 
 class TestToolRegistry:

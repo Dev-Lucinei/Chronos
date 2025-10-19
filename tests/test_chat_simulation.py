@@ -7,11 +7,10 @@ para identificar problemas específicos
 import sys
 import os
 import json
-sys.path.insert(0, 'src')
 
-from src.agent_tools.core.agent_presenter import AgentPresenter
-from src.agent_tools.core.state import ApplicationState
-from src.agent_tools.core.view import ConsoleView
+from agent_tools.core.agent_presenter import AgentPresenter
+from agent_tools.core.state import ApplicationState
+from agent_tools.core.view import ConsoleView
 
 def simulate_chat_interaction():
     """Simula uma interação completa do chat"""

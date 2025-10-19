@@ -106,8 +106,14 @@ class ToolDiscovery:
                     else:
                         logger.warning("Ferramenta duplicada ignorada: %s", tool_def.name)
 
-            except (ImportError, ModuleNotFoundError, SyntaxError, OSError) as e:
-                logger.error("Erro ao processar arquivo %s: %s", py_file, e)
+            except ModuleNotFoundError as e:
+                logger.error("Módulo não encontrado ao processar arquivo %s: %s", py_file, e)
+            except ImportError as e:
+                logger.error("Erro de importação ao processar arquivo %s: %s", py_file, e)
+            except SyntaxError as e:
+                logger.error("Erro de sintaxe ao processar arquivo %s: %s", py_file, e)
+            except OSError as e:
+                logger.error("Erro de sistema ao processar arquivo %s: %s", py_file, e)
     
     def extract_tool_metadata(self, module_path: str) -> List[tuple[ToolDefinition, Callable]]:
         """
@@ -155,8 +161,10 @@ class ToolDiscovery:
                             enhanced_def = enhance_tool_definition(tool_def)
                             tools.append((enhanced_def, obj))
 
-            except (ImportError, ModuleNotFoundError, AttributeError, RuntimeError) as e:
-                logger.error("Erro ao carregar módulo %s: %s", module_path, e)
+            except ModuleNotFoundError as e:
+                logger.error("Módulo não encontrado ao carregar %s: %s", module_path, e)
+            except ImportError as e:
+                logger.error("Erro de importação ao carregar módulo %s: %s", module_path, e)
                 # Se falhar o carregamento dinâmico, usa apenas informações estáticas
                 for func_name, func_info in static_info.items():
                     if func_info.get('is_public', False):
@@ -165,6 +173,10 @@ class ToolDiscovery:
                             # Aplicar descrições aprimoradas se disponíveis
                             enhanced_def = enhance_tool_definition(tool_def)
                             tools.append((enhanced_def, None))  # Função não disponível
+            except AttributeError as e:
+                logger.error("Erro de atributo ao carregar módulo %s: %s", module_path, e)
+            except RuntimeError as e:
+                logger.error("Erro de runtime ao carregar módulo %s: %s", module_path, e)
             finally:
                 # Restaura o sys.path original
                 sys.path[:] = original_path
@@ -172,8 +184,12 @@ class ToolDiscovery:
                 if module_name in sys.modules:
                     del sys.modules[module_name]
 
-        except (OSError, UnicodeDecodeError, ValueError) as e:
-            logger.error("Erro ao extrair metadados de %s: %s", module_path, e)
+        except OSError as e:
+            logger.error("Erro de sistema ao extrair metadados de %s: %s", module_path, e)
+        except UnicodeDecodeError as e:
+            logger.error("Erro de codificação ao extrair metadados de %s: %s", module_path, e)
+        except ValueError as e:
+            logger.error("Erro de valor ao extrair metadados de %s: %s", module_path, e)
 
         return tools
     
@@ -206,8 +222,12 @@ class ToolDiscovery:
                     }
                     functions_info[node.name] = func_info
 
-        except (OSError, UnicodeDecodeError, SyntaxError) as e:
-            logger.debug("Erro na análise estática de %s: %s", module_path, e)
+        except OSError as e:
+            logger.debug("Erro de sistema na análise estática de %s: %s", module_path, e)
+        except UnicodeDecodeError as e:
+            logger.debug("Erro de codificação na análise estática de %s: %s", module_path, e)
+        except SyntaxError as e:
+            logger.debug("Erro de sintaxe na análise estática de %s: %s", module_path, e)
 
         return functions_info
     
@@ -267,8 +287,11 @@ class ToolDiscovery:
                 parameters=parameters
             )
 
-        except (KeyError, TypeError) as e:
-            logger.error("Erro ao criar definição estática para %s: %s", name, e)
+        except KeyError as e:
+            logger.error("Erro de chave ao criar definição estática para %s: %s", name, e)
+            return None
+        except TypeError as e:
+            logger.error("Erro de tipo ao criar definição estática para %s: %s", name, e)
             return None
     
     def _is_tool_function(self, name: str, func: Callable) -> bool:
@@ -295,7 +318,9 @@ class ToolDiscovery:
             inspect.signature(func)
             # Deve ter pelo menos um parâmetro ou ser uma função sem parâmetros
             return True
-        except (ValueError, TypeError):
+        except ValueError:
+            return False
+        except TypeError:
             return False
     
     def _create_tool_definition(self, name: str, func: Callable) -> Optional[ToolDefinition]:
@@ -322,8 +347,11 @@ class ToolDiscovery:
                 parameters=parameters
             )
 
-        except (AttributeError, TypeError) as e:
-            logger.error("Erro ao criar definição para %s: %s", name, e)
+        except AttributeError as e:
+            logger.error("Erro de atributo ao criar definição para %s: %s", name, e)
+            return None
+        except TypeError as e:
+            logger.error("Erro de tipo ao criar definição para %s: %s", name, e)
             return None
     
     def _extract_description(self, docstring: str) -> str:
@@ -376,8 +404,12 @@ class ToolDiscovery:
                     description=param_description
                 ))
 
-        except (ValueError, TypeError, AttributeError) as e:
-            logger.error("Erro ao extrair parâmetros de %s: %s", func.__name__, e)
+        except ValueError as e:
+            logger.error("Erro de valor ao extrair parâmetros de %s: %s", func.__name__, e)
+        except TypeError as e:
+            logger.error("Erro de tipo ao extrair parâmetros de %s: %s", func.__name__, e)
+        except AttributeError as e:
+            logger.error("Erro de atributo ao extrair parâmetros de %s: %s", func.__name__, e)
 
         return parameters
     
@@ -548,8 +580,10 @@ class ToolDiscovery:
             for callback in self._refresh_callbacks:
                 try:
                     callback()
-                except (TypeError, RuntimeError) as e:
-                    logger.error("Erro ao executar callback de refresh: %s", e)
+                except TypeError as e:
+                    logger.error("Erro de tipo ao executar callback de refresh: %s", e)
+                except RuntimeError as e:
+                    logger.error("Erro de runtime ao executar callback de refresh: %s", e)
 
 
 if WATCHDOG_AVAILABLE:

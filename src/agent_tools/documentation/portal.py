@@ -89,96 +89,96 @@ class DocumentationPortal:
         
         # Technical Documentation
         technical_nav = NavigationItem(
-            title="Technical Documentation",
+            title="Documentação Técnica",
             path="/technical",
             category=CategoryType.TECHNICAL,
-            description="API documentation, architecture guides, and implementation details",
+            description="Documentação de API, guias de arquitetura e detalhes de implementação",
             icon="🔧"
         )
         
         technical_nav.children = [
-            NavigationItem("API Reference", "/technical/api", CategoryType.TECHNICAL, 
-                         description="Complete API documentation and reference"),
-            NavigationItem("Architecture", "/technical/architecture", CategoryType.TECHNICAL,
-                         description="System architecture and design patterns"),
-            NavigationItem("Implementation", "/technical/implementation", CategoryType.TECHNICAL,
-                         description="Implementation guides and code examples")
+            NavigationItem("Referência da API", "/technical/api", CategoryType.TECHNICAL, 
+                         description="Documentação completa da API e referência"),
+            NavigationItem("Arquitetura", "/technical/architecture", CategoryType.TECHNICAL,
+                         description="Arquitetura do sistema e padrões de design"),
+            NavigationItem("Implementação", "/technical/implementation", CategoryType.TECHNICAL,
+                         description="Guias de implementação e exemplos de código")
         ]
         navigation.append(technical_nav)
         
         # User Documentation
         user_nav = NavigationItem(
-            title="User Documentation",
+            title="Documentação do Usuário",
             path="/user",
             category=CategoryType.USER,
-            description="User guides, tutorials, and troubleshooting",
+            description="Guias do usuário, tutoriais e solução de problemas",
             icon="👤"
         )
         
         user_nav.children = [
-            NavigationItem("Getting Started", "/user/guides", CategoryType.USER,
-                         description="Quick start guides and basic usage"),
-            NavigationItem("Tutorials", "/user/tutorials", CategoryType.USER,
-                         description="Step-by-step tutorials and examples"),
-            NavigationItem("Troubleshooting", "/user/troubleshooting", CategoryType.USER,
-                         description="Common issues and solutions")
+            NavigationItem("Primeiros Passos", "/user/guides", CategoryType.USER,
+                         description="Guias de início rápido e uso básico"),
+            NavigationItem("Tutoriais", "/user/tutorials", CategoryType.USER,
+                         description="Tutoriais passo a passo e exemplos"),
+            NavigationItem("Solução de Problemas", "/user/troubleshooting", CategoryType.USER,
+                         description="Problemas comuns e soluções")
         ]
         navigation.append(user_nav)
         
         # Specifications
         specs_nav = NavigationItem(
-            title="Specifications",
+            title="Especificações",
             path="/specs",
             category=CategoryType.SPECS,
-            description="Requirements, design documents, and task specifications",
+            description="Requisitos, documentos de design e especificações de tarefas",
             icon="📋"
         )
         
         specs_nav.children = [
-            NavigationItem("Requirements", "/specs/requirements", CategoryType.SPECS,
-                         description="Feature requirements and acceptance criteria"),
-            NavigationItem("Design Documents", "/specs/design", CategoryType.SPECS,
-                         description="System design and architecture specifications"),
-            NavigationItem("Task Lists", "/specs/tasks", CategoryType.SPECS,
-                         description="Implementation tasks and project planning")
+            NavigationItem("Requisitos", "/specs/requirements", CategoryType.SPECS,
+                         description="Requisitos de funcionalidades e critérios de aceitação"),
+            NavigationItem("Documentos de Design", "/specs/design", CategoryType.SPECS,
+                         description="Design do sistema e especificações de arquitetura"),
+            NavigationItem("Listas de Tarefas", "/specs/tasks", CategoryType.SPECS,
+                         description="Tarefas de implementação e planejamento de projeto")
         ]
         navigation.append(specs_nav)
         
         # Executive Documentation
         executive_nav = NavigationItem(
-            title="Executive Documentation",
+            title="Documentação Executiva",
             path="/executive",
             category=CategoryType.EXECUTIVE,
-            description="Reports, summaries, and project roadmaps",
+            description="Relatórios, resumos e roadmaps do projeto",
             icon="📊"
         )
         
         executive_nav.children = [
-            NavigationItem("Reports", "/executive/reports", CategoryType.EXECUTIVE,
-                         description="Project reports and status updates"),
-            NavigationItem("Summaries", "/executive/summaries", CategoryType.EXECUTIVE,
-                         description="Executive summaries and overviews"),
+            NavigationItem("Relatórios", "/executive/reports", CategoryType.EXECUTIVE,
+                         description="Relatórios do projeto e atualizações de status"),
+            NavigationItem("Resumos", "/executive/summaries", CategoryType.EXECUTIVE,
+                         description="Resumos executivos e visões gerais"),
             NavigationItem("Roadmap", "/executive/roadmap", CategoryType.EXECUTIVE,
-                         description="Project roadmap and future planning")
+                         description="Roadmap do projeto e planejamento futuro")
         ]
         navigation.append(executive_nav)
         
         # Contributing
         contributing_nav = NavigationItem(
-            title="Contributing",
+            title="Contribuição",
             path="/contributing",
             category=CategoryType.CONTRIBUTING,
-            description="Guidelines, templates, and processes for contributors",
+            description="Diretrizes, templates e processos para contribuidores",
             icon="🤝"
         )
         
         contributing_nav.children = [
-            NavigationItem("Guidelines", "/contributing/guidelines", CategoryType.CONTRIBUTING,
-                         description="Contribution guidelines and standards"),
+            NavigationItem("Diretrizes", "/contributing/guidelines", CategoryType.CONTRIBUTING,
+                         description="Diretrizes de contribuição e padrões"),
             NavigationItem("Templates", "/contributing/templates", CategoryType.CONTRIBUTING,
-                         description="Document templates and examples"),
-            NavigationItem("Processes", "/contributing/processes", CategoryType.CONTRIBUTING,
-                         description="Development and review processes")
+                         description="Templates de documentos e exemplos"),
+            NavigationItem("Processos", "/contributing/processes", CategoryType.CONTRIBUTING,
+                         description="Processos de desenvolvimento e revisão")
         ]
         navigation.append(contributing_nav)
         
@@ -194,7 +194,7 @@ class DocumentationPortal:
         Returns:
             List of breadcrumb items
         """
-        breadcrumbs = [BreadcrumbItem("Home", "/")]
+        breadcrumbs = [BreadcrumbItem("Início", "/")]
         
         if current_path == "/" or not current_path:
             breadcrumbs[0].is_current = True
@@ -252,32 +252,32 @@ class DocumentationPortal:
     
     def generate_category_index(self, category: CategoryType) -> str:
         """
-        Generate an index page for a documentation category.
+        Gera uma página de índice para uma categoria de documentação.
         
         Args:
-            category: Documentation category
+            category: Categoria de documentação
             
         Returns:
-            Markdown content for the index page
+            Conteúdo Markdown para a página de índice
         """
         category_docs = self.inventory.get_documents_by_category(category)
         category_name = category.value.replace("_", " ").title()
         
-        content = f"# {category_name} Documentation\n\n"
+        content = f"# Documentação {category_name}\n\n"
         
         # Add category description
         descriptions = {
-            CategoryType.TECHNICAL: "Technical documentation including API references, architecture guides, and implementation details.",
-            CategoryType.USER: "User-focused documentation with guides, tutorials, and troubleshooting information.",
-            CategoryType.SPECS: "Project specifications including requirements, design documents, and task lists.",
-            CategoryType.EXECUTIVE: "Executive-level documentation with reports, summaries, and roadmaps.",
-            CategoryType.CONTRIBUTING: "Information for contributors including guidelines, templates, and processes."
+            CategoryType.TECHNICAL: "Documentação técnica incluindo referências de API, guias de arquitetura e detalhes de implementação.",
+            CategoryType.USER: "Documentação focada no usuário com guias, tutoriais e informações de solução de problemas.",
+            CategoryType.SPECS: "Especificações do projeto incluindo requisitos, documentos de design e listas de tarefas.",
+            CategoryType.EXECUTIVE: "Documentação de nível executivo com relatórios, resumos e roadmaps.",
+            CategoryType.CONTRIBUTING: "Informações para contribuidores incluindo diretrizes, templates e processos."
         }
         
-        content += f"{descriptions.get(category, 'Documentation for this category.')}\n\n"
+        content += f"{descriptions.get(category, 'Documentação para esta categoria.')}\n\n"
         
         if not category_docs:
-            content += "No documents found in this category.\n"
+            content += "Nenhum documento encontrado nesta categoria.\n"
             return content
         
         # Group documents by type
@@ -304,25 +304,25 @@ class DocumentationPortal:
     
     def generate_main_index(self) -> str:
         """
-        Generate the main portal index page.
+        Gera a página de índice principal do portal.
         
         Returns:
-            Markdown content for the main index page
+            Conteúdo Markdown para a página de índice principal
         """
-        content = "# Agent Tools Toolkit Documentation\n\n"
-        content += "Welcome to the comprehensive documentation portal for the Agent Tools Toolkit project.\n\n"
+        content = "# Documentação Agent Tools Toolkit\n\n"
+        content += "Bem-vindo ao portal abrangente de documentação do projeto Agent Tools Toolkit.\n\n"
         
         # Add overview statistics
         total_docs = self.inventory.total_files
         total_size_mb = self.inventory.total_size / (1024 * 1024)
         
-        content += f"## Overview\n\n"
-        content += f"- **Total Documents:** {total_docs}\n"
-        content += f"- **Total Size:** {total_size_mb:.1f} MB\n"
-        content += f"- **Last Updated:** {datetime.now().strftime('%Y-%m-%d %H:%M')}\n\n"
+        content += f"## Visão Geral\n\n"
+        content += f"- **Total de Documentos:** {total_docs}\n"
+        content += f"- **Tamanho Total:** {total_size_mb:.1f} MB\n"
+        content += f"- **Última Atualização:** {datetime.now().strftime('%d/%m/%Y %H:%M')}\n\n"
         
         # Add navigation sections
-        content += "## Documentation Categories\n\n"
+        content += "## Categorias de Documentação\n\n"
         
         for nav_item in self.navigation_structure:
             content += f"### {nav_item.icon} [{nav_item.title}]({nav_item.path})\n\n"
@@ -335,10 +335,10 @@ class DocumentationPortal:
                 content += "\n"
         
         # Add quick links section
-        content += "## Quick Links\n\n"
-        content += "- [Search Documentation](/search) - Find specific information across all documents\n"
-        content += "- [Recent Updates](/recent) - View recently modified documents\n"
-        content += "- [Site Map](/sitemap) - Complete overview of all documentation\n\n"
+        content += "## Links Rápidos\n\n"
+        content += "- [Buscar Documentação](/search) - Encontre informações específicas em todos os documentos\n"
+        content += "- [Atualizações Recentes](/recent) - Visualize documentos modificados recentemente\n"
+        content += "- [Mapa do Site](/sitemap) - Visão completa de toda a documentação\n\n"
         
         return content
     
@@ -482,3 +482,80 @@ class DocumentationPortal:
                 'related_documents': self.cross_ref_system.get_related_documents(path) if path else []
             }
         )
+    
+    def get_document_content_and_metadata(self, path: str) -> Dict[str, Any]:
+        """
+        Obtém o conteúdo e metadados de um documento específico.
+        
+        Args:
+            path: Caminho relativo do documento
+            
+        Returns:
+            Dicionário com 'title', 'content' e outros metadados
+            
+        Raises:
+            FileNotFoundError: Se o documento não for encontrado
+        """
+        # Construir caminho completo
+        full_path = self.base_path / path
+        
+        if not full_path.exists():
+            raise FileNotFoundError(f"Documento não encontrado: {path}")
+        
+        # Ler conteúdo do arquivo
+        try:
+            with open(full_path, 'r', encoding='utf-8') as f:
+                content = f.read()
+        except UnicodeDecodeError:
+            # Tentar com outras codificações se UTF-8 falhar
+            try:
+                with open(full_path, 'r', encoding='latin-1') as f:
+                    content = f.read()
+            except Exception as e:
+                raise Exception(f"Erro ao ler arquivo {path}: {e}")
+        
+        # Extrair título do conteúdo (primeiro header H1 ou nome do arquivo)
+        title = self._extract_title_from_content(content, path)
+        
+        # Buscar informações do documento no inventário
+        doc_info = None
+        for doc in self.inventory.get_all_documents():
+            if doc.path == str(full_path) or doc.path.endswith(path):
+                doc_info = doc
+                break
+        
+        # Obter relacionamentos
+        relationships = self.get_document_relationships(path)
+        
+        return {
+            'title': title,
+            'content': content,
+            'path': path,
+            'full_path': str(full_path),
+            'size': full_path.stat().st_size if full_path.exists() else 0,
+            'last_modified': datetime.fromtimestamp(full_path.stat().st_mtime) if full_path.exists() else None,
+            'category': doc_info.category.value if doc_info else 'misc',
+            'doc_type': doc_info.doc_type.value if doc_info else 'unknown',
+            'relationships': relationships
+        }
+    
+    def _extract_title_from_content(self, content: str, path: str) -> str:
+        """
+        Extrai o título do conteúdo do documento.
+        
+        Args:
+            content: Conteúdo do documento
+            path: Caminho do documento (usado como fallback)
+            
+        Returns:
+            Título extraído ou nome do arquivo
+        """
+        # Procurar por header H1 no início do arquivo
+        lines = content.split('\n')
+        for line in lines[:10]:  # Verificar apenas as primeiras 10 linhas
+            line = line.strip()
+            if line.startswith('# '):
+                return line[2:].strip()
+        
+        # Se não encontrar H1, usar o nome do arquivo sem extensão
+        return Path(path).stem.replace('-', ' ').replace('_', ' ').title()

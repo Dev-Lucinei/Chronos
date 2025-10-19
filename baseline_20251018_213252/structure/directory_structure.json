@@ -1,0 +1,4085 @@
+﻿{
+    "Timestamp":  "2025-10-18 21:32:52",
+    "Directories":  [
+                        {
+                            "Path":  ".gemini",
+                            "Created":  "2025-10-13 23:52:04",
+                            "Name":  ".gemini",
+                            "Modified":  "2025-10-15 00:54:38"
+                        },
+                        {
+                            "Path":  ".kiro",
+                            "Created":  "2025-10-10 00:04:15",
+                            "Name":  ".kiro",
+                            "Modified":  "2025-10-17 20:49:13"
+                        },
+                        {
+                            "Path":  ".optimization_cache",
+                            "Created":  "2025-10-13 03:13:36",
+                            "Name":  ".optimization_cache",
+                            "Modified":  "2025-10-15 19:40:07"
+                        },
+                        {
+                            "Path":  ".pytest_cache",
+                            "Created":  "2025-10-10 06:03:24",
+                            "Name":  ".pytest_cache",
+                            "Modified":  "2025-10-10 06:03:24"
+                        },
+                        {
+                            "Path":  ".vscode",
+                            "Created":  "2025-10-13 03:49:20",
+                            "Name":  ".vscode",
+                            "Modified":  "2025-10-16 19:24:51"
+                        },
+                        {
+                            "Path":  "agent_tools_toolkit.egg-info",
+                            "Created":  "2025-10-11 19:20:24",
+                            "Name":  "agent_tools_toolkit.egg-info",
+                            "Modified":  "2025-10-12 02:14:56"
+                        },
+                        {
+                            "Path":  "config",
+                            "Created":  "2025-10-11 23:11:30",
+                            "Name":  "config",
+                            "Modified":  "2025-10-12 00:32:38"
+                        },
+                        {
+                            "Path":  "docs",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "docs",
+                            "Modified":  "2025-10-18 15:38:28"
+                        },
+                        {
+                            "Path":  "examples",
+                            "Created":  "2025-10-11 23:11:30",
+                            "Name":  "examples",
+                            "Modified":  "2025-10-11 23:11:30"
+                        },
+                        {
+                            "Path":  "logs",
+                            "Created":  "2025-10-17 20:03:30",
+                            "Name":  "logs",
+                            "Modified":  "2025-10-17 20:03:30"
+                        },
+                        {
+                            "Path":  "mcp_tools",
+                            "Created":  "2025-10-17 22:11:22",
+                            "Name":  "mcp_tools",
+                            "Modified":  "2025-10-17 22:25:00"
+                        },
+                        {
+                            "Path":  "scripts",
+                            "Created":  "2025-10-11 23:11:30",
+                            "Name":  "scripts",
+                            "Modified":  "2025-10-18 15:39:42"
+                        },
+                        {
+                            "Path":  "src",
+                            "Created":  "2025-10-11 23:09:49",
+                            "Name":  "src",
+                            "Modified":  "2025-10-16 16:02:03"
+                        },
+                        {
+                            "Path":  "tests",
+                            "Created":  "2025-10-10 05:54:51",
+                            "Name":  "tests",
+                            "Modified":  "2025-10-18 21:11:35"
+                        },
+                        {
+                            "Path":  ".kiro\\documentation",
+                            "Created":  "2025-10-17 14:48:28",
+                            "Name":  "documentation",
+                            "Modified":  "2025-10-17 14:48:28"
+                        },
+                        {
+                            "Path":  ".kiro\\hooks",
+                            "Created":  "2025-10-17 20:49:13",
+                            "Name":  "hooks",
+                            "Modified":  "2025-10-18 13:50:19"
+                        },
+                        {
+                            "Path":  ".kiro\\settings",
+                            "Created":  "2025-10-16 14:19:53",
+                            "Name":  "settings",
+                            "Modified":  "2025-10-16 14:19:53"
+                        },
+                        {
+                            "Path":  ".kiro\\specs",
+                            "Created":  "2025-10-10 00:04:15",
+                            "Name":  "specs",
+                            "Modified":  "2025-10-16 15:58:32"
+                        },
+                        {
+                            "Path":  ".kiro\\steering",
+                            "Created":  "2025-10-14 02:35:51",
+                            "Name":  "steering",
+                            "Modified":  "2025-10-14 02:36:45"
+                        },
+                        {
+                            "Path":  ".kiro\\specs\\copilot-instructions-improvement",
+                            "Created":  "2025-10-10 00:04:15",
+                            "Name":  "copilot-instructions-improvement",
+                            "Modified":  "2025-10-10 00:04:15"
+                        },
+                        {
+                            "Path":  ".kiro\\specs\\execucao-autonoma-planos",
+                            "Created":  "2025-10-11 02:23:11",
+                            "Name":  "execucao-autonoma-planos",
+                            "Modified":  "2025-10-11 02:31:43"
+                        },
+                        {
+                            "Path":  ".kiro\\specs\\historico-memoria-conversacional",
+                            "Created":  "2025-10-11 02:22:42",
+                            "Name":  "historico-memoria-conversacional",
+                            "Modified":  "2025-10-11 02:29:55"
+                        },
+                        {
+                            "Path":  ".kiro\\specs\\organizacao-documentacao-profissional",
+                            "Created":  "2025-10-16 15:58:32",
+                            "Name":  "organizacao-documentacao-profissional",
+                            "Modified":  "2025-10-16 23:33:58"
+                        },
+                        {
+                            "Path":  ".kiro\\specs\\otimizacao-grandes-volumes",
+                            "Created":  "2025-10-11 02:10:14",
+                            "Name":  "otimizacao-grandes-volumes",
+                            "Modified":  "2025-10-11 02:19:58"
+                        },
+                        {
+                            "Path":  ".kiro\\specs\\persistencia-checkpoints",
+                            "Created":  "2025-10-11 02:22:58",
+                            "Name":  "persistencia-checkpoints",
+                            "Modified":  "2025-10-11 02:30:48"
+                        },
+                        {
+                            "Path":  ".kiro\\specs\\servidor-mcp",
+                            "Created":  "2025-10-15 18:01:43",
+                            "Name":  "servidor-mcp",
+                            "Modified":  "2025-10-15 18:23:24"
+                        },
+                        {
+                            "Path":  ".pytest_cache\\v",
+                            "Created":  "2025-10-10 06:03:24",
+                            "Name":  "v",
+                            "Modified":  "2025-10-10 06:03:24"
+                        },
+                        {
+                            "Path":  ".pytest_cache\\v\\cache",
+                            "Created":  "2025-10-10 06:03:24",
+                            "Name":  "cache",
+                            "Modified":  "2025-10-10 06:03:24"
+                        },
+                        {
+                            "Path":  "docs\\contribuicao",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "contribuicao",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\contributing",
+                            "Created":  "2025-10-16 18:07:18",
+                            "Name":  "contributing",
+                            "Modified":  "2025-10-16 18:07:18"
+                        },
+                        {
+                            "Path":  "docs\\especificacoes",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "especificacoes",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\executivo",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "executivo",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\misc",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "misc",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\tecnica",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "tecnica",
+                            "Modified":  "2025-10-18 21:04:55"
+                        },
+                        {
+                            "Path":  "docs\\usuario",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "usuario",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\contribuicao\\diretrizes",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "diretrizes",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\contribuicao\\processos",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "processos",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\contribuicao\\templates",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "templates",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\especificacoes\\design",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "design",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\especificacoes\\requisitos",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "requisitos",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\especificacoes\\tarefas",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "tarefas",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\executivo\\relatorios",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "relatorios",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\executivo\\resumos",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "resumos",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\executivo\\roadmap",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "roadmap",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\tecnica\\api",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "api",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\tecnica\\arquitetura",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "arquitetura",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\tecnica\\implementacao",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "implementacao",
+                            "Modified":  "2025-10-16 19:57:15"
+                        },
+                        {
+                            "Path":  "docs\\usuario\\guias",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "guias",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\usuario\\solucao-problemas",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "solucao-problemas",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "docs\\usuario\\tutoriais",
+                            "Created":  "2025-10-16 18:01:48",
+                            "Name":  "tutoriais",
+                            "Modified":  "2025-10-16 18:01:48"
+                        },
+                        {
+                            "Path":  "scripts\\.kiro",
+                            "Created":  "2025-10-15 19:09:16",
+                            "Name":  ".kiro",
+                            "Modified":  "2025-10-15 19:09:16"
+                        },
+                        {
+                            "Path":  "scripts\\agent_tools",
+                            "Created":  "2025-10-15 23:16:55",
+                            "Name":  "agent_tools",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\backups",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "backups",
+                            "Modified":  "2025-10-15 23:18:42"
+                        },
+                        {
+                            "Path":  "scripts\\config",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "config",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\docs",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "docs",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\examples",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "examples",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\logs",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "logs",
+                            "Modified":  "2025-10-16 00:03:21"
+                        },
+                        {
+                            "Path":  "scripts\\scripts",
+                            "Created":  "2025-10-15 20:29:19",
+                            "Name":  "scripts",
+                            "Modified":  "2025-10-15 23:23:15"
+                        },
+                        {
+                            "Path":  "scripts\\src",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "src",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\tests",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "tests",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\.kiro\\specs",
+                            "Created":  "2025-10-15 19:09:16",
+                            "Name":  "specs",
+                            "Modified":  "2025-10-15 19:09:16"
+                        },
+                        {
+                            "Path":  "scripts\\.kiro\\specs\\project-refactoring",
+                            "Created":  "2025-10-15 19:09:16",
+                            "Name":  "project-refactoring",
+                            "Modified":  "2025-10-15 20:23:39"
+                        },
+                        {
+                            "Path":  "scripts\\backups\\backup_20251015_231842",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "backup_20251015_231842",
+                            "Modified":  "2025-10-15 23:18:42"
+                        },
+                        {
+                            "Path":  "scripts\\backups\\backup_20251015_231842\\agent_tools",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "agent_tools",
+                            "Modified":  "2025-10-15 23:18:42"
+                        },
+                        {
+                            "Path":  "scripts\\docs\\api_reference",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "api_reference",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\docs\\developer_guide",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "developer_guide",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\docs\\specifications",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "specifications",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\docs\\user_guide",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "user_guide",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\examples\\advanced_workflows",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "advanced_workflows",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\examples\\basic_usage",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "basic_usage",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\examples\\methodology_examples",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "methodology_examples",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\logs\\backups",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "backups",
+                            "Modified":  "2025-10-15 23:18:42"
+                        },
+                        {
+                            "Path":  "scripts\\logs\\operations",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "operations",
+                            "Modified":  "2025-10-15 23:18:42"
+                        },
+                        {
+                            "Path":  "scripts\\logs\\validation",
+                            "Created":  "2025-10-15 23:18:42",
+                            "Name":  "validation",
+                            "Modified":  "2025-10-15 23:18:42"
+                        },
+                        {
+                            "Path":  "scripts\\src\\agent_tools",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "agent_tools",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\src\\agent_tools\\api",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "api",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\src\\agent_tools\\config",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "config",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\src\\agent_tools\\core",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "core",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\src\\agent_tools\\methodology",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "methodology",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\src\\agent_tools\\optimization",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "optimization",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\src\\agent_tools\\tools",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "tools",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\src\\agent_tools\\utils",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "utils",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\src\\agent_tools\\config\\prompts",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "prompts",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\tests\\fixtures",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "fixtures",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\tests\\integration",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "integration",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\tests\\unit",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "unit",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\tests\\unit\\api",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "api",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\tests\\unit\\core",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "core",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\tests\\unit\\methodology",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "methodology",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\tests\\unit\\optimization",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "optimization",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\tests\\unit\\tools",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "tools",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "scripts\\tests\\unit\\utils",
+                            "Created":  "2025-10-16 00:25:51",
+                            "Name":  "utils",
+                            "Modified":  "2025-10-16 00:25:51"
+                        },
+                        {
+                            "Path":  "src\\agent_tools",
+                            "Created":  "2025-10-11 23:09:57",
+                            "Name":  "agent_tools",
+                            "Modified":  "2025-10-16 16:41:19"
+                        },
+                        {
+                            "Path":  "src\\agent_tools_toolkit.egg-info",
+                            "Created":  "2025-10-13 22:01:40",
+                            "Name":  "agent_tools_toolkit.egg-info",
+                            "Modified":  "2025-10-13 22:01:40"
+                        },
+                        {
+                            "Path":  "src\\mcp_server",
+                            "Created":  "2025-10-13 23:24:19",
+                            "Name":  "mcp_server",
+                            "Modified":  "2025-10-18 00:31:05"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\api",
+                            "Created":  "2025-10-11 23:10:06",
+                            "Name":  "api",
+                            "Modified":  "2025-10-12 02:14:56"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\cli",
+                            "Created":  "2025-10-11 23:10:06",
+                            "Name":  "cli",
+                            "Modified":  "2025-10-11 23:18:06"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\config",
+                            "Created":  "2025-10-11 23:10:06",
+                            "Name":  "config",
+                            "Modified":  "2025-10-15 21:32:19"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\conversation",
+                            "Created":  "2025-10-15 21:19:25",
+                            "Name":  "conversation",
+                            "Modified":  "2025-10-15 21:32:13"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\core",
+                            "Created":  "2025-10-11 23:10:06",
+                            "Name":  "core",
+                            "Modified":  "2025-10-12 02:14:56"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\documentation",
+                            "Created":  "2025-10-16 16:41:19",
+                            "Name":  "documentation",
+                            "Modified":  "2025-10-18 21:10:46"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\methodology",
+                            "Created":  "2025-10-11 23:10:06",
+                            "Name":  "methodology",
+                            "Modified":  "2025-10-15 20:05:37"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\optimization",
+                            "Created":  "2025-10-11 23:10:06",
+                            "Name":  "optimization",
+                            "Modified":  "2025-10-18 14:11:04"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\tools",
+                            "Created":  "2025-10-11 23:10:06",
+                            "Name":  "tools",
+                            "Modified":  "2025-10-12 02:14:56"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\utils",
+                            "Created":  "2025-10-11 23:10:06",
+                            "Name":  "utils",
+                            "Modified":  "2025-10-12 02:14:56"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\config\\prompts",
+                            "Created":  "2025-10-11 23:10:14",
+                            "Name":  "prompts",
+                            "Modified":  "2025-10-12 02:14:56"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\documentation\\static",
+                            "Created":  "2025-10-18 14:29:54",
+                            "Name":  "static",
+                            "Modified":  "2025-10-18 14:33:23"
+                        },
+                        {
+                            "Path":  "src\\agent_tools\\documentation\\templates",
+                            "Created":  "2025-10-18 14:29:54",
+                            "Name":  "templates",
+                            "Modified":  "2025-10-18 14:29:54"
+                        },
+                        {
+                            "Path":  "src\\mcp_server\\tools",
+                            "Created":  "2025-10-14 19:39:05",
+                            "Name":  "tools",
+                            "Modified":  "2025-10-14 19:39:41"
+                        },
+                        {
+                            "Path":  "tests\\.optimization_cache",
+                            "Created":  "2025-10-11 04:37:36",
+                            "Name":  ".optimization_cache",
+                            "Modified":  "2025-10-11 04:37:36"
+                        },
+                        {
+                            "Path":  "tests\\fixtures",
+                            "Created":  "2025-10-11 23:10:51",
+                            "Name":  "fixtures",
+                            "Modified":  "2025-10-11 23:10:51"
+                        },
+                        {
+                            "Path":  "tests\\integration",
+                            "Created":  "2025-10-11 23:10:51",
+                            "Name":  "integration",
+                            "Modified":  "2025-10-11 23:10:51"
+                        },
+                        {
+                            "Path":  "tests\\mcp_server",
+                            "Created":  "2025-10-13 23:24:39",
+                            "Name":  "mcp_server",
+                            "Modified":  "2025-10-17 21:17:42"
+                        },
+                        {
+                            "Path":  "tests\\unit",
+                            "Created":  "2025-10-11 23:10:51",
+                            "Name":  "unit",
+                            "Modified":  "2025-10-16 18:09:54"
+                        },
+                        {
+                            "Path":  "tests\\mcp_server\\.pytest_cache",
+                            "Created":  "2025-10-17 21:17:42",
+                            "Name":  ".pytest_cache",
+                            "Modified":  "2025-10-17 21:17:42"
+                        },
+                        {
+                            "Path":  "tests\\mcp_server\\.pytest_cache\\v",
+                            "Created":  "2025-10-17 21:17:42",
+                            "Name":  "v",
+                            "Modified":  "2025-10-17 21:17:42"
+                        },
+                        {
+                            "Path":  "tests\\mcp_server\\.pytest_cache\\v\\cache",
+                            "Created":  "2025-10-17 21:17:42",
+                            "Name":  "cache",
+                            "Modified":  "2025-10-18 13:33:57"
+                        },
+                        {
+                            "Path":  "tests\\unit\\core",
+                            "Created":  "2025-10-11 23:11:07",
+                            "Name":  "core",
+                            "Modified":  "2025-10-13 02:18:48"
+                        },
+                        {
+                            "Path":  "tests\\unit\\documentation",
+                            "Created":  "2025-10-16 18:09:54",
+                            "Name":  "documentation",
+                            "Modified":  "2025-10-16 22:22:23"
+                        },
+                        {
+                            "Path":  "tests\\unit\\methodology",
+                            "Created":  "2025-10-11 23:11:07",
+                            "Name":  "methodology",
+                            "Modified":  "2025-10-13 02:18:48"
+                        },
+                        {
+                            "Path":  "tests\\unit\\optimization",
+                            "Created":  "2025-10-11 23:11:07",
+                            "Name":  "optimization",
+                            "Modified":  "2025-10-13 05:03:00"
+                        },
+                        {
+                            "Path":  "tests\\unit\\tools",
+                            "Created":  "2025-10-11 23:11:07",
+                            "Name":  "tools",
+                            "Modified":  "2025-10-13 02:18:48"
+                        },
+                        {
+                            "Path":  "tests\\unit\\utils",
+                            "Created":  "2025-10-12 00:32:39",
+                            "Name":  "utils",
+                            "Modified":  "2025-10-13 02:18:48"
+                        }
+                    ],
+    "Files":  [
+                  {
+                      "Name":  "CHANGELOG.md",
+                      "Hash":  "EDA2CE0016257FE63DAADABC68E5A41D",
+                      "Modified":  "2025-10-18 21:05:39",
+                      "Path":  "CHANGELOG.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-18 21:05:30",
+                      "Size":  2066
+                  },
+                  {
+                      "Name":  "consolidation_plan.json",
+                      "Hash":  "AFCF07460F64AD1D2CB5D242ACFFAE67",
+                      "Modified":  "2025-10-18 21:31:44",
+                      "Path":  "consolidation_plan.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-18 21:31:44",
+                      "Size":  2086
+                  },
+                  {
+                      "Name":  "cross_refs_cache.json",
+                      "Hash":  "C83FEF533F57678192F5EEDA13C97E5A",
+                      "Modified":  "2025-10-18 14:28:44",
+                      "Path":  "cross_refs_cache.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-18 14:28:44",
+                      "Size":  43051
+                  },
+                  {
+                      "Name":  "duplication_analysis.json",
+                      "Hash":  "FD50551B3319A249ED1CFC4D885133B0",
+                      "Modified":  "2025-10-18 20:45:06",
+                      "Path":  "duplication_analysis.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-18 20:45:06",
+                      "Size":  55394
+                  },
+                  {
+                      "Name":  "main.py",
+                      "Hash":  "96DDC855F54134697BE7C3FDA047417E",
+                      "Modified":  "2025-10-12 00:33:08",
+                      "Path":  "main.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 00:33:05",
+                      "Size":  591
+                  },
+                  {
+                      "Name":  "mcp_config.py",
+                      "Hash":  "4E2783A6F0CE3A53F7B9BE61867219A8",
+                      "Modified":  "2025-10-17 22:18:28",
+                      "Path":  "mcp_config.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 22:18:18",
+                      "Size":  2302
+                  },
+                  {
+                      "Name":  "mcp_server.py",
+                      "Hash":  "4BD90520F49ED90E9B93A5B7230E6ADB",
+                      "Modified":  "2025-10-17 23:18:08",
+                      "Path":  "mcp_server.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 22:59:32",
+                      "Size":  9692
+                  },
+                  {
+                      "Name":  "pyproject.toml",
+                      "Hash":  "CD278BD13431D34B53FAD4816137E654",
+                      "Modified":  "2025-10-18 21:16:34",
+                      "Path":  "pyproject.toml",
+                      "Extension":  ".toml",
+                      "Created":  "2025-10-11 19:02:26",
+                      "Size":  668
+                  },
+                  {
+                      "Name":  "requirements.txt",
+                      "Hash":  "63037ACCEBDCD801AC5D22C31F21D72F",
+                      "Modified":  "2025-10-18 13:17:55",
+                      "Path":  "requirements.txt",
+                      "Extension":  ".txt",
+                      "Created":  "2025-10-10 00:04:15",
+                      "Size":  1867
+                  },
+                  {
+                      "Name":  "servidor.log",
+                      "Hash":  "D41D8CD98F00B204E9800998ECF8427E",
+                      "Modified":  "2025-10-14 00:02:34",
+                      "Path":  "servidor.log",
+                      "Extension":  ".log",
+                      "Created":  "2025-10-13 23:54:25",
+                      "Size":  0
+                  },
+                  {
+                      "Name":  "start_documentation_portal.py",
+                      "Hash":  "95EBAD8E7527E862201209E47498DD5E",
+                      "Modified":  "2025-10-18 14:52:58",
+                      "Path":  "start_documentation_portal.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 14:43:05",
+                      "Size":  3291
+                  },
+                  {
+                      "Name":  "start_mcp_server.py",
+                      "Hash":  "A648D51DF50D95E476F8194C69FAC30C",
+                      "Modified":  "2025-10-16 17:07:28",
+                      "Path":  "start_mcp_server.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 17:06:32",
+                      "Size":  11883
+                  },
+                  {
+                      "Name":  "gemini.md",
+                      "Hash":  "8EAC2349CED325B8A7030BFC6CE546F1",
+                      "Modified":  "2025-10-15 01:02:35",
+                      "Path":  ".gemini\\gemini.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 00:54:38",
+                      "Size":  4784
+                  },
+                  {
+                      "Name":  "settings.json",
+                      "Hash":  "C4519368C7796379E5948471FCE9D895",
+                      "Modified":  "2025-10-16 23:43:42",
+                      "Path":  ".gemini\\settings.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-13 23:52:04",
+                      "Size":  316
+                  },
+                  {
+                      "Name":  "templates.json",
+                      "Hash":  "090A3C9C07B6C55E9D9E4A03E9579FE0",
+                      "Modified":  "2025-10-17 14:48:28",
+                      "Path":  ".kiro\\documentation\\templates.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-17 14:48:28",
+                      "Size":  810
+                  },
+                  {
+                      "Name":  "mcp-tool-checker.kiro.hook",
+                      "Hash":  "734B083C2B52F69C48FC123AE5ED0B95",
+                      "Modified":  "2025-10-17 21:08:04",
+                      "Path":  ".kiro\\hooks\\mcp-tool-checker.kiro.hook",
+                      "Extension":  ".hook",
+                      "Created":  "2025-10-17 20:59:22",
+                      "Size":  1130
+                  },
+                  {
+                      "Name":  "resposta-portugues-br.kiro.hook",
+                      "Hash":  "CBAF22D4525649193EA8DF610F6E4095",
+                      "Modified":  "2025-10-17 20:56:14",
+                      "Path":  ".kiro\\hooks\\resposta-portugues-br.kiro.hook",
+                      "Extension":  ".hook",
+                      "Created":  "2025-10-17 20:56:14",
+                      "Size":  686
+                  },
+                  {
+                      "Name":  "mcp.json",
+                      "Hash":  "8BB28EC14BCA4210F0221A4CF3CA936C",
+                      "Modified":  "2025-10-17 23:01:04",
+                      "Path":  ".kiro\\settings\\mcp.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-16 14:19:53",
+                      "Size":  469
+                  },
+                  {
+                      "Name":  "ROADMAP_SPECS_OVERVIEW.md",
+                      "Hash":  "5220A3028215CC669A92EA7B797DBAC6",
+                      "Modified":  "2025-10-11 02:32:57",
+                      "Path":  ".kiro\\specs\\ROADMAP_SPECS_OVERVIEW.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:23:27",
+                      "Size":  5875
+                  },
+                  {
+                      "Name":  "design.md",
+                      "Hash":  "1A124831E6EB32F60D2E5D79A1599A98",
+                      "Modified":  "2025-10-10 13:33:52",
+                      "Path":  ".kiro\\specs\\copilot-instructions-improvement\\design.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-10 00:04:15",
+                      "Size":  5453
+                  },
+                  {
+                      "Name":  "requirements.md",
+                      "Hash":  "5E5AC507F602290C5BDFC4D119E86B26",
+                      "Modified":  "2025-10-10 13:35:42",
+                      "Path":  ".kiro\\specs\\copilot-instructions-improvement\\requirements.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-10 00:04:15",
+                      "Size":  3593
+                  },
+                  {
+                      "Name":  "tasks.md",
+                      "Hash":  "0931BE1B96FF5C0E389D59B148FF3360",
+                      "Modified":  "2025-10-11 03:03:15",
+                      "Path":  ".kiro\\specs\\copilot-instructions-improvement\\tasks.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-10 00:04:15",
+                      "Size":  4017
+                  },
+                  {
+                      "Name":  "design.md",
+                      "Hash":  "2196B309665CCBCFB4891013089555D6",
+                      "Modified":  "2025-10-11 02:29:48",
+                      "Path":  ".kiro\\specs\\execucao-autonoma-planos\\design.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:28:11",
+                      "Size":  21008
+                  },
+                  {
+                      "Name":  "requirements.md",
+                      "Hash":  "3B2E209DAD5AF80E47128CBE621A0D28",
+                      "Modified":  "2025-10-11 02:23:23",
+                      "Path":  ".kiro\\specs\\execucao-autonoma-planos\\requirements.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:23:11",
+                      "Size":  3162
+                  },
+                  {
+                      "Name":  "tasks.md",
+                      "Hash":  "BEA247D361A4FECE39AD2A542AB85BD9",
+                      "Modified":  "2025-10-11 02:32:40",
+                      "Path":  ".kiro\\specs\\execucao-autonoma-planos\\tasks.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:31:43",
+                      "Size":  11153
+                  },
+                  {
+                      "Name":  "design.md",
+                      "Hash":  "4A1E0F6E0B10D4E43FB7DFB53B39C2BB",
+                      "Modified":  "2025-10-11 02:26:51",
+                      "Path":  ".kiro\\specs\\historico-memoria-conversacional\\design.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:25:46",
+                      "Size":  13192
+                  },
+                  {
+                      "Name":  "requirements.md",
+                      "Hash":  "EBD6666CA39039A947A509ACB626FA7D",
+                      "Modified":  "2025-10-11 02:22:55",
+                      "Path":  ".kiro\\specs\\historico-memoria-conversacional\\requirements.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:22:42",
+                      "Size":  2731
+                  },
+                  {
+                      "Name":  "tasks.md",
+                      "Hash":  "53F1433F5A3213DB763C0846F38789EB",
+                      "Modified":  "2025-10-15 21:36:30",
+                      "Path":  ".kiro\\specs\\historico-memoria-conversacional\\tasks.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:29:55",
+                      "Size":  8225
+                  },
+                  {
+                      "Name":  "design.md",
+                      "Hash":  "C5385739CA1043E334CACE64E805A332",
+                      "Modified":  "2025-10-16 16:01:06",
+                      "Path":  ".kiro\\specs\\organizacao-documentacao-profissional\\design.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 16:00:15",
+                      "Size":  7706
+                  },
+                  {
+                      "Name":  "models.py",
+                      "Hash":  "D295400CAFB1C97322E824A6BF54AD1E",
+                      "Modified":  "2025-10-16 23:34:21",
+                      "Path":  ".kiro\\specs\\organizacao-documentacao-profissional\\models.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 23:33:57",
+                      "Size":  1004
+                  },
+                  {
+                      "Name":  "requirements.md",
+                      "Hash":  "8C4646328B9E46F9A1B2DE921EC23CF3",
+                      "Modified":  "2025-10-18 14:08:26",
+                      "Path":  ".kiro\\specs\\organizacao-documentacao-profissional\\requirements.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 15:58:32",
+                      "Size":  6192
+                  },
+                  {
+                      "Name":  "tasks.md",
+                      "Hash":  "6049E73EC30976468DDC9F6D1A396009",
+                      "Modified":  "2025-10-18 21:32:00",
+                      "Path":  ".kiro\\specs\\organizacao-documentacao-profissional\\tasks.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 16:03:23",
+                      "Size":  15500
+                  },
+                  {
+                      "Name":  "test_validation_system.py",
+                      "Hash":  "0CC9D5CD7F244BDDA1BF5ED2EDDBD0C5",
+                      "Modified":  "2025-10-16 23:38:34",
+                      "Path":  ".kiro\\specs\\organizacao-documentacao-profissional\\test_validation_system.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 23:33:58",
+                      "Size":  5655
+                  },
+                  {
+                      "Name":  "validation_system.py",
+                      "Hash":  "15B82BDC08FFE869825A65F5E2985A97",
+                      "Modified":  "2025-10-16 23:34:21",
+                      "Path":  ".kiro\\specs\\organizacao-documentacao-profissional\\validation_system.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 23:33:58",
+                      "Size":  6249
+                  },
+                  {
+                      "Name":  "design.md",
+                      "Hash":  "C05D60F755105FFC619CAB0248BCE228",
+                      "Modified":  "2025-10-11 02:38:47",
+                      "Path":  ".kiro\\specs\\otimizacao-grandes-volumes\\design.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:14:46",
+                      "Size":  9645
+                  },
+                  {
+                      "Name":  "requirements.md",
+                      "Hash":  "26A65F4ABDFD416C77C639AE3270C18A",
+                      "Modified":  "2025-10-11 02:10:38",
+                      "Path":  ".kiro\\specs\\otimizacao-grandes-volumes\\requirements.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:10:14",
+                      "Size":  3669
+                  },
+                  {
+                      "Name":  "tasks.md",
+                      "Hash":  "5F261334950B51C335A7D55EC4F9D80F",
+                      "Modified":  "2025-10-15 20:06:45",
+                      "Path":  ".kiro\\specs\\otimizacao-grandes-volumes\\tasks.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:19:58",
+                      "Size":  8808
+                  },
+                  {
+                      "Name":  "design.md",
+                      "Hash":  "05AB2A85D1D8943A69724E06657647C0",
+                      "Modified":  "2025-10-11 02:28:05",
+                      "Path":  ".kiro\\specs\\persistencia-checkpoints\\design.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:26:57",
+                      "Size":  14567
+                  },
+                  {
+                      "Name":  "requirements.md",
+                      "Hash":  "392D4F7ABE38AE9D1EB507FFD224BBD3",
+                      "Modified":  "2025-10-11 02:23:08",
+                      "Path":  ".kiro\\specs\\persistencia-checkpoints\\requirements.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:22:58",
+                      "Size":  2507
+                  },
+                  {
+                      "Name":  "tasks.md",
+                      "Hash":  "C877C995DBB904F5BDF99A402702B6A0",
+                      "Modified":  "2025-10-11 02:31:37",
+                      "Path":  ".kiro\\specs\\persistencia-checkpoints\\tasks.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 02:30:48",
+                      "Size":  9788
+                  },
+                  {
+                      "Name":  "design.md",
+                      "Hash":  "20CF23D30E6B813F6DA39365C63B848F",
+                      "Modified":  "2025-10-15 18:14:30",
+                      "Path":  ".kiro\\specs\\servidor-mcp\\design.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 18:13:52",
+                      "Size":  7796
+                  },
+                  {
+                      "Name":  "requirements.md",
+                      "Hash":  "D546F1DA0805114FE753D704595CD9CC",
+                      "Modified":  "2025-10-15 18:02:07",
+                      "Path":  ".kiro\\specs\\servidor-mcp\\requirements.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 18:01:43",
+                      "Size":  5325
+                  },
+                  {
+                      "Name":  "tasks.md",
+                      "Hash":  "D86DE69E5EDEADD69942B60CE4F98D2C",
+                      "Modified":  "2025-10-17 21:21:14",
+                      "Path":  ".kiro\\specs\\servidor-mcp\\tasks.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 18:23:24",
+                      "Size":  7128
+                  },
+                  {
+                      "Name":  "product.md",
+                      "Hash":  "E09BABFB6656FF3D143C73DA7A1A0AA8",
+                      "Modified":  "2025-10-14 18:43:24",
+                      "Path":  ".kiro\\steering\\product.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-14 02:36:23",
+                      "Size":  1809
+                  },
+                  {
+                      "Name":  "structure.md",
+                      "Hash":  "34EACFA04233BC176E81B6F76557DBDB",
+                      "Modified":  "2025-10-14 18:55:23",
+                      "Path":  ".kiro\\steering\\structure.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-14 02:36:45",
+                      "Size":  5190
+                  },
+                  {
+                      "Name":  "tech.md",
+                      "Hash":  "292B35B727508DC90C8B6DB2FAAFDB6D",
+                      "Modified":  "2025-10-14 02:43:53",
+                      "Path":  ".kiro\\steering\\tech.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-14 02:36:32",
+                      "Size":  1975
+                  },
+                  {
+                      "Name":  "optimization.log",
+                      "Hash":  null,
+                      "Modified":  "2025-10-16 00:24:36",
+                      "Path":  ".optimization_cache\\optimization.log",
+                      "Extension":  ".log",
+                      "Created":  "2025-10-15 19:40:07",
+                      "Size":  2910
+                  },
+                  {
+                      "Name":  "CACHEDIR.TAG",
+                      "Hash":  "F552FCC7D0ECDB6607533519D6898357",
+                      "Modified":  "2025-10-10 06:03:24",
+                      "Path":  ".pytest_cache\\CACHEDIR.TAG",
+                      "Extension":  ".TAG",
+                      "Created":  "2025-10-10 06:03:24",
+                      "Size":  191
+                  },
+                  {
+                      "Name":  "README.md",
+                      "Hash":  "11C87436ABD496719B2727C87D217993",
+                      "Modified":  "2025-10-10 06:03:24",
+                      "Path":  ".pytest_cache\\README.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-10 06:03:24",
+                      "Size":  310
+                  },
+                  {
+                      "Name":  "lastfailed",
+                      "Hash":  "F742F5BC5D05F28DAA884271F02C2A3F",
+                      "Modified":  "2025-10-18 21:12:31",
+                      "Path":  ".pytest_cache\\v\\cache\\lastfailed",
+                      "Extension":  "",
+                      "Created":  "2025-10-10 06:03:24",
+                      "Size":  25292
+                  },
+                  {
+                      "Name":  "nodeids",
+                      "Hash":  "DD7238F1AF057CD6D3563CA7E46217AD",
+                      "Modified":  "2025-10-18 21:15:06",
+                      "Path":  ".pytest_cache\\v\\cache\\nodeids",
+                      "Extension":  "",
+                      "Created":  "2025-10-10 06:03:24",
+                      "Size":  37729
+                  },
+                  {
+                      "Name":  "mcp.json",
+                      "Hash":  "2D1BACB493A1554F629C835DF2498D18",
+                      "Modified":  "2025-10-17 22:51:22",
+                      "Path":  ".vscode\\mcp.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-16 18:37:41",
+                      "Size":  550
+                  },
+                  {
+                      "Name":  "settings.json",
+                      "Hash":  "AA7A26562395F8E9714AE328BAFB9A03",
+                      "Modified":  "2025-10-17 20:21:41",
+                      "Path":  ".vscode\\settings.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-13 03:49:20",
+                      "Size":  1031
+                  },
+                  {
+                      "Name":  "vscode_mcp_settings.json",
+                      "Hash":  "B27C5097B5E138DE068065E9087DC6C2",
+                      "Modified":  "2025-10-16 18:37:56",
+                      "Path":  ".vscode\\vscode_mcp_settings.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-16 18:37:53",
+                      "Size":  513
+                  },
+                  {
+                      "Name":  "vscode_user_settings.json",
+                      "Hash":  "637A2A2E35265850686653D198DB2F4B",
+                      "Modified":  "2025-10-16 18:38:03",
+                      "Path":  ".vscode\\vscode_user_settings.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-16 18:38:03",
+                      "Size":  547
+                  },
+                  {
+                      "Name":  "dependency_links.txt",
+                      "Hash":  "68B329DA9893E34099C7D8AD5CB9C940",
+                      "Modified":  "2025-10-11 19:20:24",
+                      "Path":  "agent_tools_toolkit.egg-info\\dependency_links.txt",
+                      "Extension":  ".txt",
+                      "Created":  "2025-10-11 19:20:24",
+                      "Size":  1
+                  },
+                  {
+                      "Name":  "PKG-INFO",
+                      "Hash":  "A3707DE8B000471AA6B869B2EE017E64",
+                      "Modified":  "2025-10-11 19:20:24",
+                      "Path":  "agent_tools_toolkit.egg-info\\PKG-INFO",
+                      "Extension":  "",
+                      "Created":  "2025-10-11 19:20:24",
+                      "Size":  831
+                  },
+                  {
+                      "Name":  "SOURCES.txt",
+                      "Hash":  "00335795E65C113E10341CE21FF1C838",
+                      "Modified":  "2025-10-11 19:20:24",
+                      "Path":  "agent_tools_toolkit.egg-info\\SOURCES.txt",
+                      "Extension":  ".txt",
+                      "Created":  "2025-10-11 19:20:24",
+                      "Size":  1193
+                  },
+                  {
+                      "Name":  "top_level.txt",
+                      "Hash":  "BA54D8AF061F27C07B907EF17F41FA21",
+                      "Modified":  "2025-10-11 19:20:24",
+                      "Path":  "agent_tools_toolkit.egg-info\\top_level.txt",
+                      "Extension":  ".txt",
+                      "Created":  "2025-10-11 19:20:24",
+                      "Size":  12
+                  },
+                  {
+                      "Name":  "pytest.ini",
+                      "Hash":  "F6EC50FF329143DB9C95EAED344427CC",
+                      "Modified":  "2025-10-11 04:18:49",
+                      "Path":  "config\\pytest.ini",
+                      "Extension":  ".ini",
+                      "Created":  "2025-10-11 04:18:47",
+                      "Size":  353
+                  },
+                  {
+                      "Name":  "action_plan.yaml",
+                      "Hash":  "6895E9EF8181B901B0ED8D6654D7D2F6",
+                      "Modified":  "2025-10-17 20:34:06",
+                      "Path":  "docs\\action_plan.yaml",
+                      "Extension":  ".yaml",
+                      "Created":  "2025-10-12 02:42:13",
+                      "Size":  26
+                  },
+                  {
+                      "Name":  "action_plan_mcp_implementation.yaml",
+                      "Hash":  "68054D44560BC42B2E4C6B26D135049F",
+                      "Modified":  "2025-10-13 23:10:53",
+                      "Path":  "docs\\action_plan_mcp_implementation.yaml",
+                      "Extension":  ".yaml",
+                      "Created":  "2025-10-13 23:06:09",
+                      "Size":  5119
+                  },
+                  {
+                      "Name":  "AGENT_PARAMETER_FIX.md",
+                      "Hash":  "F71B1EC1690522A7503F16EF9FFB53E4",
+                      "Modified":  "2025-10-15 00:49:57",
+                      "Path":  "docs\\AGENT_PARAMETER_FIX.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 00:49:34",
+                      "Size":  5457
+                  },
+                  {
+                      "Name":  "analise_projeto_design.md",
+                      "Hash":  "8FB310F19E00FC1E77F2E9E3763DF2C0",
+                      "Modified":  "2025-10-13 07:26:40",
+                      "Path":  "docs\\analise_projeto_design.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 07:26:40",
+                      "Size":  12062
+                  },
+                  {
+                      "Name":  "analise_projeto_spec.md",
+                      "Hash":  "644B3D49DCCC308661006C5B34C882DF",
+                      "Modified":  "2025-10-13 07:24:09",
+                      "Path":  "docs\\analise_projeto_spec.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 07:24:09",
+                      "Size":  2999
+                  },
+                  {
+                      "Name":  "analise_projeto_tasks.md",
+                      "Hash":  "554CA4C3A864C8DD1658B9EBE0923B1B",
+                      "Modified":  "2025-10-13 07:28:10",
+                      "Path":  "docs\\analise_projeto_tasks.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 07:28:10",
+                      "Size":  10943
+                  },
+                  {
+                      "Name":  "CHANGELOG-ValidationSystem.md",
+                      "Hash":  "37CF1195823FD3DAD1235FDC06A82236",
+                      "Modified":  "2025-10-17 20:34:02",
+                      "Path":  "docs\\CHANGELOG-ValidationSystem.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-17 20:33:33",
+                      "Size":  6749
+                  },
+                  {
+                      "Name":  "CHANGELOG.md",
+                      "Hash":  "4E1EE3C9F01FA5E4DE36487256576F3D",
+                      "Modified":  "2025-10-17 18:32:08",
+                      "Path":  "docs\\CHANGELOG.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 01:21:55",
+                      "Size":  1711
+                  },
+                  {
+                      "Name":  "CHANGELOG_DECOMPOSE_TASKS.md",
+                      "Hash":  "FBF91A006FD7CE06B0F351F0CE6DBD36",
+                      "Modified":  "2025-10-13 19:03:53",
+                      "Path":  "docs\\CHANGELOG_DECOMPOSE_TASKS.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 19:03:20",
+                      "Size":  7013
+                  },
+                  {
+                      "Name":  "CHANGELOG_MCP.md",
+                      "Hash":  "E07B27DEA8BC98C62BC46CDAC0B5D938",
+                      "Modified":  "2025-10-16 15:45:38",
+                      "Path":  "docs\\CHANGELOG_MCP.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 15:45:25",
+                      "Size":  2950
+                  },
+                  {
+                      "Name":  "CHANGELOG_MCP_SERVER.md",
+                      "Hash":  "56F160BBD34BA1F6DFC66D0AFD230AEA",
+                      "Modified":  "2025-10-15 23:45:36",
+                      "Path":  "docs\\CHANGELOG_MCP_SERVER.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 19:11:33",
+                      "Size":  11771
+                  },
+                  {
+                      "Name":  "CHANGELOG_MCP_TESTING_SUITE.md",
+                      "Hash":  "063E996067E4FC7AA811925564B587CB",
+                      "Modified":  "2025-10-17 21:25:37",
+                      "Path":  "docs\\CHANGELOG_MCP_TESTING_SUITE.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-17 21:24:54",
+                      "Size":  9177
+                  },
+                  {
+                      "Name":  "CHANGELOG_OPTIMIZATION.md",
+                      "Hash":  "B02A38155C0C6CBF8EDF1C4F05EBD471",
+                      "Modified":  "2025-10-13 03:44:07",
+                      "Path":  "docs\\CHANGELOG_OPTIMIZATION.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 03:43:19",
+                      "Size":  8239
+                  },
+                  {
+                      "Name":  "CHANGELOG_OPTIMIZATION_SYSTEM.md",
+                      "Hash":  "8D986AE4ED3738E700292FCC35D878E0",
+                      "Modified":  "2025-10-15 20:09:07",
+                      "Path":  "docs\\CHANGELOG_OPTIMIZATION_SYSTEM.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 20:08:22",
+                      "Size":  9392
+                  },
+                  {
+                      "Name":  "CHANGELOG_VSCODE_MCP.md",
+                      "Hash":  "1C0BE923ED555C9AF0309F2CCD7F22C6",
+                      "Modified":  "2025-10-16 19:07:37",
+                      "Path":  "docs\\CHANGELOG_VSCODE_MCP.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 19:07:22",
+                      "Size":  3299
+                  },
+                  {
+                      "Name":  "COMANDOS_CHAT.md",
+                      "Hash":  "127C9756F8E88F459B60950E809F834E",
+                      "Modified":  "2025-10-13 06:52:46",
+                      "Path":  "docs\\COMANDOS_CHAT.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 06:52:25",
+                      "Size":  3863
+                  },
+                  {
+                      "Name":  "commit.md",
+                      "Hash":  "2E0A1C2A0ECF283D05115108BA1F1037",
+                      "Modified":  "2025-10-15 04:51:30",
+                      "Path":  "docs\\commit.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 04:51:30",
+                      "Size":  2436
+                  },
+                  {
+                      "Name":  "COMMIT_TOOL_EXECUTOR.md",
+                      "Hash":  "86AFF2DB866DBA557FF8299FFEFAA7ED",
+                      "Modified":  "2025-10-15 23:49:14",
+                      "Path":  "docs\\COMMIT_TOOL_EXECUTOR.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 23:48:20",
+                      "Size":  10799
+                  },
+                  {
+                      "Name":  "COMMIT_VALIDATION_SYSTEM.md",
+                      "Hash":  "B1C43DD12E74EB8FAAB0C88AB0A35406",
+                      "Modified":  "2025-10-15 21:55:43",
+                      "Path":  "docs\\COMMIT_VALIDATION_SYSTEM.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 21:55:00",
+                      "Size":  8944
+                  },
+                  {
+                      "Name":  "COMO_USAR_FERRAMENTAS.md",
+                      "Hash":  "7C10678E17B4E6C2FF458576426A3411",
+                      "Modified":  "2025-10-13 06:15:03",
+                      "Path":  "docs\\COMO_USAR_FERRAMENTAS.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 06:14:32",
+                      "Size":  6075
+                  },
+                  {
+                      "Name":  "CONFIGURACAO_VSCODE_MCP.md",
+                      "Hash":  "B7C3B8A27FCF9EF5C26EF7F07212C1AA",
+                      "Modified":  "2025-10-16 18:52:25",
+                      "Path":  "docs\\CONFIGURACAO_VSCODE_MCP.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 18:52:04",
+                      "Size":  4460
+                  },
+                  {
+                      "Name":  "consolidacao_design.md",
+                      "Hash":  "A2BE1CF17E9AD67C86378CCA97AA6310",
+                      "Modified":  "2025-10-13 07:56:11",
+                      "Path":  "docs\\consolidacao_design.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 07:56:11",
+                      "Size":  12461
+                  },
+                  {
+                      "Name":  "consolidacao_final_spec.md",
+                      "Hash":  "4A2F94AEF7DC79428C2C98C6AA238A4A",
+                      "Modified":  "2025-10-13 07:51:45",
+                      "Path":  "docs\\consolidacao_final_spec.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 07:51:45",
+                      "Size":  3345
+                  },
+                  {
+                      "Name":  "copilot-instructions.md",
+                      "Hash":  "8A6C24377D43882A74EFEF67578617DA",
+                      "Modified":  "2025-10-11 06:24:26",
+                      "Path":  "docs\\copilot-instructions.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-10 00:04:15",
+                      "Size":  60924
+                  },
+                  {
+                      "Name":  "CORRECOES_AUTO_CORRECT_TOOL.md",
+                      "Hash":  "5E5B1E71C65335807B08F8B31F85CD27",
+                      "Modified":  "2025-10-15 20:14:39",
+                      "Path":  "docs\\CORRECOES_AUTO_CORRECT_TOOL.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 20:13:34",
+                      "Size":  13219
+                  },
+                  {
+                      "Name":  "CORRECOES_SERVIDOR_MCP.md",
+                      "Hash":  "0281AD345E740095FB269C5B78E3C31F",
+                      "Modified":  "2025-10-18 00:56:36",
+                      "Path":  "docs\\CORRECOES_SERVIDOR_MCP.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-18 00:55:56",
+                      "Size":  8678
+                  },
+                  {
+                      "Name":  "cross-references-system.md",
+                      "Hash":  "4794B418B0DCF5455829466F9DDAEE53",
+                      "Modified":  "2025-10-18 00:00:35",
+                      "Path":  "docs\\cross-references-system.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-18 00:00:03",
+                      "Size":  7575
+                  },
+                  {
+                      "Name":  "debug_correct_result.md",
+                      "Hash":  "737936742741FE784F2495B0873DAF42",
+                      "Modified":  "2025-10-17 20:31:33",
+                      "Path":  "docs\\debug_correct_result.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 18:37:45",
+                      "Size":  13596
+                  },
+                  {
+                      "Name":  "debug_decompose_result.md",
+                      "Hash":  "D9C6EC54730AFEEFC53075738751F295",
+                      "Modified":  "2025-10-17 20:29:56",
+                      "Path":  "docs\\debug_decompose_result.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 17:23:32",
+                      "Size":  9062
+                  },
+                  {
+                      "Name":  "debug_real_result.md",
+                      "Hash":  "221482A45611D494901D3F2EEABBB268",
+                      "Modified":  "2025-10-13 17:44:54",
+                      "Path":  "docs\\debug_real_result.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 17:44:54",
+                      "Size":  12607
+                  },
+                  {
+                      "Name":  "decomposed_mcp_microtasks.md",
+                      "Hash":  "2727D564BB6765908673B750BC0AB9B4",
+                      "Modified":  "2025-10-14 23:15:14",
+                      "Path":  "docs\\decomposed_mcp_microtasks.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 23:16:33",
+                      "Size":  10674
+                  },
+                  {
+                      "Name":  "DOCUMENTACAO_MELHORIAS_IMPLEMENTADAS.md",
+                      "Hash":  "0550E6702FE9B2854F6F5D714C0E8606",
+                      "Modified":  "2025-10-13 19:03:03",
+                      "Path":  "docs\\DOCUMENTACAO_MELHORIAS_IMPLEMENTADAS.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 19:01:43",
+                      "Size":  16085
+                  },
+                  {
+                      "Name":  "ENHANCED_TOOLS_DOCUMENTATION.md",
+                      "Hash":  "A88D742BAA2A308EFE80070F3B6F9CBD",
+                      "Modified":  "2025-10-18 00:37:53",
+                      "Path":  "docs\\ENHANCED_TOOLS_DOCUMENTATION.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-18 00:37:53",
+                      "Size":  7029
+                  },
+                  {
+                      "Name":  "EXEMPLO_DECOMPOSE_TASKS_CHAT.md",
+                      "Hash":  "8F8000C5E109BCA3C65FCC7E47302C7D",
+                      "Modified":  "2025-10-13 17:36:22",
+                      "Path":  "docs\\EXEMPLO_DECOMPOSE_TASKS_CHAT.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 17:36:06",
+                      "Size":  3439
+                  },
+                  {
+                      "Name":  "exemplo_sistema_blog.md",
+                      "Hash":  "7B087451BDFD9D343D0C37FA2C4E08B1",
+                      "Modified":  "2025-10-13 18:50:56",
+                      "Path":  "docs\\exemplo_sistema_blog.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 18:50:55",
+                      "Size":  701
+                  },
+                  {
+                      "Name":  "GEMINI_CLI_INTEGRATION_TEST_RESULTS.md",
+                      "Hash":  "07F7D4669621AF08C98CD5DE946563CA",
+                      "Modified":  "2025-10-16 21:51:26",
+                      "Path":  "docs\\GEMINI_CLI_INTEGRATION_TEST_RESULTS.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 21:50:55",
+                      "Size":  5905
+                  },
+                  {
+                      "Name":  "GEMINI_CLI_MCP_INTEGRATION.md",
+                      "Hash":  "28634892C7D121EE4147DDF3D96C3990",
+                      "Modified":  "2025-10-17 14:48:28",
+                      "Path":  "docs\\GEMINI_CLI_MCP_INTEGRATION.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 22:23:05",
+                      "Size":  1434
+                  },
+                  {
+                      "Name":  "GUIA_CONEXAO_MCP_KIRO.md",
+                      "Hash":  "C454D856C459360BFB98EF325E7EC18D",
+                      "Modified":  "2025-10-16 16:02:23",
+                      "Path":  "docs\\GUIA_CONEXAO_MCP_KIRO.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 14:20:12",
+                      "Size":  3145
+                  },
+                  {
+                      "Name":  "GUIA_CONSOLIDADO_TAREFAS_FINAIS.md",
+                      "Hash":  "B793938C594F3A91ADD960B28ABAF8DD",
+                      "Modified":  "2025-10-13 07:57:43",
+                      "Path":  "docs\\GUIA_CONSOLIDADO_TAREFAS_FINAIS.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 07:57:43",
+                      "Size":  12119
+                  },
+                  {
+                      "Name":  "GUIA_DESCOBERTA_FERRAMENTAS_MCP.md",
+                      "Hash":  "B0F812E4C29386581EA474841CE91BDE",
+                      "Modified":  "2025-10-16 23:45:40",
+                      "Path":  "docs\\GUIA_DESCOBERTA_FERRAMENTAS_MCP.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 23:45:18",
+                      "Size":  4801
+                  },
+                  {
+                      "Name":  "IMPLEMENTACAO_CROSS_REFERENCES.md",
+                      "Hash":  "A74D537CEE4DA1E2FC07189B89ADAFA5",
+                      "Modified":  "2025-10-18 00:02:46",
+                      "Path":  "docs\\IMPLEMENTACAO_CROSS_REFERENCES.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-18 00:02:16",
+                      "Size":  6768
+                  },
+                  {
+                      "Name":  "IMPLEMENTACOES_REALIZADAS.md",
+                      "Hash":  "DB7A821734B69376F46F3C4E0D2D3B0E",
+                      "Modified":  "2025-10-15 01:19:23",
+                      "Path":  "docs\\IMPLEMENTACOES_REALIZADAS.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 01:18:18",
+                      "Size":  13867
+                  },
+                  {
+                      "Name":  "IMPLEMENTATION_SUMMARY.md",
+                      "Hash":  "44F56725B5152E3B2AF2D858888DB931",
+                      "Modified":  "2025-10-15 20:12:02",
+                      "Path":  "docs\\IMPLEMENTATION_SUMMARY.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 20:11:09",
+                      "Size":  10750
+                  },
+                  {
+                      "Name":  "index.md",
+                      "Hash":  "C6D003CE740A08BDC67A77A123F5EB0A",
+                      "Modified":  "2025-10-17 14:48:29",
+                      "Path":  "docs\\index.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 18:01:48",
+                      "Size":  992
+                  },
+                  {
+                      "Name":  "INDICE_DOCUMENTACAO_COMPLETA.md",
+                      "Hash":  "C8044558896BFE3E389C0AE4D2F34C60",
+                      "Modified":  "2025-10-13 19:08:45",
+                      "Path":  "docs\\INDICE_DOCUMENTACAO_COMPLETA.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 19:07:46",
+                      "Size":  12568
+                  },
+                  {
+                      "Name":  "MCP_USAGE.md",
+                      "Hash":  "10A1396FE4919F762ECFFB29CA7087B9",
+                      "Modified":  "2025-10-18 13:52:56",
+                      "Path":  "docs\\MCP_USAGE.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-18 13:51:49",
+                      "Size":  2158
+                  },
+                  {
+                      "Name":  "MELHORIAS_CONTENT_ORGANIZER_PT_BR.md",
+                      "Hash":  "CECF6BECE1A5F21A7080844E09DE07A6",
+                      "Modified":  "2025-10-16 22:17:05",
+                      "Path":  "docs\\MELHORIAS_CONTENT_ORGANIZER_PT_BR.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 22:16:30",
+                      "Size":  6232
+                  },
+                  {
+                      "Name":  "novas_ferramentas.md",
+                      "Hash":  "99D4DAEDE8E8F9E77E7D198D8577A212",
+                      "Modified":  "2025-10-13 06:30:08",
+                      "Path":  "docs\\novas_ferramentas.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 06:30:08",
+                      "Size":  5524
+                  },
+                  {
+                      "Name":  "PLANO_FINAL_CONSOLIDADO.md",
+                      "Hash":  "C07371F88903DCF44CE20274C712741F",
+                      "Modified":  "2025-10-13 07:58:32",
+                      "Path":  "docs\\PLANO_FINAL_CONSOLIDADO.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 07:57:54",
+                      "Size":  7874
+                  },
+                  {
+                      "Name":  "PORTAL_DOCUMENTACAO.md",
+                      "Hash":  "2339450906BD127DCD68CB3D5D550E5E",
+                      "Modified":  "2025-10-18 15:01:03",
+                      "Path":  "docs\\PORTAL_DOCUMENTACAO.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-18 14:58:32",
+                      "Size":  6346
+                  },
+                  {
+                      "Name":  "README.md",
+                      "Hash":  "8945B551B019297BBE35DD828C6DC4B8",
+                      "Modified":  "2025-10-16 22:27:33",
+                      "Path":  "docs\\README.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-10 00:04:15",
+                      "Size":  47642
+                  },
+                  {
+                      "Name":  "requirements_mcp_implementation.md",
+                      "Hash":  "F383A6E84A50A9FEFC72B4D0D2922936",
+                      "Modified":  "2025-10-13 23:01:18",
+                      "Path":  "docs\\requirements_mcp_implementation.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 22:59:16",
+                      "Size":  3695
+                  },
+                  {
+                      "Name":  "resultado_api_de_e-commerce.md",
+                      "Hash":  "E24E0AA83FC8BC93856118B552FD8D68",
+                      "Modified":  "2025-10-17 20:35:44",
+                      "Path":  "docs\\resultado_api_de_e-commerce.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 18:54:22",
+                      "Size":  10655
+                  },
+                  {
+                      "Name":  "resultado_app_mobile.md",
+                      "Hash":  "941FF2ADFFC379816B3DD09ECA25C252",
+                      "Modified":  "2025-10-17 20:36:32",
+                      "Path":  "docs\\resultado_app_mobile.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 18:55:14",
+                      "Size":  11725
+                  },
+                  {
+                      "Name":  "resultado_blog_exemplo.md",
+                      "Hash":  "7EF4A3BFCC75F3F9A90B7910A3E596A3",
+                      "Modified":  "2025-10-17 20:38:11",
+                      "Path":  "docs\\resultado_blog_exemplo.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 18:57:00",
+                      "Size":  13664
+                  },
+                  {
+                      "Name":  "resultado_sistema_corporativo.md",
+                      "Hash":  "EB079897CD59AF783050A3B1DE4143FE",
+                      "Modified":  "2025-10-17 20:37:20",
+                      "Path":  "docs\\resultado_sistema_corporativo.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 18:56:06",
+                      "Size":  12387
+                  },
+                  {
+                      "Name":  "resultado_sistema_de_blog.md",
+                      "Hash":  "7325985B6770663E20E839D15C22B2BD",
+                      "Modified":  "2025-10-17 20:34:59",
+                      "Path":  "docs\\resultado_sistema_de_blog.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 18:53:32",
+                      "Size":  10981
+                  },
+                  {
+                      "Name":  "RESUMO_EXECUTIVO_IMPLEMENTACOES.md",
+                      "Hash":  "DD403C6B8383ED99F3BA77441512B5C2",
+                      "Modified":  "2025-10-15 01:23:06",
+                      "Path":  "docs\\RESUMO_EXECUTIVO_IMPLEMENTACOES.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 01:22:31",
+                      "Size":  7458
+                  },
+                  {
+                      "Name":  "RESUMO_EXECUTIVO_MELHORIAS.md",
+                      "Hash":  "7173AB417D9CC3E3413F3D402BA7E6C6",
+                      "Modified":  "2025-10-13 19:09:29",
+                      "Path":  "docs\\RESUMO_EXECUTIVO_MELHORIAS.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 19:08:51",
+                      "Size":  8387
+                  },
+                  {
+                      "Name":  "RESUMO_IMPLEMENTACAO_TEMPLATE_APPLICATOR.md",
+                      "Hash":  "5856D3EB0A7C177DB0EB16B210FC5A13",
+                      "Modified":  "2025-10-17 14:49:06",
+                      "Path":  "docs\\RESUMO_IMPLEMENTACAO_TEMPLATE_APPLICATOR.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-17 14:48:40",
+                      "Size":  6582
+                  },
+                  {
+                      "Name":  "RESUMO_IMPLEMENTACAO_TESTES.md",
+                      "Hash":  "D20F6A8E1BE0C45D40C261ADED6A3FDC",
+                      "Modified":  "2025-10-16 23:27:52",
+                      "Path":  "docs\\RESUMO_IMPLEMENTACAO_TESTES.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 23:27:37",
+                      "Size":  3458
+                  },
+                  {
+                      "Name":  "RESUMO_IMPLEMENTACOES.md",
+                      "Hash":  "744D3C511AEF09B3719104B7938FCAB4",
+                      "Modified":  "2025-10-15 23:46:27",
+                      "Path":  "docs\\RESUMO_IMPLEMENTACOES.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 19:13:35",
+                      "Size":  9698
+                  },
+                  {
+                      "Name":  "RESUMO_MCP_IMPLEMENTACAO.md",
+                      "Hash":  "BEDD368D384E0B8812A6B062A4832005",
+                      "Modified":  "2025-10-16 19:07:16",
+                      "Path":  "docs\\RESUMO_MCP_IMPLEMENTACAO.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 15:53:40",
+                      "Size":  4943
+                  },
+                  {
+                      "Name":  "RESUMO_TAREFA_3_TEMPLATE_ENGINE.md",
+                      "Hash":  "D3518C311EEE4F249ACCC722A6A1F0D9",
+                      "Modified":  "2025-10-17 18:37:16",
+                      "Path":  "docs\\RESUMO_TAREFA_3_TEMPLATE_ENGINE.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-17 18:36:45",
+                      "Size":  7069
+                  },
+                  {
+                      "Name":  "SOLUCAO_COMPLETA_DECOMPOSE_TASKS.md",
+                      "Hash":  "AC38DC697B9E6585565D6CE061EEAE58",
+                      "Modified":  "2025-10-13 18:14:31",
+                      "Path":  "docs\\SOLUCAO_COMPLETA_DECOMPOSE_TASKS.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 18:14:02",
+                      "Size":  6105
+                  },
+                  {
+                      "Name":  "SOLUCAO_DECOMPOSE_TASKS.md",
+                      "Hash":  "71562F5CA3EECD0FCE4A8BB2390E4372",
+                      "Modified":  "2025-10-13 17:30:29",
+                      "Path":  "docs\\SOLUCAO_DECOMPOSE_TASKS.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 17:30:27",
+                      "Size":  4350
+                  },
+                  {
+                      "Name":  "SOLUCAO_DESCOBERTA_DINAMICA_PT_BR.md",
+                      "Hash":  "014B128993681D6935D6018709DD905C",
+                      "Modified":  "2025-10-17 22:20:10",
+                      "Path":  "docs\\SOLUCAO_DESCOBERTA_DINAMICA_PT_BR.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-17 22:19:44",
+                      "Size":  4850
+                  },
+                  {
+                      "Name":  "SOLUCAO_FERRAMENTAS_MCP_EXPANDIDAS.md",
+                      "Hash":  "7E780144EE005949181DE9C5A63CB68D",
+                      "Modified":  "2025-10-17 21:52:30",
+                      "Path":  "docs\\SOLUCAO_FERRAMENTAS_MCP_EXPANDIDAS.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-17 21:52:05",
+                      "Size":  5167
+                  },
+                  {
+                      "Name":  "SOLUCAO_PROBLEMAS.md",
+                      "Hash":  "1C2B8FB1FE2652F2089BFE517EF73E6F",
+                      "Modified":  "2025-10-13 06:36:11",
+                      "Path":  "docs\\SOLUCAO_PROBLEMAS.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 06:35:32",
+                      "Size":  5766
+                  },
+                  {
+                      "Name":  "STATUS_FINAL_MCP_COMPLETO.md",
+                      "Hash":  "B48AA55A70E24CE9759EA470398932C7",
+                      "Modified":  "2025-10-17 20:42:30",
+                      "Path":  "docs\\STATUS_FINAL_MCP_COMPLETO.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-17 20:42:06",
+                      "Size":  4742
+                  },
+                  {
+                      "Name":  "STATUS_FINAL_PROJETO.md",
+                      "Hash":  "E140A28BADCF3662F22CCF7773990E90",
+                      "Modified":  "2025-10-13 06:54:17",
+                      "Path":  "docs\\STATUS_FINAL_PROJETO.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-13 06:53:22",
+                      "Size":  9402
+                  },
+                  {
+                      "Name":  "template-conformance.md",
+                      "Hash":  "6053EC89102121B7F9C7C8AFE829572C",
+                      "Modified":  "2025-10-17 18:32:47",
+                      "Path":  "docs\\template-conformance.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-17 18:32:16",
+                      "Size":  7471
+                  },
+                  {
+                      "Name":  "validation-system-enhancements.md",
+                      "Hash":  "BD4DC5562AEA6FAB35CD789783011CD7",
+                      "Modified":  "2025-10-17 20:33:24",
+                      "Path":  "docs\\validation-system-enhancements.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-17 20:32:50",
+                      "Size":  8060
+                  },
+                  {
+                      "Name":  "VALIDATION_TOOL_FIX.md",
+                      "Hash":  "0D5F4E38EEA300BF8CC7E6FC08B4547E",
+                      "Modified":  "2025-10-14 22:51:17",
+                      "Path":  "docs\\VALIDATION_TOOL_FIX.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-14 22:51:06",
+                      "Size":  2683
+                  },
+                  {
+                      "Name":  "index.md",
+                      "Hash":  "4F51A3E81A8F6D0677A3192773F89448",
+                      "Modified":  "2025-10-17 14:48:29",
+                      "Path":  "docs\\contribuicao\\index.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 18:01:48",
+                      "Size":  787
+                  },
+                  {
+                      "Name":  "index.md",
+                      "Hash":  "E5EEDA67B5CF0B9CA83EAF8BCC5455E4",
+                      "Modified":  "2025-10-17 14:48:29",
+                      "Path":  "docs\\contributing\\index.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 18:07:18",
+                      "Size":  779
+                  },
+                  {
+                      "Name":  "index.md",
+                      "Hash":  "02DE1859216384FF5E576890278B038D",
+                      "Modified":  "2025-10-17 14:48:29",
+                      "Path":  "docs\\especificacoes\\index.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 18:01:48",
+                      "Size":  763
+                  },
+                  {
+                      "Name":  "index.md",
+                      "Hash":  "C2BFBF0F9F4F445AB74E25BDF0058D13",
+                      "Modified":  "2025-10-17 14:48:29",
+                      "Path":  "docs\\executivo\\index.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 18:01:48",
+                      "Size":  795
+                  },
+                  {
+                      "Name":  "duplication-detection-system.md",
+                      "Hash":  "CF0157901C876E91D72210F98FC63E3C",
+                      "Modified":  "2025-10-18 21:32:21",
+                      "Path":  "docs\\tecnica\\duplication-detection-system.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-18 21:04:55",
+                      "Size":  8733
+                  },
+                  {
+                      "Name":  "index.md",
+                      "Hash":  "9B050F4C6DB0396194784C0B2867E1CA",
+                      "Modified":  "2025-10-17 14:48:29",
+                      "Path":  "docs\\tecnica\\index.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 18:01:48",
+                      "Size":  825
+                  },
+                  {
+                      "Name":  "teste_descoberta_ferramentas.md",
+                      "Hash":  "013E5CC3234BA7114C4F674CF640E1BC",
+                      "Modified":  "2025-10-17 14:48:29",
+                      "Path":  "docs\\tecnica\\implementacao\\teste_descoberta_ferramentas.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 19:57:15",
+                      "Size":  2820
+                  },
+                  {
+                      "Name":  "index.md",
+                      "Hash":  "7CC4913C222BDBAF8786680D379D1DC5",
+                      "Modified":  "2025-10-17 14:48:29",
+                      "Path":  "docs\\usuario\\index.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 18:01:48",
+                      "Size":  810
+                  },
+                  {
+                      "Name":  "script_analysis.json",
+                      "Hash":  "39FC565F77E570DFB3F84D542D3BC97A",
+                      "Modified":  "2025-10-17 20:06:52",
+                      "Path":  "logs\\script_analysis.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-17 20:03:30",
+                      "Size":  385270
+                  },
+                  {
+                      "Name":  "documentation_generator.py",
+                      "Hash":  "0694C0254A40CC35117E70FEB0F0F8DE",
+                      "Modified":  "2025-10-17 22:12:14",
+                      "Path":  "mcp_tools\\documentation_generator.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 22:11:46",
+                      "Size":  6997
+                  },
+                  {
+                      "Name":  "project_planner.py",
+                      "Hash":  "4D4463F9A4FA334D7C79CA142B34AD32",
+                      "Modified":  "2025-10-17 22:13:02",
+                      "Path":  "mcp_tools\\project_planner.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 22:12:20",
+                      "Size":  9916
+                  },
+                  {
+                      "Name":  "quality_analyzer.py",
+                      "Hash":  "CD7F51074D2398948B96BE4169F40A9A",
+                      "Modified":  "2025-10-17 22:11:41",
+                      "Path":  "mcp_tools\\quality_analyzer.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 22:11:27",
+                      "Size":  3656
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "BCCD1F29DC441A8615E75EC56BAAC3FF",
+                      "Modified":  "2025-10-17 22:11:22",
+                      "Path":  "mcp_tools\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 22:11:22",
+                      "Size":  59
+                  },
+                  {
+                      "Name":  "action_plan.yaml",
+                      "Hash":  "04C33ADF1E3DE231FDE7F8FA3B522E6E",
+                      "Modified":  "2025-10-15 18:34:29",
+                      "Path":  "scripts\\action_plan.yaml",
+                      "Extension":  ".yaml",
+                      "Created":  "2025-10-15 18:58:45",
+                      "Size":  6965
+                  },
+                  {
+                      "Name":  "analise_impacto_consolidacao.py",
+                      "Hash":  "D69A9DFFFD6CA95BA018C3444CEA3D92",
+                      "Modified":  "2025-10-13 07:52:06",
+                      "Path":  "scripts\\analise_impacto_consolidacao.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 07:51:55",
+                      "Size":  2324
+                  },
+                  {
+                      "Name":  "cleanup_old_structure.ps1",
+                      "Hash":  "B0D14E8114F9D7467EE4F3BFF7AD91CC",
+                      "Modified":  "2025-10-12 00:34:33",
+                      "Path":  "scripts\\cleanup_old_structure.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-12 00:34:12",
+                      "Size":  5263
+                  },
+                  {
+                      "Name":  "consolidar_tarefas.py",
+                      "Hash":  "406AB8B24492AB9C8D7EAB49C0CD71FE",
+                      "Modified":  "2025-10-13 07:50:58",
+                      "Path":  "scripts\\consolidar_tarefas.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 07:50:50",
+                      "Size":  2144
+                  },
+                  {
+                      "Name":  "debug_chat_real.py",
+                      "Hash":  "170A758DFE0F1AF25F329009ED0EDFB9",
+                      "Modified":  "2025-10-13 17:43:09",
+                      "Path":  "scripts\\debug_chat_real.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 17:42:38",
+                      "Size":  8314
+                  },
+                  {
+                      "Name":  "design_consolidacao.py",
+                      "Hash":  "F278F8B2EA8ABC66A21F6AE90E705F91",
+                      "Modified":  "2025-10-13 07:54:52",
+                      "Path":  "scripts\\design_consolidacao.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 07:54:47",
+                      "Size":  1122
+                  },
+                  {
+                      "Name":  "exemplo_uso_content_organizer.py",
+                      "Hash":  "11C4AE3E25235C8F242B3EBB4580E327",
+                      "Modified":  "2025-10-16 22:16:09",
+                      "Path":  "scripts\\exemplo_uso_content_organizer.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 22:15:37",
+                      "Size":  6797
+                  },
+                  {
+                      "Name":  "exemplo_uso_ferramentas.py",
+                      "Hash":  "BB254B028740B10D35D6D46266E8F6B4",
+                      "Modified":  "2025-10-13 06:35:09",
+                      "Path":  "scripts\\exemplo_uso_ferramentas.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 06:13:42",
+                      "Size":  8662
+                  },
+                  {
+                      "Name":  "exemplo_uso_template_applicator.py",
+                      "Hash":  "6165C78857AA05B929D02D5698C92B85",
+                      "Modified":  "2025-10-17 14:48:08",
+                      "Path":  "scripts\\exemplo_uso_template_applicator.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 14:47:41",
+                      "Size":  6737
+                  },
+                  {
+                      "Name":  "find_duplicates.py",
+                      "Hash":  "2F82133521EC36DA3BF5962DA5E0741C",
+                      "Modified":  "2025-10-13 16:04:36",
+                      "Path":  "scripts\\find_duplicates.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 02:13:21",
+                      "Size":  8225
+                  },
+                  {
+                      "Name":  "manual_gemini_cli_test.py",
+                      "Hash":  "DF5BEDA48158F3FFC71A8D422B2D890C",
+                      "Modified":  "2025-10-16 21:47:56",
+                      "Path":  "scripts\\manual_gemini_cli_test.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 21:47:10",
+                      "Size":  10211
+                  },
+                  {
+                      "Name":  "move_agent_tools_remaining.ps1",
+                      "Hash":  "3E16C76752F2C145C8A6692FE37D6E84",
+                      "Modified":  "2025-10-12 00:33:53",
+                      "Path":  "scripts\\move_agent_tools_remaining.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-12 00:33:23",
+                      "Size":  7385
+                  },
+                  {
+                      "Name":  "move_remaining_files.ps1",
+                      "Hash":  "3D5F21D9AC65DB6646371F34B11C995E",
+                      "Modified":  "2025-10-12 00:32:16",
+                      "Path":  "scripts\\move_remaining_files.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-12 00:31:48",
+                      "Size":  6720
+                  },
+                  {
+                      "Name":  "pyproject.toml",
+                      "Hash":  "2CFD76B6E29AAAF787720E45D5706CE6",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\pyproject.toml",
+                      "Extension":  ".toml",
+                      "Created":  "2025-10-15 23:15:46",
+                      "Size":  1017
+                  },
+                  {
+                      "Name":  "README.md",
+                      "Hash":  "EFBC6BFDC9649612B32451DA8AD7C124",
+                      "Modified":  "2025-10-11 23:45:17",
+                      "Path":  "scripts\\README.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 23:44:42",
+                      "Size":  7191
+                  },
+                  {
+                      "Name":  "REFACTORING_PROGRESS.md",
+                      "Hash":  "4831C690C998CB1D18A4556A6AAE4461",
+                      "Modified":  "2025-10-16 00:28:00",
+                      "Path":  "scripts\\REFACTORING_PROGRESS.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 00:27:31",
+                      "Size":  7041
+                  },
+                  {
+                      "Name":  "reorganize_all.ps1",
+                      "Hash":  "F7DE1A2B527BD7C5A229B51417D896A5",
+                      "Modified":  "2025-10-15 22:45:04",
+                      "Path":  "scripts\\reorganize_all.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-11 23:43:58",
+                      "Size":  8686
+                  },
+                  {
+                      "Name":  "reorganize_simple.ps1",
+                      "Hash":  "3E715014DAB97B17244E7C27D427A392",
+                      "Modified":  "2025-10-12 00:01:50",
+                      "Path":  "scripts\\reorganize_simple.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-12 00:01:18",
+                      "Size":  8045
+                  },
+                  {
+                      "Name":  "run_structural_analysis.py",
+                      "Hash":  "D41D8CD98F00B204E9800998ECF8427E",
+                      "Modified":  "2025-10-18 14:14:02",
+                      "Path":  "scripts\\run_structural_analysis.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 14:14:02",
+                      "Size":  0
+                  },
+                  {
+                      "Name":  "tarefas_consolidacao.py",
+                      "Hash":  "9DE266E215391A95D548C1D608A4521E",
+                      "Modified":  "2025-10-13 07:56:23",
+                      "Path":  "scripts\\tarefas_consolidacao.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 07:56:20",
+                      "Size":  900
+                  },
+                  {
+                      "Name":  "design.md",
+                      "Hash":  "648BC921A829DE2EC9547AFA3AC5FF45",
+                      "Modified":  "2025-10-15 19:34:14",
+                      "Path":  "scripts\\.kiro\\specs\\project-refactoring\\design.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 19:32:57",
+                      "Size":  14279
+                  },
+                  {
+                      "Name":  "requirements.md",
+                      "Hash":  "512B87035D431AFCFA007D102BDD4859",
+                      "Modified":  "2025-10-15 19:25:48",
+                      "Path":  "scripts\\.kiro\\specs\\project-refactoring\\requirements.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 19:09:16",
+                      "Size":  8316
+                  },
+                  {
+                      "Name":  "tasks.md",
+                      "Hash":  "1BFA012248BDE75C922A61AB650E050E",
+                      "Modified":  "2025-10-15 23:21:10",
+                      "Path":  "scripts\\.kiro\\specs\\project-refactoring\\tasks.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 20:23:39",
+                      "Size":  7652
+                  },
+                  {
+                      "Name":  "pyproject.toml",
+                      "Hash":  "507D41453E807784C976FEE9E4FC5FC1",
+                      "Modified":  "2025-10-15 23:15:50",
+                      "Path":  "scripts\\backups\\backup_20251015_231842\\pyproject.toml",
+                      "Extension":  ".toml",
+                      "Created":  "2025-10-15 23:18:42",
+                      "Size":  1012
+                  },
+                  {
+                      "Name":  "README.md",
+                      "Hash":  "EFBC6BFDC9649612B32451DA8AD7C124",
+                      "Modified":  "2025-10-11 23:45:17",
+                      "Path":  "scripts\\backups\\backup_20251015_231842\\README.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 23:18:42",
+                      "Size":  7191
+                  },
+                  {
+                      "Name":  "core.py",
+                      "Hash":  "FDA1D3FDB1B123C9D56700FB74052055",
+                      "Modified":  "2025-10-15 23:17:06",
+                      "Path":  "scripts\\backups\\backup_20251015_231842\\agent_tools\\core.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 23:18:42",
+                      "Size":  250
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "1C2F6F99C5C751847EA543262F312E2F",
+                      "Modified":  "2025-10-15 23:17:02",
+                      "Path":  "scripts\\backups\\backup_20251015_231842\\agent_tools\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 23:18:42",
+                      "Size":  161
+                  },
+                  {
+                      "Name":  "script_analysis.json",
+                      "Hash":  "F0A8703F24654A23D8B6A472F3848F47",
+                      "Modified":  "2025-10-16 00:03:21",
+                      "Path":  "scripts\\logs\\script_analysis.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-16 00:03:21",
+                      "Size":  16516
+                  },
+                  {
+                      "Name":  "analyze_scripts.ps1",
+                      "Hash":  "7467A3C85563588E65A3A9861DD8C80C",
+                      "Modified":  "2025-10-15 23:58:05",
+                      "Path":  "scripts\\scripts\\analyze_scripts.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-15 23:22:16",
+                      "Size":  8659
+                  },
+                  {
+                      "Name":  "generate_baseline.ps1",
+                      "Hash":  "2CD38019973D970148AC90C521DA06F9",
+                      "Modified":  "2025-10-16 00:04:02",
+                      "Path":  "scripts\\scripts\\generate_baseline.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-15 23:23:15",
+                      "Size":  8251
+                  },
+                  {
+                      "Name":  "logging_utils.ps1",
+                      "Hash":  "06A3CE871A6075C08ECE926E7FB30313",
+                      "Modified":  "2025-10-15 23:10:19",
+                      "Path":  "scripts\\scripts\\logging_utils.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-15 22:45:10",
+                      "Size":  6065
+                  },
+                  {
+                      "Name":  "reorganize_project.ps1",
+                      "Hash":  "40B99BDCB19AF75939354F024CB17FD5",
+                      "Modified":  "2025-10-16 00:21:58",
+                      "Path":  "scripts\\scripts\\reorganize_project.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-11 23:40:57",
+                      "Size":  7666
+                  },
+                  {
+                      "Name":  "update_imports.ps1",
+                      "Hash":  "B4ACDE856675B2A128304B8B2AB44070",
+                      "Modified":  "2025-10-11 23:42:56",
+                      "Path":  "scripts\\scripts\\update_imports.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-11 23:42:08",
+                      "Size":  10220
+                  },
+                  {
+                      "Name":  "validate_structure.ps1",
+                      "Hash":  "E4426E895D356182ABEA71363F8FC29A",
+                      "Modified":  "2025-10-11 23:43:52",
+                      "Path":  "scripts\\scripts\\validate_structure.ps1",
+                      "Extension":  ".ps1",
+                      "Created":  "2025-10-11 23:43:00",
+                      "Size":  11035
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "3D28F10BD7E7EE7DEE74DCE694AEB7FF",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\src\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  39
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "1C2F6F99C5C751847EA543262F312E2F",
+                      "Modified":  "2025-10-15 23:17:02",
+                      "Path":  "scripts\\src\\agent_tools\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 23:17:00",
+                      "Size":  161
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "FA90AC5CD96C6BCDD4B209C36C541015",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\src\\agent_tools\\api\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  39
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "E04EA40AE4FEBEE68F3D85BB912DDF81",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\src\\agent_tools\\config\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  42
+                  },
+                  {
+                      "Name":  "agent_presenter.py",
+                      "Hash":  "FDA1D3FDB1B123C9D56700FB74052055",
+                      "Modified":  "2025-10-15 23:17:06",
+                      "Path":  "scripts\\src\\agent_tools\\core\\agent_presenter.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 23:17:05",
+                      "Size":  250
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "6C9DBD56ECB8E38F8E8A552C3C248E1E",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\src\\agent_tools\\core\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  40
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "B9DA32736E76F87EB3EDFA38B2A33F63",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\src\\agent_tools\\methodology\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  47
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "503C47F08291A1DAC88CA5AB5ED57369",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\src\\agent_tools\\optimization\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  48
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "446A484A06286131EF8D67FC02FC0088",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\src\\agent_tools\\tools\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  41
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "AD32D0FB78A4AA0FFA1FAE3F4984D984",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\src\\agent_tools\\utils\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  41
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "59D903D8D9B503EC9B5836F5F6CEA426",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\tests\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  41
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "DA634328B26F18DB7C7A9370F724D4AE",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\tests\\fixtures\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  44
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "61DCA847D138DE16A27678F4C0D41B44",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\tests\\integration\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  47
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "F094418D992A1EA8FBD6B090AD56DD4F",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\tests\\unit\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  40
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "FA90AC5CD96C6BCDD4B209C36C541015",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\tests\\unit\\api\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  39
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "6C9DBD56ECB8E38F8E8A552C3C248E1E",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\tests\\unit\\core\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  40
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "B9DA32736E76F87EB3EDFA38B2A33F63",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\tests\\unit\\methodology\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  47
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "503C47F08291A1DAC88CA5AB5ED57369",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\tests\\unit\\optimization\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  48
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "446A484A06286131EF8D67FC02FC0088",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\tests\\unit\\tools\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  41
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "AD32D0FB78A4AA0FFA1FAE3F4984D984",
+                      "Modified":  "2025-10-16 00:25:51",
+                      "Path":  "scripts\\tests\\unit\\utils\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 00:25:51",
+                      "Size":  41
+                  },
+                  {
+                      "Name":  "run_agent.py",
+                      "Hash":  "48893FA88D7CDAD22A3AA77115E88C6B",
+                      "Modified":  "2025-10-15 19:39:43",
+                      "Path":  "src\\agent_tools\\run_agent.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-10 00:04:15",
+                      "Size":  515
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "0E1AEFCC1B4623156233782EE2D05AD3",
+                      "Modified":  "2025-10-12 00:43:26",
+                      "Path":  "src\\agent_tools\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:11:37",
+                      "Size":  141
+                  },
+                  {
+                      "Name":  "gemini_api.py",
+                      "Hash":  "AD4CE564127632435B3CA7D67195C70B",
+                      "Modified":  "2025-10-12 00:43:26",
+                      "Path":  "src\\agent_tools\\api\\gemini_api.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:35:46",
+                      "Size":  4653
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "473A3D9F4337186D25E231F70F799152",
+                      "Modified":  "2025-10-12 02:16:21",
+                      "Path":  "src\\agent_tools\\api\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:12:52",
+                      "Size":  286
+                  },
+                  {
+                      "Name":  "main.py",
+                      "Hash":  "C4E6C689780FEE4D1FFB38001637E67B",
+                      "Modified":  "2025-10-12 00:43:26",
+                      "Path":  "src\\agent_tools\\cli\\main.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:18:06",
+                      "Size":  977
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "FEB8BEDBF1786F0194DECD528DF60EAF",
+                      "Modified":  "2025-10-12 00:43:26",
+                      "Path":  "src\\agent_tools\\cli\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:18:00",
+                      "Size":  254
+                  },
+                  {
+                      "Name":  "conversation_config.json",
+                      "Hash":  "D0C2BE76F4EC4E50E682F0ABCA4EFA77",
+                      "Modified":  "2025-10-15 21:32:26",
+                      "Path":  "src\\agent_tools\\config\\conversation_config.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-15 21:32:19",
+                      "Size":  1385
+                  },
+                  {
+                      "Name":  "optimization_config.json",
+                      "Hash":  "6FEFA1C47FBD4181D54FAF23AC4812CA",
+                      "Modified":  "2025-10-11 03:02:10",
+                      "Path":  "src\\agent_tools\\config\\optimization_config.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-11 23:36:52",
+                      "Size":  1227
+                  },
+                  {
+                      "Name":  "tools.json",
+                      "Hash":  "72B749B59E4A317B455D96B16A10122C",
+                      "Modified":  "2025-10-13 22:44:16",
+                      "Path":  "src\\agent_tools\\config\\tools.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-11 23:16:52",
+                      "Size":  3064
+                  },
+                  {
+                      "Name":  "tools_config.json",
+                      "Hash":  "C573A94B410DB0134D0F114A3DFC0C0E",
+                      "Modified":  "2025-10-13 06:27:31",
+                      "Path":  "src\\agent_tools\\config\\tools_config.json",
+                      "Extension":  ".json",
+                      "Created":  "2025-10-11 23:36:16",
+                      "Size":  3816
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "CD79006EE829F9F381ABA3B107217173",
+                      "Modified":  "2025-10-12 00:43:26",
+                      "Path":  "src\\agent_tools\\config\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:17:52",
+                      "Size":  905
+                  },
+                  {
+                      "Name":  "formulate_clarification.prompt",
+                      "Hash":  "F19198F8DAB7F7E6CB481D908A5126F3",
+                      "Modified":  "2025-10-10 19:12:58",
+                      "Path":  "src\\agent_tools\\config\\prompts\\formulate_clarification.prompt",
+                      "Extension":  ".prompt",
+                      "Created":  "2025-10-11 23:37:40",
+                      "Size":  591
+                  },
+                  {
+                      "Name":  "formulate_response.prompt",
+                      "Hash":  "067A0134ACA46A35D46C7F7501A2BF65",
+                      "Modified":  "2025-10-10 16:40:13",
+                      "Path":  "src\\agent_tools\\config\\prompts\\formulate_response.prompt",
+                      "Extension":  ".prompt",
+                      "Created":  "2025-10-11 23:37:40",
+                      "Size":  685
+                  },
+                  {
+                      "Name":  "interpret_intent.prompt",
+                      "Hash":  "0F95BE8F422873AEDEACFB9BE2E49CD7",
+                      "Modified":  "2025-10-13 06:40:04",
+                      "Path":  "src\\agent_tools\\config\\prompts\\interpret_intent.prompt",
+                      "Extension":  ".prompt",
+                      "Created":  "2025-10-11 23:37:40",
+                      "Size":  4452
+                  },
+                  {
+                      "Name":  "context_resolver.py",
+                      "Hash":  "A8D7C217F43F5342EBC0CB5B2289C394",
+                      "Modified":  "2025-10-15 21:24:04",
+                      "Path":  "src\\agent_tools\\conversation\\context_resolver.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 21:22:49",
+                      "Size":  19736
+                  },
+                  {
+                      "Name":  "conversation_manager.py",
+                      "Hash":  "D1EAB5A7DD8812941B6470B2E36703CA",
+                      "Modified":  "2025-10-15 21:25:56",
+                      "Path":  "src\\agent_tools\\conversation\\conversation_manager.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 21:24:56",
+                      "Size":  16403
+                  },
+                  {
+                      "Name":  "history_manager.py",
+                      "Hash":  "FDC9F1D5C94C06C0F5B6C9DD18E2E391",
+                      "Modified":  "2025-10-15 21:21:56",
+                      "Path":  "src\\agent_tools\\conversation\\history_manager.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 21:20:48",
+                      "Size":  17729
+                  },
+                  {
+                      "Name":  "models.py",
+                      "Hash":  "01DDFE14ABBE2B7092C1B0E16F8698E9",
+                      "Modified":  "2025-10-15 21:20:21",
+                      "Path":  "src\\agent_tools\\conversation\\models.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 21:19:25",
+                      "Size":  13878
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "5CF58F2268EE848D5B83F28D68DFCC88",
+                      "Modified":  "2025-10-15 21:26:17",
+                      "Path":  "src\\agent_tools\\conversation\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 21:20:27",
+                      "Size":  1437
+                  },
+                  {
+                      "Name":  "agent_presenter.py",
+                      "Hash":  "3CBD00453283B4D57AF70ACBDC9E46A0",
+                      "Modified":  "2025-10-16 21:34:09",
+                      "Path":  "src\\agent_tools\\core\\agent_presenter.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:30:28",
+                      "Size":  65328
+                  },
+                  {
+                      "Name":  "executor.py",
+                      "Hash":  "7DFD15BC30EABFD6A30749991816DC38",
+                      "Modified":  "2025-10-12 00:43:26",
+                      "Path":  "src\\agent_tools\\core\\executor.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:12:30",
+                      "Size":  2564
+                  },
+                  {
+                      "Name":  "state.py",
+                      "Hash":  "A87EDF807B7720502D363BDA2F16E25C",
+                      "Modified":  "2025-10-12 00:43:26",
+                      "Path":  "src\\agent_tools\\core\\state.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:12:03",
+                      "Size":  3504
+                  },
+                  {
+                      "Name":  "tool_executor.py",
+                      "Hash":  "D544744F3236844FCCDB19497EC1E18E",
+                      "Modified":  "2025-10-12 01:25:41",
+                      "Path":  "src\\agent_tools\\core\\tool_executor.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:31:15",
+                      "Size":  2980
+                  },
+                  {
+                      "Name":  "view.py",
+                      "Hash":  "A45917AAC1EC115BF47A59087CA04E0D",
+                      "Modified":  "2025-10-15 19:25:42",
+                      "Path":  "src\\agent_tools\\core\\view.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:12:11",
+                      "Size":  4660
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "B96BEBEC513F30CDA892ECE54793B45C",
+                      "Modified":  "2025-10-12 02:15:50",
+                      "Path":  "src\\agent_tools\\core\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:12:35",
+                      "Size":  583
+                  },
+                  {
+                      "Name":  "cli.py",
+                      "Hash":  "FC195475C9E138D7B74F4A376048C809",
+                      "Modified":  "2025-10-18 14:26:40",
+                      "Path":  "src\\agent_tools\\documentation\\cli.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 14:26:23",
+                      "Size":  4700
+                  },
+                  {
+                      "Name":  "consolidation_cli.py",
+                      "Hash":  "16AC14D3C185CFAA2E1D06E410C9A6BB",
+                      "Modified":  "2025-10-18 21:11:31",
+                      "Path":  "src\\agent_tools\\documentation\\consolidation_cli.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 21:10:46",
+                      "Size":  11044
+                  },
+                  {
+                      "Name":  "consolidation_engine.py",
+                      "Hash":  "3FF0649E5C096304E4BCE6FE025C83FB",
+                      "Modified":  "2025-10-18 21:10:42",
+                      "Path":  "src\\agent_tools\\documentation\\consolidation_engine.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 21:09:23",
+                      "Size":  21671
+                  },
+                  {
+                      "Name":  "cross_references.py",
+                      "Hash":  "2CB5E4610797BDABA665943AFE7BB564",
+                      "Modified":  "2025-10-17 23:51:16",
+                      "Path":  "src\\agent_tools\\documentation\\cross_references.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 22:52:01",
+                      "Size":  22149
+                  },
+                  {
+                      "Name":  "cross_reference_manager.py",
+                      "Hash":  "769441B2CB0EB65D0C81754598B24CC1",
+                      "Modified":  "2025-10-17 23:54:48",
+                      "Path":  "src\\agent_tools\\documentation\\cross_reference_manager.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 23:54:04",
+                      "Size":  12857
+                  },
+                  {
+                      "Name":  "demo.py",
+                      "Hash":  "823DF75BC4944B05DB451A2C4F2C2BFD",
+                      "Modified":  "2025-10-18 14:27:40",
+                      "Path":  "src\\agent_tools\\documentation\\demo.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 14:26:48",
+                      "Size":  11361
+                  },
+                  {
+                      "Name":  "duplication_cli.py",
+                      "Hash":  "D5CDFBAD9DD9243A543B54B968AFC269",
+                      "Modified":  "2025-10-18 20:37:32",
+                      "Path":  "src\\agent_tools\\documentation\\duplication_cli.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 20:36:33",
+                      "Size":  7243
+                  },
+                  {
+                      "Name":  "duplication_detector.py",
+                      "Hash":  "966AE239111B56AE45E1ADFD0808D781",
+                      "Modified":  "2025-10-18 15:42:43",
+                      "Path":  "src\\agent_tools\\documentation\\duplication_detector.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 15:26:38",
+                      "Size":  19792
+                  },
+                  {
+                      "Name":  "duplication_reporter.py",
+                      "Hash":  "B436A1E43399900BD790F84DFABA2022",
+                      "Modified":  "2025-10-18 15:29:04",
+                      "Path":  "src\\agent_tools\\documentation\\duplication_reporter.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 15:27:59",
+                      "Size":  865
+                  },
+                  {
+                      "Name":  "models.py",
+                      "Hash":  "E7B2FD4E02F6428158549747C8BD6A8E",
+                      "Modified":  "2025-10-16 19:29:17",
+                      "Path":  "src\\agent_tools\\documentation\\models.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 16:41:26",
+                      "Size":  14023
+                  },
+                  {
+                      "Name":  "organizer.py",
+                      "Hash":  "CFB3158F8CA8B1D7A5E2A87119451D42",
+                      "Modified":  "2025-10-16 21:24:24",
+                      "Path":  "src\\agent_tools\\documentation\\organizer.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 16:42:21",
+                      "Size":  25635
+                  },
+                  {
+                      "Name":  "portal.py",
+                      "Hash":  "A6CC047C1CFC4727A336CB7D2A5F8101",
+                      "Modified":  "2025-10-18 15:20:34",
+                      "Path":  "src\\agent_tools\\documentation\\portal.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 22:49:03",
+                      "Size":  22699
+                  },
+                  {
+                      "Name":  "search.py",
+                      "Hash":  "148C5A3A5F4A0A0C115E203E2858FEE2",
+                      "Modified":  "2025-10-17 22:51:48",
+                      "Path":  "src\\agent_tools\\documentation\\search.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 22:50:20",
+                      "Size":  20990
+                  },
+                  {
+                      "Name":  "structure.py",
+                      "Hash":  "D0894430106679DA49762D1E2EFB3A84",
+                      "Modified":  "2025-10-16 18:02:37",
+                      "Path":  "src\\agent_tools\\documentation\\structure.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 16:48:33",
+                      "Size":  16109
+                  },
+                  {
+                      "Name":  "template_applicator.py",
+                      "Hash":  "A73B76CEA9F57E59CF508F28EBC1F542",
+                      "Modified":  "2025-10-17 14:40:59",
+                      "Path":  "src\\agent_tools\\documentation\\template_applicator.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 23:37:39",
+                      "Size":  22937
+                  },
+                  {
+                      "Name":  "template_engine.py",
+                      "Hash":  "9753C75DF990D972139267D785D365F8",
+                      "Modified":  "2025-10-17 15:04:56",
+                      "Path":  "src\\agent_tools\\documentation\\template_engine.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 16:43:41",
+                      "Size":  89762
+                  },
+                  {
+                      "Name":  "validation.py",
+                      "Hash":  "1E322694EAFB11BFDA1DF2F5F54CB711",
+                      "Modified":  "2025-10-17 20:00:27",
+                      "Path":  "src\\agent_tools\\documentation\\validation.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 16:44:51",
+                      "Size":  60550
+                  },
+                  {
+                      "Name":  "web_portal.py",
+                      "Hash":  "E370F055C501524C2D14894DC98885E1",
+                      "Modified":  "2025-10-18 20:54:53",
+                      "Path":  "src\\agent_tools\\documentation\\web_portal.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 14:24:19",
+                      "Size":  27914
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "D99A39CF736EE8EE06BD69341EDFAED3",
+                      "Modified":  "2025-10-18 14:26:12",
+                      "Path":  "src\\agent_tools\\documentation\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 16:41:19",
+                      "Size":  1693
+                  },
+                  {
+                      "Name":  "script.js",
+                      "Hash":  "18FBBEAE5638951899CC3E1B0B3648CD",
+                      "Modified":  "2025-10-18 15:22:39",
+                      "Path":  "src\\agent_tools\\documentation\\static\\script.js",
+                      "Extension":  ".js",
+                      "Created":  "2025-10-18 14:33:23",
+                      "Size":  3575
+                  },
+                  {
+                      "Name":  "style.css",
+                      "Hash":  "7F252E0AB6EFD746F1B609412698A397",
+                      "Modified":  "2025-10-18 15:22:39",
+                      "Path":  "src\\agent_tools\\documentation\\static\\style.css",
+                      "Extension":  ".css",
+                      "Created":  "2025-10-18 14:33:23",
+                      "Size":  5489
+                  },
+                  {
+                      "Name":  "conductor.py",
+                      "Hash":  "3FAC468AB2FE2DA5B604F153F66B56AA",
+                      "Modified":  "2025-10-13 06:00:42",
+                      "Path":  "src\\agent_tools\\methodology\\conductor.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 03:42:07",
+                      "Size":  7173
+                  },
+                  {
+                      "Name":  "design_tool.py",
+                      "Hash":  "948CCF70415BDB8EB9F6A3CFA0E41D0A",
+                      "Modified":  "2025-10-13 03:52:42",
+                      "Path":  "src\\agent_tools\\methodology\\design_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 03:52:33",
+                      "Size":  2367
+                  },
+                  {
+                      "Name":  "impact_analysis_tool.py",
+                      "Hash":  "6C9CB28833F4C5F53E873078F7BF338E",
+                      "Modified":  "2025-10-13 05:25:35",
+                      "Path":  "src\\agent_tools\\methodology\\impact_analysis_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:32:55",
+                      "Size":  3888
+                  },
+                  {
+                      "Name":  "impact_analyzer.py",
+                      "Hash":  "2F1F334846866599B50E5FFC22D7C75D",
+                      "Modified":  "2025-10-13 05:26:46",
+                      "Path":  "src\\agent_tools\\methodology\\impact_analyzer.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:13:03",
+                      "Size":  15947
+                  },
+                  {
+                      "Name":  "README.md",
+                      "Hash":  "C82E51FB9C65A9A033C1EFB909566F77",
+                      "Modified":  "2025-10-11 22:29:47",
+                      "Path":  "src\\agent_tools\\methodology\\README.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-11 23:13:03",
+                      "Size":  8458
+                  },
+                  {
+                      "Name":  "requirements_auto_correct.txt",
+                      "Hash":  "363F1BDC1FEDDC4964F8BEDC52DC7D61",
+                      "Modified":  "2025-10-15 20:05:44",
+                      "Path":  "src\\agent_tools\\methodology\\requirements_auto_correct.txt",
+                      "Extension":  ".txt",
+                      "Created":  "2025-10-15 20:05:37",
+                      "Size":  1520
+                  },
+                  {
+                      "Name":  "sandbox_executor.py",
+                      "Hash":  "FA15E23544AD773EB4D40905FBC91E8E",
+                      "Modified":  "2025-10-14 23:31:55",
+                      "Path":  "src\\agent_tools\\methodology\\sandbox_executor.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 05:55:39",
+                      "Size":  12819
+                  },
+                  {
+                      "Name":  "self_correction_tool.py",
+                      "Hash":  "34989FBF6042D5F6BD9816108AF87C09",
+                      "Modified":  "2025-10-15 20:04:38",
+                      "Path":  "src\\agent_tools\\methodology\\self_correction_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 05:58:18",
+                      "Size":  37040
+                  },
+                  {
+                      "Name":  "spec_generator.py",
+                      "Hash":  "2A3F8F187DC39C3DE4486F718A867E11",
+                      "Modified":  "2025-10-16 17:57:11",
+                      "Path":  "src\\agent_tools\\methodology\\spec_generator.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:13:03",
+                      "Size":  2721
+                  },
+                  {
+                      "Name":  "spec_tool.py",
+                      "Hash":  "09DB78BF15879758438ACCE326736BBE",
+                      "Modified":  "2025-10-12 00:43:36",
+                      "Path":  "src\\agent_tools\\methodology\\spec_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:32:55",
+                      "Size":  2867
+                  },
+                  {
+                      "Name":  "task_decomposition_tool.py",
+                      "Hash":  "24808789EAF1D546723039B3A40AC5AE",
+                      "Modified":  "2025-10-13 22:40:17",
+                      "Path":  "src\\agent_tools\\methodology\\task_decomposition_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 03:42:07",
+                      "Size":  8826
+                  },
+                  {
+                      "Name":  "test_e2e_flow.py",
+                      "Hash":  "74E5506EA1C6BF84594FD8655BA66C85",
+                      "Modified":  "2025-10-12 03:42:18",
+                      "Path":  "src\\agent_tools\\methodology\\test_e2e_flow.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 03:42:08",
+                      "Size":  2600
+                  },
+                  {
+                      "Name":  "test_task_decomposition_tool.py",
+                      "Hash":  "D60EEBD8416E5186CF6396BE46BFE341",
+                      "Modified":  "2025-10-12 03:42:19",
+                      "Path":  "src\\agent_tools\\methodology\\test_task_decomposition_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 03:42:08",
+                      "Size":  1126
+                  },
+                  {
+                      "Name":  "validation_tool.py",
+                      "Hash":  "D8CF6D78AEC9CB1E9C783EA580F15BFB",
+                      "Modified":  "2025-10-14 23:34:01",
+                      "Path":  "src\\agent_tools\\methodology\\validation_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 05:56:38",
+                      "Size":  22159
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "E5911839BA65F4EFF578DC92CE8C2563",
+                      "Modified":  "2025-10-16 17:58:04",
+                      "Path":  "src\\agent_tools\\methodology\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:13:03",
+                      "Size":  2663
+                  },
+                  {
+                      "Name":  "cache.py",
+                      "Hash":  "526269DC7AA4C041F4711D89AD56E98F",
+                      "Modified":  "2025-10-12 01:07:46",
+                      "Path":  "src\\agent_tools\\optimization\\cache.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:14:06",
+                      "Size":  14464
+                  },
+                  {
+                      "Name":  "cache_manager.py",
+                      "Hash":  "5596751E35E41F521D61362756B24B31",
+                      "Modified":  "2025-10-13 01:39:40",
+                      "Path":  "src\\agent_tools\\optimization\\cache_manager.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:33:33",
+                      "Size":  23385
+                  },
+                  {
+                      "Name":  "config.py",
+                      "Hash":  "43BE9834F9D865CC5A8C56A4FB6CA067",
+                      "Modified":  "2025-10-12 01:18:02",
+                      "Path":  "src\\agent_tools\\optimization\\config.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:14:43",
+                      "Size":  11210
+                  },
+                  {
+                      "Name":  "data_volume_manager.py",
+                      "Hash":  "D4AA9ED590A971DB44D103254FD68875",
+                      "Modified":  "2025-10-15 19:35:03",
+                      "Path":  "src\\agent_tools\\optimization\\data_volume_manager.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:33:55",
+                      "Size":  35019
+                  },
+                  {
+                      "Name":  "logger.py",
+                      "Hash":  "27E553B0D8F94558DA2EFAEF18F51A13",
+                      "Modified":  "2025-10-15 19:32:12",
+                      "Path":  "src\\agent_tools\\optimization\\logger.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 19:28:46",
+                      "Size":  13673
+                  },
+                  {
+                      "Name":  "manager.py",
+                      "Hash":  "E7EFFF09C01ACE7B9902FA2E73EB8146",
+                      "Modified":  "2025-10-12 01:16:22",
+                      "Path":  "src\\agent_tools\\optimization\\manager.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:13:59",
+                      "Size":  21206
+                  },
+                  {
+                      "Name":  "models.py",
+                      "Hash":  "6506D30AC935256FAA31A43AB5E1F5C6",
+                      "Modified":  "2025-10-12 01:07:46",
+                      "Path":  "src\\agent_tools\\optimization\\models.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:14:35",
+                      "Size":  9788
+                  },
+                  {
+                      "Name":  "processing_strategies.py",
+                      "Hash":  "165D125B23DED5AB7F49B049F076DF8D",
+                      "Modified":  "2025-10-15 19:34:34",
+                      "Path":  "src\\agent_tools\\optimization\\processing_strategies.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:34:52",
+                      "Size":  98200
+                  },
+                  {
+                      "Name":  "resource_monitor.py",
+                      "Hash":  "7B271878662BA55AD3DCF0F0EF815DE6",
+                      "Modified":  "2025-10-12 01:07:46",
+                      "Path":  "src\\agent_tools\\optimization\\resource_monitor.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:35:28",
+                      "Size":  14933
+                  },
+                  {
+                      "Name":  "structural_analyzer.py",
+                      "Hash":  "A65B1B03BFE85CF560A62C9ACFBE8238",
+                      "Modified":  "2025-10-18 14:13:53",
+                      "Path":  "src\\agent_tools\\optimization\\structural_analyzer.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 14:11:04",
+                      "Size":  39221
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "38D1CA2A75ADBB2A753F4B60C2B34F9F",
+                      "Modified":  "2025-10-12 02:16:44",
+                      "Path":  "src\\agent_tools\\optimization\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:14:48",
+                      "Size":  1148
+                  },
+                  {
+                      "Name":  "architecture_tool.py",
+                      "Hash":  "10821253D0510BAB857C25BFE871797A",
+                      "Modified":  "2025-10-16 19:42:20",
+                      "Path":  "src\\agent_tools\\tools\\architecture_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:31:38",
+                      "Size":  10907
+                  },
+                  {
+                      "Name":  "chat_tool.py",
+                      "Hash":  "BB4158544CB381F1EF4A62F72C0C5A69",
+                      "Modified":  "2025-10-12 00:43:27",
+                      "Path":  "src\\agent_tools\\tools\\chat_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:32:16",
+                      "Size":  1560
+                  },
+                  {
+                      "Name":  "context_tool.py",
+                      "Hash":  "3D4AD776B4DBAEB126730FF2BD35B7B9",
+                      "Modified":  "2025-10-12 00:43:27",
+                      "Path":  "src\\agent_tools\\tools\\context_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:32:31",
+                      "Size":  1693
+                  },
+                  {
+                      "Name":  "docs_tool.py",
+                      "Hash":  "AC6D15225A76E6BF848E3E4E1E2BA4BD",
+                      "Modified":  "2025-10-16 21:34:09",
+                      "Path":  "src\\agent_tools\\tools\\docs_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:32:48",
+                      "Size":  11530
+                  },
+                  {
+                      "Name":  "planning_tool.py",
+                      "Hash":  "AEC1C3ECD1E01F3524BB4AF26ACB2AC9",
+                      "Modified":  "2025-10-13 03:23:38",
+                      "Path":  "src\\agent_tools\\tools\\planning_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:32:48",
+                      "Size":  14606
+                  },
+                  {
+                      "Name":  "quality_tool.py",
+                      "Hash":  "B6C2459CA0BE4CE450D1208F8A25093F",
+                      "Modified":  "2025-10-16 19:02:53",
+                      "Path":  "src\\agent_tools\\tools\\quality_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:32:48",
+                      "Size":  13309
+                  },
+                  {
+                      "Name":  "requirements_tool.py",
+                      "Hash":  "C132FC46654BEA39C1645BFC76A19537",
+                      "Modified":  "2025-10-12 00:43:27",
+                      "Path":  "src\\agent_tools\\tools\\requirements_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:32:48",
+                      "Size":  1089
+                  },
+                  {
+                      "Name":  "testing_tool.py",
+                      "Hash":  "8B0B67EF9DB47A60154F4FC4807316DD",
+                      "Modified":  "2025-10-12 00:43:27",
+                      "Path":  "src\\agent_tools\\tools\\testing_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:32:48",
+                      "Size":  1541
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "4B1D4C2516C63EF663C6160BC229F1A2",
+                      "Modified":  "2025-10-12 00:43:27",
+                      "Path":  "src\\agent_tools\\tools\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:16:12",
+                      "Size":  726
+                  },
+                  {
+                      "Name":  "tool_registry.py",
+                      "Hash":  "046EB714460B6D525335AB24637F53FF",
+                      "Modified":  "2025-10-12 00:43:27",
+                      "Path":  "src\\agent_tools\\utils\\tool_registry.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 00:02:49",
+                      "Size":  1269
+                  },
+                  {
+                      "Name":  "utils.py",
+                      "Hash":  "A8A56232F538DCA0779C3810C59BE5B0",
+                      "Modified":  "2025-10-12 00:43:27",
+                      "Path":  "src\\agent_tools\\utils\\utils.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:39:08",
+                      "Size":  1453
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "88F8435B357C5CACE20986BC68368047",
+                      "Modified":  "2025-10-12 02:16:39",
+                      "Path":  "src\\agent_tools\\utils\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 23:16:41",
+                      "Size":  397
+                  },
+                  {
+                      "Name":  "dependency_links.txt",
+                      "Hash":  "68B329DA9893E34099C7D8AD5CB9C940",
+                      "Modified":  "2025-10-13 22:01:40",
+                      "Path":  "src\\agent_tools_toolkit.egg-info\\dependency_links.txt",
+                      "Extension":  ".txt",
+                      "Created":  "2025-10-13 22:01:40",
+                      "Size":  1
+                  },
+                  {
+                      "Name":  "PKG-INFO",
+                      "Hash":  "DF45EC1B04D58435033E2F8959554785",
+                      "Modified":  "2025-10-13 22:01:40",
+                      "Path":  "src\\agent_tools_toolkit.egg-info\\PKG-INFO",
+                      "Extension":  "",
+                      "Created":  "2025-10-13 22:01:40",
+                      "Size":  37704
+                  },
+                  {
+                      "Name":  "requires.txt",
+                      "Hash":  "EB8F03A7E5BFBA2B3E1F79AB05EEB156",
+                      "Modified":  "2025-10-13 22:01:40",
+                      "Path":  "src\\agent_tools_toolkit.egg-info\\requires.txt",
+                      "Extension":  ".txt",
+                      "Created":  "2025-10-13 22:01:40",
+                      "Size":  41
+                  },
+                  {
+                      "Name":  "SOURCES.txt",
+                      "Hash":  "0E6AD11FCC0EAA6136DCA396024BA106",
+                      "Modified":  "2025-10-13 22:01:40",
+                      "Path":  "src\\agent_tools_toolkit.egg-info\\SOURCES.txt",
+                      "Extension":  ".txt",
+                      "Created":  "2025-10-13 22:01:40",
+                      "Size":  2450
+                  },
+                  {
+                      "Name":  "top_level.txt",
+                      "Hash":  "BA54D8AF061F27C07B907EF17F41FA21",
+                      "Modified":  "2025-10-13 22:01:40",
+                      "Path":  "src\\agent_tools_toolkit.egg-info\\top_level.txt",
+                      "Extension":  ".txt",
+                      "Created":  "2025-10-13 22:01:40",
+                      "Size":  12
+                  },
+                  {
+                      "Name":  "discovery.py",
+                      "Hash":  "B1E726EDAB3B22D944C7117BD59B0E68",
+                      "Modified":  "2025-10-18 13:48:24",
+                      "Path":  "src\\mcp_server\\discovery.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 18:26:56",
+                      "Size":  23167
+                  },
+                  {
+                      "Name":  "main.py",
+                      "Hash":  "604269C4968B9C9FC15DEDF9BB96F8E3",
+                      "Modified":  "2025-10-18 00:33:02",
+                      "Path":  "src\\mcp_server\\main.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 23:37:11",
+                      "Size":  14116
+                  },
+                  {
+                      "Name":  "models.py",
+                      "Hash":  "A2652380AE52E2C1F3EC91C622FF3838",
+                      "Modified":  "2025-10-13 23:38:44",
+                      "Path":  "src\\mcp_server\\models.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 23:37:12",
+                      "Size":  1441
+                  },
+                  {
+                      "Name":  "README.md",
+                      "Hash":  "CFF6BB2C3A5E5F7FC56C93E9D7D4BD6E",
+                      "Modified":  "2025-10-15 23:48:13",
+                      "Path":  "src\\mcp_server\\README.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-15 19:12:09",
+                      "Size":  12634
+                  },
+                  {
+                      "Name":  "tool_descriptions.py",
+                      "Hash":  "58AA786CD85F4BABA56AF8C51794BAE0",
+                      "Modified":  "2025-10-18 00:32:06",
+                      "Path":  "src\\mcp_server\\tool_descriptions.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 00:31:05",
+                      "Size":  14958
+                  },
+                  {
+                      "Name":  "tool_executor.py",
+                      "Hash":  "B452B3B5C33429184D39B14E358DE78D",
+                      "Modified":  "2025-10-15 23:00:18",
+                      "Path":  "src\\mcp_server\\tool_executor.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 22:01:39",
+                      "Size":  26185
+                  },
+                  {
+                      "Name":  "tool_registry.py",
+                      "Hash":  "3CB5B97CE6EBB9A7459B017417C9B14B",
+                      "Modified":  "2025-10-15 23:59:34",
+                      "Path":  "src\\mcp_server\\tool_registry.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-14 00:10:12",
+                      "Size":  15944
+                  },
+                  {
+                      "Name":  "validator.py",
+                      "Hash":  "EF6A8F0E9ED750A2595FAFB94DB663D2",
+                      "Modified":  "2025-10-15 21:20:03",
+                      "Path":  "src\\mcp_server\\validator.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 21:18:36",
+                      "Size":  24262
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "FEE7D39B5A9CD10C45ADA3E3E3E4431F",
+                      "Modified":  "2025-10-13 23:57:06",
+                      "Path":  "src\\mcp_server\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 23:32:15",
+                      "Size":  57
+                  },
+                  {
+                      "Name":  "echo.py",
+                      "Hash":  "6CD0F3A2F315559379796AF280524CF7",
+                      "Modified":  "2025-10-14 19:39:10",
+                      "Path":  "src\\mcp_server\\tools\\echo.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-14 19:39:09",
+                      "Size":  324
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "FEE7D39B5A9CD10C45ADA3E3E3E4431F",
+                      "Modified":  "2025-10-14 19:39:05",
+                      "Path":  "src\\mcp_server\\tools\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-14 19:39:05",
+                      "Size":  57
+                  },
+                  {
+                      "Name":  "action_plan.yaml",
+                      "Hash":  "6895E9EF8181B901B0ED8D6654D7D2F6",
+                      "Modified":  "2025-10-11 04:37:50",
+                      "Path":  "tests\\action_plan.yaml",
+                      "Extension":  ".yaml",
+                      "Created":  "2025-10-11 04:37:50",
+                      "Size":  26
+                  },
+                  {
+                      "Name":  "conftest.py",
+                      "Hash":  "8A27784F5A9C3526A457BCB9C6EA8720",
+                      "Modified":  "2025-10-18 14:37:28",
+                      "Path":  "tests\\conftest.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-10 06:04:27",
+                      "Size":  111
+                  },
+                  {
+                      "Name":  "manual_http_test.py",
+                      "Hash":  "52F1290B3BCA69F2870F7DB514D031FF",
+                      "Modified":  "2025-10-18 13:48:30",
+                      "Path":  "tests\\manual_http_test.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 21:37:41",
+                      "Size":  9943
+                  },
+                  {
+                      "Name":  "methodology_conductor.py",
+                      "Hash":  "D96AE678B617B3DA7840781F1695AD73",
+                      "Modified":  "2025-10-11 19:03:59",
+                      "Path":  "tests\\methodology_conductor.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 19:02:27",
+                      "Size":  5685
+                  },
+                  {
+                      "Name":  "TESTES_CONTENT_ORGANIZER.md",
+                      "Hash":  "5C6889710C420607D6662A87D9273742",
+                      "Modified":  "2025-10-16 23:26:34",
+                      "Path":  "tests\\TESTES_CONTENT_ORGANIZER.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 23:26:12",
+                      "Size":  5541
+                  },
+                  {
+                      "Name":  "testing_tool.py",
+                      "Hash":  "35B67BD1A7E98F92AD1F57B0DCEA8E9C",
+                      "Modified":  "2025-10-10 20:38:15",
+                      "Path":  "tests\\testing_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-10 00:04:15",
+                      "Size":  1510
+                  },
+                  {
+                      "Name":  "test_auto_correction.py",
+                      "Hash":  "DEAE0D2E2466F37A05268F97D99EB41B",
+                      "Modified":  "2025-10-14 19:08:12",
+                      "Path":  "tests\\test_auto_correction.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 07:31:41",
+                      "Size":  1862
+                  },
+                  {
+                      "Name":  "test_auto_correct_tool_improved.py",
+                      "Hash":  "FB66C025181EED080C7BD86EDBAB30DA",
+                      "Modified":  "2025-10-15 20:05:32",
+                      "Path":  "tests\\test_auto_correct_tool_improved.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 20:04:43",
+                      "Size":  12525
+                  },
+                  {
+                      "Name":  "test_chat_integration.py",
+                      "Hash":  "FF621C3735C5FB01F5DC03C8B25E3FFD",
+                      "Modified":  "2025-10-18 15:27:00",
+                      "Path":  "tests\\test_chat_integration.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 17:24:29",
+                      "Size":  9028
+                  },
+                  {
+                      "Name":  "test_chat_simulation.py",
+                      "Hash":  "E6BABCAB55482F5283C57B68FB9AF991",
+                      "Modified":  "2025-10-18 15:41:23",
+                      "Path":  "tests\\test_chat_simulation.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 17:28:20",
+                      "Size":  10897
+                  },
+                  {
+                      "Name":  "test_consolidation_engine.py",
+                      "Hash":  "92C7002DE1DF151A6D6045FEA1661BE1",
+                      "Modified":  "2025-10-18 21:12:30",
+                      "Path":  "tests\\test_consolidation_engine.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 21:11:35",
+                      "Size":  14609
+                  },
+                  {
+                      "Name":  "test_content_organizer.py",
+                      "Hash":  "2066EC85447486F52D579313310C6E75",
+                      "Modified":  "2025-10-16 21:20:49",
+                      "Path":  "tests\\test_content_organizer.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 21:20:37",
+                      "Size":  3083
+                  },
+                  {
+                      "Name":  "test_context_tool.py",
+                      "Hash":  "CAF33660DA88D4800C58148221117A1F",
+                      "Modified":  "2025-10-13 04:17:30",
+                      "Path":  "tests\\test_context_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-10 05:54:03",
+                      "Size":  4999
+                  },
+                  {
+                      "Name":  "test_conversation_system.py",
+                      "Hash":  "44993DF0637EAA48D9E4E4E0BC83F914",
+                      "Modified":  "2025-10-15 21:29:26",
+                      "Path":  "tests\\test_conversation_system.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 21:28:58",
+                      "Size":  7033
+                  },
+                  {
+                      "Name":  "test_core.py",
+                      "Hash":  "756F8628D4D61929491B2F623AABAD93",
+                      "Modified":  "2025-10-13 04:17:31",
+                      "Path":  "tests\\test_core.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-10 05:56:52",
+                      "Size":  4584
+                  },
+                  {
+                      "Name":  "test_decompose_task_debug.py",
+                      "Hash":  "D5FE8D1CEA6F5A0A2BC854B873D84D38",
+                      "Modified":  "2025-10-13 17:22:34",
+                      "Path":  "tests\\test_decompose_task_debug.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 17:22:12",
+                      "Size":  5119
+                  },
+                  {
+                      "Name":  "test_duplication_detector.py",
+                      "Hash":  "196698D5E2CCC3B2C07EDFD5945C3AF4",
+                      "Modified":  "2025-10-18 15:43:36",
+                      "Path":  "tests\\test_duplication_detector.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 15:42:48",
+                      "Size":  12910
+                  },
+                  {
+                      "Name":  "test_file_loading.py",
+                      "Hash":  "4FD137ACCA62ECBDF53AC5E715B5857E",
+                      "Modified":  "2025-10-13 18:33:46",
+                      "Path":  "tests\\test_file_loading.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 18:33:13",
+                      "Size":  8434
+                  },
+                  {
+                      "Name":  "test_file_loading_simple.py",
+                      "Hash":  "283E39155BD176740C3739C06748D8AF",
+                      "Modified":  "2025-10-13 18:36:36",
+                      "Path":  "tests\\test_file_loading_simple.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 18:36:06",
+                      "Size":  7852
+                  },
+                  {
+                      "Name":  "test_final_execution.py",
+                      "Hash":  "508EE903DA52912A7398360E9BA5BDBF",
+                      "Modified":  "2025-10-13 20:33:23",
+                      "Path":  "tests\\test_final_execution.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 07:33:24",
+                      "Size":  7563
+                  },
+                  {
+                      "Name":  "test_final_integration.py",
+                      "Hash":  "ABF721090E1007F1E249572F43F56574",
+                      "Modified":  "2025-10-13 18:38:56",
+                      "Path":  "tests\\test_final_integration.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 18:38:28",
+                      "Size":  7671
+                  },
+                  {
+                      "Name":  "test_fixed_server.py",
+                      "Hash":  "584EA8B64461BDC8058E3230F5E335AD",
+                      "Modified":  "2025-10-18 13:51:45",
+                      "Path":  "tests\\test_fixed_server.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 23:34:09",
+                      "Size":  4261
+                  },
+                  {
+                      "Name":  "test_gemini_cli_integration.py",
+                      "Hash":  "1C4721FAF6EBC8679FA4C462C4AF6EAB",
+                      "Modified":  "2025-10-16 21:50:11",
+                      "Path":  "tests\\test_gemini_cli_integration.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 21:45:44",
+                      "Size":  20240
+                  },
+                  {
+                      "Name":  "test_impact_analysis_tool.py",
+                      "Hash":  "8D9A584FD0AC92D62154B83916E8928A",
+                      "Modified":  "2025-10-11 19:03:56",
+                      "Path":  "tests\\test_impact_analysis_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 19:02:26",
+                      "Size":  2273
+                  },
+                  {
+                      "Name":  "test_large_volume.py",
+                      "Hash":  "5CCA12BE481C9D5DE431998B17F41E27",
+                      "Modified":  "2025-10-15 19:57:27",
+                      "Path":  "tests\\test_large_volume.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 19:57:16",
+                      "Size":  2756
+                  },
+                  {
+                      "Name":  "test_mcp_http_endpoints.py",
+                      "Hash":  "E1D132653CB24ED9C156DBC26F315415",
+                      "Modified":  "2025-10-18 14:50:10",
+                      "Path":  "tests\\test_mcp_http_endpoints.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 21:33:27",
+                      "Size":  8739
+                  },
+                  {
+                      "Name":  "test_methodology_response.py",
+                      "Hash":  "A9C8C5A756869323714E1BD4BFFE861A",
+                      "Modified":  "2025-10-13 17:35:40",
+                      "Path":  "tests\\test_methodology_response.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 17:35:10",
+                      "Size":  8089
+                  },
+                  {
+                      "Name":  "test_offline_interpretation.py",
+                      "Hash":  "5231CBBFDBF856486C4F0F5FD7559ED7",
+                      "Modified":  "2025-10-13 17:46:09",
+                      "Path":  "tests\\test_offline_interpretation.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 17:45:39",
+                      "Size":  8575
+                  },
+                  {
+                      "Name":  "test_optimization.py",
+                      "Hash":  "BA066E68481052C70B3E840EAF77BDBE",
+                      "Modified":  "2025-10-15 19:56:56",
+                      "Path":  "tests\\test_optimization.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-15 19:56:42",
+                      "Size":  3304
+                  },
+                  {
+                      "Name":  "test_optimization_config.py",
+                      "Hash":  "224897F889958C3AACB6359B43979C6E",
+                      "Modified":  "2025-10-13 02:23:47",
+                      "Path":  "tests\\test_optimization_config.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 04:08:05",
+                      "Size":  9517
+                  },
+                  {
+                      "Name":  "test_optimization_models.py",
+                      "Hash":  "16C9D193EEFF88285D7A1788B237AB67",
+                      "Modified":  "2025-10-13 04:17:33",
+                      "Path":  "tests\\test_optimization_models.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 04:07:21",
+                      "Size":  10540
+                  },
+                  {
+                      "Name":  "test_planning_tool.py",
+                      "Hash":  "27DD89EC3B336696780AA3D38558853A",
+                      "Modified":  "2025-10-13 04:49:42",
+                      "Path":  "tests\\test_planning_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-10 05:54:03",
+                      "Size":  3907
+                  },
+                  {
+                      "Name":  "test_portuguese_interface.py",
+                      "Hash":  "D41D8CD98F00B204E9800998ECF8427E",
+                      "Modified":  "2025-10-18 14:53:00",
+                      "Path":  "tests\\test_portuguese_interface.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-18 14:53:00",
+                      "Size":  0
+                  },
+                  {
+                      "Name":  "test_project_analyzer.py",
+                      "Hash":  "2A24C488354524211ED3788AA53764AF",
+                      "Modified":  "2025-10-13 07:29:18",
+                      "Path":  "tests\\test_project_analyzer.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 07:28:59",
+                      "Size":  6421
+                  },
+                  {
+                      "Name":  "test_quality_tool.py",
+                      "Hash":  "344DCD18E06AE7D77D68AFDB4C0D65A4",
+                      "Modified":  "2025-10-13 04:17:35",
+                      "Path":  "tests\\test_quality_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-10 05:56:52",
+                      "Size":  1947
+                  },
+                  {
+                      "Name":  "test_readme.backup_20251017_144828.md",
+                      "Hash":  "AC53EC696588A46228B81E71E2A82C6E",
+                      "Modified":  "2025-10-17 14:48:28",
+                      "Path":  "tests\\test_readme.backup_20251017_144828.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-17 14:48:28",
+                      "Size":  184
+                  },
+                  {
+                      "Name":  "test_resource_monitor.py",
+                      "Hash":  "8D6CB048A2ECF1F55C7EA11B9D4E6551",
+                      "Modified":  "2025-10-13 05:18:25",
+                      "Path":  "tests\\test_resource_monitor.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 04:09:34",
+                      "Size":  18970
+                  },
+                  {
+                      "Name":  "test_results_8_1.md",
+                      "Hash":  "672A48739D729081A6BE1B7F23111F2C",
+                      "Modified":  "2025-10-16 19:52:45",
+                      "Path":  "tests\\test_results_8_1.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 19:52:26",
+                      "Size":  4427
+                  },
+                  {
+                      "Name":  "test_results_task_8_2.md",
+                      "Hash":  "02782D472E37341E1E1D26822414692A",
+                      "Modified":  "2025-10-16 21:38:58",
+                      "Path":  "tests\\test_results_task_8_2.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-16 21:38:21",
+                      "Size":  6572
+                  },
+                  {
+                      "Name":  "test_safe_execution.py",
+                      "Hash":  "B99FB39250FEAC0224B1C910E3E1C540",
+                      "Modified":  "2025-10-13 07:33:05",
+                      "Path":  "tests\\test_safe_execution.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 07:32:55",
+                      "Size":  3463
+                  },
+                  {
+                      "Name":  "test_spec_tool.py",
+                      "Hash":  "AFB179890DFF970AACE36BDD79678270",
+                      "Modified":  "2025-10-11 19:03:57",
+                      "Path":  "tests\\test_spec_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 19:02:27",
+                      "Size":  1526
+                  },
+                  {
+                      "Name":  "test_template_applicator.py",
+                      "Hash":  "4FA416EEF2E9356515BB543E0E98125B",
+                      "Modified":  "2025-10-17 14:47:18",
+                      "Path":  "tests\\test_template_applicator.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 14:37:44",
+                      "Size":  15925
+                  },
+                  {
+                      "Name":  "test_tool_registry.py",
+                      "Hash":  "D364D6914D118B09A1C3320072212334",
+                      "Modified":  "2025-10-13 04:17:37",
+                      "Path":  "tests\\test_tool_registry.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-10 05:54:03",
+                      "Size":  2382
+                  },
+                  {
+                      "Name":  "test_universal_decompose.py",
+                      "Hash":  "080B3A64141AC9756C432C7CF95500C3",
+                      "Modified":  "2025-10-13 18:51:44",
+                      "Path":  "tests\\test_universal_decompose.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 18:51:10",
+                      "Size":  8073
+                  },
+                  {
+                      "Name":  "test_validation.py",
+                      "Hash":  "C6B305ADC7332CE9ECDD36585A2448FE",
+                      "Modified":  "2025-10-13 07:30:39",
+                      "Path":  "tests\\test_validation.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 07:30:24",
+                      "Size":  5037
+                  },
+                  {
+                      "Name":  "pytest.ini",
+                      "Hash":  "9BD42BD728942543A4E2955FB002F2F3",
+                      "Modified":  "2025-10-17 21:16:34",
+                      "Path":  "tests\\mcp_server\\pytest.ini",
+                      "Extension":  ".ini",
+                      "Created":  "2025-10-17 21:16:25",
+                      "Size":  1451
+                  },
+                  {
+                      "Name":  "README.md",
+                      "Hash":  "A2737E9851D10D28B036A8BB6BA87A66",
+                      "Modified":  "2025-10-17 21:17:31",
+                      "Path":  "tests\\mcp_server\\README.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-17 21:16:38",
+                      "Size":  9363
+                  },
+                  {
+                      "Name":  "test_integration_end_to_end.py",
+                      "Hash":  "6A32AD2F38DDBD0BEBD0CCE237399750",
+                      "Modified":  "2025-10-18 14:54:55",
+                      "Path":  "tests\\mcp_server\\test_integration_end_to_end.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 21:13:49",
+                      "Size":  21039
+                  },
+                  {
+                      "Name":  "test_runner.py",
+                      "Hash":  "875D44A8C97DEB51A8E17D872B68209F",
+                      "Modified":  "2025-10-17 21:16:21",
+                      "Path":  "tests\\mcp_server\\test_runner.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 21:15:41",
+                      "Size":  9192
+                  },
+                  {
+                      "Name":  "test_tool_executor_unit.py",
+                      "Hash":  "0B4C345C610A70E4CD7B1FFE4756E90C",
+                      "Modified":  "2025-10-18 14:58:01",
+                      "Path":  "tests\\mcp_server\\test_tool_executor_unit.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 21:02:02",
+                      "Size":  22137
+                  },
+                  {
+                      "Name":  "test_tool_registry_unit.py",
+                      "Hash":  "D291EAC2DE59FA158F86885A21DE0F96",
+                      "Modified":  "2025-10-18 15:19:09",
+                      "Path":  "tests\\mcp_server\\test_tool_registry_unit.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-17 21:01:04",
+                      "Size":  14135
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "2545086FE643A40B9CC683DB9857F14F",
+                      "Modified":  "2025-10-13 23:34:22",
+                      "Path":  "tests\\mcp_server\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-13 23:32:15",
+                      "Size":  66
+                  },
+                  {
+                      "Name":  "CACHEDIR.TAG",
+                      "Hash":  "F552FCC7D0ECDB6607533519D6898357",
+                      "Modified":  "2025-10-17 21:17:42",
+                      "Path":  "tests\\mcp_server\\.pytest_cache\\CACHEDIR.TAG",
+                      "Extension":  ".TAG",
+                      "Created":  "2025-10-17 21:17:42",
+                      "Size":  191
+                  },
+                  {
+                      "Name":  "README.md",
+                      "Hash":  "11C87436ABD496719B2727C87D217993",
+                      "Modified":  "2025-10-17 21:17:42",
+                      "Path":  "tests\\mcp_server\\.pytest_cache\\README.md",
+                      "Extension":  ".md",
+                      "Created":  "2025-10-17 21:17:42",
+                      "Size":  310
+                  },
+                  {
+                      "Name":  "lastfailed",
+                      "Hash":  "99914B932BD37A50B983C5E7C90AE93B",
+                      "Modified":  "2025-10-18 13:44:14",
+                      "Path":  "tests\\mcp_server\\.pytest_cache\\v\\cache\\lastfailed",
+                      "Extension":  "",
+                      "Created":  "2025-10-18 13:33:57",
+                      "Size":  2
+                  },
+                  {
+                      "Name":  "nodeids",
+                      "Hash":  "1552B200495A176A9C096F0D2F20EB34",
+                      "Modified":  "2025-10-18 13:45:00",
+                      "Path":  "tests\\mcp_server\\.pytest_cache\\v\\cache\\nodeids",
+                      "Extension":  "",
+                      "Created":  "2025-10-17 21:17:42",
+                      "Size":  1447
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "ABCF997994C15AA0C6D32DA8DF731E69",
+                      "Modified":  "2025-10-12 00:32:39",
+                      "Path":  "tests\\unit\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 00:32:39",
+                      "Size":  37
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "70E65598EBCC17E4D1C301723B7F226A",
+                      "Modified":  "2025-10-12 00:32:39",
+                      "Path":  "tests\\unit\\core\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 00:32:39",
+                      "Size":  37
+                  },
+                  {
+                      "Name":  "test_content_organizer_comprehensive.py",
+                      "Hash":  "40D1431636B6DE4A5ECA2A0F36511450",
+                      "Modified":  "2025-10-16 23:06:55",
+                      "Path":  "tests\\unit\\documentation\\test_content_organizer_comprehensive.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 22:22:23",
+                      "Size":  28824
+                  },
+                  {
+                      "Name":  "test_models.py",
+                      "Hash":  "7B434D6981128AF5F86C60A67D938AE0",
+                      "Modified":  "2025-10-16 19:29:57",
+                      "Path":  "tests\\unit\\documentation\\test_models.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 18:09:58",
+                      "Size":  18108
+                  },
+                  {
+                      "Name":  "test_organizer.py",
+                      "Hash":  "E470EB9670848C74567513E9B6B516EC",
+                      "Modified":  "2025-10-16 22:06:22",
+                      "Path":  "tests\\unit\\documentation\\test_organizer.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 18:25:43",
+                      "Size":  19491
+                  },
+                  {
+                      "Name":  "test_organizer_portuguese.py",
+                      "Hash":  "6501F05F3CECC6CB0B66C8D756A1B46E",
+                      "Modified":  "2025-10-16 22:07:57",
+                      "Path":  "tests\\unit\\documentation\\test_organizer_portuguese.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 22:06:57",
+                      "Size":  11925
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "34768B39B50002EAFF9FD8CB2037FF2F",
+                      "Modified":  "2025-10-16 18:09:54",
+                      "Path":  "tests\\unit\\documentation\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-16 18:09:54",
+                      "Size":  50
+                  },
+                  {
+                      "Name":  "test_impact_analysis_tool.py",
+                      "Hash":  "285E5A95F23EABB98FC3E79BF96CB911",
+                      "Modified":  "2025-10-11 19:17:03",
+                      "Path":  "tests\\unit\\methodology\\test_impact_analysis_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 18:46:25",
+                      "Size":  2825
+                  },
+                  {
+                      "Name":  "test_spec_tool.py",
+                      "Hash":  "62F172B78E97EC6621485953080B24CA",
+                      "Modified":  "2025-10-11 19:15:18",
+                      "Path":  "tests\\unit\\methodology\\test_spec_tool.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 18:46:25",
+                      "Size":  1575
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "74F6663F39D9BBED185A23CBF86FD0D7",
+                      "Modified":  "2025-10-12 00:32:39",
+                      "Path":  "tests\\unit\\methodology\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 00:32:39",
+                      "Size":  44
+                  },
+                  {
+                      "Name":  "test_optimization.py",
+                      "Hash":  "49334B7043C691AE326BBB3B457607AC",
+                      "Modified":  "2025-10-13 05:09:06",
+                      "Path":  "tests\\unit\\optimization\\test_optimization.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-11 03:33:43",
+                      "Size":  4506
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "07BF64D2EFB5CE8FEF42E9F59EBCE080",
+                      "Modified":  "2025-10-12 00:32:39",
+                      "Path":  "tests\\unit\\optimization\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 00:32:39",
+                      "Size":  45
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "0262A16342A32760099949F295FD2CEB",
+                      "Modified":  "2025-10-12 00:32:39",
+                      "Path":  "tests\\unit\\tools\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 00:32:39",
+                      "Size":  38
+                  },
+                  {
+                      "Name":  "__init__.py",
+                      "Hash":  "9A64C5DAE02F88B3097B4B76C62376E6",
+                      "Modified":  "2025-10-12 00:32:39",
+                      "Path":  "tests\\unit\\utils\\__init__.py",
+                      "Extension":  ".py",
+                      "Created":  "2025-10-12 00:32:39",
+                      "Size":  38
+                  }
+              ],
+    "RootPath":  "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75"
+}

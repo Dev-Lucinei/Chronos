@@ -15,11 +15,11 @@ import threading
 from unittest.mock import Mock, patch, MagicMock
 from typing import Dict, Any
 
-from src.mcp_server.tool_executor import (
+from mcp_server.tool_executor import (
     ToolExecutor, ExecutionResult, ExecutionStatus, ExecutionConfig,
     ParameterValidator, ResourceMonitor, ExecutionContext
 )
-from src.mcp_server.models import ToolDefinition, ToolParameter
+from mcp_server.models import ToolDefinition, ToolParameter
 
 
 class TestParameterValidator:

@@ -29,6 +29,32 @@ from .cross_references import (
     BacklinkInfo
 )
 from .cross_reference_manager import CrossReferenceManager
+from .search import DocumentationSearchEngine, SearchQuery, SearchResults
+from .web_portal import DocumentationWebPortal, create_documentation_web_portal
+
+# Semantic redundancy analysis system
+from .semantic_analyzer import (
+    SemanticAnalyzer,
+    SemanticConcept,
+    SemanticSimilarity,
+    RedundancyReport
+)
+from .functional_analyzer import (
+    FunctionalAnalyzer,
+    APIEndpoint,
+    DataFlowPattern,
+    FunctionalDuplicate,
+    FunctionalAnalysisReport
+)
+from .consolidation_recommender import (
+    ConsolidationRecommender,
+    ConsolidationScore,
+    RefactoringPattern,
+    ImpactAnalysis,
+    ConsolidationRecommendation,
+    ConsolidationPlan
+)
+from .semantic_redundancy_system import SemanticRedundancySystem
 
 __all__ = [
     # Enums
@@ -53,5 +79,29 @@ __all__ = [
     'CrossReference',
     'RelatedDocument',
     'BacklinkInfo',
-    'CrossReferenceManager'
+    'CrossReferenceManager',
+    # Search system
+    'DocumentationSearchEngine',
+    'SearchQuery',
+    'SearchResults',
+    # Web portal
+    'DocumentationWebPortal',
+    'create_documentation_web_portal',
+    # Semantic redundancy analysis
+    'SemanticAnalyzer',
+    'SemanticConcept',
+    'SemanticSimilarity',
+    'RedundancyReport',
+    'FunctionalAnalyzer',
+    'APIEndpoint',
+    'DataFlowPattern',
+    'FunctionalDuplicate',
+    'FunctionalAnalysisReport',
+    'ConsolidationRecommender',
+    'ConsolidationScore',
+    'RefactoringPattern',
+    'ImpactAnalysis',
+    'ConsolidationRecommendation',
+    'ConsolidationPlan',
+    'SemanticRedundancySystem'
 ]
