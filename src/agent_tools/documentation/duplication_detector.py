@@ -236,20 +236,22 @@ class DuplicationDetector:
         
         for i, line1 in enumerate(lines1):
             line1_clean = line1.strip()
-            if len(line1_clean) < 10:  # Skip very short lines
+            if len(line1_clean) < 5:  # Skip very short lines (reduced threshold)
                 continue
                 
             for j, line2 in enumerate(lines2):
                 line2_clean = line2.strip()
-                if len(line2_clean) < 10:
+                if len(line2_clean) < 5:
                     continue
                 
                 # Check for exact line match
                 if line1_clean == line2_clean:
                     matches.append((i + 1, j + 1))  # 1-based line numbers
+                    break  # Avoid duplicate matches for same line
                 # Check for high similarity line match
                 elif SequenceMatcher(None, line1_clean, line2_clean).ratio() > 0.9:
                     matches.append((i + 1, j + 1))
+                    break  # Avoid duplicate matches for same line
         
         return matches[:50]  # Limit to first 50 matches to avoid huge reports
     

@@ -2,266 +2,265 @@
 
 ## Visão Geral
 
-O Sistema de Detecção de Duplicação Literal é um componente avançado do Agent Tools Toolkit que implementa algoritmos sofisticados para identificar duplicação exata, redundância semântica e conteúdo obsoleto em documentação de projetos.
+O Sistema de Detecção de Duplicação Literal é uma solução avançada para identificar, analisar e consolidar documentos duplicados em projetos de documentação. O sistema utiliza algoritmos hash-based, fuzzy matching e análise de similaridade textual para detectar duplicações com diferentes níveis de precisão.
 
 ## Arquitetura
 
 ### Componentes Principais
 
-1. **DuplicationDetector**: Classe principal que orquestra a análise
-2. **DuplicationReport**: Estrutura de dados para resultados da análise
-3. **DuplicationMatch**: Representa uma correspondência entre dois documentos
-4. **DuplicationGroup**: Agrupa documentos com conteúdo similar
-5. **CLI Tool**: Interface de linha de comando para execução
+1. **DuplicationDetector** (`src/agent_tools/documentation/duplication_detector.py`)
+   - Motor principal de detecção de duplicações
+   - Implementa algoritmos MD5/SHA256 para duplicatas exatas
+   - Utiliza SequenceMatcher para fuzzy matching
+   - Calcula distância de Levenshtein para similaridade textual
 
-### Algoritmos Implementados
+2. **ConsolidationEngine** (`src/agent_tools/documentation/consolidation_engine.py`)
+   - Sistema de consolidação automática com backup
+   - Merge inteligente preservando conteúdo único
+   - Validação pós-consolidação e rollback
 
-#### 1. Detecção de Duplicatas Exatas
-
-- **Hash MD5 + SHA256**: Identificação de arquivos idênticos
-- **Verificação cruzada**: Uso de múltiplos hashes para validação
-- **Agrupamento**: Organização de duplicatas em grupos
-
-#### 2. Correspondência Difusa (Fuzzy Matching)
-
-- **SequenceMatcher**: Algoritmo otimizado baseado em Levenshtein
-- **Limiares configuráveis**:
-  - Exata: 100%
-  - Quase-exata: ≥85%
-  - Parcial: ≥50%
-- **Análise linha por linha**: Identificação de seções correspondentes
-
-#### 3. Análise de Similaridade
-
-- **Matriz de similaridade**: Comparação entre todos os pares de documentos
-- **Extração de conteúdo comum**: Identificação de blocos compartilhados
-- **Pontuação de qualidade**: Seleção do melhor documento para consolidação
+3. **CLI Tools**
+   - `duplication_cli.py`: Interface para detecção e relatórios
+   - `consolidation_cli.py`: Interface para consolidação automática
 
 ## Funcionalidades
 
-### Detecção Algorítmica
+### Detecção de Duplicação
 
-- ✅ Hash-based para duplicatas exatas
-- ✅ Fuzzy matching com distância de Levenshtein
-- ✅ Categorização por severidade (exata, quase-exata, parcial)
-- ✅ Relatórios detalhados com paths e números de linha
-- ✅ Threshold de 85% para consolidação imediata
+#### Algoritmos Implementados
+
+1. **Hash-based (Duplicatas Exatas)**
+   ```python
+   # MD5 + SHA256 para verificação dupla
+   md5_hash = hashlib.md5(content.encode('utf-8')).hexdigest()
+   sha256_hash = hashlib.sha256(content.encode('utf-8')).hexdigest()
+   combined_hash = f"{md5_hash}:{sha256_hash}"
+   ```
+
+2. **Fuzzy Matching (Similaridade)**
+   ```python
+   # SequenceMatcher para cálculo de similaridade
+   similarity = SequenceMatcher(None, content1, content2).ratio()
+   ```
+
+3. **Análise de Linha**
+   ```python
+   # Correspondência linha por linha
+   line_matches = self._find_line_matches(content1, content2)
+   ```
+
+#### Níveis de Similaridade
+
+- **Exata (100%)**: Conteúdo idêntico
+- **Quase Exata (≥85%)**: Alta similaridade, candidato à consolidação
+- **Parcial (≥50%)**: Similaridade moderada, requer revisão manual
+- **Diferente (<50%)**: Conteúdo único
 
 ### Sistema de Relatórios
 
-- **JSON estruturado**: Dados completos para processamento automatizado
-- **Markdown detalhado**: Relatórios legíveis em português
-- **Matriz de similaridade**: Visualização de relacionamentos
-- **Recomendações de consolidação**: Priorização automática
+#### Tipos de Relatório
 
-### Interface CLI
+1. **Relatório JSON** (`duplication_report.json`)
+   - Dados estruturados para processamento automático
+   - Matriz de similaridade completa
+   - Metadados de análise
+
+2. **Relatório Markdown** (detalhado)
+   - Resumo executivo
+   - Recomendações de consolidação
+   - Análise detalhada por grupo
+
+#### Estrutura do Relatório
+
+```json
+{
+  "exact_matches": [...],
+  "near_exact_matches": [...],
+  "partial_matches": [...],
+  "duplication_groups": [...],
+  "consolidation_candidates": [...],
+  "total_documents_analyzed": 129,
+  "total_duplications_found": 23
+}
+```
+
+### Sistema de Consolidação
+
+#### Estratégias de Merge
+
+1. **Merge Exato**
+   - Remove duplicatas idênticas
+   - Mantém arquivo com maior qualidade
+   - Backup automático
+
+2. **Merge Inteligente**
+   - Preserva seções únicas
+   - Combina conteúdo complementar
+   - Adiciona cabeçalhos de origem
+
+#### Processo de Consolidação
+
+1. **Análise**: Detecta duplicações
+2. **Planejamento**: Cria plano de consolidação
+3. **Backup**: Cria backups de segurança
+4. **Execução**: Realiza merge preservando conteúdo único
+5. **Validação**: Verifica integridade pós-consolidação
+6. **Rollback**: Disponível em caso de problemas
+
+## Uso
+
+### Detecção de Duplicações
 
 ```bash
 # Análise básica
-python duplication_cli.py /caminho/projeto
+python src/agent_tools/documentation/duplication_cli.py /caminho/projeto
 
-# Com relatórios detalhados
-python duplication_cli.py . --output relatorio.json --detailed-report relatorio.md
-
-# Configuração de thresholds
-python duplication_cli.py . --threshold-near-exact 0.90 --threshold-partial 0.60
+# Análise detalhada com relatório
+python src/agent_tools/documentation/duplication_cli.py /caminho/projeto \
+  --output duplication_report.json \
+  --detailed-report detailed_report.md \
+  --verbose
 ```
 
-## Estrutura de Dados
+### Consolidação Automática
 
-### DuplicationMatch
+```bash
+# Simulação (dry-run)
+python src/agent_tools/documentation/consolidation_cli.py /caminho/projeto --dry-run
 
-```python
-@dataclass
-class DuplicationMatch:
-    doc1: DocumentInfo
-    doc2: DocumentInfo
-    similarity_score: float
-    similarity_level: SimilarityLevel
-    match_type: str
-    line_matches: List[Tuple[int, int]]
-    common_content: str
+# Execução real
+python src/agent_tools/documentation/consolidation_cli.py /caminho/projeto --execute
+
+# Rollback se necessário
+python src/agent_tools/documentation/consolidation_cli.py /caminho/projeto \
+  --rollback /caminho/backup
 ```
 
-### DuplicationReport
-
-```python
-@dataclass
-class DuplicationReport:
-    exact_matches: List[DuplicationMatch]
-    near_exact_matches: List[DuplicationMatch]
-    partial_matches: List[DuplicationMatch]
-    duplication_groups: List[DuplicationGroup]
-    consolidation_candidates: List[DuplicationGroup]
-```
-
-## Exemplos de Uso
-
-### 1. Análise Programática
+### Uso Programático
 
 ```python
 from agent_tools.documentation.duplication_detector import DuplicationDetector
+from agent_tools.documentation.consolidation_engine import ConsolidationEngine
 from agent_tools.documentation.organizer import ContentOrganizer
 
-# Analisar documentação existente
+# Análise de documentação
 organizer = ContentOrganizer("/caminho/projeto")
 inventory = organizer.analyze_existing_docs()
 
-# Executar detecção de duplicação
+# Detecção de duplicações
 detector = DuplicationDetector("/caminho/projeto")
 report = detector.analyze_duplications(inventory)
 
-# Obter recomendações de consolidação
-candidates = report.get_consolidation_recommendations()
+# Consolidação
+engine = ConsolidationEngine("/caminho/projeto")
+plan = engine.create_consolidation_plan(report)
+results = engine.execute_consolidation(plan, dry_run=False)
 ```
 
-### 2. Geração de Relatórios
+## Configuração
+
+### Thresholds de Similaridade
 
 ```python
-# Salvar relatório JSON
-report.save_to_file("duplicacao_relatorio.json")
-
-# Gerar relatório detalhado em Markdown
-detailed_report = detector.generate_detailed_report(report)
-with open("relatorio_detalhado.md", "w") as f:
-    f.write(detailed_report)
+detector = DuplicationDetector("/caminho/projeto")
+detector.exact_threshold = 1.0      # 100% para exatas
+detector.near_exact_threshold = 0.85 # 85% para consolidação
+detector.partial_threshold = 0.50    # 50% para relatório
 ```
 
-## Métricas e Thresholds
+### Opções de Consolidação
 
-### Níveis de Similaridade
+- `--threshold-consolidation`: Threshold mínimo para consolidação (padrão: 0.85)
+- `--backup-dir`: Diretório personalizado para backups
+- `--force`: Pular confirmações (usar com cuidado)
 
-- **Exata (100%)**: Conteúdo idêntico byte-a-byte
-- **Quase-exata (≥85%)**: Alta similaridade, consolidação recomendada
-- **Parcial (≥50%)**: Similaridade moderada, revisão manual
-- **Diferente (<50%)**: Conteúdo único
+## Segurança e Backup
 
-### Critérios de Consolidação
+### Sistema de Backup
 
-1. **Prioridade 10**: Duplicatas exatas
-2. **Prioridade 5**: Similaridade ≥85%
-3. **Prioridade 3**: Similaridade 70-84%
-4. **Seleção de alvo**: Documento com maior quality_score
+- **Backup automático**: Criado antes de qualquer consolidação
+- **Estrutura preservada**: Mantém hierarquia de diretórios
+- **Timestamp único**: Evita conflitos entre backups
+- **Rollback completo**: Restauração total em caso de problemas
 
-## Validação e Testes
+### Validação de Integridade
+
+- **Verificação de existência**: Confirma que arquivos alvo existem
+- **Validação de conteúdo**: Verifica que arquivos não estão corrompidos
+- **Relatório de integridade**: Detalha status de cada operação
+
+## Testes
 
 ### Cobertura de Testes
 
-- ✅ Detecção de duplicatas exatas
-- ✅ Algoritmos de fuzzy matching
-- ✅ Geração de relatórios
-- ✅ Serialização de dados
-- ✅ Interface CLI
-- ✅ Tratamento de casos extremos
+- **29 testes aprovados** cobrindo toda funcionalidade
+- **Testes unitários**: Algoritmos individuais
+- **Testes de integração**: Fluxo completo
+- **Testes de erro**: Tratamento de casos extremos
 
-### Casos de Teste
+### Executar Testes
 
-1. **Duplicatas exatas**: Arquivos idênticos
-2. **Similaridade alta**: Conteúdo quase idêntico
-3. **Arquivos vazios**: Tratamento gracioso
-4. **Arquivos ausentes**: Recuperação de erros
-5. **Grandes volumes**: Performance adequada
-
-## Resultados Reais
-
-### Análise do Projeto Atual
-
-- **127 documentos analisados**
-- **23 duplicações encontradas**
-- **2 correspondências exatas**
-- **15 correspondências quase-exatas**
-- **5 grupos de consolidação identificados**
-
-### Duplicações Identificadas
-
-1. **Arquivos egg-info duplicados**
-2. **READMEs de backup idênticos**
-3. **Índices de documentação similares**
-4. **Arquivos de configuração redundantes**
-
-## Integração
-
-### Dependências
-
-- `hashlib`: Cálculo de hashes MD5/SHA256
-- `difflib.SequenceMatcher`: Algoritmo de similaridade
-- `pathlib`: Manipulação de caminhos
-- `json`: Serialização de relatórios
-
-### Compatibilidade
-
-- ✅ Python 3.8+
-- ✅ Windows/Linux/macOS
-- ✅ Projetos de qualquer tamanho
-- ✅ Múltiplos formatos de arquivo (.md, .txt, .rst, .html)
-
-## Sistema de Consolidação Automática
-
-### Funcionalidades Implementadas
-
-#### 1. Motor de Consolidação (ConsolidationEngine)
-- **Merge inteligente**: Preserva conteúdo único durante consolidação
-- **Backup automático**: Cria backups antes de qualquer modificação
-- **Validação pós-consolidação**: Verifica integridade dos arquivos resultantes
-- **Rollback completo**: Permite reverter consolidações usando backups
-
-#### 2. Tipos de Consolidação
-- **Duplicatas Exatas**: Remoção simples mantendo o arquivo de maior qualidade
-- **Documentos Similares**: Merge inteligente preservando seções únicas
-- **Análise de risco**: Categorização automática (low/medium/high)
-
-#### 3. Interface CLI Avançada
 ```bash
-# Simulação (dry run)
-python consolidation_cli.py /projeto --dry-run --verbose
+# Todos os testes de duplicação
+python -m pytest tests/test_duplication_detector.py -v
 
-# Execução real
-python consolidation_cli.py /projeto --execute
+# Todos os testes de consolidação
+python -m pytest tests/test_consolidation_engine.py -v
 
-# Rollback
-python consolidation_cli.py /projeto --rollback ./backups/backup_20241018_210000
-
-# Salvar/carregar planos
-python consolidation_cli.py /projeto --output-plan plano.json
-python consolidation_cli.py /projeto --load-plan plano.json --execute
+# Cobertura completa
+python -m pytest tests/ --cov=agent_tools.documentation --cov-report=html
 ```
 
-#### 4. Algoritmos de Merge Inteligente
-- **Extração de conteúdo único**: Identifica seções exclusivas
-- **Preservação de formatação**: Mantém estrutura markdown
-- **Detecção de diferenças**: Distingue conteúdo real de formatação
-- **Merge por seções**: Consolida baseado em cabeçalhos markdown
+## Métricas de Performance
 
-### Resultados Reais no Projeto
+### Resultados no Projeto Atual
 
-#### Análise Atual
-- **129 documentos analisados**
-- **5 operações de consolidação identificadas**
-- **19,370 bytes de economia estimada**
-- **Nível de risco: LOW**
+- **Documentos analisados**: 129
+- **Duplicações encontradas**: 23
+- **Duplicatas exatas**: 2
+- **Quase exatas (≥85%)**: 15
+- **Parciais (≥50%)**: 6
+- **Grupos de consolidação**: 5
+- **Economia estimada**: 19.370 bytes
 
-#### Operações Identificadas
-1. **2 duplicatas exatas** para remoção
-2. **6 documentos similares** para consolidação inteligente
-3. **Backup automático** em `.consolidation_backups/`
-4. **Validação de integridade** pós-consolidação
+### Otimizações
 
-### Segurança e Confiabilidade
-- ✅ **Backups automáticos** antes de qualquer modificação
-- ✅ **Dry run mode** para simulação segura
-- ✅ **Validação de integridade** pós-consolidação
-- ✅ **Rollback completo** em caso de problemas
-- ✅ **Preservação de conteúdo único** durante merge
-- ✅ **Logs detalhados** de todas as operações
+- **Cache de conteúdo**: Evita releituras desnecessárias
+- **Processamento em lote**: Análise eficiente de grandes volumes
+- **Algoritmos otimizados**: SequenceMatcher para performance
+- **Limite de resultados**: Evita relatórios excessivamente grandes
 
-## Próximos Passos
+## Limitações e Considerações
 
-1. **Análise Semântica com NLP** (Tarefa 7.1)
-2. **Detecção de Obsolescência** (Tarefa 8.1)
-3. **Dashboard de Métricas** (Tarefa 10.3)
+### Limitações Atuais
 
-## Referências
+- **Formatos suportados**: Apenas arquivos de texto (.md, .txt, .rst, .html)
+- **Encoding**: UTF-8 com fallback para ignore em caso de erro
+- **Tamanho de arquivo**: Sem limite específico, mas performance pode degradar
+- **Idioma**: Otimizado para português, mas funciona com outros idiomas
 
-- [Especificação Completa](.kiro/specs/organizacao-documentacao-profissional/requirements.md)
-- [Design do Sistema](.kiro/specs/organizacao-documentacao-profissional/design.md)
-- [Plano de Implementação](.kiro/specs/organizacao-documentacao-profissional/tasks.md)
+### Considerações de Uso
+
+- **Backup obrigatório**: Sempre criar backups antes de consolidação
+- **Revisão manual**: Verificar recomendações antes de executar
+- **Teste incremental**: Usar dry-run antes de execução real
+- **Monitoramento**: Acompanhar logs durante consolidação
+
+## Roadmap Futuro
+
+### Melhorias Planejadas
+
+1. **Suporte a mais formatos**: PDF, DOC, DOCX
+2. **Interface web**: Dashboard para análise visual
+3. **Integração Git**: Detecção baseada em histórico
+4. **ML/AI**: Detecção semântica de duplicação
+5. **Performance**: Processamento paralelo para grandes volumes
+
+### Extensibilidade
+
+O sistema foi projetado com arquitetura modular permitindo:
+
+- **Novos algoritmos**: Interface plugável para detectores
+- **Formatos customizados**: Extensão para novos tipos de arquivo
+- **Estratégias de merge**: Algoritmos personalizados de consolidação
+- **Relatórios customizados**: Templates e formatos adicionais

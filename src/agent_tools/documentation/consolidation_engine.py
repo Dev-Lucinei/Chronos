@@ -433,22 +433,46 @@ class ConsolidationEngine:
             'overall_success': True
         }
         
-        # Verificar integridade dos arquivos alvo
+        # Coletar todos os arquivos que foram removidos durante a consolidação
+        removed_files = set()
+        for result in results:
+            if result.success:
+                removed_files.update(result.source_files)
+        
+        # Verificar integridade dos arquivos alvo que ainda devem existir
         for result in results:
             if result.success and result.target_file:
+                # Pular validação se o arquivo alvo foi removido em outra operação
+                if result.target_file in removed_files:
+                    validation_report['integrity_checks'].append({
+                        'file': result.target_file,
+                        'status': 'consolidated',
+                        'note': 'Target file was consolidated into another file'
+                    })
+                    continue
+                
                 target_path = self.project_root / result.target_file
                 
                 if target_path.exists():
                     # Verificar se o arquivo não está corrompido
                     try:
-                        with open(target_path, 'r', encoding='utf-8') as f:
+                        with open(target_path, 'r', encoding='utf-8', errors='ignore') as f:
                             content = f.read()
                         
-                        validation_report['integrity_checks'].append({
-                            'file': result.target_file,
-                            'status': 'valid',
-                            'size': len(content)
-                        })
+                        # Verificar se o conteúdo não está vazio (indicaria corrupção)
+                        if len(content.strip()) > 0:
+                            validation_report['integrity_checks'].append({
+                                'file': result.target_file,
+                                'status': 'valid',
+                                'size': len(content)
+                            })
+                        else:
+                            validation_report['integrity_checks'].append({
+                                'file': result.target_file,
+                                'status': 'empty',
+                                'error': 'File is empty after consolidation'
+                            })
+                            validation_report['overall_success'] = False
                     except Exception as e:
                         validation_report['integrity_checks'].append({
                             'file': result.target_file,
