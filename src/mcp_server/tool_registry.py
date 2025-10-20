@@ -11,7 +11,6 @@ import threading
 import logging
 from typing import Dict, Callable, Any, List, Optional
 from .models import ToolDefinition, ToolParameter
-from .tools.echo import echo
 from .discovery import ToolDiscovery
 from .validator import ToolValidator, ValidationResult
 
@@ -55,16 +54,6 @@ class ToolRegistry:
 
     def _initialize_tools(self):
         """Inicializa ferramentas estáticas e dinâmicas."""
-        # Registra ferramenta de teste estática
-        echo_tool_def = ToolDefinition(
-            name="echo_tool",
-            description="Uma ferramenta de teste simples que retorna o texto fornecido.",
-            parameters=[
-                ToolParameter(name="text", type="string", description="O texto a ser repetido.")
-            ],
-        )
-        self.register_tool(echo_tool_def, echo)
-        
         # Carrega ferramentas dinâmicas
         self.refresh_dynamic_tools()
 

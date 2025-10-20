@@ -1,1 +1,1 @@
-# This file makes the 'tools' directory a Python package.
+# This file makes the mcp_server directory a Python package.

@@ -18,10 +18,10 @@ from typing import Dict, Any, Optional
 def check_python_version():
     """Verifica se a versão do Python é compatível."""
     if sys.version_info < (3, 8):
-        print("❌ Erro: Python 3.8+ é necessário")
+        print("Erro: Python 3.8+ é necessário")
         print(f"   Versão atual: {sys.version}")
         sys.exit(1)
-    print(f"✅ Python {sys.version.split()[0]} - OK")
+    print(f"Python {sys.version.split()[0]} - OK")
 
 def check_dependencies():
     """Verifica se as dependências necessárias estão instaladas."""
@@ -36,13 +36,13 @@ def check_dependencies():
     for package in required_packages:
         try:
             __import__(package)
-            print(f"✅ {package} - OK")
+            print(f"{package} - OK")
         except ImportError:
             missing_packages.append(package)
-            print(f"❌ {package} - FALTANDO")
+            print(f"{package} - FALTANDO")
     
     if missing_packages:
-        print(f"\n❌ Dependências faltando: {', '.join(missing_packages)}")
+        print(f"\nDependências faltando: {', '.join(missing_packages)}")
         print("   Execute: pip install -r requirements.txt")
         sys.exit(1)
 
@@ -58,10 +58,10 @@ def validate_project_structure():
     
     for path in required_paths:
         if not Path(path).exists():
-            print(f"❌ Estrutura do projeto: {path} não encontrado")
+            print(f"Estrutura do projeto: {path} não encontrado")
             sys.exit(1)
     
-    print("✅ Estrutura do projeto - OK")
+    print("Estrutura do projeto - OK")
 
 def get_gemini_settings_path() -> Optional[Path]:
     """Encontra o arquivo de configuração do Gemini CLI."""
@@ -82,7 +82,7 @@ def validate_gemini_config() -> Dict[str, Any]:
     settings_path = get_gemini_settings_path()
     
     if not settings_path:
-        print("⚠️  Arquivo de configuração do Gemini CLI não encontrado")
+        print("Arquivo de configuração do Gemini CLI não encontrado")
         print("   Criando configuração padrão...")
         
         # Cria diretório .gemini se não existir
@@ -102,7 +102,7 @@ def validate_gemini_config() -> Dict[str, Any]:
         with open(settings_path, 'w', encoding='utf-8') as f:
             json.dump(default_config, f, indent=2, ensure_ascii=False)
         
-        print(f"✅ Configuração criada em: {settings_path}")
+        print(f"Configuração criada em: {settings_path}")
         return default_config
     
     # Lê configuração existente
@@ -110,7 +110,7 @@ def validate_gemini_config() -> Dict[str, Any]:
         with open(settings_path, 'r', encoding='utf-8') as f:
             config = json.load(f)
     except json.JSONDecodeError as e:
-        print(f"❌ Erro ao ler configuração do Gemini: {e}")
+        print(f"Erro ao ler configuração do Gemini: {e}")
         sys.exit(1)
     
     # Valida e corrige configuração MCP
@@ -124,7 +124,7 @@ def validate_gemini_config() -> Dict[str, Any]:
             url = server_config['httpUrl']
             # Corrige URLs incorretas
             if url.endswith('/mcp'):
-                print(f"⚠️  Corrigindo URL incorreta para servidor '{server_name}'")
+                print(f"Corrigindo URL incorreta para servidor '{server_name}'")
                 print(f"   De: {url}")
                 server_config['httpUrl'] = url.replace('/mcp', '')
                 print(f"   Para: {server_config['httpUrl']}")
@@ -136,19 +136,19 @@ def validate_gemini_config() -> Dict[str, Any]:
             "httpUrl": "http://localhost:8000"
         }
         needs_update = True
-        print("✅ Adicionada configuração do servidor agent-tools-mcp")
+        print("Adicionada configuração do servidor agent-tools-mcp")
     
     # Salva configuração atualizada se necessário
     if needs_update:
         try:
             with open(settings_path, 'w', encoding='utf-8') as f:
                 json.dump(config, f, indent=2, ensure_ascii=False)
-            print(f"✅ Configuração atualizada em: {settings_path}")
+            print(f"Configuração atualizada em: {settings_path}")
         except Exception as e:
-            print(f"❌ Erro ao salvar configuração: {e}")
+            print(f"Erro ao salvar configuração: {e}")
             sys.exit(1)
     else:
-        print(f"✅ Configuração do Gemini CLI - OK ({settings_path})")
+        print(f"Configuração do Gemini CLI - OK ({settings_path})")
     
     return config
 
@@ -156,7 +156,7 @@ def test_server_connectivity(host: str = "localhost", port: int = 8000, timeout:
     """Testa a conectividade com o servidor MCP."""
     base_url = f"http://{host}:{port}"
     
-    print(f"🔍 Testando conectividade com {base_url}...")
+    print(f"Testando conectividade com {base_url}...")
     
     # Aguarda o servidor ficar disponível
     for attempt in range(timeout):
@@ -164,7 +164,7 @@ def test_server_connectivity(host: str = "localhost", port: int = 8000, timeout:
             response = requests.get(f"{base_url}/health", timeout=2)
             if response.status_code == 200:
                 health_data = response.json()
-                print("✅ Servidor MCP está respondendo")
+                print("Servidor MCP está respondendo")
                 print(f"   Versão: {health_data.get('server_version', 'N/A')}")
                 print(f"   Ferramentas descobertas: {health_data.get('tools_discovered', 0)}")
                 print(f"   Status: {health_data.get('status', 'N/A')}")
@@ -176,26 +176,26 @@ def test_server_connectivity(host: str = "localhost", port: int = 8000, timeout:
             print(f"   Tentativa {attempt + 1}/{timeout} - aguardando...")
             time.sleep(1)
     
-    print(f"❌ Servidor não está respondendo após {timeout} segundos")
+    print(f"Servidor não está respondendo após {timeout} segundos")
     return False
 
 def test_endpoints(host: str = "localhost", port: int = 8000):
     """Testa os endpoints principais do servidor."""
     base_url = f"http://{host}:{port}"
     
-    print("🔍 Testando endpoints principais...")
+    print("Testando endpoints principais...")
     
     # Testa endpoint de listagem de ferramentas
     try:
         response = requests.get(f"{base_url}/", timeout=5)
         if response.status_code == 200:
             tools = response.json()
-            print(f"✅ Endpoint '/' - OK ({len(tools)} ferramentas)")
+            print(f"Endpoint '/' - OK ({len(tools)} ferramentas)")
         else:
-            print(f"❌ Endpoint '/' - Erro {response.status_code}")
+            print(f"Endpoint '/' - Erro {response.status_code}")
             return False
     except Exception as e:
-        print(f"❌ Endpoint '/' - Erro: {e}")
+        print(f"Endpoint '/' - Erro: {e}")
         return False
     
     # Testa endpoint de execução (se houver ferramentas)
@@ -206,19 +206,19 @@ def test_endpoints(host: str = "localhost", port: int = 8000):
             response = requests.post(f"{base_url}/tools/{tool_name}", 
                                    json={"args": {}}, timeout=5)
             if response.status_code in [200, 400, 422]:  # 400/422 são esperados sem parâmetros corretos
-                print(f"✅ Endpoint '/tools/{{tool_name}}' - OK")
+                print(f"Endpoint '/tools/{{tool_name}}' - OK")
             else:
-                print(f"❌ Endpoint '/tools/{{tool_name}}' - Erro {response.status_code}")
+                print(f"Endpoint '/tools/{{tool_name}}' - Erro {response.status_code}")
                 return False
         except Exception as e:
-            print(f"❌ Endpoint '/tools/{{tool_name}}' - Erro: {e}")
+            print(f"Endpoint '/tools/{{tool_name}}' - Erro: {e}")
             return False
     
     return True
 
 def start_server(host: str = "localhost", port: int = 8000, reload: bool = False):
     """Inicia o servidor MCP usando uvicorn."""
-    print(f"🚀 Iniciando servidor MCP em {host}:{port}...")
+    print(f"Iniciando servidor MCP em {host}:{port}...")
     
     # Adiciona o diretório src ao PYTHONPATH
     env = os.environ.copy()
@@ -254,7 +254,7 @@ def start_server(host: str = "localhost", port: int = 8000, reload: bool = False
         # Testa conectividade
         if test_server_connectivity(host, port):
             if test_endpoints(host, port):
-                print("\n🎉 Servidor MCP iniciado com sucesso!")
+                print("\nServidor MCP iniciado com sucesso!")
                 print(f"   URL: http://{host}:{port}")
                 print(f"   Health Check: http://{host}:{port}/health")
                 print(f"   Ferramentas: http://{host}:{port}/")
@@ -264,24 +264,24 @@ def start_server(host: str = "localhost", port: int = 8000, reload: bool = False
                 try:
                     process.wait()
                 except KeyboardInterrupt:
-                    print("\n🛑 Parando servidor...")
+                    print("\nParando servidor...")
                     process.terminate()
                     process.wait()
-                    print("✅ Servidor parado")
+                    print("Servidor parado")
             else:
-                print("❌ Falha nos testes de endpoint")
+                print("Falha nos testes de endpoint")
                 process.terminate()
                 sys.exit(1)
         else:
-            print("❌ Falha na conectividade")
+            print("Falha na conectividade")
             process.terminate()
             sys.exit(1)
             
     except FileNotFoundError:
-        print("❌ uvicorn não encontrado. Execute: pip install uvicorn")
+        print("uvicorn não encontrado. Execute: pip install uvicorn")
         sys.exit(1)
     except Exception as e:
-        print(f"❌ Erro ao iniciar servidor: {e}")
+        print(f"Erro ao iniciar servidor: {e}")
         sys.exit(1)
 
 def main():
@@ -295,7 +295,7 @@ def main():
     validate_project_structure()
     
     # Configuração do Gemini CLI
-    print("\n📋 Validando configuração do Gemini CLI...")
+    print("\nValidando configuração do Gemini CLI...")
     gemini_config = validate_gemini_config()
     
     # Opções de linha de comando
@@ -309,14 +309,14 @@ def main():
     args = parser.parse_args()
     
     if args.test_only:
-        print("\n🧪 Modo de teste - verificando configuração...")
-        print("✅ Todas as validações passaram!")
+        print("\nModo de teste - verificando configuração...")
+        print("Todas as validações passaram!")
         print("\nPara iniciar o servidor, execute:")
         print(f"   python {sys.argv[0]} --host {args.host} --port {args.port}")
         return
     
     # Inicia o servidor
-    print(f"\n🚀 Iniciando servidor...")
+    print(f"\nIniciando servidor...")
     start_server(args.host, args.port, args.reload)
 
 if __name__ == "__main__":
