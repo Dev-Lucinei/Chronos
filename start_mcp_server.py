@@ -286,7 +286,7 @@ def start_server(host: str = "localhost", port: int = 8000, reload: bool = False
 
 def main():
     """Função principal do script."""
-    print("🔧 Inicializador do Servidor MCP - Agent Tools")
+    print("Inicializador do Servidor MCP - Agent Tools")
     print("=" * 50)
     
     # Validações iniciais

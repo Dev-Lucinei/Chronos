@@ -9,13 +9,5 @@
         "FASTMCP_LOG_LEVEL": "INFO"
       }
     }
-  },
-  "mcp.servers": [
-    {
-      "name": "agent-tools-toolkit",
-      "command": "python",
-      "args": ["mcp_server_real.py"],
-      "cwd": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75"
-    }
-  ]
+  }
 }

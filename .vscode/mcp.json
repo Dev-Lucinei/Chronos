@@ -1,6 +1,6 @@
 {
 	"servers": {
-		"Kit de Ferramentas": {
+		"agent-tools-toolkit": {
 			"type": "stdio",
 			"command": "python",
 			"args": [
