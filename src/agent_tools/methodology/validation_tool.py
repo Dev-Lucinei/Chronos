@@ -55,6 +55,35 @@ class OverallValidationResult:
     individual_results: List[ValidationResult]
     summary: str
     recommendations: List[str] = None
+    
+    def __str__(self) -> str:
+        """Representação em string do resultado."""
+        status_icon = "✅" if self.passed else "❌"
+        result = f"{status_icon} Validação {'PASSOU' if self.passed else 'FALHOU'}\n"
+        result += f"📊 Score Geral: {self.overall_score:.1%}\n\n"
+        result += f"📝 Resumo:\n{self.summary}\n\n"
+        
+        if self.individual_results:
+            result += "🔍 Resultados Individuais:\n"
+            for i, val_result in enumerate(self.individual_results, 1):
+                icon = "✅" if val_result.passed else "❌"
+                result += f"  {i}. {icon} {val_result.criteria_name} - Score: {val_result.score:.1%}\n"
+                result += f"     {val_result.message}\n"
+        
+        if self.recommendations:
+            result += "\n💡 Recomendações:\n"
+            for i, rec in enumerate(self.recommendations, 1):
+                result += f"  {i}. {rec}\n"
+        
+        return result
+    
+    def __repr__(self) -> str:
+        """Representação para debug."""
+        return f"OverallValidationResult(passed={self.passed}, score={self.overall_score:.2f})"
+    
+    def __len__(self) -> int:
+        """Retorna número de validações individuais."""
+        return len(self.individual_results)
 
 def validate_implementation(task_description: str, implementation_code: str,
                           requirements: str = None, 

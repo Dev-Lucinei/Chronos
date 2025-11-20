@@ -5,17 +5,17 @@ Esta ferramenta gera um documento de design baseado em requisitos e análise de 
 """
 
 from textwrap import dedent
-from typing import Dict, Any
+from typing import Any
 
 from ..api.gemini_api import call_gemini
 
-def propose_design(requirements_content: str, impact_analysis: Dict[str, Any] = None) -> str:
+def propose_design(requirements_content: str, impact_analysis: Any = None) -> str:
     """
     Gera um documento de design baseado em requisitos e análise de impacto.
 
     Args:
         requirements_content: Conteúdo dos requisitos em Markdown.
-        impact_analysis: Resultado da análise de impacto (opcional).
+        impact_analysis: Resultado da análise de impacto (opcional). Pode ser dict ou string.
 
     Returns:
         String com o documento de design em Markdown.
@@ -25,12 +25,24 @@ def propose_design(requirements_content: str, impact_analysis: Dict[str, Any] = 
 
     impact_context = ""
     if impact_analysis:
-        impact_context = f"""
+        # Aceitar tanto dict quanto string
+        if isinstance(impact_analysis, dict):
+            impact_context = f"""
         **Análise de Impacto:**
         - Componentes diretamente impactados: {impact_analysis.get('direct_impact', [])}
         - Componentes indiretamente impactados: {impact_analysis.get('indirect_impact', [])}
         - Nível de risco: {impact_analysis.get('risk_level', 'unknown')}
         - Estratégia de teste: {impact_analysis.get('testing_strategy', 'N/A')}
+        """
+        elif isinstance(impact_analysis, str):
+            impact_context = f"""
+        **Análise de Impacto:**
+        {impact_analysis}
+        """
+        else:
+            impact_context = f"""
+        **Análise de Impacto:**
+        {str(impact_analysis)}
         """
 
     prompt = dedent(f"""

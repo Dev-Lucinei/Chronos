@@ -43,6 +43,29 @@ class ExecutionResult:
             'resource_usage': self.resource_usage,
             'timestamp': self.timestamp
         }
+    
+    def __str__(self) -> str:
+        """Representação em string do resultado."""
+        if self.success:
+            result = f"✅ Execução bem-sucedida\n"
+            result += f"⏱️  Tempo: {self.execution_time:.2f}s\n"
+            if self.output:
+                result += f"\n📤 Output:\n{self.output}\n"
+            if self.resource_usage:
+                result += f"\n📊 Uso de recursos: {json.dumps(self.resource_usage, indent=2)}\n"
+        else:
+            result = f"❌ Execução falhou\n"
+            result += f"⏱️  Tempo: {self.execution_time:.2f}s\n"
+            if self.error:
+                result += f"\n🚫 Erro:\n{self.error}\n"
+            if self.output:
+                result += f"\n📤 Output parcial:\n{self.output}\n"
+        
+        return result
+    
+    def __repr__(self) -> str:
+        """Representação para debug."""
+        return f"ExecutionResult(success={self.success}, exit_code={self.exit_code}, time={self.execution_time:.2f}s)"
 
 class SandboxConfig:
     """Configuração do ambiente sandbox."""

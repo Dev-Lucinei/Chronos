@@ -1,9 +1,12 @@
 import logging
 import uuid
 from pathlib import Path
-from typing import List, Tuple, Optional, Dict, Any
+from typing import List, Tuple, Optional, Dict, Any, TYPE_CHECKING
 
-from ..core.view import ConsoleView
+# Lazy import para evitar importação circular
+if TYPE_CHECKING:
+    from ..core.view import ConsoleView
+
 from .processing_strategies import ProcessingStrategy
 from .logger import OptimizationLogger
 from .models import (
@@ -17,7 +20,7 @@ class DataVolumeManager:
     Substitui a implementação anterior com processamento inteligente e adaptativo.
     """
     
-    def __init__(self, view: ConsoleView, threshold: int = None):
+    def __init__(self, view: 'ConsoleView', threshold: int = None):
         self.view = view
         self.config = OptimizationConfig()
         
