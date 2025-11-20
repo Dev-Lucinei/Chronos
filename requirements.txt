@@ -1,5 +1,5 @@
 # Editable install with no version control (agent-tools-toolkit==2.1.0)
--e c:\users\lucin\downloads\6. scripts\agent_tools
+#-e c:\users\lucin\downloads\6. scripts\agent_tools
 annotated-types==0.7.0
 anyio==4.11.0
 asttokens==3.0.0
@@ -94,3 +94,8 @@ Werkzeug==3.1.3
 nltk==3.9.1
 scikit-learn==1.5.2
 numpy==2.1.3
+rich==13.7.0
+
+# Git operations and property-based testing for smart commit tool
+gitpython>=3.1.40
+hypothesis>=6.92.0

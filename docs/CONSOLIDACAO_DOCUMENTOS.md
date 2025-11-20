@@ -7,12 +7,14 @@ O Sistema de Consolidação de Documentos Fragmentados é uma solução completa
 ## Funcionalidades Implementadas
 
 ### 🔍 Análise Algorítmica Avançada
+
 - **Clustering Automático**: K-means, hierárquico e topic modeling (LDA)
 - **Análise Semântica**: TF-IDF e processamento de linguagem natural
 - **Detecção de Fragmentação**: Métricas quantificáveis de dispersão
 - **Cross-References**: Identificação automática de relacionamentos
 
 ### 📊 Métricas de Coerência Informacional
+
 - **Score de Coerência Geral**: Métrica combinada (0.0-1.0)
 - **Coerência de Tópicos**: Sobreposição de conteúdo semântico
 - **Similaridade de Audiência**: Análise de público-alvo
@@ -20,6 +22,7 @@ O Sistema de Consolidação de Documentos Fragmentados é uma solução completa
 - **Burden de Manutenção**: Impacto da fragmentação
 
 ### 🎯 Recomendações Inteligentes de Merge
+
 - **Priorização Automática**: Alta/média/baixa prioridade
 - **Threshold Configurável**: Padrão 60% para consolidação
 - **Estimativa de Esforço**: Baixo/médio/alto impacto
@@ -28,7 +31,7 @@ O Sistema de Consolidação de Documentos Fragmentados é uma solução completa
 
 ## Arquitetura do Sistema
 
-```
+```text
 document_consolidation_system.py (Orquestrador Principal)
 ├── document_clustering.py (Algoritmos de Clustering)
 ├── coherence_metrics.py (Métricas de Coerência)
@@ -39,24 +42,28 @@ document_consolidation_system.py (Orquestrador Principal)
 ### Componentes Principais
 
 #### 1. DocumentClusteringEngine
+
 - Implementa múltiplos algoritmos de clustering
 - Seleção automática do melhor método
 - Análise de relacionamentos entre documentos
 - Suporte a fallback sem dependências externas
 
 #### 2. CoherenceMetricsEngine
+
 - Calcula métricas de coerência informacional
 - Analisa audiência e propósito dos documentos
 - Avalia burden de manutenção por fragmentação
 - Gera scores quantificáveis de qualidade
 
 #### 3. MergeRecommendationEngine
+
 - Gera recomendações priorizadas de consolidação
 - Estima esforço e impacto das mudanças
 - Projeta estruturas unificadas otimizadas
 - Cria roadmaps de implementação
 
 #### 4. DocumentConsolidationSystem
+
 - Orquestra todos os componentes
 - Executa análise completa end-to-end
 - Gera relatórios abrangentes

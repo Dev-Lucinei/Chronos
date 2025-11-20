@@ -1,89 +1,81 @@
-# Instruções para Agentes de IA - K@-75
+## Instruções Técnicas para Agente de codificação
+### 1. **Preparação e Auditoria do Contexto**
+   - **Premissas:** O projeto possui histórico versionado, um conjunto de tarefas organizado e arquivos de requisitos/documentação técnica acessíveis.
+   - **Etapas:**
+     - Localize a _task_ principal e verifique o status das subtarefas em arquivo do tipo `tasks.md`.
+     - Faça auditoria da implementação atual localizando módulos, scripts e recursos relacionados ao objetivo da task.
+   - **Saída esperada:** Mapeamento claro do que já foi entregue, do que falta e de todos os arquivos/funções associados à feature.
+   - **Critério de validação:** Lista de arquivos, funções, e status das subtarefas registrada e documentada para referência.
 
-Este guia fornece as informações essenciais para trabalhar efetivamente nesta base de código.
+***
 
-## Arquitetura e Componentes Principais
+### 2. **Análise da Implementação Existente**
+   - **Premissas:** O código-fonte relevante está disponível e com acesso a testes unitários correspondentes.
+   - **Etapas:**
+     - Abra e leia todos os arquivos responsáveis pela lógica principal (ex: `duplicationdetector.py`, `duplicationreporter.py`, `duplicationcli.py`).
+     - Investigue dependências e integrações em módulos auxiliares (ex: `models.py`, `organizer.py`).
+   - **Saída esperada:** Quadro detalhado do fluxo data-input → processamento → output, além de todas as integrações necessárias.
+   - **Critério de validação:** Desenho (markdown ou diagrama) do fluxo end-to-end, evidenciando pontos de entrada, processamento e saída.
 
-O projeto é um sistema de gerenciamento de documentação e análise baseado em Python, composto por:
+***
 
-- `src/agent_tools/`: Ferramentas e utilitários principais
-  - `documentation/`: Sistema de análise e validação de documentos
-  - `methodology/`: Ferramentas para decomposição de tarefas e design
-  - `core/`: Componentes centrais do sistema
+### 3. **Execução e Análise dos Testes Existentes**
+   - **Premissas:** Suite de testes unitários associada ao módulo está disponível (ex: `testduplicationdetector.py`).
+   - **Etapas:**
+     - Execute todos os testes (ex: `pytest tests/testduplicationdetector.py -v`) e identifique casos de sucesso e falha.
+     - Interprete resultados, focando nos pontos que precisam de ajuste.
+   - **Saída esperada:** Relatório resumido de execução dos testes, destacando testes que falharam e suas causas.
+   - **Critério de validação:** 100% dos testes relevantes ao núcleo funcional devem passar antes de avançar.
 
-### Fluxos de Dados Principais
+***
 
-1. **Fluxo de Documentação**:
-   ```
-   Documento Fonte -> Análise Semântica -> Validação -> Recomendações
-   ```
+### 4. **Refino Iterativo e Correção de Falhas**
+   - **Premissas:** Todos os pontos falhos foram identificados.
+   - **Etapas:**
+     - Corrija funcionalidades e refatore trechos problemáticos priorizando correção mínima e clareza no impacto.
+     - Execute novamente apenas o(s) teste(s) afetado(s) até obter sucesso consistente.
+   - **Saída esperada:** Código validado e funcionando, mantendo cobertura de testes e clareza funcional.
+   - **Critério de validação:** Cada bug/falha recebe root cause analysis documentada e fix aplicada, com teste correspondente passando.
 
-2. **Fluxo de Decomposição de Tarefas**:
-   ```
-   Design -> Análise de Impacto -> Decomposição -> Tarefas Executáveis
-   ```
+***
 
-## Convenções do Projeto
+### 5. **Teste e Validação End-to-End de Sistemas CLI**
+   - **Premissas:** As interfaces de linha de comando estão disponíveis e documentadas (ex: `duplicationcli.py`, `consolidationcli.py`).
+   - **Etapas:**
+     - Execute comandos nas CLIs simulando entradas reais (`python src/agenttools/documentation/duplicationcli.py . --verbose`).
+     - Valide outputs resumidos e relatórios gerados (ex: JSON, Markdown).
+   - **Saída esperada:** Consolidação de relatórios claros (duplicatas, candidatos à consolidação, economia prevista, risco, operações detalhadas).
+   - **Critério de validação:** Cada comando da CLI retorna output esperado, com logs e relatórios salvos corretamente.
 
-### Estrutura de Documentos
-- Usar Markdown para documentação
-- Seguir padrões EARS em documentos de requisitos
-- Incluir seções obrigatórias em designs técnicos (arquitetura, componentes, interfaces)
+***
 
-### Padrões de Código
-- Documentação em português brasileiro (pt-br)
-- Nomes de funções e variáveis em inglês
-- Docstrings obrigatórias para classes e funções
+### 6. **Consolidação Automatizada e Validação Pós-Processamento**
+   - **Premissas:** Rotinas de fusão/consolidação automatizada (ex: `consolidationengine.py`) e backup estão implementadas.
+   - **Etapas:**
+     - Execute rotinas de consolidação com opção dry-run e normal, verificando manipulação dos arquivos, geração de backups e integridade pós-operação.
+     - Execute e valide testes específicos integrados (ex: `pytest tests/testconsolidationengine.py -v`).
+   - **Saída esperada:** Arquivos consolidados com backups criados e relatório de avaliação de integridade disponível.
+   - **Critério de validação:** Todos arquivos esperados existem, relatórios apontando sucesso ou falha e backups criados para operações críticas.
 
-## Fluxos de Desenvolvimento
+***
 
-### Ciclo de Desenvolvimento Principal
-1. Usar `MethodologyConductor` para orquestrar fluxos:
-   ```python
-   conductor = MethodologyConductor()
-   result = conductor.execute_flow('spec-impact-design-tasks', user_request)
-   ```
+### 7. **Documentação, Commit e Encerramento**
+   - **Premissas:** Todas as mudanças foram validadas e o sistema está íntegro.
+   - **Etapas:**
+     - Documente as mudanças no changelog, resuma decisões técnicas e pontos principais do fluxo.
+     - Atualize arquivos de especificação, docs técnicas e exemplos de uso das CLIs.
+     - Faça commit atômico e descritivo seguindo padrão: `feat: implementar sistema completo de detecção de duplicação literal`.
+   - **Saída esperada:** Histórico de mudanças rastreável, documentação consistente e registro de decisão técnico-operacional anexado ao commit.
+   - **Critério de validação:** Versionamento limpo, documentação atualizada e todas as etapas anteriores checklistadas como concluídas.
 
-### Execução de Testes
-- Testes unitários em `tests/unit/`
-- Testes de integração em `tests/mcp_server/`
+***
 
-## Pontos de Integração
+### **Validação Final**
+   - **Premissas:** Processo de entrega é auditável e scripts têm “dry-run” para simulação antes de efetivar operações críticas.
+   - **Etapas:**
+     - Repita o fluxo completo (entrada bruta → detecção → relatório → consolidação dry-run → consolidação real → backup → validação final).
+     - Valide outputs, relatórios de economia/riscos e integridade dos dados finais.
+   - **Saída esperada:** Sistema pronto para ambiente produtivo.
+   - **Critério de validação:** Todos os outputs principais e relatórios idempotentes, sem warnings ou erros críticos, com cobertura de log adequada.
 
-1. **MCP Server**:
-   - Endpoint principal em `mcp_server.py`
-   - Protocolo de comunicação definido em `start_mcp_server.py`
-
-2. **Gemini API**:
-   - Integração via `api/gemini_api.py`
-   - Configuração em `mcp_config.py`
-
-## Ferramentas e Automações
-
-1. **Análise de Código**:
-   ```python
-   from agent_tools.documentation.functional_analyzer import FunctionalAnalyzer
-   analyzer = FunctionalAnalyzer()
-   report = analyzer.analyze_project('path/to/code')
-   ```
-
-2. **Validação de Documentação**:
-   ```python
-   from agent_tools.documentation.validation import DocumentValidator
-   validator = DocumentValidator()
-   issues = validator.validate_document('path/to/doc.md')
-   ```
-
-## Dicas de Debugging
-
-1. Logs detalhados disponíveis em `logs/`
-2. Usar `debug_chat_real.py` para testar interações
-3. Consultar relatórios de análise em:
-   - `duplication_analysis.json`
-   - `obsolescence_analysis_report.json`
-
-## Referências Importantes
-
-- `docs/analise_projeto_design.md`: Design detalhado do sistema
-- `docs/GUIA_DESCOBERTA_FERRAMENTAS_MCP.md`: Documentação das ferramentas
-- `docs/cross-references-system.md`: Sistema de referências cruzadas
+***
