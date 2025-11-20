@@ -1,0 +1,117 @@
+{
+  "timestamp": "2025-10-20T20:42:05.980503",
+  "backup_location": "backup_before_optimization_20251020_204204",
+  "optimization_results": {
+    "exact_duplicates": {
+      "files_processed": 2,
+      "files_removed": 2,
+      "space_saved_bytes": 7203,
+      "consolidations": [
+        {
+          "kept": "src\\agent_tools_toolkit.egg-info\\top_level.txt",
+          "removed": "agent_tools_toolkit.egg-info\\top_level.txt",
+          "similarity": 1.0,
+          "space_saved": 12
+        },
+        {
+          "kept": "scripts\\README.md",
+          "removed": "scripts\\backups\\backup_20251015_231842\\README.md",
+          "similarity": 1.0,
+          "space_saved": 7191
+        }
+      ]
+    },
+    "semantic_matches": {
+      "files_processed": 30,
+      "files_merged": 0,
+      "consolidations": [
+        {
+          "main_file": "docs\\contribuicao\\index.md",
+          "secondary_file": "docs\\contributing\\index.md",
+          "similarity": 0.9170243204577968
+        },
+        {
+          "main_file": "docs\\contribuicao\\index.md",
+          "secondary_file": "docs\\especificacoes\\index.md",
+          "similarity": 0.9216255442670537
+        },
+        {
+          "main_file": "docs\\executivo\\index.md",
+          "secondary_file": "docs\\contribuicao\\index.md",
+          "similarity": 0.9005681818181818
+        },
+        {
+          "main_file": "docs\\tecnica\\index.md",
+          "secondary_file": "docs\\contribuicao\\index.md",
+          "similarity": 0.8766550522648083
+        },
+        {
+          "main_file": "docs\\usuario\\index.md",
+          "secondary_file": "docs\\contribuicao\\index.md",
+          "similarity": 0.8784258608573436
+        },
+        {
+          "main_file": "docs\\contributing\\index.md",
+          "secondary_file": "docs\\especificacoes\\index.md",
+          "similarity": 0.9154518950437318
+        },
+        {
+          "main_file": "docs\\executivo\\index.md",
+          "secondary_file": "docs\\contributing\\index.md",
+          "similarity": 0.9001426533523538
+        },
+        {
+          "main_file": "docs\\tecnica\\index.md",
+          "secondary_file": "docs\\contributing\\index.md",
+          "similarity": 0.8733379986004198
+        },
+        {
+          "main_file": "docs\\usuario\\index.md",
+          "secondary_file": "docs\\contributing\\index.md",
+          "similarity": 0.8821453775582216
+        },
+        {
+          "main_file": "docs\\executivo\\index.md",
+          "secondary_file": "docs\\especificacoes\\index.md",
+          "similarity": 0.9261939218523878
+        },
+        {
+          "main_file": "docs\\tecnica\\index.md",
+          "secondary_file": "docs\\especificacoes\\index.md",
+          "similarity": 0.8871540099361249
+        },
+        {
+          "main_file": "docs\\usuario\\index.md",
+          "secondary_file": "docs\\especificacoes\\index.md",
+          "similarity": 0.8976377952755905
+        },
+        {
+          "main_file": "docs\\tecnica\\index.md",
+          "secondary_file": "docs\\executivo\\index.md",
+          "similarity": 0.886726893676164
+        },
+        {
+          "main_file": "docs\\usuario\\index.md",
+          "secondary_file": "docs\\executivo\\index.md",
+          "similarity": 0.8927820602662929
+        },
+        {
+          "main_file": "docs\\tecnica\\index.md",
+          "secondary_file": "docs\\usuario\\index.md",
+          "similarity": 0.9037138927097662
+        }
+      ]
+    },
+    "obsolete_removal": {
+      "files_processed": 0,
+      "files_removed": 0,
+      "space_saved_bytes": 0,
+      "removals": []
+    }
+  },
+  "summary": {
+    "total_files_processed": 32,
+    "total_files_removed": 2,
+    "total_space_saved": 7203
+  }
+}

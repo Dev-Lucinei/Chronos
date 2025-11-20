@@ -1,0 +1,20 @@
+{
+  "analysis_timestamp": "2025-10-20T17:23:11.840622",
+  "documents_analyzed": 50,
+  "clusters_found": 2,
+  "coherence_score": 0.3314126427136197,
+  "fragmentation_level": "low",
+  "priority": "medium",
+  "recommendations": {
+    "high_priority": 0,
+    "medium_priority": 2,
+    "low_priority": 0
+  },
+  "estimated_impact": {
+    "documentation_quality_improvement": 0.3,
+    "maintenance_effort_reduction": 0.35723264500325663,
+    "user_experience_enhancement": 0.37211733854505896,
+    "technical_debt_reduction": 0.39538774167209434,
+    "fragmentation_reduction": 0.12
+  }
+}

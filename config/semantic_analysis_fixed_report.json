@@ -1,0 +1,69 @@
+{
+  "analysis_metadata": {
+    "timestamp": "2025-10-20T19:13:18.427863",
+    "script_version": "run_semantic_analysis_fixed.py",
+    "processing_method": "optimized_document_consolidation",
+    "performance_metrics": {
+      "total_files_processed": 50,
+      "processing_time_seconds": 0.14295101165771484,
+      "analysis_time_seconds": 3.875617027282715,
+      "total_time_seconds": 4.01856803894043,
+      "throughput_docs_per_second": 12.442242986928107
+    }
+  },
+  "semantic_analysis": {
+    "documents_analyzed": 50,
+    "clusters_found": 2,
+    "coherence_score": 0.3314126427136197,
+    "fragmentation_level": "low",
+    "priority": "medium",
+    "concept_clusters": 50,
+    "similarities": 2
+  },
+  "consolidation_plan": {
+    "total_recommendations": 2,
+    "high_priority": 0,
+    "medium_priority": 2,
+    "low_priority": 0,
+    "estimated_impact": {
+      "documentation_quality_improvement": 0.3,
+      "maintenance_effort_reduction": 0.35723264500325663,
+      "user_experience_enhancement": 0.37211733854505896,
+      "technical_debt_reduction": 0.39538774167209434,
+      "fragmentation_reduction": 0.12
+    },
+    "recommendations": [
+      {
+        "id": "cluster_1_consolidation",
+        "type": "consolidation",
+        "priority_score": 0.5359113349021394,
+        "confidence": 0.9333333333333335,
+        "source_documents": 1,
+        "target_document": "consolidacao_final_spec.md",
+        "benefits": [
+          "Consolidar 1 documentos relacionados",
+          "Melhorar coerência de tópicos: specification"
+        ]
+      },
+      {
+        "id": "audience_executive_consolidation",
+        "type": "consolidation",
+        "priority_score": 0.5236934079039006,
+        "confidence": 0.7333333333333334,
+        "source_documents": 5,
+        "target_document": "debug_correct_result.md",
+        "benefits": [
+          "Consolidar documentação para audiência: executive",
+          "Melhorar experiência do usuário"
+        ]
+      }
+    ]
+  },
+  "summary_metrics": {
+    "total_documents": 50,
+    "processing_efficiency": "12.4 docs/s",
+    "coherence_level": "low",
+    "fragmentation_status": "low",
+    "consolidation_potential": "medium"
+  }
+}

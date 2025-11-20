@@ -1,0 +1,1022 @@
+{
+  "timestamp": "2025-10-18T14:28:44.391582",
+  "cross_reference_data": {
+    "cross_references": {
+      "README.md": [
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\EXEMPLO_DECOMPOSE_TASKS_CHAT.md",
+          "reference_type": "explicit",
+          "context": "✅ Qualquer especificação técnica 📖 **[Guia Completo do Chat](docs/chat/ferramentas_chat.md)** | **[Exemplos de Uso](EXEMPLO_DECOMPOSE_TASKS_CHAT.md)** O projeto inclui um **Sistema Metodológico Avançado** totalmente funcional com 7 ferramentas int",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\COMANDOS_CHAT.md",
+          "reference_type": "explicit",
+          "context": "e fibonacci\" - \"Corrija este erro de divisão por zero\" - \"Desenvolva uma calculadora completa\" 📖 **[Guia Completo do Chat](COMANDOS_CHAT.md)** | **[Documentação Detalhada](docs/chat/ferramentas_chat.md)** #### ⚙️ **14 Ferramentas Integrada",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\docs\\GEMINI_CLI_MCP_INTEGRATION.md",
+          "reference_type": "explicit",
+          "context": "erramentas - **Métricas**: Estatísticas de uso e performance #### 📖 **Documentação Completa** - **[Guia de Integração Gemini CLI](docs/GEMINI_CLI_MCP_INTEGRATION.md)** - Documentação técnica completa - **[Troubleshooting e FAQ](docs/GEMINI_CLI_MCP_INTEGRATION.md#tr",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\docs\\GEMINI_CLI_MCP_INTEGRATION.md",
+          "reference_type": "explicit",
+          "context": "tool para gerar esqueleto de testes\" ``` Para documentação completa da integração MCP, consulte: **[docs/GEMINI_CLI_MCP_INTEGRATION.md](docs/GEMINI_CLI_MCP_INTEGRATION.md)** ## Exemplos de Uso End-to-End ### Workflow 1: Do Conceito à Documentação ```bash # 1. Criar es",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\docs\\GEMINI_CLI_MCP_INTEGRATION.md",
+          "reference_type": "explicit",
+          "context": "com ❤️ e IA** ## 📚 Documentação Completa ### 🌐 Integração MCP com Gemini CLI (IMPLEMENTADO!) - **[Guia de Integração Gemini CLI](docs/GEMINI_CLI_MCP_INTEGRATION.md)** - Documentação técnica completa da integração - **[Troubleshooting e FAQ](docs/GEMINI_CLI_MCP_INT",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\.kiro\\specs\\servidor-mcp",
+          "reference_type": "explicit",
+          "context": "CP_INTEGRATION.md#processo-de-adição-de-novas-ferramentas)** - Como adicionar novas ferramentas - **[Especificação Técnica](.kiro/specs/servidor-mcp/)** - Requisitos, design e implementação ### 🚀 Sistema de Otimização (IMPLEMENTADO!) - **[Guia do U",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\CHANGELOG_OPTIMIZATION_SYSTEM.md",
+          "reference_type": "explicit",
+          "context": "de Implementação](docs/OPTIMIZATION_IMPLEMENTATION_REPORT.md)** - Documentação técnica completa - **[Changelog do Sistema](CHANGELOG_OPTIMIZATION_SYSTEM.md)** - Histórico detalhado de mudanças - **[Especificação Técnica](.kiro/specs/otimizacao-grandes-volu",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\.kiro\\specs\\otimizacao-grandes-volumes",
+          "reference_type": "explicit",
+          "context": "**[Changelog do Sistema](CHANGELOG_OPTIMIZATION_SYSTEM.md)** - Histórico detalhado de mudanças - **[Especificação Técnica](.kiro/specs/otimizacao-grandes-volumes/)** - Requisitos, design e implementação ### Sistema Principal - [Changelog](CHANGELOG.md) - Histór",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\CHANGELOG.md",
+          "reference_type": "explicit",
+          "context": "specs/otimizacao-grandes-volumes/)** - Requisitos, design e implementação ### Sistema Principal - [Changelog](CHANGELOG.md) - Histórico de mudanças e versões - [Roadmap](ROADMAP.md) - Plano de desenvolvimento e progresso -",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\copilot-instructions.md",
+          "reference_type": "explicit",
+          "context": "co - [Design do Conductor](METHODOLOGY_CONDUCTOR_DESIGN.md) - Arquitetura técnica do orquestrador - [Instruções do Copilot](copilot-instructions.md) - Metodologias e frameworks avançados ### Implementações e Releases - [Status Final do Projeto](S",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\STATUS_FINAL_PROJETO.md",
+          "reference_type": "explicit",
+          "context": "t](copilot-instructions.md) - Metodologias e frameworks avançados ### Implementações e Releases - [Status Final do Projeto](STATUS_FINAL_PROJETO.md) - Estado atual completo do sistema - [Changelog Geral](CHANGELOG.md) - Histórico de todas as mudanç",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\CHANGELOG.md",
+          "reference_type": "explicit",
+          "context": "Releases - [Status Final do Projeto](STATUS_FINAL_PROJETO.md) - Estado atual completo do sistema - [Changelog Geral](CHANGELOG.md) - Histórico de todas as mudanças - [Scripts de Teste](test_optimization.py) - Validação do sistema",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\test_optimization.py",
+          "reference_type": "explicit",
+          "context": "tado atual completo do sistema - [Changelog Geral](CHANGELOG.md) - Histórico de todas as mudanças - [Scripts de Teste](test_optimization.py) - Validação do sistema de otimização ## 🤝 Contribuindo Damos as boas-vindas a contribuições! Por",
+          "confidence": 1.0,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\README.md",
+          "reference_type": "explicit",
+          "context": "ols/docs_tool.py` - **Propósito:** Gera documentação abrangente para um projeto inteiro no formato `README.md`, analisando todos os arquivos de código-fonte Python no diretório especificado. Esta ferramenta rep",
+          "confidence": 0.8,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\requirements.txt",
+          "reference_type": "explicit",
+          "context": "bliotecas Python para interagir com a API Gemini e gerenciar variáveis de ambiente. Crie um arquivo `requirements.txt` na raiz do projeto com o seguinte conteúdo: ``` google-generativeai python-dotenv ``` Em seguida,",
+          "confidence": 0.8,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\README.md",
+          "reference_type": "explicit",
+          "context": "i em Google AI Studio 2. Crie um arquivo chamado `.env` na **raiz do diretório do projeto** (onde o `README.md` estaria) com o seguinte conteúdo, substituindo `SUA_CHAVE_AQUI` pela sua chave real: ``` G",
+          "confidence": 0.8,
+          "bidirectional": false
+        },
+        {
+          "source_path": "README.md",
+          "target_path": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\README.md",
+          "reference_type": "explicit",
+          "context": "amente. **Solução:** - Verifique se o arquivo `.env` está na **raiz do projeto** (mesmo nível que `README.md`) - Confirme que a variável está no formato: `GEMINI_API_KEY='sua_chave_aqui'` - Certifique-se de qu",
+          "confidence": 0.8,
+          "bidirectional": false
+        }
+      ],
+      "technical\\api\\index.md": [
+        {
+          "source_path": "technical\\api\\index.md",
+          "target_path": "technical\\api\\quality-tool.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.39",
+          "confidence": 0.3857142857142857,
+          "bidirectional": true
+        },
+        {
+          "source_path": "technical\\api\\index.md",
+          "target_path": "technical\\architecture\\overview.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.46",
+          "confidence": 0.4555555555555556,
+          "bidirectional": true
+        }
+      ],
+      "technical\\api\\quality-tool.md": [
+        {
+          "source_path": "technical\\api\\quality-tool.md",
+          "target_path": "technical\\api\\index.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.39",
+          "confidence": 0.3857142857142857,
+          "bidirectional": true
+        },
+        {
+          "source_path": "technical\\api\\quality-tool.md",
+          "target_path": "technical\\architecture\\overview.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.35",
+          "confidence": 0.3526315789473684,
+          "bidirectional": true
+        }
+      ],
+      "technical\\architecture\\overview.md": [
+        {
+          "source_path": "technical\\architecture\\overview.md",
+          "target_path": "technical\\api\\index.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.46",
+          "confidence": 0.4555555555555556,
+          "bidirectional": true
+        },
+        {
+          "source_path": "technical\\architecture\\overview.md",
+          "target_path": "technical\\api\\quality-tool.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.35",
+          "confidence": 0.3526315789473684,
+          "bidirectional": true
+        }
+      ],
+      "contributing\\guidelines\\documentation.md": [
+        {
+          "source_path": "contributing\\guidelines\\documentation.md",
+          "target_path": "specs\\requirements\\documentation-system.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.39",
+          "confidence": 0.39459459459459456,
+          "bidirectional": true
+        },
+        {
+          "source_path": "contributing\\guidelines\\documentation.md",
+          "target_path": "specs\\tasks\\documentation-system.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.37",
+          "confidence": 0.37142857142857144,
+          "bidirectional": true
+        },
+        {
+          "source_path": "contributing\\guidelines\\documentation.md",
+          "target_path": "user\\guides\\getting-started.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.35",
+          "confidence": 0.351948051948052,
+          "bidirectional": true
+        },
+        {
+          "source_path": "contributing\\guidelines\\documentation.md",
+          "target_path": "user\\tutorials\\basic-usage.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.36",
+          "confidence": 0.3632911392405064,
+          "bidirectional": true
+        }
+      ],
+      "specs\\requirements\\documentation-system.md": [
+        {
+          "source_path": "specs\\requirements\\documentation-system.md",
+          "target_path": "contributing\\guidelines\\documentation.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.39",
+          "confidence": 0.39459459459459456,
+          "bidirectional": true
+        },
+        {
+          "source_path": "specs\\requirements\\documentation-system.md",
+          "target_path": "specs\\tasks\\documentation-system.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.47",
+          "confidence": 0.4666666666666667,
+          "bidirectional": true
+        },
+        {
+          "source_path": "specs\\requirements\\documentation-system.md",
+          "target_path": "user\\guides\\getting-started.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.33",
+          "confidence": 0.33333333333333337,
+          "bidirectional": true
+        },
+        {
+          "source_path": "specs\\requirements\\documentation-system.md",
+          "target_path": "user\\tutorials\\basic-usage.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.32",
+          "confidence": 0.31562500000000004,
+          "bidirectional": true
+        }
+      ],
+      "specs\\tasks\\documentation-system.md": [
+        {
+          "source_path": "specs\\tasks\\documentation-system.md",
+          "target_path": "contributing\\guidelines\\documentation.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.37",
+          "confidence": 0.37142857142857144,
+          "bidirectional": true
+        },
+        {
+          "source_path": "specs\\tasks\\documentation-system.md",
+          "target_path": "specs\\requirements\\documentation-system.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.47",
+          "confidence": 0.4666666666666667,
+          "bidirectional": true
+        },
+        {
+          "source_path": "specs\\tasks\\documentation-system.md",
+          "target_path": "user\\guides\\getting-started.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.36",
+          "confidence": 0.3566037735849057,
+          "bidirectional": true
+        },
+        {
+          "source_path": "specs\\tasks\\documentation-system.md",
+          "target_path": "user\\tutorials\\basic-usage.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.32",
+          "confidence": 0.31724137931034485,
+          "bidirectional": true
+        }
+      ],
+      "user\\guides\\getting-started.md": [
+        {
+          "source_path": "user\\guides\\getting-started.md",
+          "target_path": "contributing\\guidelines\\documentation.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.35",
+          "confidence": 0.351948051948052,
+          "bidirectional": true
+        },
+        {
+          "source_path": "user\\guides\\getting-started.md",
+          "target_path": "specs\\requirements\\documentation-system.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.33",
+          "confidence": 0.33333333333333337,
+          "bidirectional": true
+        },
+        {
+          "source_path": "user\\guides\\getting-started.md",
+          "target_path": "specs\\tasks\\documentation-system.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.36",
+          "confidence": 0.3566037735849057,
+          "bidirectional": true
+        },
+        {
+          "source_path": "user\\guides\\getting-started.md",
+          "target_path": "user\\tutorials\\basic-usage.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.48",
+          "confidence": 0.4818181818181818,
+          "bidirectional": true
+        }
+      ],
+      "user\\tutorials\\basic-usage.md": [
+        {
+          "source_path": "user\\tutorials\\basic-usage.md",
+          "target_path": "contributing\\guidelines\\documentation.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.36",
+          "confidence": 0.3632911392405064,
+          "bidirectional": true
+        },
+        {
+          "source_path": "user\\tutorials\\basic-usage.md",
+          "target_path": "specs\\requirements\\documentation-system.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.32",
+          "confidence": 0.31562500000000004,
+          "bidirectional": true
+        },
+        {
+          "source_path": "user\\tutorials\\basic-usage.md",
+          "target_path": "specs\\tasks\\documentation-system.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.32",
+          "confidence": 0.31724137931034485,
+          "bidirectional": true
+        },
+        {
+          "source_path": "user\\tutorials\\basic-usage.md",
+          "target_path": "user\\guides\\getting-started.md",
+          "reference_type": "implicit",
+          "context": "Related content similarity: 0.48",
+          "confidence": 0.4818181818181818,
+          "bidirectional": true
+        }
+      ]
+    },
+    "backlinks": {
+      "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\EXEMPLO_DECOMPOSE_TASKS_CHAT.md": [
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Guia Completo do Chat",
+          "context": "✅ Qualquer especificação técnica 📖 **[Guia Completo do Chat](docs/chat/ferramentas_chat.md)** | **[Exemplos de Uso](EXEMPLO_DECOMPOSE_TASKS_CHAT.md)** O projeto inclui um **Sistema Metodológico Avançado** totalmente funcional com 7 ferramentas int"
+        }
+      ],
+      "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\COMANDOS_CHAT.md": [
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Guia Completo do Chat",
+          "context": "e fibonacci\" - \"Corrija este erro de divisão por zero\" - \"Desenvolva uma calculadora completa\" 📖 **[Guia Completo do Chat](COMANDOS_CHAT.md)** | **[Documentação Detalhada](docs/chat/ferramentas_chat.md)** #### ⚙️ **14 Ferramentas Integrada"
+        }
+      ],
+      "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\docs\\GEMINI_CLI_MCP_INTEGRATION.md": [
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Guia de Integração Gemini CLI",
+          "context": "erramentas - **Métricas**: Estatísticas de uso e performance #### 📖 **Documentação Completa** - **[Guia de Integração Gemini CLI](docs/GEMINI_CLI_MCP_INTEGRATION.md)** - Documentação técnica completa - **[Troubleshooting e FAQ](docs/GEMINI_CLI_MCP_INTEGRATION.md#tr"
+        },
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "docs/GEMINI_CLI_MCP_INTEGRATION.md",
+          "context": "tool para gerar esqueleto de testes\" ``` Para documentação completa da integração MCP, consulte: **[docs/GEMINI_CLI_MCP_INTEGRATION.md](docs/GEMINI_CLI_MCP_INTEGRATION.md)** ## Exemplos de Uso End-to-End ### Workflow 1: Do Conceito à Documentação ```bash # 1. Criar es"
+        },
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Guia de Integração Gemini CLI",
+          "context": "com ❤️ e IA** ## 📚 Documentação Completa ### 🌐 Integração MCP com Gemini CLI (IMPLEMENTADO!) - **[Guia de Integração Gemini CLI](docs/GEMINI_CLI_MCP_INTEGRATION.md)** - Documentação técnica completa da integração - **[Troubleshooting e FAQ](docs/GEMINI_CLI_MCP_INT"
+        }
+      ],
+      "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\.kiro\\specs\\servidor-mcp": [
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Especificação Técnica",
+          "context": "CP_INTEGRATION.md#processo-de-adição-de-novas-ferramentas)** - Como adicionar novas ferramentas - **[Especificação Técnica](.kiro/specs/servidor-mcp/)** - Requisitos, design e implementação ### 🚀 Sistema de Otimização (IMPLEMENTADO!) - **[Guia do U"
+        }
+      ],
+      "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\CHANGELOG_OPTIMIZATION_SYSTEM.md": [
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Changelog do Sistema",
+          "context": "de Implementação](docs/OPTIMIZATION_IMPLEMENTATION_REPORT.md)** - Documentação técnica completa - **[Changelog do Sistema](CHANGELOG_OPTIMIZATION_SYSTEM.md)** - Histórico detalhado de mudanças - **[Especificação Técnica](.kiro/specs/otimizacao-grandes-volu"
+        }
+      ],
+      "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\.kiro\\specs\\otimizacao-grandes-volumes": [
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Changelog do Sistema",
+          "context": "**[Changelog do Sistema](CHANGELOG_OPTIMIZATION_SYSTEM.md)** - Histórico detalhado de mudanças - **[Especificação Técnica](.kiro/specs/otimizacao-grandes-volumes/)** - Requisitos, design e implementação ### Sistema Principal - [Changelog](CHANGELOG.md) - Histór"
+        }
+      ],
+      "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\CHANGELOG.md": [
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Changelog",
+          "context": "specs/otimizacao-grandes-volumes/)** - Requisitos, design e implementação ### Sistema Principal - [Changelog](CHANGELOG.md) - Histórico de mudanças e versões - [Roadmap](ROADMAP.md) - Plano de desenvolvimento e progresso -"
+        },
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Status Final do Projeto",
+          "context": "Releases - [Status Final do Projeto](STATUS_FINAL_PROJETO.md) - Estado atual completo do sistema - [Changelog Geral](CHANGELOG.md) - Histórico de todas as mudanças - [Scripts de Teste](test_optimization.py) - Validação do sistema"
+        }
+      ],
+      "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\copilot-instructions.md": [
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Design do Conductor",
+          "context": "co - [Design do Conductor](METHODOLOGY_CONDUCTOR_DESIGN.md) - Arquitetura técnica do orquestrador - [Instruções do Copilot](copilot-instructions.md) - Metodologias e frameworks avançados ### Implementações e Releases - [Status Final do Projeto](S"
+        }
+      ],
+      "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\STATUS_FINAL_PROJETO.md": [
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Status Final do Projeto",
+          "context": "t](copilot-instructions.md) - Metodologias e frameworks avançados ### Implementações e Releases - [Status Final do Projeto](STATUS_FINAL_PROJETO.md) - Estado atual completo do sistema - [Changelog Geral](CHANGELOG.md) - Histórico de todas as mudanç"
+        }
+      ],
+      "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\test_optimization.py": [
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Changelog Geral",
+          "context": "tado atual completo do sistema - [Changelog Geral](CHANGELOG.md) - Histórico de todas as mudanças - [Scripts de Teste](test_optimization.py) - Validação do sistema de otimização ## 🤝 Contribuindo Damos as boas-vindas a contribuições! Por"
+        }
+      ],
+      "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\README.md": [
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Link",
+          "context": "ols/docs_tool.py` - **Propósito:** Gera documentação abrangente para um projeto inteiro no formato `README.md`, analisando todos os arquivos de código-fonte Python no diretório especificado. Esta ferramenta rep"
+        },
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Link",
+          "context": "i em Google AI Studio 2. Crie um arquivo chamado `.env` na **raiz do diretório do projeto** (onde o `README.md` estaria) com o seguinte conteúdo, substituindo `SUA_CHAVE_AQUI` pela sua chave real: ``` G"
+        },
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Link",
+          "context": "amente. **Solução:** - Verifique se o arquivo `.env` está na **raiz do projeto** (mesmo nível que `README.md`) - Confirme que a variável está no formato: `GEMINI_API_KEY='sua_chave_aqui'` - Certifique-se de qu"
+        }
+      ],
+      "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75\\requirements.txt": [
+        {
+          "source_path": "README.md",
+          "source_title": "Agent Tools Toolkit",
+          "link_text": "Link",
+          "context": "bliotecas Python para interagir com a API Gemini e gerenciar variáveis de ambiente. Crie um arquivo `requirements.txt` na raiz do projeto com o seguinte conteúdo: ``` google-generativeai python-dotenv ``` Em seguida,"
+        }
+      ]
+    },
+    "related_documents": {
+      "specs\\design\\documentation-system.md": [
+        {
+          "path": "technical\\architecture\\overview.md",
+          "title": "Architecture Overview",
+          "similarity_score": 0.28620689655172415,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "design",
+            "system",
+            "components",
+            "architecture",
+            "documentation"
+          ]
+        },
+        {
+          "path": "specs\\tasks\\documentation-system.md",
+          "title": "Documentation System Tasks",
+          "similarity_score": 0.24390243902439024,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "design",
+            "system",
+            "requirements",
+            "interface",
+            "documentationportal",
+            "functionality",
+            "search",
+            "documentation",
+            "tasks",
+            "implementation"
+          ]
+        },
+        {
+          "path": "technical\\api\\index.md",
+          "title": "API Documentation",
+          "similarity_score": 0.225,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "documentation"
+          ]
+        }
+      ],
+      "technical\\api\\index.md": [
+        {
+          "path": "technical\\architecture\\overview.md",
+          "title": "Architecture Overview",
+          "similarity_score": 0.4555555555555556,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "agent",
+            "tool",
+            "toolkit",
+            "endpoints",
+            "tools",
+            "core",
+            "documentation"
+          ]
+        },
+        {
+          "path": "technical\\api\\quality-tool.md",
+          "title": "Quality Tool API",
+          "similarity_score": 0.3857142857142857,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "tool",
+            "endpoints",
+            "quality"
+          ]
+        },
+        {
+          "path": "specs\\design\\documentation-system.md",
+          "title": "Documentation System Design",
+          "similarity_score": 0.225,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "documentation"
+          ]
+        }
+      ],
+      "technical\\api\\quality-tool.md": [
+        {
+          "path": "technical\\api\\index.md",
+          "title": "API Documentation",
+          "similarity_score": 0.3857142857142857,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "tool",
+            "endpoints",
+            "quality"
+          ]
+        },
+        {
+          "path": "technical\\architecture\\overview.md",
+          "title": "Architecture Overview",
+          "similarity_score": 0.3526315789473684,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "tool",
+            "endpoints",
+            "provides"
+          ]
+        }
+      ],
+      "technical\\architecture\\overview.md": [
+        {
+          "path": "technical\\api\\index.md",
+          "title": "API Documentation",
+          "similarity_score": 0.4555555555555556,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "agent",
+            "tool",
+            "toolkit",
+            "endpoints",
+            "tools",
+            "core",
+            "documentation"
+          ]
+        },
+        {
+          "path": "technical\\api\\quality-tool.md",
+          "title": "Quality Tool API",
+          "similarity_score": 0.3526315789473684,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "tool",
+            "endpoints",
+            "provides"
+          ]
+        },
+        {
+          "path": "specs\\design\\documentation-system.md",
+          "title": "Documentation System Design",
+          "similarity_score": 0.28620689655172415,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "design",
+            "system",
+            "components",
+            "architecture",
+            "documentation"
+          ]
+        }
+      ],
+      "executive\\reports\\q4-2024.md": [],
+      "README.md": [
+        {
+          "path": "user\\tutorials\\basic-usage.md",
+          "title": "Basic Usage Tutorial",
+          "similarity_score": 0.27692307692307694,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "agent",
+            "tool",
+            "toolkit",
+            "bash",
+            "tools",
+            "python"
+          ]
+        },
+        {
+          "path": "user\\guides\\getting-started.md",
+          "title": "Getting Started Guide",
+          "similarity_score": 0.2657894736842105,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "agent",
+            "requirements",
+            "tool",
+            "toolkit",
+            "tools"
+          ]
+        },
+        {
+          "path": "specs\\tasks\\documentation-system.md",
+          "title": "Documentation System Tasks",
+          "similarity_score": 0.24166666666666667,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "design",
+            "requirements",
+            "tests"
+          ]
+        },
+        {
+          "path": "specs\\requirements\\documentation-system.md",
+          "title": "Documentation System Requirements",
+          "similarity_score": 0.22531645569620254,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "design",
+            "requirements"
+          ]
+        }
+      ],
+      "contributing\\guidelines\\documentation.md": [
+        {
+          "path": "specs\\requirements\\documentation-system.md",
+          "title": "Documentation System Requirements",
+          "similarity_score": 0.39459459459459456,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "references",
+            "documents",
+            "cross",
+            "organization",
+            "overview",
+            "related",
+            "documentation"
+          ]
+        },
+        {
+          "path": "specs\\tasks\\documentation-system.md",
+          "title": "Documentation System Tasks",
+          "similarity_score": 0.37142857142857144,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "create",
+            "references",
+            "cross",
+            "documentation",
+            "user"
+          ]
+        },
+        {
+          "path": "user\\tutorials\\basic-usage.md",
+          "title": "Basic Usage Tutorial",
+          "similarity_score": 0.3632911392405064,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "technical",
+            "architecture",
+            "from",
+            "each",
+            "overview"
+          ]
+        },
+        {
+          "path": "user\\guides\\getting-started.md",
+          "title": "Getting Started Guide",
+          "similarity_score": 0.351948051948052,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "create",
+            "technical",
+            "documentation",
+            "index"
+          ]
+        }
+      ],
+      "specs\\requirements\\documentation-system.md": [
+        {
+          "path": "specs\\tasks\\documentation-system.md",
+          "title": "Documentation System Tasks",
+          "similarity_score": 0.4666666666666667,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "design",
+            "system",
+            "requirements",
+            "references",
+            "cross",
+            "portal",
+            "search",
+            "documentation"
+          ]
+        },
+        {
+          "path": "contributing\\guidelines\\documentation.md",
+          "title": "Documentation Guidelines",
+          "similarity_score": 0.39459459459459456,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "references",
+            "documents",
+            "cross",
+            "organization",
+            "overview",
+            "related",
+            "documentation"
+          ]
+        },
+        {
+          "path": "user\\guides\\getting-started.md",
+          "title": "Getting Started Guide",
+          "similarity_score": 0.33333333333333337,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "requirements",
+            "documentation"
+          ]
+        },
+        {
+          "path": "user\\tutorials\\basic-usage.md",
+          "title": "Basic Usage Tutorial",
+          "similarity_score": 0.31562500000000004,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "overview"
+          ]
+        },
+        {
+          "path": "README.md",
+          "title": "Agent Tools Toolkit",
+          "similarity_score": 0.22531645569620254,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "design",
+            "requirements"
+          ]
+        }
+      ],
+      "specs\\tasks\\documentation-system.md": [
+        {
+          "path": "specs\\requirements\\documentation-system.md",
+          "title": "Documentation System Requirements",
+          "similarity_score": 0.4666666666666667,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "design",
+            "system",
+            "requirements",
+            "references",
+            "cross",
+            "portal",
+            "search",
+            "documentation"
+          ]
+        },
+        {
+          "path": "contributing\\guidelines\\documentation.md",
+          "title": "Documentation Guidelines",
+          "similarity_score": 0.37142857142857144,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "create",
+            "references",
+            "cross",
+            "documentation",
+            "user"
+          ]
+        },
+        {
+          "path": "user\\guides\\getting-started.md",
+          "title": "Getting Started Guide",
+          "similarity_score": 0.3566037735849057,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "create",
+            "requirements",
+            "documentation"
+          ]
+        },
+        {
+          "path": "user\\tutorials\\basic-usage.md",
+          "title": "Basic Usage Tutorial",
+          "similarity_score": 0.31724137931034485,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "advanced"
+          ]
+        },
+        {
+          "path": "specs\\design\\documentation-system.md",
+          "title": "Documentation System Design",
+          "similarity_score": 0.24390243902439024,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "design",
+            "system",
+            "requirements",
+            "interface",
+            "documentationportal",
+            "functionality",
+            "search",
+            "documentation",
+            "tasks",
+            "implementation"
+          ]
+        },
+        {
+          "path": "README.md",
+          "title": "Agent Tools Toolkit",
+          "similarity_score": 0.24166666666666667,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "design",
+            "requirements",
+            "tests"
+          ]
+        }
+      ],
+      "user\\guides\\getting-started.md": [
+        {
+          "path": "user\\tutorials\\basic-usage.md",
+          "title": "Basic Usage Tutorial",
+          "similarity_score": 0.4818181818181818,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "agent",
+            "technical",
+            "tool",
+            "toolkit",
+            "this",
+            "project",
+            "tools",
+            "steps",
+            "running",
+            "quality"
+          ]
+        },
+        {
+          "path": "specs\\tasks\\documentation-system.md",
+          "title": "Documentation System Tasks",
+          "similarity_score": 0.3566037735849057,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "create",
+            "requirements",
+            "documentation"
+          ]
+        },
+        {
+          "path": "contributing\\guidelines\\documentation.md",
+          "title": "Documentation Guidelines",
+          "similarity_score": 0.351948051948052,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "create",
+            "technical",
+            "documentation",
+            "index"
+          ]
+        },
+        {
+          "path": "specs\\requirements\\documentation-system.md",
+          "title": "Documentation System Requirements",
+          "similarity_score": 0.33333333333333337,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "requirements",
+            "documentation"
+          ]
+        },
+        {
+          "path": "README.md",
+          "title": "Agent Tools Toolkit",
+          "similarity_score": 0.2657894736842105,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "agent",
+            "requirements",
+            "tool",
+            "toolkit",
+            "tools"
+          ]
+        }
+      ],
+      "user\\tutorials\\basic-usage.md": [
+        {
+          "path": "user\\guides\\getting-started.md",
+          "title": "Getting Started Guide",
+          "similarity_score": 0.4818181818181818,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "agent",
+            "technical",
+            "tool",
+            "toolkit",
+            "this",
+            "project",
+            "tools",
+            "steps",
+            "running",
+            "quality"
+          ]
+        },
+        {
+          "path": "contributing\\guidelines\\documentation.md",
+          "title": "Documentation Guidelines",
+          "similarity_score": 0.3632911392405064,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "technical",
+            "architecture",
+            "from",
+            "each",
+            "overview"
+          ]
+        },
+        {
+          "path": "specs\\tasks\\documentation-system.md",
+          "title": "Documentation System Tasks",
+          "similarity_score": 0.31724137931034485,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "advanced"
+          ]
+        },
+        {
+          "path": "specs\\requirements\\documentation-system.md",
+          "title": "Documentation System Requirements",
+          "similarity_score": 0.31562500000000004,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "overview"
+          ]
+        },
+        {
+          "path": "README.md",
+          "title": "Agent Tools Toolkit",
+          "similarity_score": 0.27692307692307694,
+          "relationship_type": "content_similarity",
+          "shared_keywords": [
+            "agent",
+            "tool",
+            "toolkit",
+            "bash",
+            "tools",
+            "python"
+          ]
+        }
+      ]
+    }
+  }
+}

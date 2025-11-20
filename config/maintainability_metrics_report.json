@@ -1,0 +1,3866 @@
+[
+  {
+    "file_path": "src\\agent_tools\\run_agent.py",
+    "timestamp": "2025-10-20T19:32:12.868973",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 2,
+      "cognitive_complexity": 2,
+      "nesting_depth": 1,
+      "function_count": 1,
+      "class_count": 0,
+      "lines_of_code": 11,
+      "comment_ratio": 0.15789473684210525
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 66.66666666666666,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 25.0,
+      "total_docs": 1,
+      "documented_functions": 1,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 26.32,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 92.0,
+    "recommendations": [
+      "Código em bom estado de manutenibilidade - manter padrões atuais"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\__init__.py",
+    "timestamp": "2025-10-20T19:32:12.870456",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 1,
+      "cognitive_complexity": 1,
+      "nesting_depth": 0,
+      "function_count": 0,
+      "class_count": 0,
+      "lines_of_code": 5,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 0,
+      "quality_score": 0.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 25.0,
+      "total_docs": 0,
+      "documented_functions": 0,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 33.33,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 68.5,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 0.0% para >80% adicionando docstrings às funções não documentadas",
+      "Melhorar qualidade da documentação (score: 0.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\api\\gemini_api.py",
+    "timestamp": "2025-10-20T19:32:12.879847",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 22,
+      "cognitive_complexity": 22,
+      "nesting_depth": 1,
+      "function_count": 5,
+      "class_count": 0,
+      "lines_of_code": 101,
+      "comment_ratio": 0.056451612903225805
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 100.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 5,
+      "documented_functions": 5,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 18.0,
+      "code_smells_count": 1,
+      "duplication_percentage": 32.26,
+      "maintainability_index": 82.1750476271716,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 6.5,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 62.8,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 22 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\api\\__init__.py",
+    "timestamp": "2025-10-20T19:32:12.881432",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 1,
+      "cognitive_complexity": 1,
+      "nesting_depth": 0,
+      "function_count": 0,
+      "class_count": 0,
+      "lines_of_code": 10,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 0,
+      "quality_score": 0.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 0,
+      "documented_functions": 0,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 30.77,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 68.5,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 0.0% para >80% adicionando docstrings às funções não documentadas",
+      "Melhorar qualidade da documentação (score: 0.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\cli\\main.py",
+    "timestamp": "2025-10-20T19:32:12.884579",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 5,
+      "cognitive_complexity": 5,
+      "nesting_depth": 1,
+      "function_count": 1,
+      "class_count": 0,
+      "lines_of_code": 25,
+      "comment_ratio": 0.10810810810810811
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 100.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 1,
+      "documented_functions": 1,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 24.32,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 92.5,
+    "recommendations": [
+      "Código em bom estado de manutenibilidade - manter padrões atuais"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\cli\\__init__.py",
+    "timestamp": "2025-10-20T19:32:12.886165",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 1,
+      "cognitive_complexity": 1,
+      "nesting_depth": 0,
+      "function_count": 0,
+      "class_count": 0,
+      "lines_of_code": 8,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 0,
+      "quality_score": 0.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 0,
+      "documented_functions": 0,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 36.36,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 68.5,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 0.0% para >80% adicionando docstrings às funções não documentadas",
+      "Melhorar qualidade da documentação (score: 0.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\config\\__init__.py",
+    "timestamp": "2025-10-20T19:32:12.889290",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 3,
+      "cognitive_complexity": 3,
+      "nesting_depth": 1,
+      "function_count": 2,
+      "class_count": 0,
+      "lines_of_code": 25,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 0.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 2,
+      "documented_functions": 2,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 20.0,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 80.5,
+    "recommendations": [
+      "Melhorar qualidade da documentação (score: 0.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\conversation\\context_resolver.py",
+    "timestamp": "2025-10-20T19:32:12.924702",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 47,
+      "cognitive_complexity": 47,
+      "nesting_depth": 1,
+      "function_count": 18,
+      "class_count": 3,
+      "lines_of_code": 367,
+      "comment_ratio": 0.06653225806451613
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 85.71428571428571,
+      "quality_score": 144.11764705882354,
+      "completeness_score": 85.71428571428571,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 18,
+      "documented_functions": 15,
+      "undocumented_functions": 3
+    },
+    "technical_debt_metrics": {
+      "debt_score": 47.0,
+      "code_smells_count": 2,
+      "duplication_percentage": 41.73,
+      "maintainability_index": 41.02313806151595,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 21.0,
+      "debt_categories": {
+        "long_method": 1,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 55.67,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 47 para <10 através de refatoração em métodos menores",
+      "Prioridade high de refatoração - estimativa: 21.0h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\conversation\\conversation_manager.py",
+    "timestamp": "2025-10-20T19:32:12.948342",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 14,
+      "cognitive_complexity": 14,
+      "nesting_depth": 1,
+      "function_count": 16,
+      "class_count": 1,
+      "lines_of_code": 335,
+      "comment_ratio": 0.05442176870748299
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 94.11764705882352,
+      "quality_score": 173.52941176470588,
+      "completeness_score": 94.11764705882352,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 16,
+      "documented_functions": 15,
+      "undocumented_functions": 1
+    },
+    "technical_debt_metrics": {
+      "debt_score": 18.0,
+      "code_smells_count": 3,
+      "duplication_percentage": 45.58,
+      "maintainability_index": 64.59108538443394,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 7.0,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 81.95,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 14 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\conversation\\history_manager.py",
+    "timestamp": "2025-10-20T19:32:12.980411",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 41,
+      "cognitive_complexity": 41,
+      "nesting_depth": 1,
+      "function_count": 18,
+      "class_count": 1,
+      "lines_of_code": 329,
+      "comment_ratio": 0.07838983050847458
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 94.73684210526315,
+      "quality_score": 94.73684210526315,
+      "completeness_score": 94.73684210526315,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 18,
+      "documented_functions": 17,
+      "undocumented_functions": 1
+    },
+    "technical_debt_metrics": {
+      "debt_score": 45.0,
+      "code_smells_count": 3,
+      "duplication_percentage": 35.17,
+      "maintainability_index": 45.17386443760097,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 20.0,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 50.42,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 41 para <10 através de refatoração em métodos menores",
+      "Prioridade high de refatoração - estimativa: 20.0h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\conversation\\models.py",
+    "timestamp": "2025-10-20T19:32:13.009316",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 28,
+      "cognitive_complexity": 28,
+      "nesting_depth": 1,
+      "function_count": 24,
+      "class_count": 11,
+      "lines_of_code": 286,
+      "comment_ratio": 0.050397877984084884
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 11.538461538461538,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 35,
+      "documented_functions": 24,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 24.0,
+      "code_smells_count": 1,
+      "duplication_percentage": 24.4,
+      "maintainability_index": 60.93293266471839,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 9.5,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 47.13,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 28 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 11.5) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\conversation\\__init__.py",
+    "timestamp": "2025-10-20T19:32:13.011839",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 1,
+      "cognitive_complexity": 1,
+      "nesting_depth": 0,
+      "function_count": 0,
+      "class_count": 0,
+      "lines_of_code": 46,
+      "comment_ratio": 0.1111111111111111
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 0,
+      "quality_score": 100.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 25.0,
+      "total_docs": 0,
+      "documented_functions": 0,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 22.22,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 83.5,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 0.0% para >80% adicionando docstrings às funções não documentadas"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\core\\agent_presenter.py",
+    "timestamp": "2025-10-20T19:32:13.135419",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 159,
+      "cognitive_complexity": 159,
+      "nesting_depth": 2,
+      "function_count": 39,
+      "class_count": 1,
+      "lines_of_code": 1096,
+      "comment_ratio": 0.06228610540725531
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 97.5,
+      "quality_score": 55.00000000000001,
+      "completeness_score": 97.5,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 39,
+      "documented_functions": 38,
+      "undocumented_functions": 1
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 16,
+      "duplication_percentage": 39.77,
+      "maintainability_index": 0,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 98.5,
+      "debt_categories": {
+        "long_method": 8,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 1,
+        "dead_code": 5
+      }
+    },
+    "overall_maintainability_score": 22.88,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 159 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 55.0) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade critical de refatoração - estimativa: 98.5h para correção",
+      "Corrigir 16 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\core\\executor.py",
+    "timestamp": "2025-10-20T19:32:13.141041",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 4,
+      "cognitive_complexity": 4,
+      "nesting_depth": 1,
+      "function_count": 2,
+      "class_count": 1,
+      "lines_of_code": 42,
+      "comment_ratio": 0.08771929824561403
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 66.66666666666666,
+      "quality_score": 100.0,
+      "completeness_score": 66.66666666666666,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 2,
+      "documented_functions": 1,
+      "undocumented_functions": 1
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 24.56,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 89.0,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 66.7% para >80% adicionando docstrings às funções não documentadas"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\core\\state.py",
+    "timestamp": "2025-10-20T19:32:13.149105",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 8,
+      "cognitive_complexity": 8,
+      "nesting_depth": 1,
+      "function_count": 10,
+      "class_count": 2,
+      "lines_of_code": 66,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 75.0,
+      "quality_score": 83.33333333333334,
+      "completeness_score": 75.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 9,
+      "documented_functions": 7,
+      "undocumented_functions": 3
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 22.5,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 81.75,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 75.0% para >80% adicionando docstrings às funções não documentadas"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\core\\tool_executor.py",
+    "timestamp": "2025-10-20T19:32:13.154560",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 6,
+      "cognitive_complexity": 6,
+      "nesting_depth": 1,
+      "function_count": 2,
+      "class_count": 1,
+      "lines_of_code": 47,
+      "comment_ratio": 0.1076923076923077
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 66.66666666666666,
+      "quality_score": 133.33333333333331,
+      "completeness_score": 66.66666666666666,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 2,
+      "documented_functions": 1,
+      "undocumented_functions": 1
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 23.08,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 91.0,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 66.7% para >80% adicionando docstrings às funções não documentadas"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\core\\view.py",
+    "timestamp": "2025-10-20T19:32:13.165192",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 13,
+      "cognitive_complexity": 13,
+      "nesting_depth": 1,
+      "function_count": 10,
+      "class_count": 1,
+      "lines_of_code": 78,
+      "comment_ratio": 0.04081632653061224
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 81.81818181818183,
+      "quality_score": 10.0,
+      "completeness_score": 81.81818181818183,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 9,
+      "documented_functions": 8,
+      "undocumented_functions": 2
+    },
+    "technical_debt_metrics": {
+      "debt_score": 9.0,
+      "code_smells_count": 1,
+      "duplication_percentage": 24.49,
+      "maintainability_index": 92.9313170076286,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 3.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 60.67,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 13 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 10.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\core\\__init__.py",
+    "timestamp": "2025-10-20T19:32:13.167564",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 1,
+      "cognitive_complexity": 1,
+      "nesting_depth": 0,
+      "function_count": 0,
+      "class_count": 0,
+      "lines_of_code": 18,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 0,
+      "quality_score": 0.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 0,
+      "documented_functions": 0,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 19.05,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 68.5,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 0.0% para >80% adicionando docstrings às funções não documentadas",
+      "Melhorar qualidade da documentação (score: 0.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\cli.py",
+    "timestamp": "2025-10-20T19:32:13.176471",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 11,
+      "cognitive_complexity": 11,
+      "nesting_depth": 1,
+      "function_count": 2,
+      "class_count": 0,
+      "lines_of_code": 118,
+      "comment_ratio": 0.06289308176100629
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 75.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 2,
+      "documented_functions": 2,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 11.0,
+      "code_smells_count": 2,
+      "duplication_percentage": 31.45,
+      "maintainability_index": 85.68490908365622,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 5.0,
+      "debt_categories": {
+        "long_method": 1,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 75.35,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 11 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\coherence_metrics.py",
+    "timestamp": "2025-10-20T19:32:13.245739",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 99,
+      "cognitive_complexity": 99,
+      "nesting_depth": 1,
+      "function_count": 25,
+      "class_count": 4,
+      "lines_of_code": 580,
+      "comment_ratio": 0.07858048162230671
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 89.65517241379311,
+      "quality_score": 40.0,
+      "completeness_score": 89.65517241379311,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 26,
+      "documented_functions": 23,
+      "undocumented_functions": 2
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 9,
+      "duplication_percentage": 31.69,
+      "maintainability_index": 0,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 57.5,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 1,
+        "dead_code": 3
+      }
+    },
+    "overall_maintainability_score": 19.45,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 99 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 40.0) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade critical de refatoração - estimativa: 57.5h para correção",
+      "Corrigir 9 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\consolidation_cli.py",
+    "timestamp": "2025-10-20T19:32:13.261884",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 26,
+      "cognitive_complexity": 26,
+      "nesting_depth": 1,
+      "function_count": 3,
+      "class_count": 0,
+      "lines_of_code": 177,
+      "comment_ratio": 0.05172413793103448
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 60.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 3,
+      "documented_functions": 3,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 42.0,
+      "code_smells_count": 6,
+      "duplication_percentage": 30.17,
+      "maintainability_index": 60.16637433230399,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 14.0,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 3
+      }
+    },
+    "overall_maintainability_score": 47.2,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 26 para <10 através de refatoração em métodos menores",
+      "Corrigir 6 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\consolidation_engine.py",
+    "timestamp": "2025-10-20T19:32:13.302206",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 63,
+      "cognitive_complexity": 63,
+      "nesting_depth": 1,
+      "function_count": 18,
+      "class_count": 3,
+      "lines_of_code": 390,
+      "comment_ratio": 0.07471264367816093
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 35.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 21,
+      "documented_functions": 18,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 79.0,
+      "code_smells_count": 6,
+      "duplication_percentage": 36.97,
+      "maintainability_index": 20.358422826196175,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 34.5,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 1,
+        "dead_code": 1
+      }
+    },
+    "overall_maintainability_score": 28.65,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 63 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 35.0) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade critical de refatoração - estimativa: 34.5h para correção",
+      "Corrigir 6 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\consolidation_recommender.py",
+    "timestamp": "2025-10-20T19:32:13.355386",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 32,
+      "cognitive_complexity": 32,
+      "nesting_depth": 1,
+      "function_count": 24,
+      "class_count": 7,
+      "lines_of_code": 611,
+      "comment_ratio": 0.04909560723514212
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 25.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 31,
+      "documented_functions": 24,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 34.0,
+      "code_smells_count": 2,
+      "duplication_percentage": 37.08,
+      "maintainability_index": 42.71542926142014,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 15.5,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 45.15,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 32 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 25.0) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade high de refatoração - estimativa: 15.5h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\cross_references.py",
+    "timestamp": "2025-10-20T19:32:13.395004",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 58,
+      "cognitive_complexity": 58,
+      "nesting_depth": 1,
+      "function_count": 22,
+      "class_count": 4,
+      "lines_of_code": 390,
+      "comment_ratio": 0.07442748091603053
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 37.5,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 26,
+      "documented_functions": 22,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 58.0,
+      "code_smells_count": 2,
+      "duplication_percentage": 33.02,
+      "maintainability_index": 32.00842282619618,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 26.5,
+      "debt_categories": {
+        "long_method": 1,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 37.42,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 58 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 37.5) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade high de refatoração - estimativa: 26.5h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\cross_reference_manager.py",
+    "timestamp": "2025-10-20T19:32:13.415918",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 29,
+      "cognitive_complexity": 29,
+      "nesting_depth": 1,
+      "function_count": 9,
+      "class_count": 1,
+      "lines_of_code": 258,
+      "comment_ratio": 0.043859649122807015
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 113.63636363636364,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 10,
+      "documented_functions": 9,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 37.0,
+      "code_smells_count": 4,
+      "duplication_percentage": 39.77,
+      "maintainability_index": 55.872054724269816,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 16.0,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 57.25,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 29 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\demo.py",
+    "timestamp": "2025-10-20T19:32:13.427908",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 10,
+      "cognitive_complexity": 10,
+      "nesting_depth": 1,
+      "function_count": 2,
+      "class_count": 0,
+      "lines_of_code": 211,
+      "comment_ratio": 0.1095890410958904
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 125.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 2,
+      "documented_functions": 2,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 8.0,
+      "code_smells_count": 2,
+      "duplication_percentage": 35.89,
+      "maintainability_index": 77.99989823768772,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 4.0,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 85.55,
+    "recommendations": [
+      "Código em bom estado de manutenibilidade - manter padrões atuais"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\document_clustering.py",
+    "timestamp": "2025-10-20T19:32:13.483345",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 73,
+      "cognitive_complexity": 73,
+      "nesting_depth": 1,
+      "function_count": 16,
+      "class_count": 4,
+      "lines_of_code": 498,
+      "comment_ratio": 0.07561728395061729
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 75.0,
+      "quality_score": 89.28571428571429,
+      "completeness_score": 75.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 15,
+      "documented_functions": 12,
+      "undocumented_functions": 4
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 10,
+      "duplication_percentage": 35.19,
+      "maintainability_index": 3.598278752200642,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 44.0,
+      "debt_categories": {
+        "long_method": 5,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 4
+      }
+    },
+    "overall_maintainability_score": 24.64,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 73 para <10 através de refatoração em métodos menores",
+      "Aumentar cobertura de documentação de 75.0% para >80% adicionando docstrings às funções não documentadas",
+      "Prioridade critical de refatoração - estimativa: 44.0h para correção",
+      "Corrigir 10 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\document_consolidation_system.py",
+    "timestamp": "2025-10-20T19:32:13.508830",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 28,
+      "cognitive_complexity": 28,
+      "nesting_depth": 1,
+      "function_count": 7,
+      "class_count": 2,
+      "lines_of_code": 265,
+      "comment_ratio": 0.09192200557103064
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 105.55555555555556,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 9,
+      "documented_functions": 7,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 44.0,
+      "code_smells_count": 6,
+      "duplication_percentage": 30.92,
+      "maintainability_index": 52.16837681902321,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 16.5,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 2
+      }
+    },
+    "overall_maintainability_score": 53.23,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 28 para <10 através de refatoração em métodos menores",
+      "Corrigir 6 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\duplication_cli.py",
+    "timestamp": "2025-10-20T19:32:13.524073",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 22,
+      "cognitive_complexity": 22,
+      "nesting_depth": 1,
+      "function_count": 1,
+      "class_count": 0,
+      "lines_of_code": 141,
+      "comment_ratio": 0.06842105263157895
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 33.33333333333333,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 1,
+      "documented_functions": 1,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 22.0,
+      "code_smells_count": 2,
+      "duplication_percentage": 33.68,
+      "maintainability_index": 74.77008977587367,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 8.5,
+      "debt_categories": {
+        "long_method": 1,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 51.2,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 22 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 33.3) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\duplication_detector.py",
+    "timestamp": "2025-10-20T19:32:13.566443",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 56,
+      "cognitive_complexity": 56,
+      "nesting_depth": 1,
+      "function_count": 17,
+      "class_count": 5,
+      "lines_of_code": 323,
+      "comment_ratio": 0.061465721040189124
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 36.84210526315789,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 22,
+      "documented_functions": 17,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 60.0,
+      "code_smells_count": 3,
+      "duplication_percentage": 26.24,
+      "maintainability_index": 34.522032363792974,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 27.5,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 36.53,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 56 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 36.8) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade high de refatoração - estimativa: 27.5h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\duplication_reporter.py",
+    "timestamp": "2025-10-20T19:32:13.569545",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 1,
+      "cognitive_complexity": 1,
+      "nesting_depth": 0,
+      "function_count": 0,
+      "class_count": 0,
+      "lines_of_code": 0,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 0,
+      "quality_score": 0,
+      "completeness_score": 0,
+      "consistency_score": 0,
+      "accessibility_score": 0,
+      "total_docs": 0,
+      "documented_functions": 0,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0,
+      "code_smells_count": 0,
+      "duplication_percentage": 0,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0,
+      "debt_categories": {}
+    },
+    "overall_maintainability_score": 68.5,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 0.0% para >80% adicionando docstrings às funções não documentadas",
+      "Melhorar qualidade da documentação (score: 0.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\example_consolidation_analysis.py",
+    "timestamp": "2025-10-20T19:32:13.582446",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 12,
+      "cognitive_complexity": 12,
+      "nesting_depth": 1,
+      "function_count": 2,
+      "class_count": 0,
+      "lines_of_code": 167,
+      "comment_ratio": 0.12734082397003746
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 75.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 2,
+      "documented_functions": 2,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 16.0,
+      "code_smells_count": 3,
+      "duplication_percentage": 32.21,
+      "maintainability_index": 77.32850023884858,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 7.0,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 71.85,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 12 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\example_semantic_analysis.py",
+    "timestamp": "2025-10-20T19:32:13.603732",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 12,
+      "cognitive_complexity": 12,
+      "nesting_depth": 1,
+      "function_count": 4,
+      "class_count": 0,
+      "lines_of_code": 186,
+      "comment_ratio": 0.0784313725490196
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 66.66666666666666,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 4,
+      "documented_functions": 4,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 16.0,
+      "code_smells_count": 3,
+      "duplication_percentage": 29.41,
+      "maintainability_index": 75.58290388584615,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 7.0,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 70.6,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 12 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\functional_analyzer.py",
+    "timestamp": "2025-10-20T19:32:13.659917",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 85,
+      "cognitive_complexity": 85,
+      "nesting_depth": 1,
+      "function_count": 24,
+      "class_count": 5,
+      "lines_of_code": 459,
+      "comment_ratio": 0.07266982622432859
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 48.07692307692308,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 29,
+      "documented_functions": 24,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 91.0,
+      "code_smells_count": 3,
+      "duplication_percentage": 32.86,
+      "maintainability_index": 6.659386597019164,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 42.5,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 1
+      }
+    },
+    "overall_maintainability_score": 25.81,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 85 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 48.1) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade critical de refatoração - estimativa: 42.5h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\maintainability_metrics.py",
+    "timestamp": "2025-10-20T19:32:13.721178",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 79,
+      "cognitive_complexity": 79,
+      "nesting_depth": 1,
+      "function_count": 34,
+      "class_count": 8,
+      "lines_of_code": 545,
+      "comment_ratio": 0.07722513089005235
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 90.47619047619048,
+      "quality_score": 6.25,
+      "completeness_score": 85.71428571428571,
+      "consistency_score": 95.34883720930233,
+      "accessibility_score": 75.0,
+      "total_docs": 38,
+      "documented_functions": 30,
+      "undocumented_functions": 4
+    },
+    "technical_debt_metrics": {
+      "debt_score": 75.0,
+      "code_smells_count": 1,
+      "duplication_percentage": 31.41,
+      "maintainability_index": 13.257270126455438,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 35.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 24.51,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 79 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 6.2) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade critical de refatoração - estimativa: 35.0h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\merge_recommendations.py",
+    "timestamp": "2025-10-20T19:32:13.792805",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 74,
+      "cognitive_complexity": 74,
+      "nesting_depth": 1,
+      "function_count": 27,
+      "class_count": 5,
+      "lines_of_code": 619,
+      "comment_ratio": 0.09919261822376009
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 90.625,
+      "quality_score": 57.407407407407405,
+      "completeness_score": 90.625,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 29,
+      "documented_functions": 25,
+      "undocumented_functions": 2
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 9,
+      "duplication_percentage": 30.22,
+      "maintainability_index": 0,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 44.5,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 4
+      }
+    },
+    "overall_maintainability_score": 22.2,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 74 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 57.4) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade critical de refatoração - estimativa: 44.5h para correção",
+      "Corrigir 9 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\models.py",
+    "timestamp": "2025-10-20T19:32:13.824900",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 15,
+      "cognitive_complexity": 15,
+      "nesting_depth": 1,
+      "function_count": 27,
+      "class_count": 9,
+      "lines_of_code": 316,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 0.0,
+      "completeness_score": 97.22222222222221,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 36,
+      "documented_functions": 27,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 11.0,
+      "code_smells_count": 1,
+      "duplication_percentage": 33.52,
+      "maintainability_index": 68.80697613989204,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 3.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 58.1,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 15 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 0.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\obsolescence_cli.py",
+    "timestamp": "2025-10-20T19:32:13.849205",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 27,
+      "cognitive_complexity": 27,
+      "nesting_depth": 1,
+      "function_count": 5,
+      "class_count": 0,
+      "lines_of_code": 195,
+      "comment_ratio": 0.043478260869565216
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 0.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 5,
+      "documented_functions": 5,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 27.0,
+      "code_smells_count": 2,
+      "duplication_percentage": 32.02,
+      "maintainability_index": 65.8674071512673,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 11.0,
+      "debt_categories": {
+        "long_method": 1,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 44.2,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 27 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 0.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\obsolescence_detector.py",
+    "timestamp": "2025-10-20T19:32:13.961852",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 179,
+      "cognitive_complexity": 179,
+      "nesting_depth": 1,
+      "function_count": 51,
+      "class_count": 6,
+      "lines_of_code": 1046,
+      "comment_ratio": 0.06173725771715721
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 94.73684210526315,
+      "quality_score": 46.0,
+      "completeness_score": 94.73684210526315,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 54,
+      "documented_functions": 48,
+      "undocumented_functions": 3
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 5,
+      "duplication_percentage": 38.41,
+      "maintainability_index": 0,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 95.0,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 21.11,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 179 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 46.0) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade critical de refatoração - estimativa: 95.0h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\organizer.py",
+    "timestamp": "2025-10-20T19:32:14.020649",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 103,
+      "cognitive_complexity": 103,
+      "nesting_depth": 1,
+      "function_count": 16,
+      "class_count": 1,
+      "lines_of_code": 443,
+      "comment_ratio": 0.08131487889273356
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 16.666666666666664,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 17,
+      "documented_functions": 16,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 5,
+      "duplication_percentage": 24.05,
+      "maintainability_index": 0,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 57.0,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 17.5,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 103 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 16.7) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade critical de refatoração - estimativa: 57.0h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\portal.py",
+    "timestamp": "2025-10-20T19:32:14.057612",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 42,
+      "cognitive_complexity": 42,
+      "nesting_depth": 1,
+      "function_count": 15,
+      "class_count": 4,
+      "lines_of_code": 428,
+      "comment_ratio": 0.053475935828877004
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 148.8235294117647,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 19,
+      "documented_functions": 15,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 46.0,
+      "code_smells_count": 3,
+      "duplication_percentage": 33.87,
+      "maintainability_index": 40.1822042315749,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 20.5,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 58.92,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 42 para <10 através de refatoração em métodos menores",
+      "Prioridade high de refatoração - estimativa: 20.5h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\search.py",
+    "timestamp": "2025-10-20T19:32:14.095442",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 45,
+      "cognitive_complexity": 45,
+      "nesting_depth": 1,
+      "function_count": 19,
+      "class_count": 5,
+      "lines_of_code": 423,
+      "comment_ratio": 0.06984667802385008
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 138.0952380952381,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 24,
+      "documented_functions": 19,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 45.0,
+      "code_smells_count": 2,
+      "duplication_percentage": 37.99,
+      "maintainability_index": 40.18257069945031,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 20.0,
+      "debt_categories": {
+        "long_method": 1,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 57.71,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 45 para <10 através de refatoração em métodos menores",
+      "Prioridade high de refatoração - estimativa: 20.0h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\semantic_analyzer.py",
+    "timestamp": "2025-10-20T19:32:14.142936",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 75,
+      "cognitive_complexity": 75,
+      "nesting_depth": 1,
+      "function_count": 20,
+      "class_count": 5,
+      "lines_of_code": 452,
+      "comment_ratio": 0.06818181818181818
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 84.0909090909091,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 25,
+      "documented_functions": 20,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 91.0,
+      "code_smells_count": 6,
+      "duplication_percentage": 32.31,
+      "maintainability_index": 9.208348686717855,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 35.5,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 5
+      }
+    },
+    "overall_maintainability_score": 31.21,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 75 para <10 através de refatoração em métodos menores",
+      "Prioridade critical de refatoração - estimativa: 35.5h para correção",
+      "Corrigir 6 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\semantic_redundancy_system.py",
+    "timestamp": "2025-10-20T19:32:14.185957",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 38,
+      "cognitive_complexity": 38,
+      "nesting_depth": 1,
+      "function_count": 17,
+      "class_count": 1,
+      "lines_of_code": 362,
+      "comment_ratio": 0.05240174672489083
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 50.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 18,
+      "documented_functions": 17,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 50.0,
+      "code_smells_count": 5,
+      "duplication_percentage": 24.45,
+      "maintainability_index": 41.8153637684225,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 19.5,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 2
+      }
+    },
+    "overall_maintainability_score": 42.5,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 38 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 50.0) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade high de refatoração - estimativa: 19.5h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\structure.py",
+    "timestamp": "2025-10-20T19:32:14.210602",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 30,
+      "cognitive_complexity": 30,
+      "nesting_depth": 1,
+      "function_count": 11,
+      "class_count": 1,
+      "lines_of_code": 278,
+      "comment_ratio": 0.07712765957446809
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 15.384615384615385,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 12,
+      "documented_functions": 11,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 38.0,
+      "code_smells_count": 4,
+      "duplication_percentage": 27.66,
+      "maintainability_index": 53.93253795821168,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 16.5,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 42.11,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 30 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 15.4) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\template_applicator.py",
+    "timestamp": "2025-10-20T19:32:14.251050",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 94,
+      "cognitive_complexity": 94,
+      "nesting_depth": 1,
+      "function_count": 15,
+      "class_count": 1,
+      "lines_of_code": 414,
+      "comment_ratio": 0.08576642335766424
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 47.05882352941176,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 16,
+      "documented_functions": 15,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 5,
+      "duplication_percentage": 29.38,
+      "maintainability_index": 1.760971224029916,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 52.5,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 22.06,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 94 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 47.1) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade critical de refatoração - estimativa: 52.5h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\template_engine.py",
+    "timestamp": "2025-10-20T19:32:14.337746",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 106,
+      "cognitive_complexity": 106,
+      "nesting_depth": 1,
+      "function_count": 31,
+      "class_count": 2,
+      "lines_of_code": 1049,
+      "comment_ratio": 0.1254396248534584
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 45.45454545454545,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 33,
+      "documented_functions": 31,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 7,
+      "duplication_percentage": 41.32,
+      "maintainability_index": 0,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 61.5,
+      "debt_categories": {
+        "long_method": 4,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 1,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 21.82,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 106 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 45.5) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade critical de refatoração - estimativa: 61.5h para correção",
+      "Corrigir 7 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\test_consolidation_basic.py",
+    "timestamp": "2025-10-20T19:32:14.345666",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 10,
+      "cognitive_complexity": 10,
+      "nesting_depth": 1,
+      "function_count": 3,
+      "class_count": 0,
+      "lines_of_code": 90,
+      "comment_ratio": 0.05737704918032787
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 40.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 3,
+      "documented_functions": 3,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 20.0,
+      "code_smells_count": 5,
+      "duplication_percentage": 33.61,
+      "maintainability_index": 85.80308334064969,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 4.0,
+      "debt_categories": {
+        "long_method": 1,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 4
+      }
+    },
+    "overall_maintainability_score": 68.0,
+    "recommendations": [
+      "Melhorar qualidade da documentação (score: 40.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\validation.py",
+    "timestamp": "2025-10-20T19:32:14.478332",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 185,
+      "cognitive_complexity": 185,
+      "nesting_depth": 1,
+      "function_count": 30,
+      "class_count": 5,
+      "lines_of_code": 1089,
+      "comment_ratio": 0.06734250543084722
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 28.125,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 35,
+      "documented_functions": 30,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 13,
+      "duplication_percentage": 37.07,
+      "maintainability_index": 0,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 114.0,
+      "debt_categories": {
+        "long_method": 11,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 19.22,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 185 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 28.1) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade critical de refatoração - estimativa: 114.0h para correção",
+      "Corrigir 13 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\web_portal.py",
+    "timestamp": "2025-10-20T19:32:14.514804",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 31,
+      "cognitive_complexity": 31,
+      "nesting_depth": 2,
+      "function_count": 19,
+      "class_count": 1,
+      "lines_of_code": 708,
+      "comment_ratio": 0.038159371492704826
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 26.190476190476193,
+      "completeness_score": 100.0,
+      "consistency_score": 89.28571428571429,
+      "accessibility_score": 75.0,
+      "total_docs": 20,
+      "documented_functions": 19,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 53.0,
+      "code_smells_count": 7,
+      "duplication_percentage": 38.61,
+      "maintainability_index": 31.058405682161748,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 24.0,
+      "debt_categories": {
+        "long_method": 4,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 1,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 37.73,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 31 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 26.2) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade high de refatoração - estimativa: 24.0h para correção",
+      "Corrigir 7 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\documentation\\__init__.py",
+    "timestamp": "2025-10-20T19:32:14.518175",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 1,
+      "cognitive_complexity": 1,
+      "nesting_depth": 0,
+      "function_count": 0,
+      "class_count": 0,
+      "lines_of_code": 94,
+      "comment_ratio": 0.07476635514018691
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 0,
+      "quality_score": 50.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 25.0,
+      "total_docs": 0,
+      "documented_functions": 0,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 16.0,
+      "code_smells_count": 4,
+      "duplication_percentage": 9.35,
+      "maintainability_index": 89.16862452722596,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 2.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 4
+      }
+    },
+    "overall_maintainability_score": 69.6,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 0.0% para >80% adicionando docstrings às funções não documentadas",
+      "Melhorar qualidade da documentação (score: 50.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\conductor.py",
+    "timestamp": "2025-10-20T19:32:14.527453",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 6,
+      "cognitive_complexity": 6,
+      "nesting_depth": 1,
+      "function_count": 8,
+      "class_count": 1,
+      "lines_of_code": 132,
+      "comment_ratio": 0.06857142857142857
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 88.88888888888889,
+      "quality_score": 66.66666666666666,
+      "completeness_score": 88.88888888888889,
+      "consistency_score": 83.33333333333334,
+      "accessibility_score": 50.0,
+      "total_docs": 8,
+      "documented_functions": 7,
+      "undocumented_functions": 1
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 28.57,
+      "maintainability_index": 90.5186088541008,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 84.33,
+    "recommendations": [
+      "Código em bom estado de manutenibilidade - manter padrões atuais"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\design_tool.py",
+    "timestamp": "2025-10-20T19:32:14.531366",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 5,
+      "cognitive_complexity": 5,
+      "nesting_depth": 1,
+      "function_count": 1,
+      "class_count": 0,
+      "lines_of_code": 48,
+      "comment_ratio": 0.09333333333333334
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 100.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 1,
+      "documented_functions": 1,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 4.0,
+      "code_smells_count": 1,
+      "duplication_percentage": 33.33,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 2.0,
+      "debt_categories": {
+        "long_method": 1,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 90.9,
+    "recommendations": [
+      "Código em bom estado de manutenibilidade - manter padrões atuais"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\impact_analysis_tool.py",
+    "timestamp": "2025-10-20T19:32:14.536378",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 8,
+      "cognitive_complexity": 8,
+      "nesting_depth": 1,
+      "function_count": 1,
+      "class_count": 0,
+      "lines_of_code": 67,
+      "comment_ratio": 0.023529411764705882
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 66.66666666666666,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 1,
+      "documented_functions": 1,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 4.0,
+      "code_smells_count": 1,
+      "duplication_percentage": 25.88,
+      "maintainability_index": 99.04397956586635,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 2.0,
+      "debt_categories": {
+        "long_method": 1,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 81.4,
+    "recommendations": [
+      "Código em bom estado de manutenibilidade - manter padrões atuais"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\impact_analyzer.py",
+    "timestamp": "2025-10-20T19:32:14.563743",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 48,
+      "cognitive_complexity": 48,
+      "nesting_depth": 1,
+      "function_count": 10,
+      "class_count": 0,
+      "lines_of_code": 337,
+      "comment_ratio": 0.05010893246187364
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 175.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 10,
+      "documented_functions": 10,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 56.0,
+      "code_smells_count": 4,
+      "duplication_percentage": 42.05,
+      "maintainability_index": 37.67465652829175,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 25.5,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 58.85,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 48 para <10 através de refatoração em métodos menores",
+      "Prioridade high de refatoração - estimativa: 25.5h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\sandbox_executor.py",
+    "timestamp": "2025-10-20T19:32:14.588538",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 35,
+      "cognitive_complexity": 35,
+      "nesting_depth": 1,
+      "function_count": 11,
+      "class_count": 2,
+      "lines_of_code": 292,
+      "comment_ratio": 0.05962059620596206
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 84.61538461538461,
+      "quality_score": 63.63636363636363,
+      "completeness_score": 84.61538461538461,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 11,
+      "documented_functions": 9,
+      "undocumented_functions": 2
+    },
+    "technical_debt_metrics": {
+      "debt_score": 55.0,
+      "code_smells_count": 7,
+      "duplication_percentage": 33.06,
+      "maintainability_index": 43.48658840325383,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 20.0,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 2,
+        "dead_code": 2
+      }
+    },
+    "overall_maintainability_score": 40.24,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 35 para <10 através de refatoração em métodos menores",
+      "Prioridade high de refatoração - estimativa: 20.0h para correção",
+      "Corrigir 7 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\self_correction_tool.py",
+    "timestamp": "2025-10-20T19:32:14.673159",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 138,
+      "cognitive_complexity": 138,
+      "nesting_depth": 1,
+      "function_count": 36,
+      "class_count": 3,
+      "lines_of_code": 949,
+      "comment_ratio": 0.05933544303797468
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 67.89473684210526,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 39,
+      "documented_functions": 36,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 11,
+      "duplication_percentage": 41.77,
+      "maintainability_index": 0,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 76.0,
+      "debt_categories": {
+        "long_method": 4,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 1,
+        "dead_code": 5
+      }
+    },
+    "overall_maintainability_score": 25.18,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 138 para <10 através de refatoração em métodos menores",
+      "Prioridade critical de refatoração - estimativa: 76.0h para correção",
+      "Corrigir 11 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\self_correction_tool_fixed.py",
+    "timestamp": "2025-10-20T19:32:14.703824",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 43,
+      "cognitive_complexity": 43,
+      "nesting_depth": 1,
+      "function_count": 14,
+      "class_count": 3,
+      "lines_of_code": 320,
+      "comment_ratio": 0.08139534883720931
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 25.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 17,
+      "documented_functions": 14,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 43.0,
+      "code_smells_count": 2,
+      "duplication_percentage": 35.35,
+      "maintainability_index": 46.16319986814091,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 19.0,
+      "debt_categories": {
+        "long_method": 1,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 41.55,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 43 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 25.0) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade high de refatoração - estimativa: 19.0h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\spec_generator.py",
+    "timestamp": "2025-10-20T19:32:14.707051",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 4,
+      "cognitive_complexity": 4,
+      "nesting_depth": 1,
+      "function_count": 1,
+      "class_count": 0,
+      "lines_of_code": 43,
+      "comment_ratio": 0.01818181818181818
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 66.66666666666666,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 1,
+      "documented_functions": 1,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 27.27,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 89.0,
+    "recommendations": [
+      "Código em bom estado de manutenibilidade - manter padrões atuais"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\spec_tool.py",
+    "timestamp": "2025-10-20T19:32:14.710590",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 4,
+      "cognitive_complexity": 4,
+      "nesting_depth": 1,
+      "function_count": 1,
+      "class_count": 0,
+      "lines_of_code": 44,
+      "comment_ratio": 0.034482758620689655
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 66.66666666666666,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 1,
+      "documented_functions": 1,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 27.59,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 89.0,
+    "recommendations": [
+      "Código em bom estado de manutenibilidade - manter padrões atuais"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\task_decomposition_tool.py",
+    "timestamp": "2025-10-20T19:32:14.733588",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 25,
+      "cognitive_complexity": 25,
+      "nesting_depth": 1,
+      "function_count": 4,
+      "class_count": 0,
+      "lines_of_code": 177,
+      "comment_ratio": 0.07539682539682539
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 150.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 4,
+      "documented_functions": 4,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 29.0,
+      "code_smells_count": 3,
+      "duplication_percentage": 36.11,
+      "maintainability_index": 66.89637433230398,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 12.0,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 65.9,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 25 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\test_e2e_flow.py",
+    "timestamp": "2025-10-20T19:32:14.738554",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 2,
+      "cognitive_complexity": 2,
+      "nesting_depth": 1,
+      "function_count": 2,
+      "class_count": 1,
+      "lines_of_code": 39,
+      "comment_ratio": 0.07272727272727272
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 66.66666666666666,
+      "quality_score": 75.0,
+      "completeness_score": 66.66666666666666,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 2,
+      "documented_functions": 2,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 29.09,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 88.25,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 66.7% para >80% adicionando docstrings às funções não documentadas"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\test_task_decomposition_tool.py",
+    "timestamp": "2025-10-20T19:32:14.741237",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 2,
+      "cognitive_complexity": 2,
+      "nesting_depth": 1,
+      "function_count": 1,
+      "class_count": 1,
+      "lines_of_code": 19,
+      "comment_ratio": 0.18181818181818182
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 50.0,
+      "quality_score": 100.0,
+      "completeness_score": 50.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 1,
+      "documented_functions": 1,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 30.3,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 89.5,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 50.0% para >80% adicionando docstrings às funções não documentadas"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\validation_tool.py",
+    "timestamp": "2025-10-20T19:32:14.779674",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 56,
+      "cognitive_complexity": 56,
+      "nesting_depth": 1,
+      "function_count": 15,
+      "class_count": 4,
+      "lines_of_code": 477,
+      "comment_ratio": 0.03966942148760331
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 23.52941176470588,
+      "completeness_score": 100.0,
+      "consistency_score": 96.0,
+      "accessibility_score": 75.0,
+      "total_docs": 19,
+      "documented_functions": 15,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 68.0,
+      "code_smells_count": 5,
+      "duplication_percentage": 37.69,
+      "maintainability_index": 24.206232847608874,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 28.5,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 2
+      }
+    },
+    "overall_maintainability_score": 31.33,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 56 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 23.5) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade critical de refatoração - estimativa: 28.5h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\methodology\\__init__.py",
+    "timestamp": "2025-10-20T19:32:14.784740",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 17,
+      "cognitive_complexity": 17,
+      "nesting_depth": 1,
+      "function_count": 12,
+      "class_count": 1,
+      "lines_of_code": 68,
+      "comment_ratio": 0.0125
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 0.0,
+      "quality_score": 0.0,
+      "completeness_score": 0.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 0,
+      "documented_functions": 0,
+      "undocumented_functions": 12
+    },
+    "technical_debt_metrics": {
+      "debt_score": 13.0,
+      "code_smells_count": 1,
+      "duplication_percentage": 35.0,
+      "maintainability_index": 92.23397517614707,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 4.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 39.3,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 17 para <10 através de refatoração em métodos menores",
+      "Aumentar cobertura de documentação de 0.0% para >80% adicionando docstrings às funções não documentadas",
+      "Melhorar qualidade da documentação (score: 0.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\optimization\\cache.py",
+    "timestamp": "2025-10-20T19:32:14.811963",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 52,
+      "cognitive_complexity": 52,
+      "nesting_depth": 1,
+      "function_count": 19,
+      "class_count": 1,
+      "lines_of_code": 293,
+      "comment_ratio": 0.05037783375314862
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 95.0,
+      "quality_score": 62.5,
+      "completeness_score": 95.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 19,
+      "documented_functions": 18,
+      "undocumented_functions": 1
+    },
+    "technical_debt_metrics": {
+      "debt_score": 60.0,
+      "code_smells_count": 4,
+      "duplication_percentage": 40.55,
+      "maintainability_index": 37.0212037339235,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 23.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 3
+      }
+    },
+    "overall_maintainability_score": 39.62,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 52 para <10 através de refatoração em métodos menores",
+      "Prioridade high de refatoração - estimativa: 23.0h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\optimization\\cache_manager.py",
+    "timestamp": "2025-10-20T19:32:14.850697",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 106,
+      "cognitive_complexity": 106,
+      "nesting_depth": 1,
+      "function_count": 20,
+      "class_count": 1,
+      "lines_of_code": 461,
+      "comment_ratio": 0.06687898089171974
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 95.23809523809523,
+      "quality_score": 123.80952380952381,
+      "completeness_score": 95.23809523809523,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 20,
+      "documented_functions": 19,
+      "undocumented_functions": 1
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 4,
+      "duplication_percentage": 50.0,
+      "maintainability_index": 0,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 55.0,
+      "debt_categories": {
+        "long_method": 1,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 1
+      }
+    },
+    "overall_maintainability_score": 32.86,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 106 para <10 através de refatoração em métodos menores",
+      "Prioridade critical de refatoração - estimativa: 55.0h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\optimization\\config.py",
+    "timestamp": "2025-10-20T19:32:14.867894",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 24,
+      "cognitive_complexity": 24,
+      "nesting_depth": 1,
+      "function_count": 7,
+      "class_count": 0,
+      "lines_of_code": 215,
+      "comment_ratio": 0.05574912891986063
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 155.55555555555557,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 7,
+      "documented_functions": 7,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 32.0,
+      "code_smells_count": 4,
+      "duplication_percentage": 35.89,
+      "maintainability_index": 62.475663944331856,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 13.5,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 65.53,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 24 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\optimization\\data_volume_manager.py",
+    "timestamp": "2025-10-20T19:32:14.924349",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 75,
+      "cognitive_complexity": 75,
+      "nesting_depth": 1,
+      "function_count": 26,
+      "class_count": 1,
+      "lines_of_code": 611,
+      "comment_ratio": 0.08095238095238096
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 96.29629629629629,
+      "quality_score": 146.2962962962963,
+      "completeness_score": 96.29629629629629,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 26,
+      "documented_functions": 25,
+      "undocumented_functions": 1
+    },
+    "technical_debt_metrics": {
+      "debt_score": 85.0,
+      "code_smells_count": 4,
+      "duplication_percentage": 37.98,
+      "maintainability_index": 7.325429261420155,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 41.0,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 42.39,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 75 para <10 através de refatoração em métodos menores",
+      "Prioridade critical de refatoração - estimativa: 41.0h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\optimization\\logger.py",
+    "timestamp": "2025-10-20T19:32:14.949325",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 15,
+      "cognitive_complexity": 15,
+      "nesting_depth": 1,
+      "function_count": 11,
+      "class_count": 3,
+      "lines_of_code": 274,
+      "comment_ratio": 0.045584045584045586
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 100.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 14,
+      "documented_functions": 11,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 15.0,
+      "code_smells_count": 2,
+      "duplication_percentage": 29.63,
+      "maintainability_index": 69.11732467651328,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 4.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 1,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 71.5,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 15 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\optimization\\manager.py",
+    "timestamp": "2025-10-20T19:32:14.980841",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 41,
+      "cognitive_complexity": 41,
+      "nesting_depth": 1,
+      "function_count": 15,
+      "class_count": 1,
+      "lines_of_code": 375,
+      "comment_ratio": 0.07056451612903226
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 93.75,
+      "quality_score": 56.25,
+      "completeness_score": 93.75,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 15,
+      "documented_functions": 14,
+      "undocumented_functions": 1
+    },
+    "technical_debt_metrics": {
+      "debt_score": 49.0,
+      "code_smells_count": 4,
+      "duplication_percentage": 31.85,
+      "maintainability_index": 41.05379837927934,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 22.0,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 42.9,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 41 para <10 através de refatoração em métodos menores",
+      "Melhorar qualidade da documentação (score: 56.2) adicionando parâmetros, retornos e exemplos às docstrings",
+      "Prioridade high de refatoração - estimativa: 22.0h para correção"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\optimization\\models.py",
+    "timestamp": "2025-10-20T19:32:15.007730",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 9,
+      "cognitive_complexity": 9,
+      "nesting_depth": 1,
+      "function_count": 10,
+      "class_count": 16,
+      "lines_of_code": 234,
+      "comment_ratio": 0.030405405405405407
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 25.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 26,
+      "documented_functions": 10,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 26.35,
+      "maintainability_index": 80.55379793120524,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 75.25,
+    "recommendations": [
+      "Melhorar qualidade da documentação (score: 25.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\optimization\\processing_strategies.py",
+    "timestamp": "2025-10-20T19:32:15.184590",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 257,
+      "cognitive_complexity": 257,
+      "nesting_depth": 1,
+      "function_count": 60,
+      "class_count": 5,
+      "lines_of_code": 1717,
+      "comment_ratio": 0.07954545454545454
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 92.3076923076923,
+      "quality_score": 164.03508771929825,
+      "completeness_score": 92.3076923076923,
+      "consistency_score": 95.94594594594594,
+      "accessibility_score": 50.0,
+      "total_docs": 60,
+      "documented_functions": 55,
+      "undocumented_functions": 5
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 20,
+      "duplication_percentage": 47.18,
+      "maintainability_index": 0,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 166.0,
+      "debt_categories": {
+        "long_method": 17,
+        "large_class": 2,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 38.45,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 257 para <10 através de refatoração em métodos menores",
+      "Prioridade critical de refatoração - estimativa: 166.0h para correção",
+      "Corrigir 20 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\optimization\\resource_monitor.py",
+    "timestamp": "2025-10-20T19:32:15.211750",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 39,
+      "cognitive_complexity": 39,
+      "nesting_depth": 1,
+      "function_count": 24,
+      "class_count": 3,
+      "lines_of_code": 310,
+      "comment_ratio": 0.03155339805825243
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 88.88888888888889,
+      "quality_score": 104.34782608695652,
+      "completeness_score": 88.88888888888889,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 24,
+      "documented_functions": 21,
+      "undocumented_functions": 3
+    },
+    "technical_debt_metrics": {
+      "debt_score": 35.0,
+      "code_smells_count": 1,
+      "duplication_percentage": 41.75,
+      "maintainability_index": 51.597528780837095,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 15.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 54.99,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 39 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\optimization\\structural_analyzer.py",
+    "timestamp": "2025-10-20T19:32:15.281286",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 87,
+      "cognitive_complexity": 87,
+      "nesting_depth": 1,
+      "function_count": 27,
+      "class_count": 5,
+      "lines_of_code": 696,
+      "comment_ratio": 0.07091469681397738
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 165.51724137931035,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 32,
+      "documented_functions": 27,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 100,
+      "code_smells_count": 6,
+      "duplication_percentage": 38.13,
+      "maintainability_index": 0,
+      "refactoring_priority": "critical",
+      "estimated_hours_to_fix": 48.0,
+      "debt_categories": {
+        "long_method": 2,
+        "large_class": 1,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 2
+      }
+    },
+    "overall_maintainability_score": 39.83,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 87 para <10 através de refatoração em métodos menores",
+      "Prioridade critical de refatoração - estimativa: 48.0h para correção",
+      "Corrigir 6 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\optimization\\__init__.py",
+    "timestamp": "2025-10-20T19:32:15.283588",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 1,
+      "cognitive_complexity": 1,
+      "nesting_depth": 0,
+      "function_count": 0,
+      "class_count": 0,
+      "lines_of_code": 37,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 0,
+      "quality_score": 0.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 0,
+      "documented_functions": 0,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 12.2,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 68.5,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 0.0% para >80% adicionando docstrings às funções não documentadas",
+      "Melhorar qualidade da documentação (score: 0.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\tools\\architecture_tool.py",
+    "timestamp": "2025-10-20T19:32:15.298217",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 30,
+      "cognitive_complexity": 30,
+      "nesting_depth": 1,
+      "function_count": 6,
+      "class_count": 0,
+      "lines_of_code": 198,
+      "comment_ratio": 0.10963455149501661
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 83.33333333333334,
+      "quality_score": 157.14285714285714,
+      "completeness_score": 83.33333333333334,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 5,
+      "documented_functions": 5,
+      "undocumented_functions": 1
+    },
+    "technical_debt_metrics": {
+      "debt_score": 42.0,
+      "code_smells_count": 5,
+      "duplication_percentage": 41.86,
+      "maintainability_index": 57.430074102748534,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 18.5,
+      "debt_categories": {
+        "long_method": 4,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 59.27,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 30 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\tools\\chat_tool.py",
+    "timestamp": "2025-10-20T19:32:15.302729",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 9,
+      "cognitive_complexity": 9,
+      "nesting_depth": 1,
+      "function_count": 1,
+      "class_count": 0,
+      "lines_of_code": 37,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 33.33333333333333,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 1,
+      "documented_functions": 1,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 34.69,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 76.5,
+    "recommendations": [
+      "Melhorar qualidade da documentação (score: 33.3) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\tools\\context_tool.py",
+    "timestamp": "2025-10-20T19:32:15.308425",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 6,
+      "cognitive_complexity": 6,
+      "nesting_depth": 1,
+      "function_count": 4,
+      "class_count": 0,
+      "lines_of_code": 41,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 16.666666666666664,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 4,
+      "documented_functions": 4,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 15.22,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 78.5,
+    "recommendations": [
+      "Melhorar qualidade da documentação (score: 16.7) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\tools\\docs_tool.py",
+    "timestamp": "2025-10-20T19:32:15.324653",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 30,
+      "cognitive_complexity": 30,
+      "nesting_depth": 1,
+      "function_count": 5,
+      "class_count": 0,
+      "lines_of_code": 215,
+      "comment_ratio": 0.09375
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 157.14285714285714,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 5,
+      "documented_functions": 5,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 42.0,
+      "code_smells_count": 5,
+      "duplication_percentage": 45.31,
+      "maintainability_index": 56.09566394433186,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 18.5,
+      "debt_categories": {
+        "long_method": 4,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 61.77,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 30 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\tools\\planning_tool.py",
+    "timestamp": "2025-10-20T19:32:15.343749",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 40,
+      "cognitive_complexity": 40,
+      "nesting_depth": 1,
+      "function_count": 6,
+      "class_count": 0,
+      "lines_of_code": 301,
+      "comment_ratio": 0.07058823529411765
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 162.5,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 6,
+      "documented_functions": 6,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 60.0,
+      "code_smells_count": 7,
+      "duplication_percentage": 44.71,
+      "maintainability_index": 39.34481371106824,
+      "refactoring_priority": "high",
+      "estimated_hours_to_fix": 27.5,
+      "debt_categories": {
+        "long_method": 6,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 55.38,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 40 para <10 através de refatoração em métodos menores",
+      "Prioridade high de refatoração - estimativa: 27.5h para correção",
+      "Corrigir 7 code smells identificados para melhorar manutenibilidade"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\tools\\quality_tool.py",
+    "timestamp": "2025-10-20T19:32:15.368313",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 29,
+      "cognitive_complexity": 29,
+      "nesting_depth": 1,
+      "function_count": 6,
+      "class_count": 0,
+      "lines_of_code": 233,
+      "comment_ratio": 0.06542056074766354
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 62.5,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 6,
+      "documented_functions": 6,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 37.0,
+      "code_smells_count": 4,
+      "duplication_percentage": 36.14,
+      "maintainability_index": 57.52317705223567,
+      "refactoring_priority": "medium",
+      "estimated_hours_to_fix": 16.0,
+      "debt_categories": {
+        "long_method": 3,
+        "large_class": 0,
+        "complex_method": 1,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 49.58,
+    "recommendations": [
+      "Reduzir complexidade ciclomática de 29 para <10 através de refatoração em métodos menores"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\tools\\requirements_tool.py",
+    "timestamp": "2025-10-20T19:32:15.370710",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 1,
+      "cognitive_complexity": 1,
+      "nesting_depth": 1,
+      "function_count": 1,
+      "class_count": 0,
+      "lines_of_code": 20,
+      "comment_ratio": 0.037037037037037035
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 33.33333333333333,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 1,
+      "documented_functions": 1,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 29.63,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 88.5,
+    "recommendations": [
+      "Melhorar qualidade da documentação (score: 33.3) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\tools\\testing_tool.py",
+    "timestamp": "2025-10-20T19:32:15.374034",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 5,
+      "cognitive_complexity": 5,
+      "nesting_depth": 1,
+      "function_count": 1,
+      "class_count": 0,
+      "lines_of_code": 31,
+      "comment_ratio": 0.02631578947368421
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 33.33333333333333,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 1,
+      "documented_functions": 1,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 23.68,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 82.5,
+    "recommendations": [
+      "Melhorar qualidade da documentação (score: 33.3) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\tools\\__init__.py",
+    "timestamp": "2025-10-20T19:32:15.375955",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 1,
+      "cognitive_complexity": 1,
+      "nesting_depth": 0,
+      "function_count": 0,
+      "class_count": 0,
+      "lines_of_code": 22,
+      "comment_ratio": 0.04
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 0,
+      "quality_score": 0.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 0,
+      "documented_functions": 0,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 12.0,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 68.5,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 0.0% para >80% adicionando docstrings às funções não documentadas",
+      "Melhorar qualidade da documentação (score: 0.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\utils\\tool_registry.py",
+    "timestamp": "2025-10-20T19:32:15.379035",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 1,
+      "cognitive_complexity": 1,
+      "nesting_depth": 1,
+      "function_count": 4,
+      "class_count": 1,
+      "lines_of_code": 31,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 80.0,
+      "quality_score": 70.0,
+      "completeness_score": 80.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 4,
+      "documented_functions": 3,
+      "undocumented_functions": 1
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 32.35,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 91.0,
+    "recommendations": [
+      "Código em bom estado de manutenibilidade - manter padrões atuais"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\utils\\utils.py",
+    "timestamp": "2025-10-20T19:32:15.382659",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 6,
+      "cognitive_complexity": 6,
+      "nesting_depth": 1,
+      "function_count": 1,
+      "class_count": 0,
+      "lines_of_code": 27,
+      "comment_ratio": 0.05405405405405406
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 100.0,
+      "quality_score": 100.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 75.0,
+      "total_docs": 1,
+      "documented_functions": 1,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 24.32,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 91.0,
+    "recommendations": [
+      "Código em bom estado de manutenibilidade - manter padrões atuais"
+    ]
+  },
+  {
+    "file_path": "src\\agent_tools\\utils\\__init__.py",
+    "timestamp": "2025-10-20T19:32:15.384378",
+    "complexity_metrics": {
+      "cyclomatic_complexity": 1,
+      "cognitive_complexity": 1,
+      "nesting_depth": 0,
+      "function_count": 0,
+      "class_count": 0,
+      "lines_of_code": 13,
+      "comment_ratio": 0.0
+    },
+    "documentation_metrics": {
+      "coverage_percentage": 0,
+      "quality_score": 0.0,
+      "completeness_score": 100.0,
+      "consistency_score": 100.0,
+      "accessibility_score": 50.0,
+      "total_docs": 0,
+      "documented_functions": 0,
+      "undocumented_functions": 0
+    },
+    "technical_debt_metrics": {
+      "debt_score": 0.0,
+      "code_smells_count": 0,
+      "duplication_percentage": 25.0,
+      "maintainability_index": 100,
+      "refactoring_priority": "low",
+      "estimated_hours_to_fix": 0.0,
+      "debt_categories": {
+        "long_method": 0,
+        "large_class": 0,
+        "complex_method": 0,
+        "magic_numbers": 0,
+        "long_parameter_list": 0,
+        "dead_code": 0
+      }
+    },
+    "overall_maintainability_score": 68.5,
+    "recommendations": [
+      "Aumentar cobertura de documentação de 0.0% para >80% adicionando docstrings às funções não documentadas",
+      "Melhorar qualidade da documentação (score: 0.0) adicionando parâmetros, retornos e exemplos às docstrings"
+    ]
+  }
+]
