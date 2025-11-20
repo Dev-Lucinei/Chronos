@@ -7,7 +7,15 @@ __pycache__/
 venv/
 .env
 .checkpoints/
-.kiro
 # Logs
 *.log
 commit_msg.txt
+# IDE
+.agent_tools
+.gemini
+.github
+.kiro
+.optimization_cache
+.venv
+.vscode
+.pytest_cache
