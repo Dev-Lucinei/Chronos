@@ -4,13 +4,17 @@ Ferramenta de planejamento otimizada com análise inteligente de contexto.
 
 from textwrap import dedent
 from pathlib import Path
-from typing import Optional
+from typing import Optional, TYPE_CHECKING
 
 from ..api.gemini_api import call_gemini
 from ..utils.utils import get_project_files
-from ..optimization.data_volume_manager import DataVolumeManager
-from ..optimization.models import ProcessingType
-from ..core.view import ConsoleView
+from ..utils.ui_feedback import ui
+
+# Lazy imports para evitar importação circular
+if TYPE_CHECKING:
+    from ..optimization.data_volume_manager import DataVolumeManager
+    from ..optimization.models import ProcessingType
+    from ..core.view import ConsoleView
 
 def create_action_plan(task_description: str = None, context_content: str = None, 
                       project_path: str = None) -> str:
@@ -28,10 +32,12 @@ def create_action_plan(task_description: str = None, context_content: str = None
     if not task_description and not context_content and not project_path:
         return "Erro: É necessário fornecer descrição da tarefa, contexto ou caminho do projeto."
 
-    print("📋 Gerando plano de ação com análise inteligente...")
+    ui.log("📋 Gerando plano de ação com análise inteligente...")
 
     # Processar contexto usando estratégias otimizadas
-    processed_context = _process_planning_context(task_description, context_content, project_path)
+    with ui.progress("Analisando contexto...") as p:
+        processed_context = _process_planning_context(task_description, context_content, project_path)
+        p.update(advance=1) # Indicate completion of this step
 
     prompt = f"""
     Você é um gerente de projetos de software de IA especializado em planejamento técnico.
@@ -81,7 +87,9 @@ def create_action_plan(task_description: str = None, context_content: str = None
 
     try:
         # Gerar plano usando contexto processado
-        action_plan = call_gemini(dedent(prompt))
+        with ui.progress("Gerando plano de ação...") as p:
+            action_plan = call_gemini(dedent(prompt))
+            p.update(advance=1) # Indicate completion of this step
 
         # Salvar plano
         output_filename = "action_plan.yaml"
@@ -115,7 +123,7 @@ def create_technical_roadmap(project_path: str, goals: str = None, timeframe: st
     if not Path(project_path).exists():
         return f"Erro: Projeto não encontrado em '{project_path}'"
 
-    print(f"🗺️ Criando roadmap técnico para {timeframe}...")
+    ui.log(f"🗺️ Criando roadmap técnico para {timeframe}...")
 
     try:
         # Analisar projeto atual
@@ -125,18 +133,24 @@ def create_technical_roadmap(project_path: str, goals: str = None, timeframe: st
 
         # Processar código do projeto
         file_contents = []
-        for file_path in project_files:
-            try:
-                relative_path = file_path.relative_to(project_path)
-                content = file_path.read_text(encoding="utf-8", errors="replace")
-                file_contents.append((str(relative_path), content))
-            except Exception as e:
-                print(f"⚠️ Erro ao ler {file_path}: {e}")
+        with ui.progress("Lendo arquivos do projeto...", total=len(project_files)) as p:
+            for file_path in project_files:
+                try:
+                    relative_path = file_path.relative_to(project_path)
+                    content = file_path.read_text(encoding="utf-8", errors="replace")
+                    file_contents.append((str(relative_path), content))
+                    p.update(advance=1)
+                except Exception as e:
+                    ui.log(f"⚠️ Erro ao ler {file_path}: {e}", level="warning")
 
         if not file_contents:
             return "Erro: Não foi possível ler arquivos do projeto."
 
-        # Usar estratégia otimizada
+        # Usar estratégia otimizada (importação dinâmica)
+        from ..core.view import ConsoleView
+        from ..optimization.data_volume_manager import DataVolumeManager
+        from ..optimization.models import ProcessingType
+        
         console_view = ConsoleView()
         volume_manager = DataVolumeManager(console_view)
         
@@ -147,14 +161,18 @@ def create_technical_roadmap(project_path: str, goals: str = None, timeframe: st
             'preserve_imports': True
         }
         
-        processed_content = volume_manager.process_content_with_strategy(
-            file_contents, ProcessingType.SUMMARY, roadmap_config
-        )
+        with ui.progress("Processando conteúdo do projeto...") as p:
+            processed_content = volume_manager.process_content_with_strategy(
+                file_contents, ProcessingType.SUMMARY, roadmap_config
+            )
+            p.update(advance=1) # Indicate completion of this step
 
         # Gerar roadmap
-        roadmap = _generate_technical_roadmap(
-            processed_content, Path(project_path).name, goals, timeframe
-        )
+        with ui.progress("Gerando roadmap técnico...") as p:
+            roadmap = _generate_technical_roadmap(
+                processed_content, Path(project_path).name, goals, timeframe
+            )
+            p.update(advance=1) # Indicate completion of this step
 
         # Salvar roadmap
         output_path = Path(project_path) / "TECHNICAL_ROADMAP.md"
@@ -181,7 +199,7 @@ def estimate_project_complexity(project_path: str) -> str:
     if not Path(project_path).exists():
         return f"Erro: Projeto não encontrado em '{project_path}'"
 
-    print("🔍 Analisando complexidade do projeto...")
+    ui.log("🔍 Analisando complexidade do projeto...")
 
     try:
         project_files = get_project_files(project_path, file_extensions=['.py'])
@@ -193,13 +211,15 @@ def estimate_project_complexity(project_path: str) -> str:
         total_lines = 0
         total_chars = 0
         
-        for file_path in project_files:
-            try:
-                content = file_path.read_text(encoding="utf-8", errors="replace")
-                total_lines += len(content.split('\n'))
-                total_chars += len(content)
-            except Exception:
-                continue
+        with ui.progress("Calculando métricas...", total=len(project_files)) as p:
+            for file_path in project_files:
+                try:
+                    content = file_path.read_text(encoding="utf-8", errors="replace")
+                    total_lines += len(content.split('\n'))
+                    total_chars += len(content)
+                    p.update(advance=1)
+                except Exception:
+                    continue
 
         # Processar amostra para análise qualitativa
         sample_files = project_files[:5]  # Primeiros 5 arquivos
@@ -214,23 +234,32 @@ def estimate_project_complexity(project_path: str) -> str:
                 continue
 
         if file_contents:
+            # Importação dinâmica
+            from ..core.view import ConsoleView
+            from ..optimization.data_volume_manager import DataVolumeManager
+            from ..optimization.models import ProcessingType
+            
             console_view = ConsoleView()
             volume_manager = DataVolumeManager(console_view)
             
-            processed_sample = volume_manager.process_content_with_strategy(
-                file_contents, ProcessingType.SUMMARY, {
-                    'compression_ratio': 0.3,
-                    'preserve_functions': True,
-                    'preserve_classes': True
-                }
-            )
+            with ui.progress("Analisando amostra de código...") as p:
+                processed_sample = volume_manager.process_content_with_strategy(
+                    file_contents, ProcessingType.SUMMARY, {
+                        'compression_ratio': 0.3,
+                        'preserve_functions': True,
+                        'preserve_classes': True
+                    }
+                )
+                p.update(advance=1) # Indicate completion of this step
         else:
             processed_sample = "Não foi possível processar amostra do código."
 
         # Gerar análise de complexidade
-        complexity_analysis = _generate_complexity_analysis(
-            Path(project_path).name, total_files, total_lines, total_chars, processed_sample
-        )
+        with ui.progress("Gerando relatório de complexidade...") as p:
+            complexity_analysis = _generate_complexity_analysis(
+                Path(project_path).name, total_files, total_lines, total_chars, processed_sample
+            )
+            p.update(advance=1) # Indicate completion of this step
 
         return complexity_analysis
 
@@ -275,6 +304,11 @@ def _process_planning_context(task_description: Optional[str],
                         continue
                 
                 if file_contents:
+                    # Importação dinâmica
+                    from ..core.view import ConsoleView
+                    from ..optimization.data_volume_manager import DataVolumeManager
+                    from ..optimization.models import ProcessingType
+                    
                     console_view = ConsoleView()
                     volume_manager = DataVolumeManager(console_view)
                     

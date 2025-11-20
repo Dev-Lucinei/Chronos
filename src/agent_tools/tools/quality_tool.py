@@ -10,6 +10,7 @@ from ..optimization.models import (
     DataContext, OptimizationConfig, ProcessingType,
     SummaryConfig, BatchConfig
 )
+from ..utils.ui_feedback import ui
 
 def _get_single_file_report(file_path: str, source_code: str) -> str:
     """Gera um relatório de qualidade para um único arquivo."""
@@ -42,7 +43,7 @@ def analyze_code_quality(path_to_analyze: str) -> str:
 
     # --- Lógica para Arquivo Único ---
     if os.path.isfile(path_to_analyze):
-        print(f"📄 Analisando arquivo único: {project_name}", file=sys.stderr)
+        ui.log(f"📄 Analisando arquivo único: {project_name}")
         try:
             source_code = Path(path_to_analyze).read_text(encoding="utf-8", errors="replace")
             # Para arquivos únicos muito grandes, usar estratégia de stream
@@ -50,7 +51,8 @@ def analyze_code_quality(path_to_analyze: str) -> str:
                 config = OptimizationConfig() # Carregar config padrão
                 return _analyze_large_single_file(project_name, source_code, config)
             else:
-                return _get_single_file_report(project_name, source_code)
+                with ui.progress("Analisando arquivo..."):
+                    return _get_single_file_report(project_name, source_code)
         except Exception as e:
             return f"Erro ao ler o arquivo: {e}"
 
@@ -71,7 +73,7 @@ def analyze_code_quality(path_to_analyze: str) -> str:
     if not os.path.isdir(path_to_analyze):
         return f"Erro: O caminho '{path_to_analyze}' não é um arquivo ou diretório válido."
 
-    print(f"🔍 Analisando projeto '{project_name}' com estratégias inteligentes...", file=sys.stderr)
+    ui.log(f"🔍 Analisando projeto '{project_name}' com estratégias inteligentes...")
     
     found_files = get_project_files(path_to_analyze, file_extensions=['.py'])
     if not found_files:
@@ -88,9 +90,9 @@ def analyze_code_quality(path_to_analyze: str) -> str:
             ext = file_path.suffix.lower()
             file_types[ext] = file_types.get(ext, 0) + 1
         except Exception as e:
-            print(f"⚠️ Ignorando arquivo {file_path}: {e}", file=sys.stderr)
+            ui.log(f"⚠️ Ignorando arquivo {file_path}: {e}", level="warning")
 
-    print(f"📊 Projeto: {len(found_files)} arquivos, {total_chars:,} caracteres", file=sys.stderr)
+    ui.log(f"📊 Projeto: {len(found_files)} arquivos, {total_chars:,} caracteres")
 
     # Criar contexto de dados
     data_context = DataContext(
@@ -102,7 +104,7 @@ def analyze_code_quality(path_to_analyze: str) -> str:
 
     # Selecionar estratégia automaticamente
     selected_strategy = processing_strategy.select_strategy(data_context)
-    print(f"🎯 Estratégia selecionada: {selected_strategy.value}", file=sys.stderr)
+    ui.log(f"🎯 Estratégia selecionada: {selected_strategy.value}", level="success")
 
     # Processar baseado na estratégia
     if selected_strategy == ProcessingType.DIRECT:
@@ -118,16 +120,18 @@ def analyze_code_quality(path_to_analyze: str) -> str:
 
 def _analyze_small_project(files: list, project_path: str, project_name: str) -> str:
     """Analisa projeto pequeno de uma vez."""
-    print("📝 Análise direta de projeto pequeno...", file=sys.stderr)
+    ui.log("📝 Análise direta de projeto pequeno...")
     
     project_files = []
-    for file_path in files:
-        try:
-            content = file_path.read_text(encoding="utf-8", errors="replace")
-            relative_path = file_path.relative_to(project_path)
-            project_files.append((str(relative_path), content))
-        except Exception as e:
-            print(f"⚠️ Erro ao ler {file_path}: {e}", file=sys.stderr)
+    with ui.progress("Lendo arquivos...", total=len(files)) as p:
+        for file_path in files:
+            try:
+                content = file_path.read_text(encoding="utf-8", errors="replace")
+                relative_path = file_path.relative_to(project_path)
+                project_files.append((str(relative_path), content))
+                p.update(advance=1, description=f"Lendo {file_path.name}")
+            except Exception as e:
+                ui.log(f"⚠️ Erro ao ler {file_path}: {e}", level="warning")
     
     source_code = "\n---\n".join([f"# Arquivo: {path}\n\n{content}" for path, content in project_files])
     
@@ -147,12 +151,13 @@ def _analyze_small_project(files: list, project_path: str, project_name: str) ->
     ---
     """
     
-    return call_gemini(dedent(prompt))
+    with ui.progress("Gerando relatório final..."):
+        return call_gemini(dedent(prompt))
 
 
 def _analyze_with_batch_strategy(files: list, project_path: str, project_name: str, config: OptimizationConfig) -> str:
     """Analisa projeto usando estratégia de lotes."""
-    print("📦 Análise em lotes otimizados...", file=sys.stderr)
+    ui.log("📦 Análise em lotes otimizados...")
     
     # Criar lotes de arquivos
     batch_size = config.default_batch_size
@@ -160,20 +165,23 @@ def _analyze_with_batch_strategy(files: list, project_path: str, project_name: s
     
     individual_reports = []
     
-    for batch_num, batch in enumerate(batches, 1):
-        print(f"📋 Processando lote {batch_num}/{len(batches)} ({len(batch)} arquivos)...", file=sys.stderr)
-        
-        for file_path in batch:
-            try:
-                content = file_path.read_text(encoding="utf-8", errors="replace")
-                relative_path = file_path.relative_to(project_path)
-                report = _get_single_file_report(str(relative_path), content)
-                individual_reports.append(f"### 📄 {relative_path}\n\n{report}\n")
-            except Exception as e:
-                print(f"⚠️ Erro ao processar {file_path}: {e}", file=sys.stderr)
+    with ui.progress("Processando lotes...", total=len(batches)) as p:
+        for batch_num, batch in enumerate(batches, 1):
+            p.update(description=f"Processando lote {batch_num}/{len(batches)} ({len(batch)} arquivos)...")
+            
+            for file_path in batch:
+                try:
+                    content = file_path.read_text(encoding="utf-8", errors="replace")
+                    relative_path = file_path.relative_to(project_path)
+                    report = _get_single_file_report(str(relative_path), content)
+                    individual_reports.append(f"### 📄 {relative_path}\n\n{report}\n")
+                except Exception as e:
+                    ui.log(f"⚠️ Erro ao processar {file_path}: {e}", level="warning")
+            
+            p.update(advance=1)
     
     # Síntese final inteligente
-    print("🧠 Gerando síntese inteligente do projeto...", file=sys.stderr)
+    ui.log("🧠 Gerando síntese inteligente do projeto...")
     
     synthesis_prompt = f"""
     Você é um arquiteto de software sênior. Sintetize os relatórios de qualidade abaixo em uma análise holística.
@@ -190,13 +198,14 @@ def _analyze_with_batch_strategy(files: list, project_path: str, project_name: s
     ---
     """
     
-    final_report = call_gemini(dedent(synthesis_prompt))
+    with ui.progress("Finalizando síntese..."):
+        final_report = call_gemini(dedent(synthesis_prompt))
     return f"# 🎯 Relatório de Qualidade: {project_name}\n\n" + final_report
 
 
 def _analyze_with_summary_strategy(files: list, project_path: str, project_name: str, config: OptimizationConfig) -> str:
     """Analisa projeto usando estratégia de sumarização inteligente."""
-    print("🧠 Análise com sumarização inteligente...", file=sys.stderr)
+    ui.log("🧠 Análise com sumarização inteligente...")
     
     # Configuração específica para análise de qualidade
     summary_config = SummaryConfig(
@@ -209,17 +218,20 @@ def _analyze_with_summary_strategy(files: list, project_path: str, project_name:
     
     # Combinar todo o código
     combined_content = ""
-    for file_path in files:
-        try:
-            content = file_path.read_text(encoding="utf-8", errors="replace")
-            relative_path = file_path.relative_to(project_path)
-            combined_content += f"--- {relative_path} ---\n{content}\n\n"
-        except Exception as e:
-            print(f"⚠️ Erro ao ler {file_path}: {e}", file=sys.stderr)
+    with ui.progress("Lendo e combinando arquivos...", total=len(files)) as p:
+        for file_path in files:
+            try:
+                content = file_path.read_text(encoding="utf-8", errors="replace")
+                relative_path = file_path.relative_to(project_path)
+                combined_content += f"--- {relative_path} ---\n{content}\n\n"
+                p.update(advance=1)
+            except Exception as e:
+                ui.log(f"⚠️ Erro ao ler {file_path}: {e}", level="warning")
     
     # Usar SummaryProcessor
     processing_strategy = ProcessingStrategy(config)
-    result = processing_strategy.summary_processor.process_summary(combined_content, summary_config)
+    with ui.progress("Processando sumário..."):
+        result = processing_strategy.summary_processor.process_summary(combined_content, summary_config)
     
     # Análise de qualidade sobre o conteúdo sumarizado
     quality_prompt = f"""
@@ -242,7 +254,8 @@ def _analyze_with_summary_strategy(files: list, project_path: str, project_name:
     - Taxa de compressão: {result.compression_ratio:.2%}
     """
     
-    quality_analysis = call_gemini(dedent(quality_prompt))
+    with ui.progress("Gerando relatório final..."):
+        quality_analysis = call_gemini(dedent(quality_prompt))
     
     return f"""# 🎯 Relatório de Qualidade (Análise Inteligente): {project_name}
 
@@ -261,7 +274,7 @@ def _analyze_with_summary_strategy(files: list, project_path: str, project_name:
 
 def _analyze_large_single_file(filename: str, content: str, config: OptimizationConfig) -> str:
     """Analisa arquivo único muito grande usando estratégia de stream."""
-    print(f"🌊 Análise em stream de arquivo grande ({len(content):,} chars)...", file=sys.stderr)
+    ui.log(f"🌊 Análise em stream de arquivo grande ({len(content):,} chars)...")
     
     # Dividir em chunks para análise
     chunk_size = config.stream_chunk_size
@@ -271,7 +284,7 @@ def _analyze_large_single_file(filename: str, content: str, config: Optimization
         chunk = content[i:i + chunk_size]
         chunks.append(chunk)
     
-    print(f"📊 Arquivo dividido em {len(chunks)} chunks para análise...", file=sys.stderr)
+    ui.log(f"📊 Arquivo dividido em {len(chunks)} chunks para análise...")
     
     # Analisar chunks importantes (primeiro, último e alguns do meio)
     important_chunks = []
@@ -284,9 +297,11 @@ def _analyze_large_single_file(filename: str, content: str, config: Optimization
         important_chunks.append(("Final", chunks[-1]))
     
     chunk_analyses = []
-    for section, chunk in important_chunks:
-        analysis = _get_single_file_report(f"{filename} - {section}", chunk)
-        chunk_analyses.append(f"### 📍 Análise da seção: {section}\n\n{analysis}\n")
+    with ui.progress("Analisando chunks...", total=len(important_chunks)) as p:
+        for section, chunk in important_chunks:
+            analysis = _get_single_file_report(f"{filename} - {section}", chunk)
+            chunk_analyses.append(f"### 📍 Análise da seção: {section}\n\n{analysis}\n")
+            p.update(advance=1)
     
     # Síntese final
     synthesis_prompt = f"""
@@ -306,7 +321,8 @@ def _analyze_large_single_file(filename: str, content: str, config: Optimization
     ---
     """
     
-    final_analysis = call_gemini(dedent(synthesis_prompt))
+    with ui.progress("Gerando síntese final..."):
+        final_analysis = call_gemini(dedent(synthesis_prompt))
     
     return f"""# 🎯 Relatório de Qualidade (Arquivo Grande): {filename}
 

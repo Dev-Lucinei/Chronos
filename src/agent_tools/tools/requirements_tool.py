@@ -1,27 +1,17 @@
 from textwrap import dedent
-
-from ..api.gemini_api import call_gemini
+from ..methodology.spec_tool import generate_spec
 
 def create_requirements_spec(task_description: str) -> str:
     """
-    Usa a API Gemini para transformar uma descrição de tarefa em uma especificação YAML estruturada.
+    Usa a API Gemini para transformar uma descrição de tarefa em uma especificação YAML/Markdown estruturada.
+    
+    NOTA: Esta função agora é um wrapper para `agent_tools.methodology.spec_tool.generate_spec`
+    para evitar duplicação de lógica. A saída agora é Markdown estruturado em vez de YAML puro,
+    o que é mais rico e alinhado com o padrão do projeto.
     """
-    prompt = f"""
-    Você é um assistente de engenharia de software.
-    Sua tarefa é converter uma solicitação de usuário em uma especificação de requisitos detalhada no formato YAML.
-
-    Analise a seguinte descrição da tarefa e extraia:
-    1.  **primary_goals**: Os principais objetivos ou resultados esperados.
-    2.  **non_functional_requirements**: Requisitos como desempenho, segurança, legibilidade.
-    3.  **constraints**: Quaisquer limitações ou tecnologias obrigatórias.
-    4.  **ambiguities**: Pontos que estão vagos e precisam de esclarecimento.
-
-    A saída deve ser apenas o código YAML.
-
-    **Descrição da Tarefa:**
-    "{task_description}"
-    """
-
-    # Chama a API Gemini para gerar a especificação
-    yaml_spec = call_gemini(dedent(prompt))
-    return yaml_spec
+    try:
+        # Reutiliza a lógica robusta do spec_tool
+        result = generate_spec(task_description)
+        return result.get("requirements_content", "")
+    except Exception as e:
+        return f"Erro ao gerar especificações: {str(e)}"
