@@ -1,0 +1,24 @@
+.status-bar {
+  height: var(--statusbar-height);
+  background-color: var(--vscode-statusbar-bg);
+  color: var(--vscode-statusbar-fg);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.status-item {
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.status-item:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.spacer {
+  flex: 1;
+}

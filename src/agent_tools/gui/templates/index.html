@@ -1,0 +1,492 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Header -->
+<div class="header">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h1><i class="bi bi-tools"></i> Agent Tools Toolkit</h1>
+            <p>Interface Gráfica para Gerenciamento e Execução de Ferramentas de IA</p>
+        </div>
+        <div class="col-md-4">
+            <div class="row g-2">
+                <div class="col-6">
+                    <div class="stats-card">
+                        <div class="stats-number" id="totalTools">14</div>
+                        <div class="stats-label">Ferramentas</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="stats-card">
+                        <div class="stats-number" id="executionCount">0</div>
+                        <div class="stats-label">Execuções</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tool Categories -->
+{% for category_id, category_data in categories.items() %}
+<div class="tool-category">
+    <div class="category-header">
+        <span class="category-icon">{{ category_data.icon }}</span>
+        <h2 class="category-title">{{ category_data.name }}</h2>
+        <span class="badge badge-custom bg-primary ms-auto">{{ category_data.tools|length }} ferramentas</span>
+    </div>
+    
+    <div class="tools-grid">
+        {% for tool_id in category_data.tools %}
+            {% if tool_id in metadata %}
+            <div class="tool-card" onclick="openToolModal('{{ tool_id }}')">
+                <div class="tool-icon">{{ metadata[tool_id].icon }}</div>
+                <div class="tool-name">{{ metadata[tool_id].name }}</div>
+                <div class="tool-description">{{ metadata[tool_id].description }}</div>
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+{% endfor %}
+
+<!-- Artifacts Panel -->
+<div class="history-panel">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><i class="bi bi-file-earmark-code"></i> Artefatos Gerados</h3>
+        <button class="btn btn-sm btn-outline-danger" onclick="clearHistory()">
+            <i class="bi bi-trash"></i> Limpar Tudo
+        </button>
+    </div>
+    
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-3" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="artifacts-tab" data-bs-toggle="tab" 
+                    data-bs-target="#artifacts-panel" type="button" role="tab">
+                <i class="bi bi-file-earmark-code"></i> Artefatos (<span id="artifactsCount">0</span>)
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="history-tab" data-bs-toggle="tab" 
+                    data-bs-target="#history-panel" type="button" role="tab">
+                <i class="bi bi-clock-history"></i> Histórico (<span id="historyCount">0</span>)
+            </button>
+        </li>
+    </ul>
+    
+    <!-- Tab Content -->
+    <div class="tab-content">
+        <!-- Artifacts Tab -->
+        <div class="tab-pane fade show active" id="artifacts-panel" role="tabpanel">
+            <div id="artifactsContainer">
+                <p class="text-muted text-center">Nenhum artefato gerado ainda</p>
+            </div>
+        </div>
+        
+        <!-- History Tab -->
+        <div class="tab-pane fade" id="history-panel" role="tabpanel">
+            <div id="historyContainer">
+                <p class="text-muted text-center">Nenhuma execução ainda</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tool Execution Modal -->
+<div class="modal fade" id="toolModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalToolName">
+                    <span id="modalToolIcon"></span>
+                    <span id="modalToolTitle"></span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p id="modalToolDescription" class="text-muted mb-4"></p>
+                
+                <form id="toolForm">
+                    <div id="toolParameters"></div>
+                    
+                    <div class="loading-spinner" id="loadingSpinner">
+                        <div class="spinner-border text-primary mb-3" role="status">
+                            <span class="visually-hidden">Executando...</span>
+                        </div>
+                        <h5 id="loadingTitle">Executando ferramenta...</h5>
+                        <p class="text-muted mb-3" id="loadingStatus">Preparando execução...</p>
+                        
+                        <!-- Progress Bar -->
+                        <div class="progress mb-3" style="height: 25px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                 role="progressbar" 
+                                 id="progressBar"
+                                 style="width: 0%">
+                                <span id="progressText">0%</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Elapsed Time -->
+                        <p class="text-muted small">
+                            <i class="bi bi-clock"></i> Tempo decorrido: <span id="elapsedTime">0s</span>
+                        </p>
+                    </div>
+                    
+                    <div id="resultContainer" style="display: none;">
+                        <div class="result-container">
+                            <div class="result-header">
+                                <span class="result-icon" id="resultIcon"></span>
+                                <strong id="resultTitle"></strong>
+                                <div class="ms-auto">
+                                    <button class="btn btn-sm btn-outline-primary me-2" onclick="copyResult()" title="Copiar">
+                                        <i class="bi bi-clipboard"></i> Copiar
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success" onclick="downloadResult()" title="Baixar">
+                                        <i class="bi bi-download"></i> Baixar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="result-content" id="resultContent"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <button type="button" class="btn btn-execute" onclick="executeTool()">
+                    <i class="bi bi-play-fill"></i> Executar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentToolId = null;
+let toolMetadata = {{ metadata|tojson }};
+
+function openToolModal(toolId) {
+    currentToolId = toolId;
+    const tool = toolMetadata[toolId];
+    
+    // Set modal content
+    $('#modalToolIcon').text(tool.icon);
+    $('#modalToolTitle').text(tool.name);
+    $('#modalToolDescription').text(tool.description);
+    
+    // Generate parameter inputs
+    let paramsHtml = '';
+    tool.params.forEach(param => {
+        paramsHtml += generateParameterInput(param);
+    });
+    $('#toolParameters').html(paramsHtml);
+    
+    // Reset result
+    $('#resultContainer').hide();
+    $('#loadingSpinner').removeClass('active');
+    
+    // Show modal
+    new bootstrap.Modal(document.getElementById('toolModal')).show();
+}
+
+function generateParameterInput(param) {
+    let inputHtml = `<div class="mb-3">
+        <label class="form-label">${param.label}${param.required ? ' <span class="text-danger">*</span>' : ''}</label>`;
+    
+    if (param.type === 'textarea' || param.type === 'code') {
+        inputHtml += `<textarea class="form-control" name="${param.name}" rows="5" 
+            ${param.required ? 'required' : ''}
+            placeholder="Digite ${param.label.toLowerCase()}..."></textarea>`;
+    } else if (param.type === 'file' || param.type === 'directory') {
+        inputHtml += `<input type="text" class="form-control" name="${param.name}" 
+            ${param.required ? 'required' : ''}
+            placeholder="Caminho do ${param.type === 'file' ? 'arquivo' : 'diretório'}...">`;
+    } else {
+        inputHtml += `<input type="text" class="form-control" name="${param.name}" 
+            ${param.required ? 'required' : ''}
+            placeholder="Digite ${param.label.toLowerCase()}...">`;
+    }
+    
+    inputHtml += '</div>';
+    return inputHtml;
+}
+
+let progressInterval = null;
+let elapsedTimeInterval = null;
+let startTime = null;
+let currentArtifactId = null;
+
+function executeTool() {
+    if (!currentToolId) return;
+    
+    // Get form data
+    const formData = {};
+    $('#toolForm').find('[name]').each(function() {
+        const name = $(this).attr('name');
+        const value = $(this).val();
+        if (value) {
+            formData[name] = value;
+        }
+    });
+    
+    // Show loading with enhanced feedback
+    $('#loadingSpinner').addClass('active');
+    $('#resultContainer').hide();
+    
+    // Reset progress
+    $('#progressBar').css('width', '0%');
+    $('#progressText').text('0%');
+    $('#elapsedTime').text('0s');
+    
+    // Start progress simulation
+    startTime = Date.now();
+    simulateProgress();
+    
+    // Start elapsed time counter
+    elapsedTimeInterval = setInterval(updateElapsedTime, 100);
+    
+    // Execute tool
+    $.ajax({
+        url: `/api/execute/${currentToolId}`,
+        method: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(formData),
+        success: function(response) {
+            stopProgress();
+            $('#loadingSpinner').removeClass('active');
+            displayResult(response);
+            updateHistory();
+            updateArtifacts();
+            updateStats();
+        },
+        error: function(xhr) {
+            stopProgress();
+            $('#loadingSpinner').removeClass('active');
+            const error = xhr.responseJSON || {error: 'Erro desconhecido'};
+            displayError(error);
+        }
+    });
+}
+
+function simulateProgress() {
+    let progress = 0;
+    const toolName = toolMetadata[currentToolId].name;
+    
+    // Status messages for different stages
+    const statusMessages = [
+        { progress: 10, message: '🔄 Inicializando ferramenta...' },
+        { progress: 25, message: '📝 Processando parâmetros...' },
+        { progress: 40, message: '🤖 Consultando IA Gemini...' },
+        { progress: 60, message: '⚙️ Processando resposta...' },
+        { progress: 80, message: '✨ Finalizando...' },
+        { progress: 95, message: '🎯 Quase pronto...' }
+    ];
+    
+    let currentStage = 0;
+    
+    progressInterval = setInterval(function() {
+        if (progress < 95) {
+            // Slow down as we approach 95%
+            const increment = progress < 50 ? 2 : (progress < 80 ? 1 : 0.5);
+            progress += increment;
+            
+            // Update progress bar
+            $('#progressBar').css('width', progress + '%');
+            $('#progressText').text(Math.round(progress) + '%');
+            
+            // Update status message
+            if (currentStage < statusMessages.length && 
+                progress >= statusMessages[currentStage].progress) {
+                $('#loadingStatus').text(statusMessages[currentStage].message);
+                currentStage++;
+            }
+        }
+    }, 200);
+}
+
+function stopProgress() {
+    if (progressInterval) {
+        clearInterval(progressInterval);
+        progressInterval = null;
+    }
+    if (elapsedTimeInterval) {
+        clearInterval(elapsedTimeInterval);
+        elapsedTimeInterval = null;
+    }
+    
+    // Complete progress bar
+    $('#progressBar').css('width', '100%');
+    $('#progressText').text('100%');
+    $('#loadingStatus').text('✅ Concluído!');
+}
+
+function updateElapsedTime() {
+    if (startTime) {
+        const elapsed = (Date.now() - startTime) / 1000;
+        $('#elapsedTime').text(elapsed.toFixed(1) + 's');
+    }
+}
+
+function displayResult(response) {
+    $('#resultIcon').html('<i class="bi bi-check-circle-fill text-success"></i>');
+    $('#resultTitle').text('Resultado da Execução');
+    $('#resultContent').text(response.result);
+    $('#resultContainer').show();
+    
+    // Store artifact ID for copy/download
+    currentArtifactId = response.artifact_id;
+}
+
+function displayError(error) {
+    $('#resultIcon').html('<i class="bi bi-x-circle-fill text-danger"></i>');
+    $('#resultTitle').text('Erro na Execução');
+    $('#resultContent').text(error.error || 'Erro desconhecido');
+    $('#resultContainer').show();
+}
+
+function updateHistory() {
+    $.get('/api/history', function(data) {
+        const history = data.history || [];
+        $('#historyCount').text(history.length);
+        
+        if (history.length === 0) {
+            $('#historyContainer').html('<p class="text-muted text-center">Nenhuma execução ainda</p>');
+            return;
+        }
+        
+        let historyHtml = '';
+        history.slice().reverse().slice(0, 10).forEach(item => {
+            const date = new Date(item.timestamp);
+            historyHtml += `
+                <div class="history-item">
+                    <div class="history-item-header">
+                        <span class="history-tool-name">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            ${item.tool_name}
+                        </span>
+                        <span class="history-timestamp">${date.toLocaleString('pt-BR')}</span>
+                    </div>
+                </div>
+            `;
+        });
+        
+        $('#historyContainer').html(historyHtml);
+    });
+}
+
+function updateArtifacts() {
+    $.get('/api/artifacts', function(data) {
+        const artifacts = data.artifacts || [];
+        $('#artifactsCount').text(artifacts.length);
+        
+        if (artifacts.length === 0) {
+            $('#artifactsContainer').html('<p class="text-muted text-center">Nenhum artefato gerado ainda</p>');
+            return;
+        }
+        
+        let artifactsHtml = '';
+        artifacts.slice().reverse().forEach(artifact => {
+            const date = new Date(artifact.timestamp);
+            const sizeKB = (artifact.size / 1024).toFixed(2);
+            
+            artifactsHtml += `
+                <div class="artifact-item">
+                    <div class="artifact-header">
+                        <div>
+                            <i class="bi bi-file-earmark-code text-primary"></i>
+                            <strong>${artifact.tool_name}</strong>
+                        </div>
+                        <div class="artifact-actions">
+                            <button class="btn btn-sm btn-outline-primary" onclick="viewArtifact(${artifact.id})" title="Visualizar">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="copyArtifact(${artifact.id})" title="Copiar">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-success" onclick="downloadArtifact(${artifact.id})" title="Baixar">
+                                <i class="bi bi-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="artifact-meta">
+                        <span><i class="bi bi-clock"></i> ${date.toLocaleString('pt-BR')}</span>
+                        <span><i class="bi bi-file-earmark"></i> ${sizeKB} KB</span>
+                    </div>
+                </div>
+            `;
+        });
+        
+        $('#artifactsContainer').html(artifactsHtml);
+    });
+}
+
+function clearHistory() {
+    if (confirm('Deseja limpar todo o histórico e artefatos?')) {
+        $.post('/api/history/clear', function() {
+            updateHistory();
+            updateArtifacts();
+            updateStats();
+        });
+    }
+}
+
+function copyResult() {
+    const content = $('#resultContent').text();
+    navigator.clipboard.writeText(content).then(function() {
+        alert('✅ Resultado copiado para a área de transferência!');
+    }).catch(function(err) {
+        alert('❌ Erro ao copiar: ' + err);
+    });
+}
+
+function downloadResult() {
+    if (currentArtifactId !== null) {
+        window.location.href = `/api/artifact/${currentArtifactId}/download`;
+    }
+}
+
+function viewArtifact(artifactId) {
+    $.get(`/api/artifact/${artifactId}`, function(artifact) {
+        $('#resultIcon').html('<i class="bi bi-file-earmark-code text-primary"></i>');
+        $('#resultTitle').text(`Artefato: ${artifact.tool_name}`);
+        $('#resultContent').text(artifact.content);
+        $('#resultContainer').show();
+        currentArtifactId = artifactId;
+        
+        // Scroll to result
+        $('#resultContainer')[0].scrollIntoView({ behavior: 'smooth' });
+    });
+}
+
+function copyArtifact(artifactId) {
+    $.get(`/api/artifact/${artifactId}`, function(artifact) {
+        navigator.clipboard.writeText(artifact.content).then(function() {
+            alert('✅ Artefato copiado para a área de transferência!');
+        }).catch(function(err) {
+            alert('❌ Erro ao copiar: ' + err);
+        });
+    });
+}
+
+function downloadArtifact(artifactId) {
+    window.location.href = `/api/artifact/${artifactId}/download`;
+}
+
+function updateStats() {
+    $.get('/api/history', function(data) {
+        const count = (data.history || []).length;
+        $('#executionCount').text(count);
+    });
+}
+
+// Initialize
+$(document).ready(function() {
+    updateHistory();
+    updateArtifacts();
+    updateStats();
+});
+</script>
+{% endblock %}

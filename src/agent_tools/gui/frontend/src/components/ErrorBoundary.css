@@ -1,0 +1,126 @@
+.error-boundary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 40px 20px;
+  background: var(--bg-secondary, #1e1e1e);
+}
+
+.error-boundary-content {
+  max-width: 600px;
+  text-align: center;
+  padding: 40px;
+  background: var(--bg-primary, #252526);
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #333);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.error-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.error-boundary h2 {
+  color: var(--text-primary, #cccccc);
+  margin: 0 0 12px 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.error-message {
+  color: var(--text-secondary, #888);
+  margin: 0 0 24px 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.error-details {
+  margin: 24px 0;
+  text-align: left;
+  background: var(--bg-secondary, #1e1e1e);
+  border-radius: 6px;
+  border: 1px solid var(--border-color, #333);
+}
+
+.error-details summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  color: var(--text-secondary, #888);
+  font-size: 14px;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.error-details summary:hover {
+  background: var(--hover-bg, #2a2d2e);
+}
+
+.error-details[open] summary {
+  border-bottom: 1px solid var(--border-color, #333);
+}
+
+.error-stack {
+  padding: 16px;
+  margin: 0;
+  color: var(--error-color, #f48771);
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.error-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+.error-actions button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--accent-color, #0e639c);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover, #1177bb);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(14, 99, 156, 0.3);
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary, #3c3c3c);
+  color: var(--text-primary, #cccccc);
+  border: 1px solid var(--border-color, #555);
+}
+
+.btn-secondary:hover {
+  background: var(--hover-bg, #4a4a4a);
+}
+
+.error-help {
+  margin: 24px 0 0 0;
+  color: var(--text-tertiary, #666);
+  font-size: 13px;
+  line-height: 1.5;
+}

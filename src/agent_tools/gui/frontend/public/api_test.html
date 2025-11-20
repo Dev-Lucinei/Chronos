@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #1e1e1e; color: #fff; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        pre { background: #2d2d2d; padding: 10px; border-radius: 5px; overflow: auto; max-height: 400px; }
+        .error { color: #ff6b6b; }
+        .success { color: #51cf66; }
+    </style>
+</head>
+<body>
+    <h1>API Diagnostic Tool</h1>
+    
+    <h2>1. File System Test</h2>
+    <button onclick="testFS('src')">List 'src'</button>
+    <button onclick="testFS('src/backend')">List 'src/backend'</button>
+    <div id="fs-result"></div>
+
+    <h2>2. Search Test</h2>
+    <button onclick="testSearch('FastAPI')">Search 'FastAPI'</button>
+    <div id="search-result"></div>
+
+    <h2>3. Chat Test</h2>
+    <button onclick="testChat('Hello')">Send 'Hello'</button>
+    <div id="chat-result"></div>
+
+    <script>
+        async function testFS(path) {
+            const resultDiv = document.getElementById('fs-result');
+            resultDiv.innerHTML = 'Loading...';
+            try {
+                const url = `/api/fs/list?path=${encodeURIComponent(path)}`;
+                console.log(`Requesting: ${url}`);
+                const start = performance.now();
+                const response = await fetch(url);
+                const data = await response.json();
+                const duration = performance.now() - start;
+                
+                resultDiv.innerHTML = `<pre class="${response.ok ? 'success' : 'error'}">Status: ${response.status}\nDuration: ${duration.toFixed(2)}ms\nData: ${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (e) {
+                resultDiv.innerHTML = `<pre class="error">Error: ${e.message}</pre>`;
+            }
+        }
+
+        async function testSearch(query) {
+            const resultDiv = document.getElementById('search-result');
+            resultDiv.innerHTML = 'Searching...';
+            try {
+                // Test with trailing slash as per fix
+                const url = `/api/search/?q=${encodeURIComponent(query)}`;
+                console.log(`Requesting: ${url}`);
+                const start = performance.now();
+                const response = await fetch(url);
+                const data = await response.json();
+                const duration = performance.now() - start;
+                
+                resultDiv.innerHTML = `<pre class="${response.ok ? 'success' : 'error'}">Status: ${response.status}\nDuration: ${duration.toFixed(2)}ms\nData: ${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (e) {
+                resultDiv.innerHTML = `<pre class="error">Error: ${e.message}</pre>`;
+            }
+        }
+
+        async function testChat(message) {
+            const resultDiv = document.getElementById('chat-result');
+            resultDiv.innerHTML = 'Sending...';
+            try {
+                const url = '/api/mcp/execute';
+                const body = {
+                    tool_name: 'chat',
+                    parameters: { message: message },
+                    context: { current_file: null, selected_code: null }
+                };
+                console.log(`Requesting: ${url}`, body);
+                const start = performance.now();
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const data = await response.json();
+                const duration = performance.now() - start;
+                
+                resultDiv.innerHTML = `<pre class="${response.ok ? 'success' : 'error'}">Status: ${response.status}\nDuration: ${duration.toFixed(2)}ms\nData: ${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (e) {
+                resultDiv.innerHTML = `<pre class="error">Error: ${e.message}</pre>`;
+            }
+        }
+    </script>
+</body>
+</html>

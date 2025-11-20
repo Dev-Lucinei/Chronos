@@ -1,0 +1,65 @@
+.side-panel {
+  width: var(--sidebar-width);
+  background-color: var(--vscode-sidebar-bg);
+  border-right: 1px solid var(--vscode-panel-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.side-panel-header {
+  height: var(--header-height);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--vscode-fg);
+}
+
+.section-header {
+  padding: 4px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  color: var(--vscode-fg);
+}
+
+.section-header:hover {
+  color: #fff;
+}
+
+.arrow {
+  font-size: 10px;
+  margin-right: 5px;
+  margin-left: 5px;
+  transition: transform 0.1s;
+  display: inline-block;
+}
+
+.arrow.expanded {
+  transform: rotate(90deg);
+}
+
+.tool-list {
+  padding-left: 0;
+}
+
+.tool-item {
+  padding: 4px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: var(--vscode-fg);
+}
+
+.tool-item:hover {
+  background-color: var(--vscode-list-hover-bg);
+  color: #fff;
+}
+
+.tool-icon {
+  margin-right: 8px;
+}

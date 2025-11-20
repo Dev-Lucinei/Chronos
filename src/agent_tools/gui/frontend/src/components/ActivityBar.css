@@ -1,0 +1,33 @@
+.activity-bar {
+  width: var(--activitybar-width);
+  background-color: var(--vscode-activitybar-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+}
+
+.activity-item {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: var(--vscode-activitybar-inactive-fg);
+  font-size: 24px;
+  position: relative;
+}
+
+.activity-item:hover {
+  color: var(--vscode-activitybar-fg);
+}
+
+.activity-item.active {
+  color: var(--vscode-activitybar-fg);
+  border-left: 2px solid var(--vscode-activitybar-fg);
+}
+
+.spacer {
+  flex: 1;
+}

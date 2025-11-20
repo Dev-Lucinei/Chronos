@@ -1,0 +1,79 @@
+.layout-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-color);
+  color: var(--fg-color);
+  overflow: hidden;
+}
+
+.main-area {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.content-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.bottom-panel {
+  height: 200px; /* Fixed height for now */
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--panel-bg);
+}
+
+.panel-header {
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: bold;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.panel-content {
+  flex: 1;
+  overflow: hidden;
+  position: relative; /* For terminal fit */
+}
+
+/* Adjust Editor to take remaining space */
+.editor-container {
+  flex: 1;
+  border-left: 1px solid var(--border-color);
+  min-height: 0; /* Important for flex scrolling */
+}
+
+.resizer-vertical {
+  width: 4px;
+  cursor: col-resize;
+  background-color: var(--bg-color);
+  border-left: 1px solid var(--border-color);
+  transition: background-color 0.2s;
+  z-index: 10;
+}
+
+.resizer-vertical:hover, .resizer-vertical:active {
+  background-color: var(--accent-color);
+}
+
+.resizer-horizontal {
+  height: 4px;
+  cursor: row-resize;
+  background-color: var(--bg-color);
+  border-top: 1px solid var(--border-color);
+  transition: background-color 0.2s;
+  z-index: 10;
+}
+
+.resizer-horizontal:hover, .resizer-horizontal:active {
+  background-color: var(--accent-color);
+}
