@@ -1,0 +1,84 @@
+[
+  {
+    "functionDeclarations": [
+      {
+        "name": "agent_tools.tools.planning_tool.create_action_plan",
+        "description": "Gera plano de ação usando análise inteligente de contexto.",
+        "parameters": {
+          "type": "OBJECT",
+          "properties": {
+            "task_description": {
+              "type": "STRING",
+              "description": "Descrição da tarefa."
+            },
+            "context_content": {
+              "type": "STRING",
+              "description": "Conteúdo de contexto adicional."
+            },
+            "project_path": {
+              "type": "STRING",
+              "description": "Caminho do projeto para análise de código."
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "name": "agent_tools.tools.architecture_tool.propose_architecture",
+        "description": "Propõe arquitetura usando análise inteligente de contexto e requisitos.",
+        "parameters": {
+          "type": "OBJECT",
+          "properties": {
+            "requirements_spec": {
+              "type": "STRING",
+              "description": "Especificação de requisitos em YAML."
+            },
+            "context_content": {
+              "type": "STRING",
+              "description": "Conteúdo de contexto adicional."
+            },
+            "project_path": {
+              "type": "STRING",
+              "description": "Caminho para projeto existente (para análise de código)."
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "name": "agent_tools.tools.requirements_tool.create_requirements_spec",
+        "description": "Usa a API Gemini para transformar uma descrição de tarefa em uma especificação YAML estruturada.",
+        "parameters": {
+          "type": "OBJECT",
+          "properties": {
+            "task_description": {
+              "type": "STRING",
+              "description": "A descrição da tarefa a ser convertida em especificação."
+            }
+          },
+          "required": ["task_description"]
+        }
+      },
+      {
+        "name": "agent_tools.methodology.conductor.run_development_cycle",
+        "description": "Executa um ciclo de desenvolvimento metodológico completo ou parcial, orquestrando outras ferramentas.",
+        "parameters": {
+          "type": "OBJECT",
+          "properties": {
+            "initial_request": {
+              "type": "STRING",
+              "description": "A solicitação inicial do usuário que descreve a funcionalidade ou problema."
+            },
+            "flow_name": {
+              "type": "STRING",
+              "description": "O nome do fluxo de trabalho a ser executado (ex: 'spec-impact-design-tasks', 'full-development-cycle', 'validate-and-correct').",
+              "enum": ["spec-impact-design", "spec-impact-design-tasks", "full-development-cycle", "validate-and-correct"],
+              "default": "spec-impact-design-tasks"
+            }
+          },
+          "required": ["initial_request"]
+        }
+      }
+    ]
+  }
+]

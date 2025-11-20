@@ -1,0 +1,5 @@
+google-generativeai
+python-dotenv
+psutil
+fastapi
+uvicorn[standard]
