@@ -1,1 +1,1 @@
-﻿# Agent Tools Toolkit - methodology module
+# Agent Tools Toolkit - methodology module

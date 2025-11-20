@@ -1,1 +1,1 @@
-﻿# Agent Tools Toolkit - tests module
+# Agent Tools Toolkit - tests module

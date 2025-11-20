@@ -1,1 +1,1 @@
-﻿# Agent Tools Toolkit - fixtures module
+# Agent Tools Toolkit - fixtures module
