@@ -1,3 +1,8 @@
 google-generativeai
 python-dotenv
 psutil
+fastapi
+uvicorn[standard]
+flask>=3.1.2
+flask-cors>=6.0.1
+mcp
