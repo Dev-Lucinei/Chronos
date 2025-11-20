@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "agent-tools-toolkit": {
+      "command": "python",
+      "args": [
+        "mcp_server_fixed_issues.py"
+      ],
+      "cwd": "C:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75",
+      "env": {
+        "GEMINI_API_KEY": "${GEMINI_API_KEY}",
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}

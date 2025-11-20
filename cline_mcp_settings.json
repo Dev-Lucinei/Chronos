@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "agent-tools": {
+      "command": "python",
+      "args": ["mcp_server_fixed_issues.py"],
+      "cwd": "c:\\Users\\lucin\\Downloads\\6. Scripts\\K@-75",
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}
