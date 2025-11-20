@@ -1,1 +1,1 @@
-﻿# Agent Tools Toolkit - core module
+# Agent Tools Toolkit - core module

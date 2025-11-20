@@ -123,13 +123,21 @@ class AgentPresenter:
         self.current_session_id = self.conversation_manager.generate_session_id()
         
         # Usa o mesmo interpretador Python que está executando este script.
-        # Isso garante que as ferramentas rodem no mesmo ambiente virtual.
         current_python_executable = sys.executable
         self.tool_executor = ToolExecutor(current_python_executable)
         logging.info(f"ToolExecutor usará o interpretador: {current_python_executable}")
 
         self._select_reasoning_model()
         self._register_tools()
+        
+        # Inicializar Orquestrador
+        from .orchestrator import AgentOrchestrator
+        self.orchestrator = AgentOrchestrator(
+            tool_registry=self.model.tool_registry,
+            conversation_manager=self.conversation_manager,
+            data_volume_manager=self.data_volume_manager,
+            model_name=self.model.reasoning_model
+        )
 
     def _select_reasoning_model(self):
         """Orquestra a seleção interativa do modelo de raciocínio."""
@@ -139,7 +147,6 @@ class AgentPresenter:
             logging.critical("Nenhum modelo Gemini encontrado. Verifique sua chave de API.")
             sys.exit(1)
 
-        # Simplificado para usar a lógica da view
         chosen_model = self.view.prompt_for_model_choice(available_models)
         self.model.set_reasoning_model(chosen_model)
         logging.info(f"Modelo Gemini selecionado para raciocínio: {self.model.reasoning_model}")
@@ -152,498 +159,37 @@ class AgentPresenter:
 
     def _load_prompt(self, filename: str) -> str:
         """Carrega um template de prompt de um arquivo."""
+        # Delegar para o orquestrador se possível, ou manter aqui se for específico da view
+        # Mantendo aqui por enquanto pois é usado para respostas conversacionais
         try:
             with open(os.path.join(PROMPTS_DIR, filename), 'r', encoding='utf-8') as f:
                 return f.read()
         except FileNotFoundError:
             logging.error(f"Arquivo de prompt não encontrado: {filename}")
-            return "" # Retorna string vazia para evitar quebras
+            return ""
 
     def _interpret_user_intent(self, user_input: str) -> dict:
         """
-        Usa a API Gemini para interpretar a intenção do usuário e extrair parâmetros.
+        Delega a interpretação de intenção para o AgentOrchestrator.
         """
-        # Processar entrada com contexto conversacional
-        resolved_input = self.conversation_manager.process_user_input(
-            user_input, self.current_session_id
-        )
-        
-        # Obter contexto conversacional enriquecido
-        conversation_context = self.conversation_manager.get_conversation_context(
-            self.current_session_id
-        )
-        
-        # Preparar histórico contextual
-        contextual_history = self.conversation_manager.get_contextual_history(
-            self.current_session_id, limit=5
-        )
-        
-        # Formatar histórico para o prompt
-        history_parts = []
-        for entry in contextual_history:
-            role_prefix = "Usuário" if entry.role == "user" else "Agente"
-            history_parts.append(f"{role_prefix}: {entry.content}")
-        
-        formatted_history = "\n".join(history_parts) if history_parts else "Nenhum histórico"
-        
-        # Obter entidades ativas para contexto
-        active_entities = self.conversation_manager.get_active_entities(
-            self.current_session_id, limit=5
-        )
-        
-        entities_context = ""
-        if active_entities:
-            entity_descriptions = []
-            for entity in active_entities:
-                entity_descriptions.append(f"- {entity.name} ({entity.type.value})")
-            entities_context = f"Entidades ativas: {', '.join([e.name for e in active_entities])}"
-        
-        # Usar entrada resolvida para interpretação
-        input_to_process = resolved_input.resolved_text
-        
-        # Log de resoluções aplicadas
-        if resolved_input.has_resolutions():
-            self.logger.info(f"Resoluções aplicadas: {len(resolved_input.resolutions)}")
-            for resolution in resolved_input.get_confident_resolutions():
-                self.logger.debug(f"Resolução: '{resolution.original_phrase}' -> '{resolution.resolved_phrase}'")
-        
-        prompt_template = self._load_prompt('interpret_intent.prompt')
-        prompt = prompt_template.format(
-            history=formatted_history,
-            user_input=input_to_process,
-            entities_context=entities_context,
-            conversation_summary=conversation_context.get_context_summary()
-        )
-        
-        try:
-            response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
-            # Tenta extrair o JSON da resposta do Gemini
-            if "```json" in response_text and "```" in response_text:
-                json_str = response_text.split("```json")[1].split("```")[0].strip()
-                return json.loads(json_str)
-            else:
-                logging.warning(f"Resposta do Gemini não contém JSON esperado: {response_text}")
-                return {"intent": "unknown", "parameters": {}}
-        except Exception as e:
-            logging.error(f"Erro ao interpretar intenção: {e}", exc_info=True)
-            
-            # Fallback: tentar interpretação offline quando API não está disponível
-            error_str = str(e).lower()
-            should_fallback = any(keyword in error_str for keyword in [
-                "quota", "429", "cota", "timeout", "503", "connection", 
-                "rate limit", "exceeded", "unavailable", "failed to connect"
-            ])
-            
-            if should_fallback:
-                logging.info("API Gemini indisponível. Tentando interpretação offline...")
-                offline_result = self._interpret_intent_offline(user_input)
-                logging.info(f"Resultado offline: {offline_result}")
-                return offline_result
-            
-            return {"intent": "unknown", "parameters": {}}
+        return self.orchestrator.interpret_intent(user_input, self.current_session_id)
 
     def _interpret_intent_offline(self, user_input: str) -> dict:
         """
-        Interpretação offline de intenções usando regras simples quando a API não está disponível.
+        Delega a interpretação offline para o AgentOrchestrator.
         """
-        user_lower = user_input.lower()
-        
-        # Mapeamento de palavras-chave para intenções
-        intent_patterns = {
-            'decompose_tasks': ['decomp', 'tarefa', 'task', 'plano', 'implementa'],
-            'generate_spec': ['spec', 'requisito', 'especifica'],
-            'propose_design': ['design', 'arquitetura', 'estrutura'],
-            'analyze_impact': ['impacto', 'análise', 'impact'],
-            'execute_safely': ['execut', 'rodar', 'run'],
-            'validate_implementation': ['valid', 'verific', 'check', 'validation_tool', 'aderencia', 'aderência', 'analise.*código', 'analisar.*código', 'valide.*implementação'],
-            'auto_correct': ['corrig', 'fix', 'erro'],
-            'analyze_quality': ['qualidade', 'quality', 'analis'],
-            'create_plan': ['plano', 'plan', 'criar'],
-            'generate_docs': ['doc', 'documentação'],
-            'run_methodology': ['metodologia', 'ciclo', 'completo']
-        }
-        
-        # Tentar identificar intenção por palavras-chave
-        for intent, keywords in intent_patterns.items():
-            if any(keyword in user_lower for keyword in keywords):
-                logging.info(f"Intenção identificada offline: {intent}")
-                
-                # Extrair parâmetros básicos baseados na intenção
-                parameters = {}
-                
-                if intent == 'decompose_tasks':
-                    # Tentar extrair conteúdo de arquivo ou design
-                    import re
-                    
-                    # Procurar por nomes de arquivo em diferentes formatos
-                    file_patterns = [
-                        r"['\"]([^'\"]+\.md)['\"]",  # 'arquivo.md' ou "arquivo.md"
-                        r"arquivo\s+['\"]?([^'\"\\s]+\.md)['\"]?",  # arquivo arquivo.md
-                        r"file\s+['\"]?([^'\"\\s]+\.md)['\"]?",  # file arquivo.md
-                        r"([A-Z_]+\.md)",  # ARQUIVO_MAIUSCULO.md
-                        r"(\w+\.md)"  # qualquer_arquivo.md
-                    ]
-                    
-                    filename = None
-                    for pattern in file_patterns:
-                        file_match = re.search(pattern, user_input, re.IGNORECASE)
-                        if file_match:
-                            filename = file_match.group(1)
-                            break
-                    
-                    if filename:
-                        try:
-                            with open(filename, 'r', encoding='utf-8') as f:
-                                parameters['design_document'] = f.read()
-                            logging.info(f"Arquivo {filename} carregado para decompose_tasks ({len(parameters['design_document'])} caracteres)")
-                        except Exception as e:
-                            logging.warning(f"Não foi possível carregar arquivo {filename}: {e}")
-                            parameters['design_document'] = f"# Design do arquivo {filename}\n\nConteúdo não pôde ser carregado automaticamente.\nErro: {e}"
-                    
-                    # Se não encontrou arquivo, usar conteúdo da mensagem
-                    if 'design_document' not in parameters:
-                        # Procurar por conteúdo após ":"
-                        if ':' in user_input:
-                            content = user_input.split(':', 1)[1].strip()
-                            if len(content) > 50:  # Se há conteúdo substancial
-                                parameters['design_document'] = content
-                            else:
-                                parameters['design_document'] = "# Design Básico\n\nPor favor, forneça mais detalhes sobre o design a ser decomposto."
-                        else:
-                            parameters['design_document'] = "# Design Básico\n\nPor favor, forneça mais detalhes sobre o design a ser decomposto."
-                
-                elif intent == 'execute_safely':
-                    # Extrair código para execução
-                    import re
-                    code_match = re.search(r'código[:\s]*(.+)', user_input, re.IGNORECASE)
-                    if code_match:
-                        parameters['code'] = code_match.group(1).strip()
-                    else:
-                        parameters['code'] = 'print("Hello World")'
-                
-                elif intent == 'validate_implementation':
-                    # Extrair arquivo mencionado e descrição da tarefa
-                    import re
-                    
-                    # Procurar por arquivos .py mencionados em diferentes formatos
-                    file_patterns = [
-                        r'`([^`]+\.py)`',           # `arquivo.py`
-                        r'"([^"]+\.py)"',           # "arquivo.py"
-                        r"'([^']+\.py)'",           # 'arquivo.py'
-                        r'\b(\w+\.py)\b',           # arquivo.py (word boundary)
-                        r'código\s+["\']?([^"\'\\s]+\.py)["\']?',  # código arquivo.py
-                        r'arquivo\s+["\']?([^"\'\\s]+\.py)["\']?'   # arquivo arquivo.py
-                    ]
-                    
-                    filename = None
-                    for pattern in file_patterns:
-                        file_match = re.search(pattern, user_input, re.IGNORECASE)
-                        if file_match:
-                            filename = file_match.group(1)
-                            break
-                    
-                    if filename:
-                        parameters['implementation_code'] = filename  # Será processado por _detect_and_load_file_parameters
-                        
-                        # Extrair descrição da tarefa do comando
-                        task_desc = f"Validar implementação da ferramenta {filename}"
-                        
-                        # Adicionar contexto baseado no comando do usuário
-                        if 'requisitos' in user_input.lower():
-                            task_desc += " conforme requisitos documentados"
-                        if 'aderencia' in user_input.lower() or 'aderência' in user_input.lower():
-                            task_desc += " verificando aderência aos padrões"
-                        if 'documentado' in user_input.lower():
-                            task_desc += " conforme especificação documentada"
-                        
-                        # Extrair requisitos mencionados
-                        requirements_match = re.search(r'requisitos.*?"([^"]+)"', user_input, re.IGNORECASE)
-                        if requirements_match:
-                            parameters['requirements'] = requirements_match.group(1)
-                        elif 'docs\\methodology\\advanced_tools.md' in user_input:
-                            parameters['requirements'] = "Requisitos documentados em docs/methodology/advanced_tools.md"
-                        
-                        parameters['task_description'] = task_desc
-                    else:
-                        # Se não encontrou arquivo, usar descrição genérica
-                        parameters['implementation_code'] = "# Código não especificado"
-                        parameters['task_description'] = "Validar implementação conforme requisitos"
-                
-                return {"intent": intent, "parameters": parameters}
-        
-        # Se não conseguiu identificar, retorna unknown
-        logging.warning("Não foi possível identificar intenção offline")
-        return {"intent": "unknown", "parameters": {}}
-
-    def _formulate_conversational_response(self, user_input: str, tool_script: str, parameters: dict, stdout: str, stderr: str, exit_code: int) -> str:
-        """
-        Usa a API Gemini para gerar uma resposta conversacional a partir do resultado de uma ferramenta.
-        Para ferramentas metodológicas, retorna o resultado completo ao invés de resumir.
-        """
-        # Lista de ferramentas metodológicas que devem mostrar resultado completo
-        methodology_tools = [
-            'methodology/spec_tool.py',
-            'methodology/impact_analysis_tool.py', 
-            'methodology/design_tool.py',
-            'methodology/task_decomposition_tool.py',
-            'methodology/sandbox_executor.py',
-            'methodology/validation_tool.py',
-            'methodology/self_correction_tool.py',
-            'methodology/conductor.py'
-        ]
-        
-        # Se for ferramenta metodológica e execução bem-sucedida, retorna resultado completo
-        if any(tool in tool_script for tool in methodology_tools) and exit_code == 0:
-            if stderr:
-                return f"⚠️ Ferramenta executada com avisos:\n{stderr}\n\n📋 Resultado:\n\n{stdout}"
-            else:
-                return f"✅ Ferramenta executada com sucesso!\n\n📋 Resultado:\n\n{stdout}"
-        
-        # Para outras ferramentas ou em caso de erro, usa resposta conversacional
-        history = self.model.get_formatted_history()
-        prompt_template = self._load_prompt('formulate_response.prompt')
-        prompt = prompt_template.format(history=history, user_input=user_input, tool_script=tool_script, parameters=parameters, stdout=stdout, stderr=stderr, exit_code=exit_code)
-        
-        try:
-            response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
-            return response_text.strip()
-        except Exception as e:
-            logging.error(f"Erro ao formular resposta conversacional: {e}", exc_info=True)
-            return "Desculpe, não consegui formular uma resposta conversacional para este resultado."
-
-    def _formulate_clarification_response(self, user_input: str) -> str:
-        """Gera uma resposta para interações que não acionam uma ferramenta."""
-        history = self.model.get_formatted_history()
-        prompt_template = self._load_prompt('formulate_clarification.prompt')
-        prompt = prompt_template.format(history=history, user_input=user_input)
-        response_text = call_gemini(dedent(prompt), model_name=self.model.reasoning_model)
-        return response_text.strip()
-
-    def _resolve_parameter_paths(self, parameters: dict) -> dict:
-        """
-        Converte todos os parâmetros que representam caminhos de arquivo para caminhos absolutos.
-        """
-        # Lê os metadados de caminhos do registro de ferramentas
-        path_keys = self.model.tool_registry.get_path_parameter_keys()
-
-        for key, is_list in path_keys.items():
-            if key not in parameters:
-                continue
-
-            def resolve_single_path(p: str) -> str:
-                """Tenta resolver um caminho em várias localizações: CWD, src/, e relativo ao projeto."""
-                # Tenta o caminho absoluto a partir do diretório de trabalho atual
-                abs_path_from_cwd = os.path.abspath(p)
-                if os.path.exists(abs_path_from_cwd):
-                    return abs_path_from_cwd
-                
-                # Se não encontrar, tenta dentro do diretório 'src'
-                src_path = os.path.abspath(os.path.join(os.getcwd(), 'src', p))
-                if os.path.exists(src_path):
-                    return src_path
-
-                # Como fallback, tenta relativo ao diretório do próprio projeto (agent_tools)
-                project_dir = os.path.dirname(__file__)
-                abs_path_from_project = os.path.join(project_dir, p)
-                if os.path.exists(abs_path_from_project):
-                    return abs_path_from_project
-
-                # Se ainda não encontrar, retorna o caminho original para que a ferramenta possa reportar o erro
-                return abs_path_from_cwd
-
-            if is_list and isinstance(parameters[key], list):
-                parameters[key] = [resolve_single_path(p) for p in parameters[key]]
-            elif not is_list and isinstance(parameters[key], str):
-                parameters[key] = resolve_single_path(parameters[key])
-        
-        logging.debug(f"Parâmetros com caminhos resolvidos: {parameters}")
-        return parameters
+        return self.orchestrator.interpret_intent_offline(user_input)
 
     def _prepare_tool_parameters(self, parameters: Dict[str, Any]) -> Dict[str, Any]:
         """
-        Resolve caminhos de arquivo e processa conteúdo usando sistema de otimização.
+        Delega a preparação de parâmetros para o AgentOrchestrator.
         """
-        resolved_params = self._resolve_parameter_paths(parameters.copy())
-        prepared_params = resolved_params.copy()
+        return self.orchestrator.prepare_tool_parameters(parameters)
     
-        if "context_files" in resolved_params:
-            files_to_process = []
-            total_size = 0
-            file_types = {}
-            
-            # Coletar arquivos e calcular estatísticas
-            for path_str in resolved_params["context_files"]:
-                path_obj = Path(path_str)
-                if not path_obj.exists():
-                    logging.warning(f"Caminho de contexto não encontrado: {path_str}")
-                    continue
-    
-                if path_obj.is_dir():
-                    dir_files = get_project_files(str(path_obj))
-                    files_to_process.extend(dir_files)
-                else:
-                    files_to_process.append(path_obj)
-            
-            # Calcular estatísticas dos arquivos
-            for file_path in files_to_process:
-                try:
-                    file_size = file_path.stat().st_size
-                    total_size += file_size
-                    
-                    # Contar tipos de arquivo
-                    file_ext = file_path.suffix.lower()
-                    file_types[file_ext] = file_types.get(file_ext, 0) + 1
-                    
-                except Exception as e:
-                    logging.warning(f"Erro ao analisar arquivo {file_path}: {e}")
-            
-            if files_to_process:
-                # Criar contexto de dados
-                data_context = DataContext(
-                    files=files_to_process,
-                    total_size=total_size,
-                    file_types=file_types,
-                    estimated_tokens=total_size // 4  # Aproximação: 4 chars = 1 token
-                )
-                
-                # Verificar se deve aplicar otimizações
-                if data_context.total_size > self.CONTEXT_SIZE_THRESHOLD:
-                    # Feedback visual melhorado
-                    self.view.display_progress("Volume grande detectado, iniciando otimização...")
-                    
-                    # Preparar conteúdo dos arquivos para processamento
-                    file_contents = []
-                    self.view.display_progress("Carregando arquivos...", 1, 3)
-                    
-                    for i, file_path in enumerate(files_to_process):
-                        try:
-                            content = file_path.read_text(encoding="utf-8", errors="replace")
-                            file_contents.append((str(file_path), content))
-                        except Exception as e:
-                            logging.error(f"Erro ao ler arquivo '{file_path}': {e}")
-                    
-                    self.view.display_progress("Aplicando estratégia de otimização...", 2, 3)
-                    
-                    # Usar DataVolumeManager para processamento otimizado
-                    processed_content = self.data_volume_manager.process_content(file_contents)
-                    prepared_params["context_content"] = processed_content
-                    
-                    self.view.display_progress("Otimização concluída!", 3, 3)
-                
-                else:
-                    # Volume pequeno - processamento direto
-                    file_contents = []
-                    for file_path in files_to_process:
-                        try:
-                            content = file_path.read_text(encoding="utf-8", errors="replace")
-                            file_contents.append(f"--- Arquivo: {file_path.name} ---\n{content}")
-                        except Exception as e:
-                            logging.error(f"Erro ao ler arquivo '{file_path}': {e}")
-                    
-                    prepared_params["context_content"] = "\n\n".join(file_contents)
-            
-            else:
-                prepared_params["context_content"] = ""
-            
-            # Remove a chave original para não ser passada para a ferramenta
-            if "context_files" in prepared_params:
-                del prepared_params["context_files"]
-        
-        # Detectar e carregar arquivos mencionados como parâmetros
-        prepared_params = self._detect_and_load_file_parameters(prepared_params)
-    
-        return prepared_params
-
-    def _detect_and_load_file_parameters(self, parameters: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Detecta se parâmetros contêm nomes de arquivo e carrega o conteúdo automaticamente.
-        
-        Args:
-            parameters: Dicionário de parâmetros da ferramenta
-            
-        Returns:
-            Dicionário com conteúdo de arquivos carregado quando apropriado
-        """
-        processed_params = parameters.copy()
-        
-        # Para validate_implementation, verificar se implementation_code é um arquivo
-        if 'implementation_code' in processed_params:
-            code_param = processed_params['implementation_code']
-            
-            # Detectar se é um nome de arquivo
-            if (isinstance(code_param, str) and 
-                len(code_param) < 200 and  # Nomes de arquivo são curtos
-                ('.' in code_param and code_param.endswith('.py')) and
-                '\n' not in code_param):  # Código real tem quebras de linha
-                
-                # Tentar ler o arquivo
-                file_content = self._try_load_file_content(code_param)
-                if file_content:
-                    processed_params['implementation_code'] = file_content
-                    logging.info(f"Arquivo {code_param} carregado automaticamente ({len(file_content)} caracteres)")
-                else:
-                    logging.warning(f"Não foi possível carregar o arquivo {code_param}")
-        
-        # Para outras ferramentas que podem receber arquivos como parâmetros
-        file_parameter_patterns = {
-            'source_file_path': ['.py', '.js', '.ts', '.java', '.cpp', '.c'],
-            'requirements_file': ['.md', '.txt', '.yaml', '.yml'],
-            'design_document': ['.md', '.txt'],
-            'code': ['.py', '.js', '.ts']
-        }
-        
-        for param_name, extensions in file_parameter_patterns.items():
-            if param_name in processed_params:
-                param_value = processed_params[param_name]
-                
-                if (isinstance(param_value, str) and 
-                    len(param_value) < 200 and
-                    any(param_value.endswith(ext) for ext in extensions) and
-                    '\n' not in param_value):
-                    
-                    file_content = self._try_load_file_content(param_value)
-                    if file_content:
-                        processed_params[param_name] = file_content
-                        logging.info(f"Arquivo {param_value} carregado para {param_name}")
-        
-        return processed_params
-    
-    def _try_load_file_content(self, filename: str) -> str:
-        """
-        Tenta carregar o conteúdo de um arquivo em vários locais possíveis.
-        
-        Args:
-            filename: Nome do arquivo a ser carregado
-            
-        Returns:
-            Conteúdo do arquivo ou None se não encontrado
-        """
-        # Lista de caminhos possíveis para procurar o arquivo
-        search_paths = [
-            filename,  # Caminho direto
-            f"src/agent_tools/methodology/{filename}",
-            f"src/agent_tools/tools/{filename}",
-            f"src/agent_tools/{filename}",
-            f"src/{filename}",
-            f"agent_tools/methodology/{filename}",
-            f"agent_tools/tools/{filename}",
-            f"methodology/{filename}",
-            f"tools/{filename}"
-        ]
-        
-        for file_path in search_paths:
-            try:
-                with open(file_path, 'r', encoding='utf-8') as f:
-                    content = f.read()
-                    logging.debug(f"Arquivo encontrado em: {file_path}")
-                    return content
-            except FileNotFoundError:
-                continue
-            except Exception as e:
-                logging.warning(f"Erro ao ler arquivo {file_path}: {e}")
-                continue
-        
-        return None
+    # Métodos removidos (agora no Orchestrator):
+    # _resolve_parameter_paths
+    # _detect_and_load_file_parameters
+    # _try_load_file_content
 
     def run(self):
         """

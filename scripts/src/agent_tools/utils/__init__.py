@@ -1,1 +1,1 @@
-﻿# Agent Tools Toolkit - utils module
+# Agent Tools Toolkit - utils module
