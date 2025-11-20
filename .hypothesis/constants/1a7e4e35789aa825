@@ -1,0 +1,4 @@
+# file: C:\Users\lucin\Downloads\6. Scripts\K@-75\src\agent_tools\smart_commit_tool\core\commit_categorizer.py
+# hypothesis_version: 6.148.2
+
+['.*_test\\.py$', '.cfg', '.circleci/', '.conf', '.config', '.dockerignore', '.github/', '.gitignore', '.gitlab/', '.ini', '.json', '.md', '.pdf', '.rst', '.spec.', '.test.', '.toml', '.txt', '.yaml', '.yml', '/', 'Dockerfile.*', '\\', '^CHANGELOG.*', '^CONTRIBUTING.*', '^LICENSE.*', '^README.*', '^test_.*\\.py$', '__tests__/', '_test.py', 'ci/', 'doc/', 'docker-compose.*', 'docs/', 'documentation/', 'feature_with_tests', 'merged', 'spec', 'spec/', 'specs/', 'test', 'test/', 'test_', 'tests/']
