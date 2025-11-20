@@ -1,0 +1,12 @@
+Analise o código abaixo em busca de:
+- Bugs óbvios
+- Problemas de lógica
+- Vulnerabilidades de segurança
+- Race conditions
+- Memory leaks
+- Erros de tipo
+
+Código:
+{code}
+
+Liste todos os problemas encontrados com severidade e sugestões de correção.

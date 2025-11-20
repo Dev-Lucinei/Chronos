@@ -1,0 +1,9 @@
+Gere testes unitários completos para o seguinte código:
+
+{code}
+
+Use pytest e inclua:
+1. Testes para casos normais
+2. Testes para casos edge
+3. Testes para tratamento de erros
+4. Fixtures se necessário

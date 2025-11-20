@@ -1,0 +1,112 @@
+{
+  "output_dir": "generated",
+  "max_file_size_lines": 500,
+  "review_mode": true,
+  "verbose": false,
+  "backup_enabled": true,
+  "validation_enabled": true,
+  "style_preferences": {
+    "python": {
+      "max_line_length": 88,
+      "use_black": true,
+      "docstring_style": "google",
+      "use_type_hints": true
+    },
+    "javascript": {
+      "use_semicolons": true,
+      "quote_style": "single",
+      "indent_size": 2,
+      "use_trailing_commas": true
+    },
+    "typescript": {
+      "strict_mode": true,
+      "use_semicolons": true,
+      "indent_size": 2,
+      "use_trailing_commas": true
+    },
+    "html": {
+      "indent_size": 2,
+      "use_semantic_tags": true,
+      "validate_accessibility": true
+    },
+    "css": {
+      "indent_size": 2,
+      "use_flexbox": true,
+      "use_grid": true
+    }
+  },
+  "template_dir": "src/agent_tools/codegen/templates",
+  "generators": {
+    "python": {
+      "enabled": true,
+      "default_version": "3.8+",
+      "use_type_hints": true,
+      "use_dataclasses": true
+    },
+    "javascript": {
+      "enabled": true,
+      "default_version": "ES6+",
+      "use_modules": true
+    },
+    "typescript": {
+      "enabled": true,
+      "default_version": "4.0+",
+      "strict_mode": true
+    },
+    "react": {
+      "enabled": true,
+      "default_version": "18.0+",
+      "use_typescript": false,
+      "use_functional_components": true,
+      "use_hooks": true
+    },
+    "angular": {
+      "enabled": true,
+      "default_version": "15.0+",
+      "use_standalone_components": false
+    },
+    "electron": {
+      "enabled": true,
+      "default_version": "latest",
+      "use_context_isolation": true,
+      "use_preload": true
+    }
+  },
+  "validation": {
+    "python": {
+      "check_syntax": true,
+      "check_imports": true,
+      "check_pep8": true,
+      "max_complexity": 10
+    },
+    "javascript": {
+      "check_syntax": true,
+      "use_eslint": true,
+      "eslint_config": "standard"
+    },
+    "typescript": {
+      "check_syntax": true,
+      "check_types": true,
+      "use_eslint": true
+    },
+    "html": {
+      "check_structure": true,
+      "check_semantics": true,
+      "check_accessibility": true
+    }
+  },
+  "optimization": {
+    "use_cache": true,
+    "cache_patterns": true,
+    "parallel_generation": true,
+    "max_workers": 4,
+    "batch_size": 10
+  },
+  "api": {
+    "retry_attempts": 3,
+    "retry_delay": 1.0,
+    "exponential_backoff": true,
+    "timeout": 30.0,
+    "rate_limit_delay": 0.5
+  }
+}
