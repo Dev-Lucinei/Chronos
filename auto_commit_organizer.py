@@ -309,20 +309,27 @@ class CommitOrganizer:
         """
         body_lines = []
         
+        # Analisar propósito e conteúdo dos arquivos
+        purpose_analysis = self._analyze_file_purposes(files, category)
+        
+        # Adicionar descrições de alto nível primeiro
+        if purpose_analysis['high_level']:
+            body_lines.extend(purpose_analysis['high_level'])
+            body_lines.append("")
+        
         # Agrupar arquivos por subdiretório e tipo
         file_structure = self._analyze_file_structure(files)
         
         # Gerar descrições detalhadas por grupo
         for group_name, group_files in sorted(file_structure.items()):
-            descriptions = self._generate_file_descriptions(group_name, group_files)
+            descriptions = self._generate_rich_descriptions(group_name, group_files, commit_type)
             body_lines.extend(descriptions)
         
-        # Adicionar estatísticas se relevante
-        if len(files) > 5:
-            stats = self._generate_statistics(files)
-            if stats:
-                body_lines.append("")
-                body_lines.extend(stats)
+        # Adicionar seção de funcionalidades/características se relevante
+        features = self._extract_features(files, commit_type, category)
+        if features:
+            body_lines.append("")
+            body_lines.extend(features)
         
         return body_lines
     
@@ -353,20 +360,22 @@ class CommitOrganizer:
         
         return dict(structure)
     
-    def _generate_file_descriptions(
+    def _generate_rich_descriptions(
         self, 
         group_name: str, 
-        files: List[str]
+        files: List[str],
+        commit_type: str
     ) -> List[str]:
         """
-        Gera descrições detalhadas para grupo de arquivos.
+        Gera descrições ricas e detalhadas para grupo de arquivos.
         
         Args:
             group_name: Nome do grupo
             files: Lista de arquivos do grupo
+            commit_type: Tipo do commit
             
         Returns:
-            Lista de descrições
+            Lista de descrições detalhadas
         """
         descriptions = []
         
@@ -376,34 +385,185 @@ class CommitOrganizer:
             ext = Path(file_path).suffix or 'outros'
             extensions[ext].append(Path(file_path).name)
         
-        # Gerar descrições por tipo
+        # Gerar descrições ricas por tipo
         for ext, file_names in sorted(extensions.items()):
             if ext == '.py':
-                descriptions.append(f"- Implementar {len(file_names)} módulos Python em {group_name}")
-                # Listar arquivos importantes
-                for name in sorted(file_names)[:3]:  # Primeiros 3
+                verb = self._get_action_verb(commit_type, 'python')
+                descriptions.append(f"- {verb} {len(file_names)} módulo{'s' if len(file_names) > 1 else ''} Python")
+                # Listar arquivos importantes com descrição
+                for name in sorted(file_names)[:4]:  # Primeiros 4
                     descriptions.append(f"  - {name}")
-                if len(file_names) > 3:
-                    descriptions.append(f"  - ... e mais {len(file_names) - 3} arquivos")
+                if len(file_names) > 4:
+                    descriptions.append(f"  - ... e mais {len(file_names) - 4} módulos")
             
             elif ext == '.md':
-                descriptions.append(f"- Adicionar {len(file_names)} documentos Markdown em {group_name}")
-                for name in sorted(file_names)[:3]:
+                doc_type = self._classify_markdown_type(file_names)
+                descriptions.append(f"- Adicionar {len(file_names)} {doc_type}")
+                for name in sorted(file_names)[:4]:
                     descriptions.append(f"  - {name}")
-                if len(file_names) > 3:
-                    descriptions.append(f"  - ... e mais {len(file_names) - 3} documentos")
+                if len(file_names) > 4:
+                    descriptions.append(f"  - ... e mais {len(file_names) - 4} documentos")
             
             elif ext in ['.json', '.yaml', '.yml']:
-                descriptions.append(f"- Configurar {len(file_names)} arquivos de configuração em {group_name}")
+                descriptions.append(f"- Configurar {len(file_names)} arquivo{'s' if len(file_names) > 1 else ''} de configuração")
+                for name in sorted(file_names)[:4]:
+                    descriptions.append(f"  - {name}")
+                if len(file_names) > 4:
+                    descriptions.append(f"  - ... e mais {len(file_names) - 4} configurações")
+            
+            elif ext == '.txt':
+                descriptions.append(f"- Incluir {len(file_names)} arquivo{'s' if len(file_names) > 1 else ''} de texto")
                 for name in sorted(file_names)[:3]:
                     descriptions.append(f"  - {name}")
-                if len(file_names) > 3:
-                    descriptions.append(f"  - ... e mais {len(file_names) - 3} configurações")
             
             else:
-                descriptions.append(f"- Adicionar {len(file_names)} arquivos {ext} em {group_name}")
+                descriptions.append(f"- Adicionar {len(file_names)} arquivo{'s' if len(file_names) > 1 else ''} {ext}")
         
         return descriptions
+    
+    def _get_action_verb(self, commit_type: str, file_type: str) -> str:
+        """Retorna verbo apropriado baseado no tipo de commit."""
+        verbs = {
+            'feat': 'Implementar',
+            'fix': 'Corrigir',
+            'refactor': 'Refatorar',
+            'perf': 'Otimizar',
+            'test': 'Adicionar',
+            'docs': 'Documentar',
+            'chore': 'Adicionar',
+            'build': 'Configurar',
+        }
+        return verbs.get(commit_type, 'Adicionar')
+    
+    def _classify_markdown_type(self, file_names: List[str]) -> str:
+        """Classifica tipo de documentos Markdown."""
+        names_lower = ' '.join(file_names).lower()
+        
+        if 'readme' in names_lower:
+            return 'documentos README'
+        elif 'guide' in names_lower or 'guia' in names_lower:
+            return 'guias de uso'
+        elif 'tutorial' in names_lower:
+            return 'tutoriais'
+        elif 'summary' in names_lower or 'resumo' in names_lower:
+            return 'resumos executivos'
+        elif 'changelog' in names_lower:
+            return 'registros de mudanças'
+        else:
+            return 'documentos Markdown'
+    
+    def _analyze_file_purposes(self, files: List[str], category: str) -> Dict[str, List[str]]:
+        """
+        Analisa propósitos dos arquivos para descrição de alto nível.
+        
+        Args:
+            files: Lista de arquivos
+            category: Categoria
+            
+        Returns:
+            Dicionário com análise de propósito
+        """
+        analysis = {'high_level': []}
+        
+        # Detectar padrões comuns
+        has_readme = any('readme' in f.lower() for f in files)
+        has_config = any(f.endswith(('.json', '.yaml', '.yml')) for f in files)
+        has_tests = any('test' in f.lower() for f in files)
+        has_docs = any(f.endswith('.md') for f in files)
+        has_scripts = any(f.endswith('.py') and 'script' in category.lower() for f in files)
+        
+        # Gerar descrição de alto nível
+        purposes = []
+        
+        if has_readme:
+            purposes.append("documentação principal")
+        if has_config:
+            purposes.append("configurações do sistema")
+        if has_tests:
+            purposes.append("testes automatizados")
+        if has_docs and not has_readme:
+            purposes.append("documentação técnica")
+        if has_scripts:
+            purposes.append("scripts utilitários")
+        
+        if purposes:
+            if len(purposes) == 1:
+                analysis['high_level'].append(f"Adicionar {purposes[0]}")
+            elif len(purposes) == 2:
+                analysis['high_level'].append(f"Adicionar {purposes[0]} e {purposes[1]}")
+            else:
+                analysis['high_level'].append(f"Adicionar {', '.join(purposes[:-1])} e {purposes[-1]}")
+        
+        return analysis
+    
+    def _extract_features(self, files: List[str], commit_type: str, category: str) -> List[str]:
+        """
+        Extrai características/funcionalidades dos arquivos.
+        
+        Args:
+            files: Lista de arquivos
+            commit_type: Tipo do commit
+            category: Categoria
+            
+        Returns:
+            Lista de características
+        """
+        features = []
+        
+        # Analisar nomes de arquivos para extrair funcionalidades
+        file_names = [Path(f).stem.lower() for f in files]
+        
+        # Detectar funcionalidades comuns
+        feature_keywords = {
+            'analyzer': 'Análise e processamento',
+            'generator': 'Geração automática',
+            'validator': 'Validação de dados',
+            'optimizer': 'Otimização de performance',
+            'manager': 'Gerenciamento de recursos',
+            'handler': 'Tratamento de eventos',
+            'processor': 'Processamento de dados',
+            'executor': 'Execução de tarefas',
+            'monitor': 'Monitoramento de sistema',
+            'detector': 'Detecção automática',
+        }
+        
+        detected_features = set()
+        for keyword, description in feature_keywords.items():
+            if any(keyword in name for name in file_names):
+                detected_features.add(description)
+        
+        # Adicionar funcionalidades específicas por tipo
+        if commit_type == 'feat' and detected_features:
+            features.append("Funcionalidades implementadas:")
+            for feature in sorted(detected_features):
+                features.append(f"- {feature}")
+        
+        elif commit_type == 'test' and len(files) > 3:
+            features.append("Cobertura de testes:")
+            features.append(f"- {len(files)} arquivos de teste")
+            if any('integration' in f.lower() for f in files):
+                features.append("- Testes de integração")
+            if any('unit' in f.lower() for f in files):
+                features.append("- Testes unitários")
+        
+        elif commit_type == 'docs' and len(files) > 5:
+            doc_categories = set()
+            for f in files:
+                if 'guide' in f.lower() or 'guia' in f.lower():
+                    doc_categories.add("Guias de uso")
+                if 'api' in f.lower():
+                    doc_categories.add("Documentação de API")
+                if 'tutorial' in f.lower():
+                    doc_categories.add("Tutoriais")
+                if 'spec' in f.lower():
+                    doc_categories.add("Especificações")
+            
+            if doc_categories:
+                features.append("Documentação incluída:")
+                for cat in sorted(doc_categories):
+                    features.append(f"- {cat}")
+        
+        return features
     
     def _generate_statistics(self, files: List[str]) -> List[str]:
         """
@@ -530,65 +690,157 @@ class CommitOrganizer:
             files: Lista de arquivos
             
         Returns:
-            Texto de contexto detalhado
+            Texto de contexto detalhado multi-linha
         """
-        # Contextos específicos por tipo e categoria
+        context_lines = []
+        
+        # Primeira linha: propósito principal
+        main_purpose = self._get_main_purpose(commit_type, category, files)
+        if main_purpose:
+            context_lines.append(main_purpose)
+        
+        # Adicionar detalhes específicos
+        details = self._get_context_details(commit_type, category, files)
+        if details:
+            context_lines.append("")
+            context_lines.extend(details)
+        
+        return '\n'.join(context_lines) if context_lines else ''
+    
+    def _get_main_purpose(self, commit_type: str, category: str, files: List[str]) -> str:
+        """Retorna propósito principal do commit."""
+        file_count = len(files)
+        
         if commit_type == 'docs':
             if 'guia' in category.lower() or 'guide' in category.lower():
-                return "Guias e documentação para facilitar o uso e compreensão do sistema"
+                return f"Documentação de {file_count} guia{'s' if file_count > 1 else ''} para facilitar uso e compreensão do sistema."
             elif 'resumo' in category.lower() or 'summary' in category.lower():
-                return "Resumos executivos e relatórios de progresso do projeto"
+                return f"Resumos executivos e relatórios de progresso do projeto."
             elif 'api' in category.lower():
-                return "Documentação de API para referência de desenvolvedores"
+                return f"Documentação de API para referência de desenvolvedores."
             elif 'tutorial' in category.lower():
-                return "Tutoriais passo a passo para casos de uso comuns"
+                return f"Tutoriais passo a passo para casos de uso comuns."
+            elif 'spec' in category.lower():
+                return f"Especificações técnicas e requisitos do sistema."
             else:
-                return "Documentação técnica para melhor compreensão e manutenção do projeto"
+                return f"Documentação técnica para melhor compreensão e manutenção do projeto."
         
         elif commit_type == 'test':
             if 'integration' in category.lower():
-                return "Testes de integração para validar interação entre componentes"
+                return f"Testes de integração para validar interação entre {file_count} componente{'s' if file_count > 1 else ''}."
             elif 'unit' in category.lower():
-                return "Testes unitários para garantir correção de componentes individuais"
+                return f"Testes unitários para garantir correção de componentes individuais."
             elif 'performance' in category.lower():
-                return "Testes de performance para validar eficiência do sistema"
+                return f"Testes de performance para validar eficiência do sistema."
             else:
-                return "Testes automatizados para garantir qualidade e correção do código"
+                return f"Testes automatizados para garantir qualidade e correção do código."
         
         elif commit_type == 'feat':
             if 'api' in category.lower():
-                return "Nova funcionalidade de API para integração com serviços externos"
+                return f"Nova funcionalidade de API para integração com serviços externos."
             elif 'gui' in category.lower() or 'interface' in category.lower():
-                return "Nova interface gráfica para melhor experiência do usuário"
+                return f"Nova interface gráfica para melhor experiência do usuário."
             elif 'tool' in category.lower():
-                return "Nova ferramenta para auxiliar no desenvolvimento"
+                return f"Nova ferramenta para auxiliar no desenvolvimento."
             else:
-                return "Nova funcionalidade implementada seguindo requisitos do projeto"
+                return f"Nova funcionalidade implementada seguindo requisitos do projeto."
         
         elif commit_type == 'chore':
             if 'config' in category.lower():
-                return "Configurações necessárias para funcionamento correto do sistema"
+                return f"Configurações necessárias para funcionamento correto do sistema."
             elif 'mcp' in category.lower():
-                return "Configurações de integração com Model Context Protocol"
-            elif 'optimization' in category.lower():
-                return "Configurações de otimização para melhor performance"
+                return f"Configurações de integração com Model Context Protocol."
+            elif 'script' in category.lower():
+                return f"Scripts utilitários para automação e manutenção."
             else:
-                return "Arquivos de manutenção e configuração do projeto"
+                return f"Arquivos de manutenção e configuração do projeto."
         
         elif commit_type == 'refactor':
-            return "Refatoração para melhorar qualidade, legibilidade e manutenibilidade do código"
+            return f"Refatoração de {file_count} arquivo{'s' if file_count > 1 else ''} para melhorar qualidade e manutenibilidade."
         
         elif commit_type == 'perf':
-            return "Otimizações de performance para melhor eficiência e velocidade"
+            return f"Otimizações de performance para melhor eficiência e velocidade."
         
         elif commit_type == 'fix':
-            return "Correções de bugs identificados durante testes e uso"
+            return f"Correções de bugs identificados durante testes e uso."
         
         elif commit_type == 'build':
-            return "Configurações de build e deployment do projeto"
+            return f"Configurações de build e deployment do projeto."
         
         else:
-            return f"Arquivos relacionados a {category} do projeto"
+            return f"Arquivos relacionados a {category} do projeto."
+    
+    def _get_context_details(self, commit_type: str, category: str, files: List[str]) -> List[str]:
+        """Retorna detalhes adicionais do contexto."""
+        details = []
+        
+        # Analisar características dos arquivos
+        has_python = any(f.endswith('.py') for f in files)
+        has_docs = any(f.endswith('.md') for f in files)
+        has_config = any(f.endswith(('.json', '.yaml', '.yml')) for f in files)
+        has_tests = any('test' in f.lower() for f in files)
+        
+        # Adicionar detalhes específicos por tipo
+        if commit_type == 'feat' and has_python:
+            details.append("Componentes implementados:")
+            components = self._extract_component_names(files)
+            for comp in components[:5]:  # Máximo 5
+                details.append(f"- {comp}")
+        
+        elif commit_type == 'docs' and len(files) > 3:
+            details.append("Áreas documentadas:")
+            areas = self._extract_documentation_areas(files)
+            for area in areas[:5]:
+                details.append(f"- {area}")
+        
+        elif commit_type == 'chore' and has_config:
+            details.append("Configurações incluídas:")
+            if 'mcp' in category.lower():
+                details.append("- Integração MCP")
+            if 'api' in category.lower():
+                details.append("- Configuração de API")
+            if 'optimization' in category.lower():
+                details.append("- Otimizações de sistema")
+        
+        elif commit_type == 'test' and has_tests:
+            test_types = []
+            if any('integration' in f.lower() for f in files):
+                test_types.append("- Testes de integração end-to-end")
+            if any('unit' in f.lower() for f in files):
+                test_types.append("- Testes unitários de componentes")
+            if any('performance' in f.lower() for f in files):
+                test_types.append("- Testes de performance e carga")
+            
+            if test_types:
+                details.append("Tipos de teste:")
+                details.extend(test_types)
+        
+        return details
+    
+    def _extract_component_names(self, files: List[str]) -> List[str]:
+        """Extrai nomes de componentes dos arquivos."""
+        components = set()
+        for f in files:
+            name = Path(f).stem
+            # Remover prefixos comuns
+            name = name.replace('test_', '').replace('_test', '')
+            # Converter para título
+            name = name.replace('_', ' ').title()
+            if len(name) > 3:  # Ignorar nomes muito curtos
+                components.add(name)
+        return sorted(components)
+    
+    def _extract_documentation_areas(self, files: List[str]) -> List[str]:
+        """Extrai áreas de documentação."""
+        areas = set()
+        for f in files:
+            parts = Path(f).parts
+            if len(parts) > 1:
+                # Pegar diretório principal
+                area = parts[1] if parts[0] == 'docs' else parts[0]
+                area = area.replace('_', ' ').replace('-', ' ').title()
+                areas.add(area)
+        return sorted(areas)
     
     def _get_references(
         self, 
