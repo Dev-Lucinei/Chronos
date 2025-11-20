@@ -23,4 +23,4 @@ class DuplicationReport:
     project_root: str
     scan_timestamp: datetime = field(default_factory=datetime.now)
     total_files_scanned: int = 0
-    exact_duplicates: List[Duplicati
+    exact_duplicates: List[Duplicati]

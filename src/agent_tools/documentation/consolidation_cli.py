@@ -61,11 +61,32 @@ def scan_directory_for_docs(directory: Path) -> List[Tuple[DocumentInfo, str]]:
             elif 'spec' in path_str or 'requirement' in path_str:
                 doc_type = DocumentType.SPECIFICATION
             
+            from agent_tools.documentation.models import CategoryType
+            from datetime import datetime
+            import os
+            
+            # Determinar categoria baseada no caminho
+            category = CategoryType.MISC
+            path_str = str(md_file).lower()
+            
+            if 'user' in path_str or 'usuario' in path_str:
+                category = CategoryType.USER
+            elif 'tech' in path_str or 'tecnica' in path_str or 'api' in path_str:
+                category = CategoryType.TECHNICAL
+            elif 'spec' in path_str or 'especificacoes' in path_str:
+                category = CategoryType.SPECS
+            elif 'executive' in path_str or 'executivo' in path_str:
+                category = CategoryType.EXECUTIVE
+            elif 'contrib' in path_str:
+                category = CategoryType.CONTRIBUTING
+            
             # Criar DocumentInfo
             doc_info = DocumentInfo(
                 path=str(md_file.relative_to(directory)),
                 title=md_file.stem.replace('_', ' ').replace('-', ' ').title(),
                 doc_type=doc_type,
+                category=category,
+                last_modified=datetime.fromtimestamp(os.path.getmtime(md_file)),
                 size=len(content)
             )
             

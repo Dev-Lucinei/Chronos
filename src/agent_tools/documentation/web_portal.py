@@ -32,7 +32,7 @@ class DocumentationWebPortal:
     documentação através de uma interface web responsiva.
     """
 
-    def __init__(self, base_path: str = "docs", 
+    def __init__(self, base_path: str = "docs",
                  inventory: Optional[DocumentationInventory] = None):
         """
         Inicializa o portal web.
@@ -57,7 +57,6 @@ class DocumentationWebPortal:
         # Setup routes
         self._setup_routes()
         self._create_static_files()
-    
     def _setup_routes(self):
         """Configura as rotas FastAPI para o portal web."""
 
@@ -91,11 +90,41 @@ class DocumentationWebPortal:
 
             content = self.portal.generate_category_index(category_type)
             navigation = self.portal.navigation_structure
-            breadcrumbs = self.portal.generate_breadcrumbs(f"/{category}")
-            sidebar_items = self.portal.get_sidebar_navigation(f"/{category}")
+            
+            path = f"/category/{category}"
+            breadcrumbs = self.portal.generate_breadcrumbs(path)
+            sidebar_items = self.portal.get_sidebar_navigation(path)
 
             html_content = self._generate_html_page(
                 title=f"Documentação {category.title()}",
+                content=content,
+                navigation=navigation,
+                breadcrumbs=breadcrumbs,
+                sidebar_items=sidebar_items
+            )
+
+            return HTMLResponse(content=html_content)
+        
+        @self.app.get("/category/{category}/{subcategory}", response_class=HTMLResponse)
+        async def subcategory_page(category: str, subcategory: str):
+            """Página de subcategoria."""
+            try:
+                category_type = CategoryType(category.upper())
+            except ValueError as exc:
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Categoria '{category}' não encontrada"
+                ) from exc
+
+            content = self.portal.generate_category_index(category_type)
+            navigation = self.portal.navigation_structure
+            
+            path = f"/category/{category}/{subcategory}"
+            breadcrumbs = self.portal.generate_breadcrumbs(path)
+            sidebar_items = self.portal.get_sidebar_navigation(path)
+
+            html_content = self._generate_html_page(
+                title=f"Documentação {category.title()} - {subcategory.title()}",
                 content=content,
                 navigation=navigation,
                 breadcrumbs=breadcrumbs,

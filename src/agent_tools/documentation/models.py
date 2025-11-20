@@ -16,6 +16,7 @@ import json
 class DocumentType(Enum):
     """Types of documentation supported by the system."""
     API = "api"
+    API_REFERENCE = "api_reference"
     ARCHITECTURE = "architecture"
     IMPLEMENTATION = "implementation"
     USER_GUIDE = "user_guide"
@@ -32,6 +33,8 @@ class DocumentType(Enum):
     PROCESSES = "processes"
     CHANGELOG = "changelog"
     README = "readme"
+    SPECIFICATION = "specification"
+    GENERAL = "general"
     MISC = "misc"
 
 

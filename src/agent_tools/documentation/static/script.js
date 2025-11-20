@@ -24,7 +24,6 @@ document.addEventListener('DOMContentLoaded', function() {
     if (searchQuery && window.location.pathname === '/search') {
         highlightSearchTerms(searchQuery);
     }
-    
     // Smooth scrolling for anchor links (useful for TOC)
     document.querySelectorAll('.sidebar a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -48,28 +47,27 @@ function highlightSearchTerms(query) {
 
     // Seleciona o conteúdo que deve ser destacado
     const content = document.querySelector('.content');
-    
     if (!content) return;
-    
-    // Cria um TreeWalker para percorrer apenas nós de texto, evitando tags de script/estilo/etc.
+
+    // Cria TreeWalker para percorrer apenas nós de texto, evitando script/estilo
     const walker = document.createTreeWalker(
         content,
         NodeFilter.SHOW_TEXT,
-        // Filtra nós de texto que não estejam dentro de tags que não devem ser modificadas
+        // Filtra nós de texto que não estejam dentro de tags não modificáveis
         { acceptNode: (node) => {
             const parentTagName = node.parentNode.tagName;
-            // Não modifica texto dentro de <code> ou <mark> (se já tiver sido destacado)
-            if (parentTagName === 'CODE' || parentTagName === 'MARK' || parentTagName === 'STYLE' || parentTagName === 'SCRIPT') {
+            // Não modifica texto dentro de <code> ou <mark> (se já destacado)
+            if (parentTagName === 'CODE' || parentTagName === 'MARK' ||
+                parentTagName === 'STYLE' || parentTagName === 'SCRIPT') {
                 return NodeFilter.FILTER_REJECT;
             }
             return NodeFilter.FILTER_ACCEPT;
         }},
         false
     );
-    
     const textNodes = [];
     let node;
-    
+
     while (node = walker.nextNode()) {
         textNodes.push(node);
     }
@@ -80,12 +78,11 @@ function highlightSearchTerms(query) {
         
         terms.forEach(term => {
             // Cria regex para substituir o termo, ignorando caso
-            const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\]/g, '\$&')})`, 'gi');
+            const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\$&')})`, 'gi');
             highlightedText = highlightedText.replace(regex, '<mark>$1</mark>');
         });
-        
         if (highlightedText !== text) {
-            // Se houve substituição, substitui o nó de texto por um span contendo o HTML destacado
+            // Se houve substituição, substitui nó de texto por span com HTML destacado
             const span = document.createElement('span');
             span.innerHTML = highlightedText;
             textNode.parentNode.replaceChild(span, textNode);

@@ -90,18 +90,18 @@ class DocumentationPortal:
         # Technical Documentation
         technical_nav = NavigationItem(
             title="Documentação Técnica",
-            path="/technical",
+            path="/category/technical",
             category=CategoryType.TECHNICAL,
             description="Documentação de API, guias de arquitetura e detalhes de implementação",
             icon="🔧"
         )
         
         technical_nav.children = [
-            NavigationItem("Referência da API", "/technical/api", CategoryType.TECHNICAL, 
+            NavigationItem("Referência da API", "/category/technical/api", CategoryType.TECHNICAL, 
                          description="Documentação completa da API e referência"),
-            NavigationItem("Arquitetura", "/technical/architecture", CategoryType.TECHNICAL,
+            NavigationItem("Arquitetura", "/category/technical/architecture", CategoryType.TECHNICAL,
                          description="Arquitetura do sistema e padrões de design"),
-            NavigationItem("Implementação", "/technical/implementation", CategoryType.TECHNICAL,
+            NavigationItem("Implementação", "/category/technical/implementation", CategoryType.TECHNICAL,
                          description="Guias de implementação e exemplos de código")
         ]
         navigation.append(technical_nav)
@@ -109,18 +109,18 @@ class DocumentationPortal:
         # User Documentation
         user_nav = NavigationItem(
             title="Documentação do Usuário",
-            path="/user",
+            path="/category/user",
             category=CategoryType.USER,
             description="Guias do usuário, tutoriais e solução de problemas",
             icon="👤"
         )
         
         user_nav.children = [
-            NavigationItem("Primeiros Passos", "/user/guides", CategoryType.USER,
+            NavigationItem("Primeiros Passos", "/category/user/guides", CategoryType.USER,
                          description="Guias de início rápido e uso básico"),
-            NavigationItem("Tutoriais", "/user/tutorials", CategoryType.USER,
+            NavigationItem("Tutoriais", "/category/user/tutorials", CategoryType.USER,
                          description="Tutoriais passo a passo e exemplos"),
-            NavigationItem("Solução de Problemas", "/user/troubleshooting", CategoryType.USER,
+            NavigationItem("Solução de Problemas", "/category/user/troubleshooting", CategoryType.USER,
                          description="Problemas comuns e soluções")
         ]
         navigation.append(user_nav)
@@ -128,18 +128,18 @@ class DocumentationPortal:
         # Specifications
         specs_nav = NavigationItem(
             title="Especificações",
-            path="/specs",
+            path="/category/specs",
             category=CategoryType.SPECS,
             description="Requisitos, documentos de design e especificações de tarefas",
             icon="📋"
         )
         
         specs_nav.children = [
-            NavigationItem("Requisitos", "/specs/requirements", CategoryType.SPECS,
+            NavigationItem("Requisitos", "/category/specs/requirements", CategoryType.SPECS,
                          description="Requisitos de funcionalidades e critérios de aceitação"),
-            NavigationItem("Documentos de Design", "/specs/design", CategoryType.SPECS,
+            NavigationItem("Documentos de Design", "/category/specs/design", CategoryType.SPECS,
                          description="Design do sistema e especificações de arquitetura"),
-            NavigationItem("Listas de Tarefas", "/specs/tasks", CategoryType.SPECS,
+            NavigationItem("Listas de Tarefas", "/category/specs/tasks", CategoryType.SPECS,
                          description="Tarefas de implementação e planejamento de projeto")
         ]
         navigation.append(specs_nav)
@@ -147,18 +147,18 @@ class DocumentationPortal:
         # Executive Documentation
         executive_nav = NavigationItem(
             title="Documentação Executiva",
-            path="/executive",
+            path="/category/executive",
             category=CategoryType.EXECUTIVE,
             description="Relatórios, resumos e roadmaps do projeto",
             icon="📊"
         )
         
         executive_nav.children = [
-            NavigationItem("Relatórios", "/executive/reports", CategoryType.EXECUTIVE,
+            NavigationItem("Relatórios", "/category/executive/reports", CategoryType.EXECUTIVE,
                          description="Relatórios do projeto e atualizações de status"),
-            NavigationItem("Resumos", "/executive/summaries", CategoryType.EXECUTIVE,
+            NavigationItem("Resumos", "/category/executive/summaries", CategoryType.EXECUTIVE,
                          description="Resumos executivos e visões gerais"),
-            NavigationItem("Roadmap", "/executive/roadmap", CategoryType.EXECUTIVE,
+            NavigationItem("Roadmap", "/category/executive/roadmap", CategoryType.EXECUTIVE,
                          description="Roadmap do projeto e planejamento futuro")
         ]
         navigation.append(executive_nav)
@@ -166,18 +166,18 @@ class DocumentationPortal:
         # Contributing
         contributing_nav = NavigationItem(
             title="Contribuição",
-            path="/contributing",
+            path="/category/contributing",
             category=CategoryType.CONTRIBUTING,
             description="Diretrizes, templates e processos para contribuidores",
             icon="🤝"
         )
         
         contributing_nav.children = [
-            NavigationItem("Diretrizes", "/contributing/guidelines", CategoryType.CONTRIBUTING,
+            NavigationItem("Diretrizes", "/category/contributing/guidelines", CategoryType.CONTRIBUTING,
                          description="Diretrizes de contribuição e padrões"),
-            NavigationItem("Templates", "/contributing/templates", CategoryType.CONTRIBUTING,
+            NavigationItem("Templates", "/category/contributing/templates", CategoryType.CONTRIBUTING,
                          description="Templates de documentos e exemplos"),
-            NavigationItem("Processos", "/contributing/processes", CategoryType.CONTRIBUTING,
+            NavigationItem("Processos", "/category/contributing/processes", CategoryType.CONTRIBUTING,
                          description="Processos de desenvolvimento e revisão")
         ]
         navigation.append(contributing_nav)
@@ -230,15 +230,15 @@ class DocumentationPortal:
             List of relevant sidebar navigation items
         """
         # Determine current category from path
-        if current_path.startswith("/technical"):
+        if current_path.startswith("/category/technical"):
             category = CategoryType.TECHNICAL
-        elif current_path.startswith("/user"):
+        elif current_path.startswith("/category/user"):
             category = CategoryType.USER
-        elif current_path.startswith("/specs"):
+        elif current_path.startswith("/category/specs"):
             category = CategoryType.SPECS
-        elif current_path.startswith("/executive"):
+        elif current_path.startswith("/category/executive"):
             category = CategoryType.EXECUTIVE
-        elif current_path.startswith("/contributing"):
+        elif current_path.startswith("/category/contributing"):
             category = CategoryType.CONTRIBUTING
         else:
             return []
@@ -260,7 +260,11 @@ class DocumentationPortal:
         Returns:
             Conteúdo Markdown para a página de índice
         """
-        category_docs = self.inventory.get_documents_by_category(category)
+        if self.inventory:
+            category_docs = self.inventory.get_documents_by_category(category)
+        else:
+            category_docs = []
+            
         category_name = category.value.replace("_", " ").title()
         
         content = f"# Documentação {category_name}\n\n"
@@ -294,9 +298,9 @@ class DocumentationPortal:
             content += f"## {type_name}\n\n"
             
             for doc in sorted(docs, key=lambda d: d.title):
-                # Create relative link
-                rel_path = os.path.relpath(doc.path, self.base_path)
-                content += f"- [{doc.title}]({rel_path})\n"
+                # Create relative link using /document/ route
+                rel_path = doc.path.replace('\\', '/').replace('docs/', '')
+                content += f"- [{doc.title}](/document/{rel_path})\n"
             
             content += "\n"
         
@@ -313,8 +317,12 @@ class DocumentationPortal:
         content += "Bem-vindo ao portal abrangente de documentação do projeto Agent Tools Toolkit.\n\n"
         
         # Add overview statistics
-        total_docs = self.inventory.total_files
-        total_size_mb = self.inventory.total_size / (1024 * 1024)
+        if self.inventory:
+            total_docs = self.inventory.total_files
+            total_size_mb = self.inventory.total_size / (1024 * 1024)
+        else:
+            total_docs = 0
+            total_size_mb = 0
         
         content += f"## Visão Geral\n\n"
         content += f"- **Total de Documentos:** {total_docs}\n"
@@ -417,7 +425,7 @@ class DocumentationPortal:
             
             for doc in sorted(category_docs, key=lambda d: d.title):
                 rel_path = os.path.relpath(doc.path, self.base_path)
-                content += f"### [{doc.title}]({rel_path})\n\n"
+                content += f"### [{doc.title}](/document/{rel_path})\n\n"
                 
                 # Add cross-reference summary
                 refs = self.cross_ref_system.get_cross_references(doc.path)
@@ -496,8 +504,20 @@ class DocumentationPortal:
         Raises:
             FileNotFoundError: Se o documento não for encontrado
         """
-        # Construir caminho completo
-        full_path = self.base_path / path
+        # Buscar documento no inventário primeiro
+        doc_info = None
+        if self.inventory:
+            for doc in self.inventory.get_all_documents():
+                if doc.path.replace('\\', '/').endswith(path.replace('\\', '/')):
+                    doc_info = doc
+                    break
+        
+        if doc_info:
+            # Usar caminho do inventário
+            full_path = Path(doc_info.path)
+        else:
+            # Fallback para caminho relativo
+            full_path = self.base_path / path
         
         if not full_path.exists():
             raise FileNotFoundError(f"Documento não encontrado: {path}")
@@ -507,25 +527,17 @@ class DocumentationPortal:
             with open(full_path, 'r', encoding='utf-8') as f:
                 content = f.read()
         except UnicodeDecodeError:
-            # Tentar com outras codificações se UTF-8 falhar
             try:
                 with open(full_path, 'r', encoding='latin-1') as f:
                     content = f.read()
             except Exception as e:
                 raise Exception(f"Erro ao ler arquivo {path}: {e}")
         
-        # Extrair título do conteúdo (primeiro header H1 ou nome do arquivo)
-        title = self._extract_title_from_content(content, path)
-        
-        # Buscar informações do documento no inventário
-        doc_info = None
-        for doc in self.inventory.get_all_documents():
-            if doc.path == str(full_path) or doc.path.endswith(path):
-                doc_info = doc
-                break
-        
-        # Obter relacionamentos
-        relationships = self.get_document_relationships(path)
+        # Usar título do inventário ou extrair do conteúdo
+        if doc_info:
+            title = doc_info.title
+        else:
+            title = self._extract_title_from_content(content, path)
         
         return {
             'title': title,
@@ -536,7 +548,7 @@ class DocumentationPortal:
             'last_modified': datetime.fromtimestamp(full_path.stat().st_mtime) if full_path.exists() else None,
             'category': doc_info.category.value if doc_info else 'misc',
             'doc_type': doc_info.doc_type.value if doc_info else 'unknown',
-            'relationships': relationships
+            'relationships': {}
         }
     
     def _extract_title_from_content(self, content: str, path: str) -> str:

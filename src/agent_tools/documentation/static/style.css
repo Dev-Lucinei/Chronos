@@ -124,7 +124,7 @@ body {
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     height: fit-content;
-    position: sticky; /* Mantém o sidebar visível ao rolar */
+    position: sticky; /* Mantém sidebar visível ao rolar */
     top: 20px;
 }
 
@@ -312,7 +312,7 @@ mark {
     
     .sidebar {
         order: 2;
-        position: static; /* Remove sticky on mobile */
+        position: static; /* Remove sticky em mobile */
     }
     
     .search-box input {
