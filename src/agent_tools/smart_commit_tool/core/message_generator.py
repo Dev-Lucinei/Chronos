@@ -33,40 +33,40 @@ class MessageGenerator:
         # Templates de mensagem por tipo
         self.templates = {
             CommitType.FEAT: {
-                'pt-BR': 'Adicionar {description}',
-                'en-US': 'Add {description}'
+                'pt-BR': 'implementar {description}',
+                'en-US': 'implement {description}'
             },
             CommitType.FIX: {
-                'pt-BR': 'Corrigir {description}',
-                'en-US': 'Fix {description}'
+                'pt-BR': 'corrigir {description}',
+                'en-US': 'fix {description}'
             },
             CommitType.DOCS: {
-                'pt-BR': 'Atualizar documentação: {description}',
-                'en-US': 'Update documentation: {description}'
+                'pt-BR': 'atualizar {description}',
+                'en-US': 'update {description}'
             },
             CommitType.TEST: {
-                'pt-BR': 'Adicionar testes para {description}',
-                'en-US': 'Add tests for {description}'
+                'pt-BR': 'adicionar {description}',
+                'en-US': 'add {description}'
             },
             CommitType.REFACTOR: {
-                'pt-BR': 'Refatorar {description}',
-                'en-US': 'Refactor {description}'
+                'pt-BR': 'refatorar {description}',
+                'en-US': 'refactor {description}'
             },
             CommitType.CHORE: {
-                'pt-BR': 'Atualizar {description}',
-                'en-US': 'Update {description}'
+                'pt-BR': 'atualizar {description}',
+                'en-US': 'update {description}'
             },
             CommitType.CLEANUP: {
-                'pt-BR': 'Remover {description}',
-                'en-US': 'Remove {description}'
+                'pt-BR': 'remover {description}',
+                'en-US': 'remove {description}'
             },
             CommitType.PERF: {
-                'pt-BR': 'Melhorar performance de {description}',
-                'en-US': 'Improve performance of {description}'
+                'pt-BR': 'otimizar performance de {description}',
+                'en-US': 'optimize performance of {description}'
             },
             CommitType.STYLE: {
-                'pt-BR': 'Formatar {description}',
-                'en-US': 'Format {description}'
+                'pt-BR': 'formatar {description}',
+                'en-US': 'format {description}'
             },
         }
     
@@ -154,29 +154,58 @@ class MessageGenerator:
         )
     
     def _generate_description(self, group: CommitGroup, language: str) -> str:
-        """Gera descrição baseada nos arquivos do grupo."""
+        """Gera descrição detalhada baseada nos arquivos do grupo."""
         files = group.files
+        commit_type = group.commit_type
         
         if len(files) == 1:
-            # Arquivo único: usar nome do arquivo
-            filename = files[0].path.split('/')[-1]
-            return filename.replace('_', ' ').replace('.py', '').replace('.js', '')
+            # Arquivo único: descrição mais específica
+            file_path = files[0].path
+            filename = file_path.split('/')[-1]
+            directory = '/'.join(file_path.split('/')[:-1])
+            
+            # Criar descrição baseada no tipo
+            if commit_type == CommitType.FEAT:
+                base_name = filename.replace('_', ' ').replace('.py', '').replace('.js', '')
+                return f"{base_name} ({directory})" if directory else base_name
+            elif commit_type == CommitType.TEST:
+                test_name = filename.replace('test_', '').replace('_test', '').replace('.py', '').replace('_', ' ')
+                return f"testes para {test_name}"
+            elif commit_type == CommitType.DOCS:
+                return f"documentação em {filename}"
+            else:
+                return filename
         
-        # Múltiplos arquivos: usar diretório ou funcionalidade
+        # Múltiplos arquivos: descrição baseada no contexto
         if 'directory:' in group.related_by:
             directory = group.related_by.split(':')[1]
             parts = directory.split('/')
-            return parts[-1] if parts[-1] else parts[-2] if len(parts) > 1 else 'arquivos'
+            component = parts[-1] if parts[-1] else parts[-2] if len(parts) > 1 else 'componente'
+            
+            # Descrição específica por tipo
+            if commit_type == CommitType.FEAT:
+                return f"sistema completo de {component} ({len(files)} arquivos)"
+            elif commit_type == CommitType.TEST:
+                return f"suite de testes para {component} ({len(files)} arquivos)"
+            elif commit_type == CommitType.DOCS:
+                return f"documentação do {component} ({len(files)} arquivos)"
+            elif commit_type == CommitType.REFACTOR:
+                return f"refatoração do módulo {component} ({len(files)} arquivos)"
+            else:
+                return f"{component} ({len(files)} arquivos)"
         
         if group.related_by == 'feature_with_tests':
-            return 'nova funcionalidade com testes' if language == 'pt-BR' else 'new feature with tests'
+            if language == 'pt-BR':
+                return f'implementação completa com {len(files)} arquivos (código + testes)'
+            else:
+                return f'complete implementation with {len(files)} files (code + tests)'
         
-        # Padrão: contar arquivos
+        # Padrão: descrever mudanças
         count = len(files)
         if language == 'pt-BR':
-            return f'{count} arquivos'
+            return f'{count} componentes do sistema'
         else:
-            return f'{count} files'
+            return f'{count} system components'
     
     def _generate_body(self, group: CommitGroup, language: str) -> str:
         """Gera corpo da mensagem listando arquivos modificados."""

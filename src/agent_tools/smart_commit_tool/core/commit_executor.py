@@ -5,6 +5,7 @@ Este módulo executa commits de forma segura e controlada,
 com suporte a dry-run, rollback e execução em lote.
 """
 
+import os
 import time
 from typing import List, Optional
 
@@ -51,7 +52,25 @@ class CommitExecutor:
             return
         
         try:
-            self.repo.index.add(file_paths)
+            # Separar arquivos existentes de deletados
+            existing_files = []
+            deleted_files = []
+            
+            for file_path in file_paths:
+                full_path = os.path.join(self.repo_path, file_path)
+                if os.path.exists(full_path):
+                    existing_files.append(file_path)
+                else:
+                    deleted_files.append(file_path)
+            
+            # Adicionar arquivos existentes
+            if existing_files:
+                self.repo.index.add(existing_files)
+            
+            # Adicionar arquivos deletados (usando remove)
+            if deleted_files:
+                self.repo.index.remove(deleted_files, working_tree=True)
+                
         except GitCommandError as e:
             raise GitError(f"Erro ao adicionar arquivos ao staging: {e}")
     
