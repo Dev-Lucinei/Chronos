@@ -1,12 +1,15 @@
 :root {
-  --bg-color: #1e1e1e;
+  --bg-color: #1f2428;
   --fg-color: #d4d4d4;
-  --panel-bg: #252526;
-  --border-color: #3c3c3c;
+  --panel-bg: #24292e;
+  --border-color: #444c56;
   --accent-color: #007fd4;
-  --activity-bar-bg: #333333;
+  --activity-bar-bg: #24292e;
+  --header-bg: #24292e;
   --status-bar-bg: #007fd4;
   --status-bar-fg: #ffffff;
+  --tab-active-bg: #1f2428;
+  --tab-inactive-bg: #2d333b;
 }
 
 body.light {
@@ -16,8 +19,11 @@ body.light {
   --border-color: #e4e4e4;
   --accent-color: #007fd4;
   --activity-bar-bg: #2c2c2c;
+  --header-bg: #f3f3f3;
   --status-bar-bg: #007fd4;
   --status-bar-fg: #ffffff;
+  --tab-active-bg: #ffffff;
+  --tab-inactive-bg: #ececec;
 }
 
 body.high-contrast {
@@ -27,8 +33,11 @@ body.high-contrast {
   --border-color: #ffffff;
   --accent-color: #ffff00;
   --activity-bar-bg: #000000;
+  --header-bg: #000000;
   --status-bar-bg: #000000;
   --status-bar-fg: #ffffff;
+  --tab-active-bg: #000000;
+  --tab-inactive-bg: #000000;
 }
 
 body {
@@ -38,4 +47,28 @@ body {
   background-color: var(--bg-color);
   color: var(--fg-color);
   overflow: hidden;
+}
+
+/* Global Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 5px;
+  border: 2px solid var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg-color);
 }
