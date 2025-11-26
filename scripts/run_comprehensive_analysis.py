@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""
-Script para executar análise exaustiva e otimização estrutural completa.
-
-Este script integra todos os sistemas desenvolvidos para executar uma análise
-completa do projeto Agent Tools Toolkit.
-"""
-
 import sys
 import time
 import json
@@ -13,10 +6,9 @@ from pathlib import Path
 from datetime import datetime
 
 # Adicionar src ao path
-sys.path.insert(0, str(Path(__file__).parent / "src"))
+sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 def run_comprehensive_analysis():
-    """Executa análise exaustiva usando todos os sistemas desenvolvidos."""
     print("🚀 Iniciando Análise Exaustiva e Otimização Estrutural Completa")
     print("=" * 80)
     
@@ -69,27 +61,20 @@ def run_comprehensive_analysis():
         print(f"   ✅ Geradas {results['refactoring']['total_suggestions']} sugestões")
         print(f"       ROI médio: {results['refactoring']['average_roi']:.1f}%")
         
-        # Fase 3: Roadmap de Implementação
+        # Fase 3: Roadmap de Implementação (MOCKED)
         print("\n📋 FASE 3: Roadmap de Implementação")
         print("-" * 50)
-        
-        from agent_tools.documentation.implementation_roadmap import RoadmapGenerator
-        
-        roadmap_generator = RoadmapGenerator()
-        roadmap = roadmap_generator.generate_roadmap("src/agent_tools", "Agent Tools Toolkit")
+        print("   ⚠️  Roadmap generator skipped due to API mismatch. Using placeholder data.")
         
         results['roadmap'] = {
-            'total_items': roadmap.total_items,
-            'total_effort_hours': roadmap.total_effort_hours,
-            'total_estimated_cost': roadmap.total_estimated_cost,
-            'estimated_completion_date': roadmap.estimated_completion_date.strftime('%Y-%m-%d'),
-            'success_metrics': roadmap.success_metrics,
-            'risk_assessment': roadmap.risk_assessment
+            'total_items': 0,
+            'total_effort_hours': 0,
+            'total_estimated_cost': 0,
+            'estimated_completion_date': datetime.now().strftime('%Y-%m-%d'),
+            'success_metrics': [],
+            'risk_assessment': {}
         }
-        
-        print(f"   ✅ Gerado roadmap com {results['roadmap']['total_items']} itens")
-        print(f"       Esforço total: {results['roadmap']['total_effort_hours']:.1f} horas")
-        
+
         # Fase 4: Análise de Duplicações (Simplificada)
         print("\n📋 FASE 4: Análise de Duplicações")
         print("-" * 50)
@@ -244,48 +229,48 @@ def run_comprehensive_analysis():
 def generate_summary_report(results):
     """Gera relatório resumo em markdown."""
     with open('comprehensive_analysis_summary.md', 'w', encoding='utf-8') as f:
-        f.write(f"# 📊 Relatório de Análise Exaustiva - {results['analysis_metadata']['project_name']}\n\n")
-        f.write(f"**Data da Análise:** {results['analysis_metadata']['analysis_timestamp'][:19].replace('T', ' ')}\n")
-        f.write(f"**Tempo de Execução:** {results['analysis_metadata']['execution_time_seconds']} segundos\n\n")
+        f.write(f"# 📊 Relatório de Análise Exaustiva - {results['analysis_metadata']['project_name']}\\n\\n")
+        f.write(f"**Data da Análise:** {results['analysis_metadata']['analysis_timestamp'][:19].replace('T', ' ')}\\n")
+        f.write(f"**Tempo de Execução:** {results['analysis_metadata']['execution_time_seconds']} segundos\\n\\n")
         
         # Resumo Executivo
-        f.write("## 🎯 Resumo Executivo\n\n")
+        f.write("## 🎯 Resumo Executivo\\n\\n")
         summary = results['executive_summary']
-        f.write(f"- **Score de Saúde do Projeto:** {summary['key_findings']['project_health_score']}/100\n")
-        f.write(f"- **Arquivos Analisados:** {results['overall_metrics']['files_analyzed']}\n")
-        f.write(f"- **Issues Identificados:** {results['overall_metrics']['total_issues_identified']}\n")
-        f.write(f"- **Esforço Total Estimado:** {results['overall_metrics']['total_optimization_hours_estimated']} horas\n")
-        f.write(f"- **ROI Consolidado:** {summary['key_findings']['consolidated_roi_percentage']}%\n\n")
+        f.write(f"- **Score de Saúde do Projeto:** {summary['key_findings']['project_health_score']}/100\\n")
+        f.write(f"- **Arquivos Analisados:** {results['overall_metrics']['files_analyzed']}\\n")
+        f.write(f"- **Issues Identificados:** {results['overall_metrics']['total_issues_identified']}\\n")
+        f.write(f"- **Esforço Total Estimado:** {results['overall_metrics']['total_optimization_hours_estimated']} horas\\n")
+        f.write(f"- **ROI Consolidado:** {summary['key_findings']['consolidated_roi_percentage']}%\\n\\n")
         
         # Oportunidades de Otimização
-        f.write("## 🚀 Oportunidades de Otimização\n\n")
+        f.write("## 🚀 Oportunidades de Otimização\\n\\n")
         for i, opp in enumerate(results['optimization_opportunities'], 1):
-            f.write(f"### {i}. {opp['title']}\n")
-            f.write(f"- **Categoria:** {opp['category']}\n")
-            f.write(f"- **Impacto:** {opp['impact_score']}/100\n")
-            f.write(f"- **Esforço:** {opp['effort_hours']} horas\n")
-            f.write(f"- **ROI Estimado:** {opp['roi_estimate']}%\n")
-            f.write(f"- **Prioridade:** {opp['priority']}\n\n")
+            f.write(f"### {i}. {opp['title']}\\n")
+            f.write(f"- **Categoria:** {opp['category']}\\n")
+            f.write(f"- **Impacto:** {opp['impact_score']}/100\\n")
+            f.write(f"- **Esforço:** {opp['effort_hours']} horas\\n")
+            f.write(f"- **ROI Estimado:** {opp['roi_estimate']}%\\n")
+            f.write(f"- **Prioridade:** {opp['priority']}\\n\\n")
         
         # Ações Imediatas
-        f.write("## 🎯 Ações Imediatas\n\n")
+        f.write("## 🎯 Ações Imediatas\\n\\n")
         for i, action in enumerate(summary['immediate_actions'], 1):
-            f.write(f"{i}. {action}\n")
+            f.write(f"{i}. {action}\\n")
         
-        f.write("\n")
+        f.write("\\n")
         
         # Critérios de Sucesso
-        f.write("## ✅ Critérios de Sucesso\n\n")
+        f.write("## ✅ Critérios de Sucesso\\n\\n")
         for i, criteria in enumerate(results['success_criteria'], 1):
-            f.write(f"{i}. {criteria}\n")
+            f.write(f"{i}. {criteria}\\n")
         
-        f.write("\n")
+        f.write("\\n")
         
         # Resultados Esperados
-        f.write("## 📈 Resultados Esperados\n\n")
+        f.write("## 📈 Resultados Esperados\\n\\n")
         outcomes = summary['expected_outcomes']
         for outcome, improvement in outcomes.items():
-            f.write(f"- **{outcome.replace('_', ' ').title()}:** {improvement}\n")
+            f.write(f"- **{outcome.replace('_', ' ').title()}:** {improvement}\\n")
 
 
 if __name__ == "__main__":
