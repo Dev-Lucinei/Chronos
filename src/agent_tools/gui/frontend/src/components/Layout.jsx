@@ -6,6 +6,7 @@ import StatusBar from './StatusBar';
 import ChatPanel from './ChatPanel';
 import ErrorBoundary from './ErrorBoundary';
 import AIResultPanel from './AIResultPanel';
+import Header from './Header';
 import './Layout.css';
 
 import Terminal from './Terminal';
@@ -28,10 +29,6 @@ const Layout = () => {
     return saved ? JSON.parse(saved) : [];
   });
   const [activeEditorId, setActiveEditorId] = useState(() => localStorage.getItem('ide_activeEditorId'));
-  const [isChatOpen, setIsChatOpen] = useState(() => {
-    const saved = localStorage.getItem('ide_chatOpen');
-    return saved !== null ? JSON.parse(saved) : false;
-  });
   const [aiResult, setAiResult] = useState(null);
   const [showAiResult, setShowAiResult] = useState(false);
 
@@ -40,6 +37,9 @@ const Layout = () => {
   const terminalRef = useRef(null);
   const isResizingSidebar = useRef(false);
   const isResizingTerminal = useRef(false);
+
+  // Sidebar Visibility State
+  const [isSidebarVisible, setIsSidebarVisible] = useState(true);
 
   // Persistence Effects
   useEffect(() => localStorage.setItem('ide_activeView', activeView), [activeView]);
@@ -53,7 +53,6 @@ const Layout = () => {
   // Save dimensions on change (debounced ideally, but simple effect works for now)
   useEffect(() => localStorage.setItem('ide_sidebarWidth', sidebarWidth), [sidebarWidth]);
   useEffect(() => localStorage.setItem('ide_terminalHeight', terminalHeight), [terminalHeight]);
-  useEffect(() => localStorage.setItem('ide_chatOpen', JSON.stringify(isChatOpen)), [isChatOpen]);
 
   const handleSelectTool = (tool) => {
     const existingTab = openEditors.find(tab => tab.type === 'tool' && tab.id === tool.id);
@@ -92,6 +91,10 @@ const Layout = () => {
 
   const handleSelectTab = (tabId) => {
     setActiveEditorId(tabId);
+  };
+
+  const toggleSidebar = () => {
+    setIsSidebarVisible(!isSidebarVisible);
   };
 
   // Resizing Logic
@@ -140,25 +143,28 @@ const Layout = () => {
 
   return (
     <div className="layout-container">
+      <Header onAction={setActiveView} onToggleSidebar={toggleSidebar} />
       <div className="main-area">
         <ActivityBar 
           activeView={activeView} 
           onViewSelect={setActiveView}
-          onChatToggle={() => setIsChatOpen(!isChatOpen)}
-          isChatOpen={isChatOpen}
         />
         
-        <div style={{ width: sidebarWidth, display: 'flex', flexDirection: 'column' }}>
-          <ErrorBoundary componentName="SidePanel">
-            <SidePanel 
-              activeView={activeView} 
-              onSelectTool={handleSelectTool} 
-              onFileSelect={handleSelectFile}
-            />
-          </ErrorBoundary>
-        </div>
+        {isSidebarVisible && (
+          <div style={{ width: sidebarWidth, display: 'flex', flexDirection: 'column' }}>
+            <ErrorBoundary componentName="SidePanel">
+              <SidePanel 
+                activeView={activeView} 
+                onSelectTool={handleSelectTool} 
+                onFileSelect={handleSelectFile}
+              />
+            </ErrorBoundary>
+          </div>
+        )}
         
-        <div className="resizer-vertical" onMouseDown={startResizingSidebar} />
+        {isSidebarVisible && (
+          <div className="resizer-vertical" onMouseDown={startResizingSidebar} />
+        )}
 
         <div className="content-area">
           <ErrorBoundary componentName="Editor">
@@ -192,16 +198,6 @@ const Layout = () => {
         </div>
       </div>
       <StatusBar onToggleTerminal={() => setShowTerminal(!showTerminal)} />
-      <ErrorBoundary componentName="ChatPanel">
-        <ChatPanel 
-          isOpen={isChatOpen} 
-          onClose={() => setIsChatOpen(false)}
-          onAiResult={(result) => {
-            setAiResult(result);
-            setShowAiResult(true);
-          }}
-        />
-      </ErrorBoundary>
       <AIResultPanel 
         isOpen={showAiResult}
         onClose={() => setShowAiResult(false)}

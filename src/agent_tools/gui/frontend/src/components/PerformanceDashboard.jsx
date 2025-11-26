@@ -13,7 +13,7 @@ import './PerformanceDashboard.css';
  * - Histórico de operações
  */
 const PerformanceDashboard = ({ enabled = true, compact = false }) => {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [operationLog, setOperationLog] = useState([]);
   
   const metrics = usePerformanceMonitor({ 
@@ -24,6 +24,7 @@ const PerformanceDashboard = ({ enabled = true, compact = false }) => {
 
   // Atalho de teclado para toggle (Ctrl+Shift+P)
   useEffect(() => {
+    if (compact) return; // Desabilitar toggle no modo compacto
     const handleKeyPress = (e) => {
       if (e.ctrlKey && e.shiftKey && e.key === 'P') {
         e.preventDefault();
@@ -33,7 +34,7 @@ const PerformanceDashboard = ({ enabled = true, compact = false }) => {
 
     window.addEventListener('keydown', handleKeyPress);
     return () => window.removeEventListener('keydown', handleKeyPress);
-  }, []);
+  }, [compact]);
 
   // Adicionar operação ao log
   const logOperation = (operation) => {
@@ -114,12 +115,6 @@ const PerformanceDashboard = ({ enabled = true, compact = false }) => {
             {avgLatency.toFixed(0)}ms
           </span>
           {isJanky && <span className="perf-warning">⚠️</span>}
-          <button 
-            className="perf-close"
-            onClick={() => setIsVisible(false)}
-          >
-            ×
-          </button>
         </div>
         {renderFPSChart()}
       </div>

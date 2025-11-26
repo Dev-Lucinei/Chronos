@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import FileExplorer from './FileExplorer';
 import SearchPanel from './SearchPanel';
 import SettingsPanel from './SettingsPanel';
+import PerformanceDashboard from './PerformanceDashboard';
+import ChatPanel from './ChatPanel';
 import './SidePanel.css';
 
 const SidePanel = ({ activeView, onSelectTool, onFileSelect }) => {
@@ -31,6 +33,8 @@ const SidePanel = ({ activeView, onSelectTool, onFileSelect }) => {
         <span>
           {activeView === 'explorer' ? 'EXPLORER' : 
            activeView === 'search' ? 'SEARCH' : 
+           activeView === 'performance' ? 'PERFORMANCE' :
+           activeView === 'chat' ? 'AI CHAT' :
            activeView === 'settings' ? 'SETTINGS' : 'TOOLS'}
         </span>
         <div className="actions">
@@ -44,6 +48,14 @@ const SidePanel = ({ activeView, onSelectTool, onFileSelect }) => {
         
         {activeView === 'search' && (
           <SearchPanel onFileSelect={onFileSelect} />
+        )}
+
+        {activeView === 'performance' && (
+          <PerformanceDashboard enabled={true} compact={false} />
+        )}
+
+        {activeView === 'chat' && (
+          <ChatPanel isOpen={true} embedded={true} />
         )}
 
         {activeView === 'settings' && (

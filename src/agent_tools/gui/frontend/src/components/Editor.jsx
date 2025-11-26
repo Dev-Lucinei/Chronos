@@ -192,11 +192,12 @@ const FileEditor = ({ file, isActive }) => {
   };
 
   return (
-    <div className="editor-content" style={{ display: isActive ? 'block' : 'none' }}>
+    <div className="editor-content" style={{ display: isActive ? 'block' : 'none', height: '100%' }}>
       {loading ? (
         <div className="loading">Loading file...</div>
       ) : (
         <MonacoEditor
+          key={file.path} // Force re-mount on file change
           height="100%"
           language={getLanguage(file.name)}
           theme="vs-dark"
@@ -207,6 +208,7 @@ const FileEditor = ({ file, isActive }) => {
             fontSize: 14,
             scrollBeyondLastLine: false,
             automaticLayout: true,
+            wordWrap: 'on',
           }}
         />
       )}

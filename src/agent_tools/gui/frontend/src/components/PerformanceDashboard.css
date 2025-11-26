@@ -23,24 +23,17 @@
 }
 
 .perf-dashboard {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 350px;
-  background: rgba(30, 30, 30, 0.95);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  width: 100%;
+  background: rgba(30, 30, 30, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   color: white;
-  z-index: 9999;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   overflow: hidden;
 }
 
 .perf-dashboard.compact {
-  width: 150px;
-  padding: 8px;
+  width: 100%;
+  padding: 12px;
 }
 
 .perf-header {

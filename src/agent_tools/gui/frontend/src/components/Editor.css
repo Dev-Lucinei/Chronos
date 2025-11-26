@@ -1,40 +1,73 @@
 .editor-container {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: var(--vscode-editor-bg);
   height: 100%;
+  width: 100%;
+  background-color: var(--bg-color);
+  overflow: hidden;
 }
 
 .editor-tabs {
-  height: 35px;
-  background-color: var(--vscode-tab-inactive-bg);
   display: flex;
+  background-color: var(--tab-inactive-bg, #2d333b);
   overflow-x: auto;
+  height: 35px;
+  border-bottom: 1px solid var(--border-color);
   flex-shrink: 0;
+}
+
+/* Custom Scrollbar for Tabs */
+.editor-tabs::-webkit-scrollbar {
+  height: 6px;
+}
+
+.editor-tabs::-webkit-scrollbar-track {
+  background: var(--panel-bg);
+}
+
+.editor-tabs::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 3px;
+}
+
+.editor-tabs::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent-color);
 }
 
 .tab {
   display: flex;
   align-items: center;
-  padding: 0 10px;
+  padding: 0 15px;
   min-width: 120px;
   max-width: 200px;
-  background-color: var(--vscode-tab-inactive-bg);
-  color: var(--vscode-fg);
-  border-right: 1px solid var(--vscode-tab-border);
-  cursor: pointer;
+  height: 100%;
   font-size: 13px;
+  color: var(--fg-color);
+  cursor: pointer;
+  border-right: 1px solid var(--border-color);
+  background-color: var(--tab-inactive-bg, #2d333b);
+  opacity: 0.7;
+  transition: opacity 0.2s, background-color 0.2s;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  opacity: 1;
+  background-color: var(--bg-color);
 }
 
 .tab.active {
-  background-color: var(--vscode-tab-active-bg);
-  color: #fff;
-  border-top: 1px solid var(--vscode-statusbar-bg);
+  background-color: var(--tab-active-bg, #1f2428);
+  opacity: 1;
+  border-top: 2px solid var(--accent-color);
 }
 
 .tab-icon {
-  margin-right: 6px;
+  margin-right: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
 }
 
 .tab-title {
@@ -45,27 +78,30 @@
 }
 
 .tab-close {
-  margin-left: 5px;
+  margin-left: 8px;
   opacity: 0;
-  border-radius: 3px;
+  font-size: 16px;
   width: 18px;
   height: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 3px;
 }
 
 .tab:hover .tab-close {
-  opacity: 1;
+  opacity: 0.7;
 }
 
 .tab-close:hover {
-  background-color: #444;
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .editor-content {
   flex: 1;
   overflow: hidden;
+  position: relative;
 }
 
 .split-view {
@@ -77,7 +113,7 @@
   flex: 1;
   padding: 20px;
   overflow-y: auto;
-  border-right: 1px solid var(--vscode-panel-border);
+  border-right: 1px solid var(--border-color);
 }
 
 .tool-output {
@@ -91,7 +127,7 @@
   padding: 5px 15px;
   font-size: 11px;
   font-weight: bold;
-  border-bottom: 1px solid var(--vscode-panel-border);
+  border-bottom: 1px solid var(--border-color);
   text-transform: uppercase;
 }
 
@@ -111,14 +147,14 @@
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: var(--vscode-fg);
+  color: var(--fg-color);
   opacity: 0.7;
 }
 
 h2 {
   font-weight: normal;
   margin-bottom: 10px;
-  color: #fff;
+  color: var(--fg-color);
 }
 
 .tool-description {
@@ -140,21 +176,21 @@ h2 {
 .form-group textarea {
   width: 100%;
   padding: 8px;
-  background-color: var(--vscode-input-bg);
-  color: var(--vscode-input-fg);
-  border: 1px solid transparent;
+  background-color: var(--panel-bg);
+  color: var(--fg-color);
+  border: 1px solid var(--border-color);
   outline: none;
   font-family: inherit;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: var(--vscode-statusbar-bg);
+  border-color: var(--accent-color);
 }
 
 .execute-btn {
-  background-color: var(--vscode-button-bg);
-  color: var(--vscode-button-fg);
+  background-color: var(--accent-color);
+  color: #fff;
   border: none;
   padding: 8px 16px;
   cursor: pointer;
@@ -163,7 +199,7 @@ h2 {
 }
 
 .execute-btn:hover {
-  background-color: var(--vscode-button-hover-bg);
+  opacity: 0.9;
 }
 
 .execute-btn:disabled {

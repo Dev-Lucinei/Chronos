@@ -11,7 +11,6 @@ function App() {
   return (
     <div className="app-container">
       <Layout />
-      <PerformanceDashboard enabled={true} compact={false} />
     </div>
   );
 }
