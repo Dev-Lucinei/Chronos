@@ -1,0 +1,298 @@
+{
+  "metadata": {
+    "timestamp": "2025-11-25T22:50:03.033391",
+    "execution_time": 21.89173984527588,
+    "project": "Agent Tools Toolkit"
+  },
+  "comprehensive_analysis": {
+    "analysis_metadata": {
+      "project_name": "Agent Tools Toolkit",
+      "analysis_timestamp": "2025-11-25T22:50:00.763805",
+      "execution_time_seconds": 19.48
+    },
+    "overall_metrics": {
+      "project_health_score": 61.35,
+      "total_issues_identified": 91,
+      "total_optimization_hours_estimated": 422.1,
+      "files_analyzed": 149
+    },
+    "detailed_results": {
+      "maintainability": {
+        "files_analyzed": 149,
+        "average_complexity": 32.03,
+        "average_documentation_coverage": 78.09,
+        "average_debt_score": 32.0,
+        "average_maintainability_score": 57.68,
+        "problematic_files": 65,
+        "refactoring_priorities": {
+          "low": 72,
+          "high": 25,
+          "critical": 27,
+          "medium": 25
+        }
+      },
+      "refactoring": {
+        "files_with_suggestions": 113,
+        "total_suggestions": 226,
+        "total_design_patterns": 564,
+        "total_estimated_effort": 409.1,
+        "average_roi": 334.3,
+        "high_roi_opportunities": 10
+      },
+      "roadmap": {
+        "total_items": 0,
+        "total_effort_hours": 0,
+        "total_estimated_cost": 0,
+        "estimated_completion_date": "2025-11-25",
+        "success_metrics": [],
+        "risk_assessment": {}
+      },
+      "duplication": {
+        "files_analyzed": 149,
+        "potential_duplicates": 26,
+        "estimated_cleanup_hours": 13.0
+      }
+    },
+    "optimization_opportunities": [
+      {
+        "category": "maintainability_improvement",
+        "title": "Melhorar Manutenibilidade de Arquivos Problemáticos",
+        "impact_score": 100,
+        "effort_hours": 130,
+        "roi_estimate": 250,
+        "priority": "high"
+      },
+      {
+        "category": "high_roi_refactoring",
+        "title": "Implementar Refatorações de Alto ROI",
+        "impact_score": 30,
+        "effort_hours": 409.1,
+        "roi_estimate": 334.3,
+        "priority": "critical"
+      },
+      {
+        "category": "duplication_cleanup",
+        "title": "Limpeza de Duplicações Potenciais",
+        "impact_score": 100,
+        "effort_hours": 13.0,
+        "roi_estimate": 300,
+        "priority": "medium"
+      }
+    ],
+    "executive_summary": {
+      "key_findings": {
+        "project_health_score": 61.35,
+        "total_optimization_opportunities": 3,
+        "total_estimated_effort_hours": 422.1,
+        "consolidated_roi_percentage": 294.8
+      },
+      "immediate_actions": [
+        "Focar em 65 arquivos problemáticos",
+        "Implementar 10 refatorações de alto ROI",
+        "Consolidar 26 duplicações potenciais"
+      ],
+      "expected_outcomes": {
+        "maintainability_improvement": "25-40%",
+        "technical_debt_reduction": "30-50%",
+        "code_quality_improvement": "20-35%"
+      }
+    },
+    "success_criteria": [
+      "Melhorar manutenibilidade de 57.7 para > 70.0",
+      "Reduzir arquivos problemáticos de 65 para < 10",
+      "Implementar 10 refatorações de alto ROI",
+      "Atingir ROI real de 334.3%",
+      "Estabelecer monitoramento contínuo de qualidade"
+    ]
+  },
+  "architecture_analysis": {
+    "architecture_score": 99,
+    "total_violations": 26,
+    "critical_violations": 0,
+    "warning_violations": 1,
+    "violations": [
+      {
+        "file_path": "src\\agent_tools\\core\\agent_presenter.py",
+        "line_number": 97,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe AgentPresenter parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\core\\view.py",
+        "line_number": 4,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe ConsoleView parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\coherence_analyzer.py",
+        "line_number": 13,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe CoherenceAnalyzer parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\comprehensive_analysis.py",
+        "line_number": 67,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe ComprehensiveAnalysisEngine parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\consolidation_engine.py",
+        "line_number": 79,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe ConsolidationEngine parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\cross_references.py",
+        "line_number": 80,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe CrossReferenceSystem parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\cross_reference_manager.py",
+        "line_number": 19,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe CrossReferenceManager parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\document_clustering.py",
+        "line_number": 13,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe DocumentClustering parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\duplication_detector.py",
+        "line_number": 112,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe DuplicationDetector parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\ecosystem_analyzer.py",
+        "line_number": 13,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe EcosystemAnalyzer parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\maintainability_analyzer.py",
+        "line_number": 11,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe MaintainabilityAnalyzer parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\maintainability_metrics.py",
+        "line_number": 139,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe DocumentationAnalyzer parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\maintainability_metrics.py",
+        "line_number": 289,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe TechnicalDebtAnalyzer parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\maintainability_metrics.py",
+        "line_number": 471,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe MaintainabilityMetricsSystem parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\merge_recommender.py",
+        "line_number": 12,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe MergeRecommender parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\optimization_reporter.py",
+        "line_number": 19,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe OptimizationReporter parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\organizer.py",
+        "line_number": 21,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe ContentOrganizer parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\refactoring_advisor.py",
+        "line_number": 10,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe RefactoringAdvisor parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\refactoring_suggestions.py",
+        "line_number": 108,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe DesignPatternDetector parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\refactoring_suggestions.py",
+        "line_number": 372,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe RefactoringAnalyzer parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\refactoring_suggestions.py",
+        "line_number": 590,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe RefactoringPlanGenerator parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\search.py",
+        "line_number": 91,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe DocumentSearchIndex parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\documentation\\template_applicator.py",
+        "line_number": 20,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe TemplateApplicator parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\script_testing\\dependency_analyzer.py",
+        "line_number": 55,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe DependencyAnalyzer parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\utils\\progress_feedback.py",
+        "line_number": 85,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe Spinner parece misturar Lógica de Negócio com I/O (print).",
+        "severity": "info"
+      },
+      {
+        "file_path": "src\\agent_tools\\smart_commit_tool\\config\\smart_commit_config.py",
+        "line_number": 15,
+        "violation_type": "SRP_VIOLATION",
+        "description": "Classe SmartCommitConfig tem muitos métodos públicos (20). Possível God Class.",
+        "severity": "warning"
+      }
+    ]
+  }
+}

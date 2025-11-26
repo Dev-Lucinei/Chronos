@@ -6,19 +6,6 @@ Esta solução propõe um sistema automatizado para gerar um relatório de anál
 1.  **Análise Estática de Código:** Para métricas objetivas de qualidade (cobertura de testes, complexidade).
 2.  **Execução de Testes:** Para validar a integração entre componentes.
 3.  **Metadados do Projeto:** Para inventariar as ferramentas existentes e seus status.
-4.  **Entrada Manual Estruturada:** Para análises qualitativas (pontos fortes, recomendações) fornecidas pela equipe.
-
-Os dados coletados serão agregados e injetados em um template Jinja2, gerando um relatório final em formato Markdown. O processo será totalmente automatizado e integrado a um workflow de CI/CD (GitHub Actions), garantindo a geração consistente, precisa e segura do relatório, que será armazenado como um artefato do build para acesso restrito aos stakeholders.
-
-## Arquitetura
-
-A arquitetura escolhida é a de **Pipeline de Orquestração**. Esta abordagem é ideal para processos que envolvem uma sequência de etapas distintas e desacopladas. Um script orquestrador central (`report_generator.py`) será responsável por invocar sequencialmente os componentes de coleta de dados, agregar seus resultados e, por fim, renderizar o relatório.
-
-**Diagrama da Arquitetura:**
-
-```
-+---------------------------+
-| GitHub Actions Workflow   | (Trigger: Manual/Schedule)
 | (analysis_report_job.yml) |
 +-------------+-------------+
               |
@@ -74,26 +61,21 @@ v             v                       v                       v
 
 ## Componentes
 
-### 1. Orquestrador (`src/analysis/report_generator.py`)
-*   **Responsabilidade:** Ponto de entrada do pipeline. Orquestra a coleta de dados, sua agregação e a renderização do relatório.
-*   **Lógica Principal:**
-    1.  Parseia argumentos de linha de comando (e.g., caminho para o arquivo de saída).
-    2.  Invoca o `Metrics Collector` para obter métricas de qualidade de código.
-    3.  Invoca o `Integration Test Runner` para obter os resultados dos testes de integração.
-    4.  Lê os metadados das ferramentas (de um arquivo de manifesto).
-    5.  Lê o arquivo de entrada manual para as seções qualitativas.
-    6.  Agrega todos os dados em um único dicionário de contexto.
-    7.  Carrega o template `.md.j2`.
-    8.  Renderiza o template com o contexto de dados, gerando o arquivo `.md` final.
+### 1. Orquestrador (`src/analysis/report_generator.py`)  
+> **⚠️ Pendente** – Ainda não implementado. Planejado para futura versão.
 
-### 2. Coletor de Métricas (`src/analysis/metrics_collector.py`)
+
+
+### 2. Coletor de Métricas (`src/analysis/metrics_collector.py`)  
+> **⚠️ Pendente** – Ainda não implementado. Planejado para futura versão.
 *   **Responsabilidade:** Coletar métricas quantitativas sobre a base de código.
 *   **Funções Principais:**
     *   `collect_test_coverage()`: Executa `pytest --cov=src --cov-report=json` e parseia o `coverage.json` resultante para extrair a porcentagem total de cobertura.
     *   `collect_cyclomatic_complexity()`: Executa `radon cc src -j` e parseia a saída JSON para calcular uma média ou identificar os módulos mais complexos.
     *   `get_tool_metadata()`: Lê um arquivo `tools_manifest.yaml` na raiz do projeto para obter a lista das 14 ferramentas, seus status e descrições (atendendo ao CA01.1).
 
-### 3. Executor de Testes de Integração (`src/analysis/integration_test_runner.py`)
+### 3. Executor de Testes de Integração (`src/analysis/integration_test_runner.py`)  
+> **⚠️ Pendente** – Ainda não implementado. Planejado para futura versão.
 *   **Responsabilidade:** Executar a suíte de testes de integração e reportar um resumo dos resultados.
 *   **Funções Principais:**
     *   `run_integration_tests()`: Executa um comando predefinido (e.g., `pytest tests/integration`). Captura o status de saída (sucesso/falha) e os logs. Retorna um objeto com o status geral e um resumo dos resultados (e.g., número de testes passados/falhados).

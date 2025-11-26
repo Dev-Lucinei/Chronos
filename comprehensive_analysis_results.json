@@ -1,0 +1,101 @@
+{
+  "analysis_metadata": {
+    "project_name": "Agent Tools Toolkit",
+    "analysis_timestamp": "2025-11-25T22:50:00.763805",
+    "execution_time_seconds": 19.48
+  },
+  "overall_metrics": {
+    "project_health_score": 61.35,
+    "total_issues_identified": 91,
+    "total_optimization_hours_estimated": 422.1,
+    "files_analyzed": 149
+  },
+  "detailed_results": {
+    "maintainability": {
+      "files_analyzed": 149,
+      "average_complexity": 32.03,
+      "average_documentation_coverage": 78.09,
+      "average_debt_score": 32.0,
+      "average_maintainability_score": 57.68,
+      "problematic_files": 65,
+      "refactoring_priorities": {
+        "low": 72,
+        "high": 25,
+        "critical": 27,
+        "medium": 25
+      }
+    },
+    "refactoring": {
+      "files_with_suggestions": 113,
+      "total_suggestions": 226,
+      "total_design_patterns": 564,
+      "total_estimated_effort": 409.1,
+      "average_roi": 334.3,
+      "high_roi_opportunities": 10
+    },
+    "roadmap": {
+      "total_items": 0,
+      "total_effort_hours": 0,
+      "total_estimated_cost": 0,
+      "estimated_completion_date": "2025-11-25",
+      "success_metrics": [],
+      "risk_assessment": {}
+    },
+    "duplication": {
+      "files_analyzed": 149,
+      "potential_duplicates": 26,
+      "estimated_cleanup_hours": 13.0
+    }
+  },
+  "optimization_opportunities": [
+    {
+      "category": "maintainability_improvement",
+      "title": "Melhorar Manutenibilidade de Arquivos Problemáticos",
+      "impact_score": 100,
+      "effort_hours": 130,
+      "roi_estimate": 250,
+      "priority": "high"
+    },
+    {
+      "category": "high_roi_refactoring",
+      "title": "Implementar Refatorações de Alto ROI",
+      "impact_score": 30,
+      "effort_hours": 409.1,
+      "roi_estimate": 334.3,
+      "priority": "critical"
+    },
+    {
+      "category": "duplication_cleanup",
+      "title": "Limpeza de Duplicações Potenciais",
+      "impact_score": 100,
+      "effort_hours": 13.0,
+      "roi_estimate": 300,
+      "priority": "medium"
+    }
+  ],
+  "executive_summary": {
+    "key_findings": {
+      "project_health_score": 61.35,
+      "total_optimization_opportunities": 3,
+      "total_estimated_effort_hours": 422.1,
+      "consolidated_roi_percentage": 294.8
+    },
+    "immediate_actions": [
+      "Focar em 65 arquivos problemáticos",
+      "Implementar 10 refatorações de alto ROI",
+      "Consolidar 26 duplicações potenciais"
+    ],
+    "expected_outcomes": {
+      "maintainability_improvement": "25-40%",
+      "technical_debt_reduction": "30-50%",
+      "code_quality_improvement": "20-35%"
+    }
+  },
+  "success_criteria": [
+    "Melhorar manutenibilidade de 57.7 para > 70.0",
+    "Reduzir arquivos problemáticos de 65 para < 10",
+    "Implementar 10 refatorações de alto ROI",
+    "Atingir ROI real de 334.3%",
+    "Estabelecer monitoramento contínuo de qualidade"
+  ]
+}

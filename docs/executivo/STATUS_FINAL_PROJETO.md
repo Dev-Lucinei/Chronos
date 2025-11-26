@@ -31,7 +31,7 @@ O Agent Tools Toolkit está **completamente funcional** com:
 | # | Ferramenta | Status | Observações |
 |---|------------|--------|-------------|
 | 7 | Spec Tool | ✅ OK | Especificações estruturadas |
-| 8 | Impact Analysis | ✅ OK | Análise de impacto |
+| 8 | Impact Analysis | ⚠️ Pendente | Ainda não implementado |
 | 9 | Design Tool | ✅ OK | Parsing de entrada corrigido |
 | 10 | Task Decomposition | ✅ OK | Decomposição de tarefas |
 | 11 | Sandbox Executor | ✅ OK | Tipo de retorno corrigido |
