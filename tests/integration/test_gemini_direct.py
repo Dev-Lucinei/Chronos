@@ -6,9 +6,9 @@ import time
 load_dotenv()
 
 key = os.getenv("GEMINI_API_KEY")
+import pytest
 if not key:
-    print("❌ GEMINI_API_KEY não encontrada")
-    exit(1)
+    pytest.skip("GEMINI_API_KEY not set or using dummy key")
 
 genai.configure(api_key=key)
 
