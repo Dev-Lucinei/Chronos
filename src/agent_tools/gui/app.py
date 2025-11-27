@@ -341,6 +341,31 @@ def create_app():
         
         return jsonify({'error': 'Artifact not found'}), 404
     
+    @app.route('/api/fs/list')
+    def list_files():
+        """List files and directories for the file explorer."""
+        try:
+            base_path_str = request.args.get('path', '.')
+            base_path = Path(base_path_str).resolve()
+
+            # Security check: ensure the path is within the project directory or a safe root
+            # For simplicity, we'll use the current working directory as the root.
+            safe_root = Path.cwd().resolve()
+            if not str(base_path).startswith(str(safe_root)):
+                return jsonify({'error': 'Access denied: Path is outside the allowed directory.'}), 403
+
+            items = []
+            for item in base_path.iterdir():
+                items.append({
+                    'name': item.name,
+                    'path': str(item),
+                    'is_directory': item.is_dir()
+                })
+            return jsonify(items)
+        except Exception as e:
+            logger.error(f"Error listing files for path '{base_path_str}': {e}", exc_info=True)
+            return jsonify({'error': str(e)}), 500
+
     def _execute_tool_function(tool_id: str, params: Dict[str, Any]) -> Any:
         """Execute the actual tool function."""
         # Import the appropriate module and function
@@ -427,4 +452,3 @@ def create_app():
 if __name__ == '__main__':
     app = create_app()
     app.run(debug=True, host='0.0.0.0', port=5000)
-
