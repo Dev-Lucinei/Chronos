@@ -130,6 +130,16 @@ class AgentPresenter:
         self._select_reasoning_model()
         self._register_tools()
         
+        # Inicializar Command Registry
+        from .commands.factory import create_command_registry
+        self.command_registry = create_command_registry(
+            view=self.view,
+            data_volume_manager=self.data_volume_manager,
+            conversation_manager=self.conversation_manager,
+            session_id=self.current_session_id
+        )
+        logging.info(f"CommandRegistry inicializado com {self.command_registry.get_handler_count()} handlers")
+        
         # Inicializar Orquestrador
         from .orchestrator import AgentOrchestrator
         self.orchestrator = AgentOrchestrator(
@@ -338,82 +348,24 @@ class AgentPresenter:
     
     def _handle_optimization_commands(self, user_input: str) -> bool:
         """
-        Lida com comandos especiais de otimização.
+        Lida com comandos especiais de otimização e conversação.
+        
+        Delega a execução para o CommandRegistry usando padrão Command.
         
         Args:
             user_input: Entrada do usuário.
             
         Returns:
-            bool: True se foi um comando de otimização, False caso contrário.
+            bool: True se foi um comando, False caso contrário.
         """
-        command = user_input.lower().strip()
+        # Atualizar session_id nas dependências dos handlers conversacionais
+        # (caso tenha mudado após /clear)
+        for handler_id, handler in self.command_registry._handlers.items():
+            if 'session_id' in handler.dependencies:
+                handler.dependencies['session_id'] = self.current_session_id
         
-        if command == "/optimization-stats" or command == "/opt-stats":
-            self._show_optimization_stats()
-            return True
-        
-        elif command == "/cache-stats":
-            self._show_cache_stats()
-            return True
-        
-        elif command == "/clear-cache":
-            self._clear_optimization_cache()
-            return True
-        
-        elif command == "/optimization-help" or command == "/opt-help":
-            self._show_optimization_help()
-            return True
-        
-        elif command == "/spec":
-            self._show_spec_help()
-            return True
-        
-        elif command == "/impact":
-            self._show_impact_help()
-            return True
-        
-        elif command == "/methodology":
-            self._show_methodology_help()
-            return True
-        
-        elif command == "/methodology-help":
-            self._show_methodology_commands_help()
-            return True
-        
-        elif command == "/optimization-report" or command == "/opt-report":
-            self._show_optimization_report()
-            return True
-        
-        elif command == "/test-optimization" or command == "/opt-test":
-            self._test_optimization_config()
-            return True
-        
-        elif command == "/reset-metrics" or command == "/opt-reset":
-            self._reset_optimization_metrics()
-            return True
-        
-        # Comandos conversacionais
-        elif command == "/history":
-            self._show_conversation_history()
-            return True
-        
-        elif command == "/clear":
-            self._clear_conversation()
-            return True
-        
-        elif command == "/summary":
-            self._show_conversation_summary()
-            return True
-        
-        elif command == "/entities":
-            self._show_tracked_entities()
-            return True
-        
-        elif command == "/conversation-stats" or command == "/conv-stats":
-            self._show_conversation_stats()
-            return True
-        
-        return False
+        # Delegar para o registry
+        return self.command_registry.execute(user_input)
     
     def _show_spec_help(self):
         """Mostra ajuda sobre geração de especificações."""
