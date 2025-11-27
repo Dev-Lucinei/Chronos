@@ -58,6 +58,19 @@ class Entity:
         """Delegate relevance calculation to strategy."""
         return EntityRelevanceStrategy.calculate(self)
 
+    def to_dict(self) -> Dict[str, Any]:
+        """Converte entidade para dicionário."""
+        return {
+            'name': self.name,
+            'type': self.type.value,
+            'first_mentioned': self.first_mentioned.isoformat(),
+            'last_mentioned': self.last_mentioned.isoformat(),
+            'mention_count': self.mention_count,
+            'aliases': self.aliases,
+            'context_info': self.context_info,
+            'relevance_score': self.relevance_score
+        }
+
 
 @dataclass
 class HistoryEntry:
@@ -85,6 +98,20 @@ class HistoryEntry:
     def calculate_importance(self, context: Optional['ConversationContext'] = None) -> float:
         """Delegate importance calculation to strategy."""
         return ImportanceCalculationStrategy.calculate(self, context)
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Converte entrada para dicionário."""
+        return {
+            'id': self.id,
+            'timestamp': self.timestamp.isoformat(),
+            'role': self.role,
+            'content': self.content,
+            'metadata': self.metadata,
+            'entities': [entity.to_dict() for entity in self.entities],
+            'importance_score': self.importance_score,
+            'session_id': self.session_id,
+            'tokens_estimated': self.tokens_estimated
+        }
 
 
 @dataclass
@@ -206,6 +233,19 @@ class ConversationContext:
         if self.conversation_summary:
             summary_parts.append(f"Resumo: {self.conversation_summary[:100]}...")
         return " | ".join(summary_parts)
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Converte contexto para dicionário."""
+        return {
+            'session_id': self.session_id,
+            'recent_history': [entry.to_dict() for entry in self.recent_history],
+            'current_entities': [entity.to_dict() for entity in self.current_entities],
+            'active_files': self.active_files,
+            'conversation_summary': self.conversation_summary,
+            'total_interactions': self.total_interactions,
+            'created_at': self.created_at.isoformat(),
+            'last_activity': self.last_activity.isoformat()
+        }
 
 
 @dataclass

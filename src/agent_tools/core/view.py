@@ -4,6 +4,13 @@ from typing import List
 class ConsoleView:
     """Responsável por toda a entrada e saída do console."""
 
+    def _safe_print(self, message: str, file=None) -> None:
+        """Helper method para impressão segura com encoding/decoding."""
+        target_file = file or sys.stdout
+        encoding = target_file.encoding or 'utf-8'
+        safe_message = message.encode(encoding, errors='replace').decode(encoding)
+        print(safe_message, file=target_file)
+
     def get_user_input(self) -> str:
         """Captura a entrada do usuário."""
         return input("Você: ")
@@ -12,16 +19,12 @@ class ConsoleView:
         """Exibe uma mensagem formatada no console."""
         prefix = "Agente: " if is_agent else ""
         full_message = f"{prefix}{message}\n"
-        # Imprime de forma segura, lidando com possíveis erros de codificação no console
-        safe_message = full_message.encode(sys.stdout.encoding, errors='replace').decode(sys.stdout.encoding)
-        print(safe_message)
+        self._safe_print(full_message)
 
     def display_error(self, message: str):
         """Exibe uma mensagem de erro formatada no console."""
         full_message = f"ERRO: {message}"
-        # Garante que a mensagem de erro também seja impressa de forma segura
-        safe_message = full_message.encode(sys.stderr.encoding, errors='replace').decode(sys.stderr.encoding)
-        print(safe_message, file=sys.stderr)
+        self._safe_print(full_message, sys.stderr)
 
     def display_progress(self, message: str, step: int = None, total: int = None):
         """Exibe uma mensagem de progresso formatada."""
@@ -30,9 +33,7 @@ class ConsoleView:
             full_message = f"🔄 {progress_info} {message}"
         else:
             full_message = f"🔄 {message}"
-        
-        safe_message = full_message.encode(sys.stdout.encoding, errors='replace').decode(sys.stdout.encoding)
-        print(safe_message)
+        self._safe_print(full_message)
 
     def display_optimization_info(self, strategy: str, details: str = None):
         """Exibe informações sobre otimização aplicada."""
@@ -40,9 +41,7 @@ class ConsoleView:
             full_message = f"⚡ Otimização: {strategy} - {details}"
         else:
             full_message = f"⚡ Otimização: {strategy}"
-        
-        safe_message = full_message.encode(sys.stdout.encoding, errors='replace').decode(sys.stdout.encoding)
-        print(safe_message)
+        self._safe_print(full_message)
 
     def display_performance_metrics(self, metrics: dict):
         """Exibe métricas de performance de forma formatada."""
