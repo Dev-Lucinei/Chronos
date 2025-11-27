@@ -391,106 +391,28 @@ class ContextResolver:
     def _resolve_reference(self, phrase: str, entity_type: str, resolution_type: str,
                           context: ConversationContext) -> Tuple[Optional[str], Optional[Entity], float]:
         """
-        Resolve uma referência específica.
+        Resolve uma referência específica usando estratégias.
         
         Returns:
             Tupla com (frase_resolvida, entidade, confiança)
         """
-        if resolution_type == 'demonstrative':
-            return self._resolve_demonstrative(phrase, entity_type, context)
-        elif resolution_type == 'temporal':
-            return self._resolve_temporal(phrase, entity_type, context)
-        elif resolution_type == 'implicit':
-            return self._resolve_implicit(phrase, entity_type, context)
-        elif resolution_type == 'direct':
-            return self._resolve_direct(phrase, entity_type, context)
-        
-        return None, None, 0.0
-    
-    def _resolve_demonstrative(self, phrase: str, entity_type: str,
-                             context: ConversationContext) -> Tuple[Optional[str], Optional[Entity], float]:
-        """Resolve referências demonstrativas (esse, aquele, etc.)."""
-        try:
-            target_type = EntityType(entity_type.lower())
-        except ValueError:
-            return None, None, 0.0
-        
-        # Encontrar entidade mais recente do tipo
-        relevant_entities = [
-            e for e in context.current_entities
-            if e.type == target_type
-        ]
-        
-        if not relevant_entities:
-            return None, None, 0.0
-        
-        # Ordenar por última menção
-        relevant_entities.sort(key=lambda e: e.last_mentioned, reverse=True)
-        most_recent = relevant_entities[0]
-        
-        # Calcular confiança baseada em recência
-        time_diff = (datetime.now() - most_recent.last_mentioned).total_seconds()
-        confidence = max(0.3, 1.0 - (time_diff / 3600))  # Decai em 1 hora
-        
-        return most_recent.name, most_recent, confidence
-    
-    def _resolve_temporal(self, phrase: str, entity_type: str,
-                         context: ConversationContext) -> Tuple[Optional[str], Optional[Entity], float]:
-        """Resolve referências temporais (anterior, último, etc.)."""
-        if not context.recent_history:
-            return None, None, 0.0
-        
-        # Procurar na ordem reversa (mais recente primeiro)
-        for entry in reversed(context.recent_history[-10:]):  # Últimas 10 entradas
-            if entity_type == 'FILE':
-                # Procurar menção de arquivo
-                entities = [e for e in entry.entities if e.type == EntityType.FILE]
-                if entities:
-                    most_recent = max(entities, key=lambda e: e.last_mentioned)
-                    return most_recent.name, most_recent, 0.8
+        # Lazy import para evitar ciclos se necessário, ou inicializar no init
+        if not hasattr(self, '_strategies'):
+            from .context_strategies import (
+                DemonstrativeResolutionStrategy,
+                TemporalResolutionStrategy,
+                ImplicitResolutionStrategy,
+                DirectResolutionStrategy
+            )
+            self._strategies = {
+                'demonstrative': DemonstrativeResolutionStrategy(),
+                'temporal': TemporalResolutionStrategy(),
+                'implicit': ImplicitResolutionStrategy(),
+                'direct': DirectResolutionStrategy()
+            }
             
-            elif entity_type == 'COMMAND':
-                # Procurar comando executado
-                if 'executando' in entry.content.lower():
-                    # Extrair nome do comando
-                    match = re.search(r"executando.*?ferramenta\s+['\"]([^'\"]+)['\"]", 
-                                    entry.content, re.IGNORECASE)
-                    if match:
-                        command_name = match.group(1)
-                        return command_name, None, 0.9
+        strategy = self._strategies.get(resolution_type)
+        if strategy:
+            return strategy.resolve(phrase, entity_type, context)
             
-            elif entity_type == 'RESULT':
-                # Procurar resultado de análise
-                if any(word in entry.content.lower() for word in ['análise', 'resultado', 'relatório']):
-                    return "análise anterior", None, 0.7
-        
-        return None, None, 0.0
-    
-    def _resolve_implicit(self, phrase: str, entity_type: str,
-                         context: ConversationContext) -> Tuple[Optional[str], Optional[Entity], float]:
-        """Resolve referências implícitas (também, além disso, etc.)."""
-        current_focus = self.get_current_focus(context)
-        
-        if phrase.lower() in ['também', 'além disso']:
-            if current_focus:
-                return f"também {current_focus.name}", current_focus, 0.6
-        
-        elif 'qualidade' in phrase.lower():
-            # Inferir que se refere ao projeto/arquivo em foco
-            if current_focus and current_focus.type in [EntityType.FILE, EntityType.PROJECT]:
-                return f"qualidade do {current_focus.name}", current_focus, 0.8
-        
-        return None, None, 0.0
-    
-    def _resolve_direct(self, phrase: str, entity_type: str,
-                       context: ConversationContext) -> Tuple[Optional[str], Optional[Entity], float]:
-        """Resolve referências diretas (esse código, esta implementação, etc.)."""
-        current_focus = self.get_current_focus(context)
-        
-        if current_focus:
-            if entity_type == 'FILE' and current_focus.type == EntityType.FILE:
-                return current_focus.name, current_focus, 0.9
-            elif entity_type == 'CODE' and current_focus.type in [EntityType.FILE, EntityType.PROJECT]:
-                return f"código do {current_focus.name}", current_focus, 0.8
-        
         return None, None, 0.0
