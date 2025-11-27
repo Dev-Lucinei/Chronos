@@ -169,86 +169,16 @@ class AgentOrchestrator:
 
     def interpret_intent_offline(self, user_input: str) -> Dict[str, Any]:
         """
-        Interpretação offline de intenções usando regras simples.
+        Interpretação offline de intenções usando IntentResolutionService.
         """
-        user_lower = user_input.lower()
-        
-        intent_patterns = {
-            'decompose_tasks': ['decomp', 'tarefa', 'task', 'plano', 'implementa'],
-            'generate_spec': ['spec', 'requisito', 'especifica'],
-            'propose_design': ['design', 'arquitetura', 'estrutura'],
-            'analyze_impact': ['impacto', 'análise', 'impact'],
-            'execute_safely': ['execut', 'rodar', 'run'],
-            'validate_implementation': ['valid', 'verific', 'check', 'validation_tool', 'aderencia', 'aderência', 'analise.*código', 'analisar.*código', 'valide.*implementação'],
-            'auto_correct': ['corrig', 'fix', 'erro'],
-            'analyze_quality': ['qualidade', 'quality', 'analis'],
-            'create_plan': ['plano', 'plan', 'criar'],
-            'generate_docs': ['doc', 'documentação'],
-            'run_methodology': ['metodologia', 'ciclo', 'completo'],
-            'explain_code': ['explica', 'entender', 'o que faz'],
-            'refactor_code': ['refator', 'melhorar'],
-            'find_bugs': ['bug', 'erro', 'problema'],
-            'chat': ['chat', 'conversa', 'fale']
-        }
-        
-        for intent, keywords in intent_patterns.items():
-            if any(keyword in user_lower for keyword in keywords):
-                logger.info(f"Intenção identificada offline: {intent}")
-                parameters = self._extract_offline_parameters(intent, user_input)
-                return {"intent": intent, "parameters": parameters}
-        
-        return {"intent": "chat", "parameters": {"message": user_input}}
-
-    def _extract_offline_parameters(self, intent: str, user_input: str) -> Dict[str, Any]:
-        """Extrai parâmetros básicos baseados na intenção (Offline)."""
-        parameters = {}
-        
-        if intent == 'decompose_tasks':
-            filename = self._find_filename(user_input, ['.md'])
-            if filename:
-                content = self.try_load_file_content(filename)
-                if content:
-                    parameters['design_document'] = content
-                else:
-                    parameters['design_document'] = f"# Design do arquivo {filename}\n\nConteúdo não pôde ser carregado."
-            else:
-                if ':' in user_input:
-                    parameters['design_document'] = user_input.split(':', 1)[1].strip()
-                else:
-                    parameters['design_document'] = "# Design Básico\n\nDetalhes pendentes."
-
-        elif intent == 'execute_safely':
-            code_match = re.search(r'código[:\s]*(.+)', user_input, re.IGNORECASE)
-            parameters['code'] = code_match.group(1).strip() if code_match else 'print("Hello World")'
+        # Lazy import para evitar ciclo se houver, e inicialização sob demanda
+        if not hasattr(self, '_intent_resolver'):
+            from .intent.resolver import IntentResolutionService
+            self._intent_resolver = IntentResolutionService(self.try_load_file_content)
             
-        elif intent == 'validate_implementation':
-            filename = self._find_filename(user_input, ['.py'])
-            if filename:
-                parameters['implementation_code'] = filename # Será carregado depois
-                parameters['task_description'] = f"Validar implementação de {filename}"
-            else:
-                parameters['implementation_code'] = "# Código não especificado"
-                parameters['task_description'] = "Validar implementação"
+        return self._intent_resolver.resolve(user_input)
 
-        elif intent == 'chat':
-            parameters['message'] = user_input
-            
-        return parameters
-
-    def _find_filename(self, text: str, extensions: List[str]) -> Optional[str]:
-        """Helper para encontrar nomes de arquivo no texto."""
-        # Regex genérico para capturar nomes de arquivo
-        patterns = [
-            r"['\"]([^'\"]+\.[a-zA-Z0-9]+)['\"]",
-            r"\b([\w\-\.]+\.[a-zA-Z0-9]+)\b"
-        ]
-        
-        for pattern in patterns:
-            matches = re.findall(pattern, text)
-            for match in matches:
-                if any(match.endswith(ext) for ext in extensions):
-                    return match
-        return None
+    # Métodos _extract_offline_parameters e _find_filename removidos (refatorados para IntentResolutionService)
 
     def prepare_tool_parameters(self, parameters: Dict[str, Any]) -> Dict[str, Any]:
         """
