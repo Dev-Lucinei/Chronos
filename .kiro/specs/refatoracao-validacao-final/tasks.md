@@ -277,7 +277,12 @@
 
 
 
-- [ ] 6.2 Criar script de verificação de complexidade
+- [x] 6.2 Criar script de verificação de complexidade
+
+
+
+
+
   - Criar script `scripts/check_complexity.py`
   - Implementar verificação de complexidade ciclomática (limite=10)
   - Implementar verificação de complexidade cognitiva (limite=15)
@@ -287,7 +292,7 @@
 
   - _Requisitos: 6.1, 6.2, 6.3_
 
-- [ ] 6.3 Configurar CI/CD pipeline
+- [x] 6.3 Configurar CI/CD pipeline
   - Criar arquivo `.github/workflows/ci.yml`
   - Adicionar job para quality-checks
   - Configurar execução de flake8, pylint, mypy

@@ -21,6 +21,7 @@ from dataclasses import dataclass, asdict
 @dataclass
 class ComplexityIssue:
     """Representa um problema de complexidade encontrado."""
+
     file: str
     function: str
     line: int
@@ -32,6 +33,7 @@ class ComplexityIssue:
 @dataclass
 class ComplexityReport:
     """Relatório de complexidade do projeto."""
+
     total_blocks: int
     average_complexity: float
     issues: List[ComplexityIssue]
@@ -41,11 +43,11 @@ class ComplexityReport:
     def to_dict(self) -> Dict:
         """Converte o relatório para dicionário."""
         return {
-            'total_blocks': self.total_blocks,
-            'average_complexity': self.average_complexity,
-            'issues': [asdict(issue) for issue in self.issues],
-            'files_analyzed': self.files_analyzed,
-            'passed': self.passed
+            "total_blocks": self.total_blocks,
+            "average_complexity": self.average_complexity,
+            "issues": [asdict(issue) for issue in self.issues],
+            "files_analyzed": self.files_analyzed,
+            "passed": self.passed,
         }
 
 
@@ -76,10 +78,7 @@ class ComplexityChecker:
         try:
             # Executar radon cc com formato JSON
             result = subprocess.run(
-                ['radon', 'cc', directory, '-j', '-a'],
-                capture_output=True,
-                text=True,
-                check=False
+                ["radon", "cc", directory, "-j", "-a"], capture_output=True, text=True, check=False
             )
 
             if result.returncode != 0 and not result.stdout:
@@ -120,29 +119,33 @@ class ComplexityChecker:
 
             for block in blocks:
                 total_blocks += 1
-                complexity = block.get('complexity', 0)
+                complexity = block.get("complexity", 0)
                 total_complexity += complexity
 
                 # Verificar se excede o limite ciclomático
                 if complexity > self.cyclomatic_limit:
-                    issues.append(ComplexityIssue(
-                        file=file_path,
-                        function=block.get('name', 'unknown'),
-                        line=block.get('lineno', 0),
-                        complexity=complexity,
-                        rank=block.get('rank', 'F'),
-                        limit_exceeded='cyclomatic'
-                    ))
+                    issues.append(
+                        ComplexityIssue(
+                            file=file_path,
+                            function=block.get("name", "unknown"),
+                            line=block.get("lineno", 0),
+                            complexity=complexity,
+                            rank=block.get("rank", "F"),
+                            limit_exceeded="cyclomatic",
+                        )
+                    )
                 # Verificar se excede o limite cognitivo (aproximado)
                 elif complexity > self.cognitive_limit:
-                    issues.append(ComplexityIssue(
-                        file=file_path,
-                        function=block.get('name', 'unknown'),
-                        line=block.get('lineno', 0),
-                        complexity=complexity,
-                        rank=block.get('rank', 'F'),
-                        limit_exceeded='cognitive'
-                    ))
+                    issues.append(
+                        ComplexityIssue(
+                            file=file_path,
+                            function=block.get("name", "unknown"),
+                            line=block.get("lineno", 0),
+                            complexity=complexity,
+                            rank=block.get("rank", "F"),
+                            limit_exceeded="cognitive",
+                        )
+                    )
 
         average_complexity = total_complexity / total_blocks if total_blocks > 0 else 0.0
         passed = len(issues) == 0
@@ -152,10 +155,10 @@ class ComplexityChecker:
             average_complexity=average_complexity,
             issues=issues,
             files_analyzed=files_analyzed,
-            passed=passed
+            passed=passed,
         )
 
-    def generate_report(self, report: ComplexityReport, output_format: str = 'text') -> str:
+    def generate_report(self, report: ComplexityReport, output_format: str = "text") -> str:
         """
         Gera relatório formatado.
 
@@ -166,7 +169,7 @@ class ComplexityChecker:
         Returns:
             String com o relatório formatado
         """
-        if output_format == 'json':
+        if output_format == "json":
             return json.dumps(report.to_dict(), indent=2)
 
         # Formato texto
@@ -177,7 +180,8 @@ class ComplexityChecker:
         lines.append(f"\nArquivos analisados: {report.files_analyzed}")
         lines.append(f"Total de blocos: {report.total_blocks}")
         lines.append(f"Complexidade média: {report.average_complexity:.2f}")
-        lines.append(f"\nStatus: {'✓ PASSOU' if report.passed else '✗ FALHOU'}")
+        status_text = "PASSOU" if report.passed else "FALHOU"
+        lines.append(f"\nStatus: {status_text}")
 
         if report.issues:
             lines.append(f"\n{len(report.issues)} problema(s) encontrado(s):")
@@ -193,16 +197,18 @@ class ComplexityChecker:
             for file_path, file_issues in sorted(issues_by_file.items()):
                 lines.append(f"\n{file_path}:")
                 for issue in sorted(file_issues, key=lambda x: x.line):
-                    if issue.limit_exceeded == 'cyclomatic':
+                    if issue.limit_exceeded == "cyclomatic":
                         limit_type = "ciclomática"
                     else:
                         limit_type = "cognitiva"
-                    msg = (f"  Linha {issue.line}: {issue.function} "
-                           f"(complexidade {limit_type}: {issue.complexity}, "
-                           f"rank: {issue.rank})")
+                    msg = (
+                        f"  Linha {issue.line}: {issue.function} "
+                        f"(complexidade {limit_type}: {issue.complexity}, "
+                        f"rank: {issue.rank})"
+                    )
                     lines.append(msg)
         else:
-            lines.append("\n✓ Nenhum problema de complexidade encontrado!")
+            lines.append("\nNenhum problema de complexidade encontrado!")
 
         lines.append("\n" + "=" * 80)
         return "\n".join(lines)
@@ -212,37 +218,26 @@ def main():
     """Função principal do script."""
     import argparse
 
-    parser = argparse.ArgumentParser(
-        description='Verifica a complexidade de código Python'
+    parser = argparse.ArgumentParser(description="Verifica a complexidade de código Python")
+    parser.add_argument(
+        "directory", nargs="?", default="src/", help="Diretório a ser analisado (padrão: src/)"
     )
     parser.add_argument(
-        'directory',
-        nargs='?',
-        default='src/',
-        help='Diretório a ser analisado (padrão: src/)'
-    )
-    parser.add_argument(
-        '--cyclomatic-limit',
+        "--cyclomatic-limit",
         type=int,
         default=10,
-        help='Limite de complexidade ciclomática (padrão: 10)'
+        help="Limite de complexidade ciclomática (padrão: 10)",
     )
     parser.add_argument(
-        '--cognitive-limit',
+        "--cognitive-limit",
         type=int,
         default=15,
-        help='Limite de complexidade cognitiva (padrão: 15)'
+        help="Limite de complexidade cognitiva (padrão: 15)",
     )
     parser.add_argument(
-        '--format',
-        choices=['text', 'json'],
-        default='text',
-        help='Formato de saída (padrão: text)'
+        "--format", choices=["text", "json"], default="text", help="Formato de saída (padrão: text)"
     )
-    parser.add_argument(
-        '--output',
-        help='Arquivo de saída (padrão: stdout)'
-    )
+    parser.add_argument("--output", help="Arquivo de saída (padrão: stdout)")
 
     args = parser.parse_args()
 
@@ -253,8 +248,7 @@ def main():
 
     # Executar verificação
     checker = ComplexityChecker(
-        cyclomatic_limit=args.cyclomatic_limit,
-        cognitive_limit=args.cognitive_limit
+        cyclomatic_limit=args.cyclomatic_limit, cognitive_limit=args.cognitive_limit
     )
 
     print(f"Analisando complexidade em: {args.directory}", file=sys.stderr)
@@ -265,7 +259,7 @@ def main():
 
     # Salvar ou imprimir
     if args.output:
-        Path(args.output).write_text(output, encoding='utf-8')
+        Path(args.output).write_text(output, encoding="utf-8")
         print(f"Relatório salvo em: {args.output}", file=sys.stderr)
     else:
         print(output)
@@ -274,5 +268,5 @@ def main():
     sys.exit(0 if report.passed else 1)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
