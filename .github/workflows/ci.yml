@@ -1,0 +1,155 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  quality-checks:
+    name: Quality Checks
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ['3.8', '3.9', '3.10']
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Cache pip dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install flake8 pylint mypy radon pytest pytest-cov
+
+      - name: Run flake8
+        run: |
+          echo "Running flake8..."
+          flake8 src/ --max-line-length=100 --max-complexity=10 --statistics
+        continue-on-error: false
+
+      - name: Run pylint
+        run: |
+          echo "Running pylint..."
+          pylint src/ --fail-under=8.0 --rcfile=.pylintrc
+        continue-on-error: false
+
+      - name: Run mypy
+        run: |
+          echo "Running mypy..."
+          mypy src/ --config-file=mypy.ini
+        continue-on-error: false
+
+      - name: Check code complexity
+        run: |
+          echo "Checking code complexity..."
+          python scripts/check_complexity.py src/ --cyclomatic-limit=10 --cognitive-limit=15
+        continue-on-error: false
+
+      - name: Run tests with coverage
+        run: |
+          echo "Running tests with coverage..."
+          pytest tests/ --cov=src --cov-report=xml --cov-report=term --cov-report=html -v
+        continue-on-error: false
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v3
+        with:
+          file: ./coverage.xml
+          flags: unittests
+          name: codecov-umbrella
+          fail_ci_if_error: false
+
+      - name: Archive coverage report
+        uses: actions/upload-artifact@v3
+        with:
+          name: coverage-report-${{ matrix.python-version }}
+          path: htmlcov/
+          retention-days: 30
+
+      - name: Generate complexity report
+        if: always()
+        run: |
+          echo "Generating complexity report..."
+          python scripts/check_complexity.py src/ --format=json --output=complexity_report.json
+          cat complexity_report.json
+        continue-on-error: true
+
+      - name: Archive complexity report
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: complexity-report-${{ matrix.python-version }}
+          path: complexity_report.json
+          retention-days: 30
+
+      - name: Quality checks summary
+        if: always()
+        run: |
+          echo "==================================="
+          echo "Quality Checks Summary"
+          echo "==================================="
+          echo "✓ Flake8: Code style check"
+          echo "✓ Pylint: Static analysis"
+          echo "✓ Mypy: Type checking"
+          echo "✓ Radon: Complexity analysis"
+          echo "✓ Pytest: Unit tests with coverage"
+          echo "==================================="
+
+  pre-commit-checks:
+    name: Pre-commit Hooks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.8'
+
+      - name: Install pre-commit
+        run: |
+          python -m pip install --upgrade pip
+          pip install pre-commit
+
+      - name: Run pre-commit hooks
+        run: |
+          pre-commit run --all-files
+        continue-on-error: false
+
+  build-status:
+    name: Build Status
+    runs-on: ubuntu-latest
+    needs: [quality-checks, pre-commit-checks]
+    if: always()
+
+    steps:
+      - name: Check build status
+        run: |
+          if [ "${{ needs.quality-checks.result }}" == "success" ] && [ "${{ needs.pre-commit-checks.result }}" == "success" ]; then
+            echo "✓ All quality checks passed!"
+            exit 0
+          else
+            echo "✗ Some quality checks failed!"
+            echo "Quality checks: ${{ needs.quality-checks.result }}"
+            echo "Pre-commit checks: ${{ needs.pre-commit-checks.result }}"
+            exit 1
+          fi

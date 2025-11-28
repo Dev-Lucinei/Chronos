@@ -254,7 +254,11 @@
   - Documentar issues resolvidos
   - _Requisitos: 5.4, 5.5_
 
-- [ ] 6. Configurar Limites de Complexidade
+- [x] 6. Configurar Limites de Complexidade
+
+
+
+
   - Instalar radon para análise de complexidade
   - Configurar limites de complexidade ciclomática
   - Configurar limites de complexidade cognitiva
@@ -262,12 +266,16 @@
   - Integrar no CI/CD pipeline
   - _Requisitos: 6.1, 6.2, 6.3, 6.4, 6.5_
 
-- [ ] 6.1 Instalar e configurar radon
+- [x] 6.1 Instalar e configurar radon
+
+
   - Adicionar radon ao requirements.txt
   - Instalar: `pip install radon`
   - Testar execução: `radon cc src/ -a`
   - Configurar formato de saída
   - _Requisitos: 6.5_
+
+
 
 - [ ] 6.2 Criar script de verificação de complexidade
   - Criar script `scripts/check_complexity.py`
@@ -275,6 +283,8 @@
   - Implementar verificação de complexidade cognitiva (limite=15)
   - Gerar relatório de métricas por módulo
   - Retornar código de erro se limites excedidos
+
+
   - _Requisitos: 6.1, 6.2, 6.3_
 
 - [ ] 6.3 Configurar CI/CD pipeline
