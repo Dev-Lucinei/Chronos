@@ -82,6 +82,18 @@ export default function ChatPanel({ isOpen, onClose, embedded = false }) {
     inputRef.current?.focus();
   };
 
+  const handleMentionSelectFolder = (folderPath) => {
+    const newValue =
+      input +
+      (input && !input.endsWith(" ") ? " " : "") +
+      "@" +
+      folderPath +
+      " ";
+    setInput(newValue);
+    setShowMentions(false);
+    inputRef.current?.focus();
+  };
+
   const handleAddContext = () => {
     if (!showMentions) {
       setCurrentPath("");
@@ -112,26 +124,73 @@ export default function ChatPanel({ isOpen, onClose, embedded = false }) {
     setIsLoading(true);
 
     // Extract context from mentions
-    const mentions = input.match(/@[\w./-]+/g) || [];
+    const mentions = input.match(/@[\w./\\:-]+/g) || [];
     const contextFiles = mentions.map((m) => m.substring(1));
 
     // Iniciar medição de performance
     chatPerf.start();
 
     try {
-      // Fetch context content if any files mentioned
       let contextContent = "";
-      for (const file of contextFiles) {
+
+      const collectFilesInDirectory = async (basePath) => {
+        const files = [];
+        const stack = [basePath];
+        const seen = new Set();
+        while (stack.length) {
+          const dir = stack.pop();
+          if (!dir || seen.has(dir)) continue;
+          seen.add(dir);
+          try {
+            const listRes = await fetch(
+              `/api/fs/list?path=${encodeURIComponent(dir)}`
+            );
+            if (listRes.ok) {
+              const items = await listRes.json();
+              for (const it of items) {
+                const name = it.name || it.path || "";
+                const p = it.path || name;
+                const isDir = it.is_directory ?? it.type === "directory";
+                if (isDir) {
+                  stack.push(p);
+                } else {
+                  files.push(p);
+                }
+              }
+            }
+          } catch (_) {}
+        }
+        return files;
+      };
+
+      for (const ref of contextFiles) {
+        let treatedAsFile = false;
         try {
-          const res = await fetch(
-            `/api/fs/content?path=${encodeURIComponent(file)}`
+          const fileRes = await fetch(
+            `/api/fs/content?path=${encodeURIComponent(ref)}`
           );
-          if (res.ok) {
-            const data = await res.json();
-            contextContent += `\n--- File: ${file} ---\n${data.content}\n`;
+          if (fileRes.ok) {
+            const data = await fileRes.json();
+            contextContent += `\n--- File: ${ref} ---\n${data.content}\n`;
+            treatedAsFile = true;
           }
-        } catch (e) {
-          console.error(`Failed to fetch context for ${file}`, e);
+        } catch (_) {}
+
+        if (!treatedAsFile) {
+          try {
+            const listed = await collectFilesInDirectory(ref);
+            for (const f of listed) {
+              try {
+                const res = await fetch(
+                  `/api/fs/content?path=${encodeURIComponent(f)}`
+                );
+                if (res.ok) {
+                  const data = await res.json();
+                  contextContent += `\n--- File: ${f} ---\n${data.content}\n`;
+                }
+              } catch (_) {}
+            }
+          } catch (_) {}
         }
       }
 
@@ -393,7 +452,23 @@ export default function ChatPanel({ isOpen, onClose, embedded = false }) {
                 }}
                 style={{ cursor: "pointer" }}
               >
-                {item.is_directory ? "📁" : "📄"} {item.name}
+                <span style={{ marginRight: 8 }}>
+                  {item.is_directory ? "📁" : "📄"}
+                </span>
+                <span className="mention-name">{item.name}</span>
+                {item.is_directory && (
+                  <button
+                    className="inject-dir-btn"
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      handleMentionSelectFolder(item.path);
+                    }}
+                    title="Adicionar pasta ao contexto"
+                  >
+                    +
+                  </button>
+                )}
               </div>
             ))}
             {filteredItems.length === 0 && (
