@@ -5,11 +5,33 @@ class ConsoleView:
     """Responsável por toda a entrada e saída do console."""
 
     def _safe_print(self, message: str, file=None) -> None:
-        """Helper method para impressão segura com encoding/decoding."""
-        target_file = file or sys.stdout
-        encoding = target_file.encoding or 'utf-8'
-        safe_message = message.encode(encoding, errors='replace').decode(encoding)
-        print(safe_message, file=target_file)
+        """
+        Helper centralizado para impressão segura com encoding/decoding.
+        
+        Este método garante que mensagens sejam impressas corretamente,
+        independentemente do encoding do terminal, usando fallback robusto
+        para erros de encoding.
+        
+        Args:
+            message: A mensagem a ser impressa
+            file: Arquivo de destino (stdout ou stderr). Se None, usa stdout.
+            
+        Returns:
+            None
+            
+        Note:
+            Em caso de erro de encoding, usa 'replace' para substituir
+            caracteres problemáticos e garante que a mensagem seja exibida.
+            Se houver erro crítico, faz fallback para print básico em stderr.
+        """
+        try:
+            target_file = file or sys.stdout
+            encoding = target_file.encoding or 'utf-8'
+            safe_message = message.encode(encoding, errors='replace').decode(encoding)
+            print(safe_message, file=target_file)
+        except Exception as e:
+            # Fallback para print básico em caso de erro crítico
+            print(f"[Erro de encoding: {e}] {message}", file=sys.stderr)
 
     def get_user_input(self) -> str:
         """Captura a entrada do usuário."""
@@ -60,10 +82,13 @@ class ConsoleView:
             self.display_message(f"  - {intent} (executa '{script}')", is_agent=False)
 
     def show_startup_message(self):
-        print("--- Agente de Codificação Iniciado ---\nDigite 'sair' ou 'exit' para encerrar a sessão.\n" + "---" * 10)
+        """Exibe mensagem de inicialização do agente."""
+        startup_msg = "--- Agente de Codificação Iniciado ---\nDigite 'sair' ou 'exit' para encerrar a sessão.\n" + "---" * 10
+        self._safe_print(startup_msg)
 
     def show_shutdown_message(self):
-        print("\n\n--- Sessão do Agente encerrada pelo usuário. ---")
+        """Exibe mensagem de encerramento do agente."""
+        self._safe_print("\n\n--- Sessão do Agente encerrada pelo usuário. ---")
 
     def prompt_for_model_choice(self, available_models: List[str]) -> str:
         """
@@ -80,7 +105,7 @@ class ConsoleView:
         self.display_message("\nPor favor, escolha um modelo para o raciocínio do agente:", is_agent=False)
         for i, model_name in enumerate(gemini_models):
             # Exibe sem o prefixo "Agente: "
-            print(f"  [{i + 1}] {model_name}")
+            self._safe_print(f"  [{i + 1}] {model_name}")
 
         while True:
             try:
