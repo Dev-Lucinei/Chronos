@@ -1,19 +1,20 @@
 # Guia de Desenvolvimento: Agent-Tools-Toolkit
 
 > **Guia prático e acionável** para desenvolvimento do projeto agent-tools-toolkit.
-> Para metodologia detalhada, consulte [METHODOLOGY_REFERENCE.md](METHODOLOGY_REFERENCE.md)
+> Para a visão geral da metodologia, consulte o [README do Sistema Metodológico](../../../src/agent_tools/methodology/README.md)
 
 ## Índice
 
 1. [Introdução](#introdução)
 2. [Princípios Fundamentais](#princípios-fundamentais)
 3. [Workflow de Desenvolvimento](#workflow-de-desenvolvimento)
-4. [Padrões de Código](#padrões-de-código)
-5. [Gestão de Contexto para LLMs](#gestão-de-contexto-para-llms)
-6. [Testes e Qualidade](#testes-e-qualidade)
-7. [Diretrizes Operacionais](#diretrizes-operacionais)
-8. [Troubleshooting](#troubleshooting)
-9. [Apêndices](#apêndices)
+4. [Metodologias de Fluxo de Trabalho](#metodologias-de-fluxo-de-trabalho)
+5. [Padrões de Código](#padrões-de-código)
+6. [Gestão de Contexto para LLMs](#gestão-de-contexto-para-llms)
+7. [Testes e Qualidade](#testes-e-qualidade)
+8. [Diretrizes Operacionais](#diretrizes-operacionais)
+9. [Troubleshooting](#troubleshooting)
+10. [Apêndices](#apêndices)
 
 ---
 
@@ -49,11 +50,174 @@ Este projeto está atualmente na **Fase 1-2** conforme [ROADMAP.md](ROADMAP.md):
 
 ## Princípios Fundamentais
 
+O desenvolvimento do `agent-tools-toolkit` é guiado por princípios de engenharia de software que garantem um código limpo, manutenível e escalável. Os mais importantes são **DRY** e **SOLID**.
+
+### 1. DRY (Don't Repeat Yourself)
+
+**"Não se Repita"**. A duplicação de código é a raiz de muitos males na manutenção de software. Se você se encontrar escrevendo a mesma lógica em mais de um lugar, pare e extraia-a para uma função ou classe reutilizável.
+
+**✅ Bom Exemplo: Centralizar a criação de prompts**
+
+```python
+# agent_tools/utils/prompt_utils.py
+def create_default_prompt(task_description: str, context: str) -> str:
+    """Cria um prompt padronizado para a API Gemini."""
+    return f"""
+    Você é um assistente especialista.
+    Sua tarefa é: {task_description}
+
+    Contexto fornecido:
+    {context}
+    """
+
+# Em outra ferramenta:
+from agent_tools.utils.prompt_utils import create_default_prompt
+
+prompt = create_default_prompt("Analisar qualidade", codigo_fonte)
+```
+
+**❌ Evite: Duplicar a estrutura do prompt em cada ferramenta**
+
+```python
+# Em quality_tool.py
+prompt = f"""
+    Você é um assistente especialista.
+    Sua tarefa é: Analisar qualidade
+
+    Contexto fornecido:
+    {codigo_fonte}
+    """
+
+# Em docs_tool.py
+prompt = f"""
+    Você é um assistente especialista.
+    Sua tarefa é: Gerar documentação
+
+    Contexto fornecido:
+    {codigo_fonte}
+    """
+```
+
+### 2. SOLID
+
+SOLID é um acrônimo para cinco princípios de design que ajudam a criar software mais compreensível, flexível e manutenível.
+
+#### S - Single Responsibility Principle (Princípio da Responsabilidade Única)
+
+> Uma classe ou módulo deve ter apenas **um motivo para mudar**.
+
+**✅ Bom Exemplo: `gemini_api.py`**
+
+O módulo `gemini_api.py` tem uma única responsabilidade: comunicar-se com a API do Google Gemini. Ele não sabe sobre as ferramentas, não formata prompts complexos nem processa os resultados. Sua única razão para mudar é se a API do Gemini mudar.
+
+**❌ Evite: Classes "faz-tudo"**
+
+```python
+class GodTool:
+    def process_request(self, file_path: str):
+        # 1. Lê o arquivo do disco
+        content = Path(file_path).read_text()
+        # 2. Constrói um prompt
+        prompt = f"Analise: {content}"
+        # 3. Chama a API
+        api_response = call_gemini(prompt)
+        # 4. Formata o resultado
+        return f"## Relatório\n{api_response}"
+```
+Esta classe tem 4 motivos para mudar, violando o SRP.
+
+#### O - Open/Closed Principle (Princípio Aberto/Fechado)
+
+> O software deve ser **aberto para extensão, mas fechado para modificação**.
+
+**✅ Bom Exemplo: O `ToolRegistry`**
+
+Para adicionar uma nova ferramenta, você não precisa modificar o `AgentPresenter` ou o `ToolRegistry`. Você simplesmente cria a nova ferramenta e a registra. O sistema se estende para acomodá-la sem que o código central seja alterado.
+
+**❌ Evite: Longas estruturas `if/elif/else` para executar ferramentas**
+
+```python
+# Dentro do AgentPresenter (NÃO FAÇA ISSO)
+def execute(tool_name: str, params: dict):
+    if tool_name == "quality_tool":
+        return quality_tool.run(params)
+    elif tool_name == "docs_tool":
+        return docs_tool.run(params)
+    # Para adicionar uma nova ferramenta, você teria que MODIFICAR este arquivo.
+```
+
+#### L - Liskov Substitution Principle (Princípio da Substituição de Liskov)
+
+> Objetos de uma superclasse devem ser substituíveis por objetos de suas subclasses sem quebrar a aplicação.
+
+**✅ Bom Exemplo: Ferramentas com uma interface comum**
+
+Se tivéssemos uma classe base `BaseTool`, todas as ferramentas específicas (`QualityTool`, `DocsTool`) deveriam herdar dela e implementar o mesmo método `execute()`. O `AgentPresenter` poderia então usar qualquer ferramenta sem saber seus detalhes específicos.
+
+```python
+class BaseTool(ABC):
+    @abstractmethod
+    def execute(self, params: dict) -> str:
+        pass
+
+class QualityTool(BaseTool):
+    def execute(self, params: dict) -> str:
+        # Implementação específica
+        return "Relatório de qualidade..."
+
+# O código que usa a ferramenta não quebra
+def run_any_tool(tool: BaseTool, params: dict):
+    print(tool.execute(params))
+```
+
+#### I - Interface Segregation Principle (Princípio da Segregação de Interfaces)
+
+> Clientes não devem ser forçados a depender de interfaces que não utilizam.
+
+**✅ Bom Exemplo: Interfaces de processamento específicas**
+
+Em nosso sistema de otimização, em vez de uma única interface `Processor` com métodos `process_batch()`, `process_stream()` e `process_summary()`, teríamos interfaces segregadas (`IBatchProcessor`, `IStreamProcessor`). Uma classe que só processa em batch não precisa saber sobre streaming.
+
+```python
+class IBatchProcessor(ABC):
+    def process_batch(self, files: list) -> str:
+        pass
+
+class BatchProcessor(IBatchProcessor):
+    def process_batch(self, files: list) -> str:
+        # Implementação...
+        return "Resultado do lote"
+```
+
+#### D - Dependency Inversion Principle (Princípio da Inversão de Dependência)
+
+> Módulos de alto nível não devem depender de módulos de baixo nível. Ambos devem depender de abstrações.
+
+**✅ Bom Exemplo: `AgentPresenter` dependendo de uma abstração de ferramenta**
+
+O `AgentPresenter` (alto nível) não deve importar diretamente `QualityTool` ou `DocsTool` (baixo nível). Ele deve depender de uma abstração (como a `BaseTool` do exemplo de Liskov) e receber a instância concreta da ferramenta via injeção de dependência.
+
+```python
+class AgentPresenter:
+    def __init__(self, tool_registry: ToolRegistry):
+        # Depende de uma abstração (o registro), não das ferramentas concretas
+        self.tool_registry = tool_registry
+
+    def run_tool(self, tool_name: str, params: dict):
+        tool = self.tool_registry.get_tool(tool_name) # Obtém a ferramenta
+        return tool.execute(params)
+```
+
+---
+
+## Princípios Fundamentais
+
 ### 1. Modularidade e Responsabilidade Única
 
 Cada ferramenta deve fazer **uma coisa bem feita**.
 
 **✅ Bom Exemplo:**
+
 ```python
 # quality_tool.py - apenas analisa qualidade
 def analyze_code_quality(path: str) -> str:
@@ -62,6 +226,7 @@ def analyze_code_quality(path: str) -> str:
 ```
 
 **❌ Evite:**
+
 ```python
 # tool.py - faz muitas coisas
 def do_everything(path: str) -> str:
@@ -74,12 +239,14 @@ def do_everything(path: str) -> str:
 Prefira soluções simples e claras.
 
 **✅ Bom:**
+
 ```python
 if not os.path.exists(path):
     return f"Erro: Arquivo '{path}' não encontrado."
 ```
 
 **❌ Evite:**
+
 ```python
 # Over-engineering desnecessário
 try:
@@ -93,6 +260,7 @@ except PathValidationException as e:
 Sempre trate erros de forma explícita e informativa.
 
 **Template Padrão:**
+
 ```python
 def tool_function(input_data: str) -> str:
     try:
@@ -118,6 +286,7 @@ def tool_function(input_data: str) -> str:
 Use docstrings e comentários onde necessário.
 
 **✅ Bom:**
+
 ```python
 def create_requirements_spec(task_description: str) -> str:
     """
@@ -192,6 +361,117 @@ graph LR
 - [ ] Implementar novo prompt
 - [ ] Testar com múltiplos inputs
 - [ ] Documentar mudanças no prompt
+
+---
+
+## Metodologias de Fluxo de Trabalho
+
+Para garantir assertividade e eficiência, o projeto adota dois fluxos de trabalho principais, dependendo da natureza da tarefa.
+
+### 1. Fluxo de Desenvolvimento Orientado por Especificações (DOE)
+
+**Quando Usar:**
+*   ✨ Novas funcionalidades complexas (> 1 dia de trabalho).
+*   💥 Mudanças que afetam múltiplos componentes.
+*   ❓ Funcionalidades com requisitos ambíguos.
+
+Este fluxo garante que o "o quê" e o "porquê" sejam definidos e aprovados antes da implementação, minimizando o retrabalho. Ele se baseia na criação de artefatos de especificação (`requirements.md`, `design.md`, `tasks.md`).
+
+#### Fluxo de Trabalho Visual
+
+```mermaid
+graph TD
+    subgraph Fase 1: Definição Clara
+        A[💡 Ideia ou Problema Complexo] --> B(📝 Criar `requirements.md`);
+        B --> C{🔍 Revisão de Requisitos};
+        C -- ✅ Aprovado --> D;
+        C -- ❌ Reprovar --> B;
+    end
+
+    subgraph Fase 2: Planejamento Técnico
+        D(📐 Criar `design.md`);
+        D --> E{🛠️ Revisão de Design};
+        E -- ✅ Aprovado --> F;
+        E -- ❌ Reprovar --> D;
+    end
+
+    subgraph Fase 3: Execução Estruturada
+        F(📋 Criar `tasks.md`);
+        F --> G{✅ Revisão do Plano};
+        G -- Aprovado --> H;
+        G -- Reprovar --> F;
+        H(💻 Implementar Tarefas);
+    end
+
+    subgraph Fase 4: Validação e Entrega
+        H --> I(🧪 Validar contra `requirements.md`);
+        I --> J(📦 Documentar e Fazer Commit);
+        J --> K(🎉 Concluído);
+    end
+```
+
+#### Estrutura de uma Spec Completa
+
+Uma especificação completa deve ser criada no diretório `.kiro/specs/nome-da-funcionalidade/` com a seguinte estrutura:
+
+```
+.kiro/specs/nome-da-funcionalidade/
+├── requirements.md    # User stories e critérios de aceitação
+├── design.md         # Arquitetura técnica e componentes
+└── tasks.md          # Plano de implementação detalhado
+```
+
+Templates detalhados para cada um desses arquivos podem ser encontrados no **Apêndice C: Metodologia de Especificações (Specs)**.
+
+### 2. Fluxo de Análise e Correção de Bugs (AOH)
+
+**Quando Usar:**
+*   🐞 Bugs complexos ou com causa raiz desconhecida.
+*   🌪️ Comportamentos inesperados do sistema.
+*   ⚡ Problemas de performance.
+
+Este fluxo, baseado no Desenvolvimento Orientado por Hipóteses (DOH), evita correções baseadas em "achismo", focando o esforço de debugging em validar uma hipótese de cada vez até encontrar a causa raiz.
+
+#### Fluxo de Trabalho Visual
+
+```mermaid
+graph TD
+    A[🐞 Bug ou Problema Reportado] --> B{Formular Hipótese};
+    B --> C[Definir Predição <br><i>"Se a hipótese for verdadeira, então..."</i>];
+    C --> D[Criar Teste Mínimo <br><i>(Experimento para validar/refutar)</i>];
+    D --> E{Executar Teste};
+    E -- 🔴 Hipótese Refutada --> B;
+    E -- 🟢 Hipótese Confirmada --> F[Implementar Correção];
+    F --> G[Validar com Teste];
+    G --> H(🎉 Problema Resolvido);
+```
+
+#### Framework de Análise (Template)
+
+Use este template para guiar sua análise ao abrir um Pull Request de correção.
+
+```markdown
+## Análise Orientada por Hipóteses (AOH)
+
+### Hipótese
+
+**H1**: [Descreva aqui a causa provável do problema. Ex: "O cache não está sendo invalidado corretamente após uma atualização."]
+
+### Predição
+
+**Se H1 for verdadeira, então**: [Descreva o comportamento esperado do seu teste. Ex: "Ao atualizar um item e depois lê-lo, o valor retornado deve ser o novo valor, não o valor antigo do cache."]
+
+### Teste (Experimento)
+
+**Experimento**: [Descreva como você testou a hipótese. Ex: "Criei um teste de integração que: 1. Cria um item. 2. Lê o item (populando o cache). 3. Atualiza o item. 4. Lê o item novamente e verifica se o valor é o atualizado."]
+**Resultado**: [O que aconteceu? O teste falhou como esperado?]
+**Conclusão**: [A hipótese foi confirmada ou refutada?]
+
+### Próxima Ação
+
+- Se confirmada: Implementar a correção e garantir que o teste agora passa.
+- Se refutada: Formular uma nova hipótese (H2) e repetir o ciclo.
+```
 
 ---
 
@@ -285,7 +565,7 @@ print(response)
 
 #### Extraindo JSON da Resposta
 
-```python
+````python
 import json
 from gemini_api import call_gemini
 
@@ -304,11 +584,13 @@ Pergunta do usuário: "Analise meu arquivo main.py"
 response = call_gemini(prompt)
 
 # Extrair JSON da resposta
-if "```json" in response:
-    json_str = response.split("```json")[1].split("```")[0].strip()
-    data = json.loads(json_str)
-    print(data)
-```
+
+if "`json" in response:
+    json_str = response.split("`json")[1].split("```")[0].strip()
+data = json.loads(json_str)
+print(data)
+
+````
 
 ### Tratamento de Erros - Padrão do Projeto
 
@@ -367,6 +649,7 @@ print(result)
 LLMs não têm memória entre chamadas. **Você deve incluir todo contexto necessário no prompt.**
 
 **❌ Problema:**
+
 ```python
 # Primeira chamada
 call_gemini("Crie um plano para o projeto X")
@@ -376,6 +659,7 @@ call_gemini("Agora detalhe a fase 1 do plano")
 ```
 
 **✅ Solução:**
+
 ```python
 # Primeira chamada
 plan = call_gemini("Crie um plano para o projeto X")
@@ -394,11 +678,13 @@ Agora detalhe a fase 1 do plano.
 #### 1. Seja Específico e Direto
 
 **❌ Vago:**
+
 ```python
 prompt = "Analise este código."
 ```
 
 **✅ Específico:**
+
 ```python
 prompt = """
 Você é um revisor de código Python sênior.
@@ -436,7 +722,7 @@ Output:
 
 #### 3. Limite o Escopo da Resposta
 
-```python
+````python
 prompt = """
 Sua resposta deve conter APENAS o código Python.
 Não inclua explicações, comentários ou markdown.
@@ -444,7 +730,7 @@ Não use ```python``` - apenas o código puro.
 
 Tarefa: {task}
 """
-```
+````
 
 #### 4. Peça Verificação e Auto-Correção
 
@@ -600,13 +886,13 @@ def test_create_action_plan(mock_gemini):
 
 ### Métricas de Qualidade Realistas
 
-| Métrica | Meta | Como Medir |
-|---------|------|------------|
-| **Cobertura de Testes** | >70% | `pytest --cov=agent_tools` |
-| **Código PEP 8** | 100% | `flake8 agent_tools/` |
-| **Docstrings** | Todas as funções públicas | Revisão manual |
-| **Tratamento de Erros** | Todas as chamadas de API/IO | Revisão de código |
-| **Tempo de Resposta** | <30s para operações normais | Monitoramento manual |
+| Métrica                 | Meta                        | Como Medir                 |
+| ----------------------- | --------------------------- | -------------------------- |
+| **Cobertura de Testes** | >70%                        | `pytest --cov=agent_tools` |
+| **Código PEP 8**        | 100%                        | `flake8 agent_tools/`      |
+| **Docstrings**          | Todas as funções públicas   | Revisão manual             |
+| **Tratamento de Erros** | Todas as chamadas de API/IO | Revisão de código          |
+| **Tempo de Resposta**   | <30s para operações normais | Monitoramento manual       |
 
 **Nota**: Não controlamos latência da API Gemini, apenas nosso processamento local.
 
@@ -619,6 +905,7 @@ def test_create_action_plan(mock_gemini):
 #### Quando Atualizar
 
 Atualize `PROJECT_STATUS.md` ao:
+
 - ✅ Completar uma funcionalidade nova
 - ✅ Corrigir um bug significativo
 - ✅ Concluir uma fase do ROADMAP
@@ -630,18 +917,22 @@ Atualize `PROJECT_STATUS.md` ao:
 ## [Data] - [Tipo de Mudança]
 
 ### O que foi feito
+
 - Item 1
 - Item 2
 
 ### Arquivos modificados
+
 - `arquivo1.py`
 - `arquivo2.py`
 
 ### Próximos passos
+
 - [ ] Tarefa pendente 1
 - [ ] Tarefa pendente 2
 
 ### Riscos identificados
+
 - Risco X: mitigação Y
 ```
 
@@ -653,22 +944,26 @@ Use este checklist **antes de cada commit**:
 ## ✅ Checklist de Commit
 
 ### Código
+
 - [ ] Código segue PEP 8 (rodei `flake8`)
 - [ ] Sem código comentado ou debugging (prints desnecessários)
 - [ ] Funções têm docstrings
 - [ ] Tratamento de erros implementado
 
 ### Testes
+
 - [ ] Testes existentes ainda passam (`pytest`)
 - [ ] Novos testes criados (se aplicável)
 - [ ] Testei manualmente a funcionalidade
 
 ### Documentação
+
 - [ ] README.md atualizado (se nova ferramenta)
 - [ ] PROJECT_STATUS.md atualizado
 - [ ] Comentários de código adicionados onde necessário
 
 ### Git
+
 - [ ] Mensagem de commit descritiva
 - [ ] Formato: `[TIPO] Descrição concisa`
   - FEAT: nova funcionalidade
@@ -722,236 +1017,6 @@ mudanças
 
 ---
 
-## Metodologia para Resolução de Problemas Complexos
-
-### Framework SPEC-DRIVEN para Problemas Complexos
-
-Quando enfrentar problemas complexos que não têm solução óbvia, use esta metodologia estruturada baseada na abordagem de especificações (specs) do projeto:
-
-#### 1. ESPECIFICAR (Requirements)
-**Objetivo**: Definir claramente o problema e critérios de sucesso
-
-```markdown
-## Análise do Problema
-
-### Situação Atual
-- O que está acontecendo?
-- Qual é o comportamento observado?
-- Quando o problema ocorre?
-
-### Situação Desejada
-- Como deveria funcionar?
-- Quais são os critérios de sucesso?
-- Como saberemos que foi resolvido?
-
-### Restrições
-- Limitações técnicas
-- Limitações de tempo/recursos
-- Compatibilidade necessária
-
-### Critérios de Aceitação (EARS format)
-- QUANDO [situação] ENTÃO sistema DEVE [comportamento]
-- SE [condição] ENTÃO sistema DEVE [resposta]
-```
-
-#### 2. DESIGN (Arquitetura da Solução)
-**Objetivo**: Planejar abordagem antes de implementar
-
-```markdown
-## Design da Solução
-
-### Análise de Causa Raiz
-- Por que o problema está ocorrendo?
-- Quais são as causas possíveis?
-- Qual é a causa mais provável?
-
-### Estratégias Possíveis
-1. **Abordagem A**: [descrição]
-   - Prós: [vantagens]
-   - Contras: [desvantagens]
-   - Risco: [baixo/médio/alto]
-
-2. **Abordagem B**: [descrição]
-   - Prós: [vantagens]
-   - Contras: [desvantagens]
-   - Risco: [baixo/médio/alto]
-
-### Estratégia Escolhida
-- **Justificativa**: Por que esta abordagem?
-- **Componentes**: Que partes precisam ser modificadas?
-- **Dependências**: O que precisa ser feito primeiro?
-```
-
-#### 3. IMPLEMENTAR (Tasks)
-**Objetivo**: Executar solução de forma incremental e testável
-
-```markdown
-## Plano de Implementação
-
-### Tarefas Sequenciais
-- [ ] 1. Reproduzir problema de forma consistente
-- [ ] 2. Criar teste que falha (expõe o problema)
-- [ ] 3. Implementar correção mínima
-- [ ] 4. Verificar que teste agora passa
-- [ ] 5. Executar testes de regressão
-- [ ] 6. Documentar solução e lições aprendidas
-
-### Pontos de Verificação
-- Após cada tarefa: problema ainda existe?
-- Funcionalidade existente ainda funciona?
-- Solução é sustentável a longo prazo?
-```
-
-### Exemplo Prático: Problema de Rate Limiting
-
-#### 1. ESPECIFICAR
-```markdown
-**Situação Atual**: API Gemini retorna erro 429 frequentemente
-**Situação Desejada**: Sistema funciona consistentemente sem erros de rate limit
-**Critérios**: QUANDO fazer múltiplas chamadas ENTÃO sistema DEVE respeitar limites
-```
-
-#### 2. DESIGN
-```markdown
-**Causa Raiz**: Chamadas muito rápidas excedem limite de 60/minuto
-**Estratégia Escolhida**: Implementar rate limiting inteligente com backoff
-**Componentes**: Modificar gemini_api.py para incluir delays adaptativos
-```
-
-#### 3. IMPLEMENTAR
-```python
-# Implementação incremental
-import time
-from datetime import datetime, timedelta
-
-class RateLimiter:
-    def __init__(self, calls_per_minute=50):  # Margem de segurança
-        self.calls_per_minute = calls_per_minute
-        self.calls = []
-
-    def wait_if_needed(self):
-        now = datetime.now()
-        # Remove chamadas antigas (>1 minuto)
-        self.calls = [call_time for call_time in self.calls
-                     if now - call_time < timedelta(minutes=1)]
-
-        if len(self.calls) >= self.calls_per_minute:
-            sleep_time = 60 - (now - self.calls[0]).seconds
-            time.sleep(sleep_time)
-
-        self.calls.append(now)
-
-# Integração no gemini_api.py
-rate_limiter = RateLimiter()
-
-def call_gemini(prompt, model_name=None):
-    rate_limiter.wait_if_needed()  # Aplicar rate limiting
-    # ... resto da função
-```
-
-### Padrões de Debugging Sistemático
-
-#### Debug por Eliminação
-```python
-def debug_step_by_step():
-    """Template para debugging sistemático."""
-
-    # 1. Isolar o problema
-    print("DEBUG: Iniciando debug sistemático")
-
-    # 2. Verificar inputs
-    print(f"DEBUG: Input recebido: {input_data}")
-    assert input_data is not None, "Input não pode ser None"
-
-    # 3. Verificar cada etapa
-    step1_result = process_step1(input_data)
-    print(f"DEBUG: Step 1 result: {step1_result}")
-
-    step2_result = process_step2(step1_result)
-    print(f"DEBUG: Step 2 result: {step2_result}")
-
-    # 4. Verificar output
-    final_result = finalize(step2_result)
-    print(f"DEBUG: Final result: {final_result}")
-
-    return final_result
-```
-
-#### Logging Estruturado
-```python
-import logging
-import sys
-
-# Configurar logging para debugging
-logging.basicConfig(
-    level=logging.DEBUG,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler('debug.log'),
-        logging.StreamHandler(sys.stderr)
-    ]
-)
-
-logger = logging.getLogger(__name__)
-
-def complex_function(data):
-    logger.debug(f"Iniciando processamento com data: {data}")
-
-    try:
-        result = process_data(data)
-        logger.debug(f"Processamento concluído: {result}")
-        return result
-    except Exception as e:
-        logger.error(f"Erro durante processamento: {e}", exc_info=True)
-        raise
-```
-
-### Estratégias por Tipo de Problema
-
-#### Problemas de Performance
-```markdown
-1. **Medir primeiro**: Use time.time() para identificar gargalos
-2. **Profiling**: Use cProfile para análise detalhada
-3. **Otimizar gargalo**: Foque no que consome mais tempo
-4. **Medir novamente**: Confirme melhoria
-```
-
-#### Problemas de Integração (API/LLM)
-```markdown
-1. **Isolar chamada**: Teste API separadamente
-2. **Verificar formato**: Confirme request/response
-3. **Implementar retry**: Com backoff exponencial
-4. **Fallback**: Tenha plano B para falhas
-```
-
-#### Problemas de Lógica Complexa
-```markdown
-1. **Dividir problema**: Quebre em partes menores
-2. **Testar partes**: Cada componente isoladamente
-3. **Integrar gradualmente**: Uma parte por vez
-4. **Validar cada etapa**: Confirme comportamento esperado
-```
-
-### Checklist de Resolução de Problemas
-
-```markdown
-## Antes de Começar
-- [ ] Problema está claramente definido?
-- [ ] Consigo reproduzir o problema consistentemente?
-- [ ] Tenho critérios claros de sucesso?
-
-## Durante a Resolução
-- [ ] Estou documentando o que estou tentando?
-- [ ] Estou testando uma mudança por vez?
-- [ ] Estou verificando se não quebrei nada?
-
-## Antes de Finalizar
-- [ ] Problema original foi resolvido?
-- [ ] Solução não introduziu novos problemas?
-- [ ] Documentei a solução para referência futura?
-- [ ] Adicionei testes para prevenir regressão?
-```
-
 ## Troubleshooting
 
 ### Problemas Comuns e Soluções
@@ -959,6 +1024,7 @@ def complex_function(data):
 #### 1. Erro: "GEMINI_API_KEY não encontrada"
 
 **Sintoma:**
+
 ```
 Erro: A variável de ambiente GEMINI_API_KEY não foi encontrada.
 ```
@@ -966,6 +1032,7 @@ Erro: A variável de ambiente GEMINI_API_KEY não foi encontrada.
 **Causa**: Arquivo `.env` não existe ou está mal configurado.
 
 **Solução:**
+
 ```bash
 # 1. Criar arquivo .env na raiz do projeto
 echo "GEMINI_API_KEY='sua_chave_aqui'" > .env
@@ -980,6 +1047,7 @@ python agent_tools/gemini_api.py
 #### 2. Rate Limit / Quota Exceeded
 
 **Sintoma:**
+
 ```
 Error 429: Resource has been exhausted
 ```
@@ -987,6 +1055,7 @@ Error 429: Resource has been exhausted
 **Causa**: Excedeu limite de requisições da API Gemini.
 
 **Solução:**
+
 ```python
 # Adicionar delay entre chamadas
 import time
@@ -997,12 +1066,14 @@ for file in files:
 ```
 
 **Limites típicos** (verificar documentação atualizada):
+
 - Gemini Free: 60 requisições/minuto
 - Gemini Pro: Maior limite baseado em plano
 
 #### 3. Erro de Encoding/UnicodeDecodeError
 
 **Sintoma:**
+
 ```
 UnicodeDecodeError: 'utf-8' codec can't decode byte...
 ```
@@ -1010,6 +1081,7 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte...
 **Causa**: Arquivo não está em UTF-8.
 
 **Solução:**
+
 ```python
 # Tentar múltiplos encodings
 def read_file_safe(file_path: str) -> str:
@@ -1027,6 +1099,7 @@ def read_file_safe(file_path: str) -> str:
 #### 4. Prompt Retorna JSON Mal-Formado
 
 **Sintoma:**
+
 ```
 json.JSONDecodeError: Expecting value: line 1 column 1
 ```
@@ -1034,7 +1107,8 @@ json.JSONDecodeError: Expecting value: line 1 column 1
 **Causa**: LLM retornou texto ao invés de JSON válido.
 
 **Solução:**
-```python
+
+````python
 def extract_json_safe(response: str) -> dict:
     """Extrai JSON da resposta com fallback."""
     try:
@@ -1050,7 +1124,7 @@ def extract_json_safe(response: str) -> dict:
         print(f"WARN: Não foi possível extrair JSON: {response[:100]}",
               file=sys.stderr)
         return {"intent": "unknown", "parameters": {}}
-```
+````
 
 #### 5. Interpretação de Intenção Incorreta
 
@@ -1087,6 +1161,7 @@ Responda APENAS com JSON:
 #### 6. Ferramenta Não Encontrada pelo core.py
 
 **Sintoma**:
+
 ```
 Agente: A intenção 'X' foi reconhecida, mas não há ferramenta registrada.
 ```
@@ -1094,6 +1169,7 @@ Agente: A intenção 'X' foi reconhecida, mas não há ferramenta registrada.
 **Causa**: Ferramenta não foi registrada no `ToolRegistry`.
 
 **Solução**:
+
 ```python
 # Em core.py, método _register_tools()
 def _register_tools(self):
@@ -1164,27 +1240,32 @@ if __name__ == "__main__":
 ## Checklist de Code Review
 
 ### Funcionalidade
+
 - [ ] Código faz o que deveria fazer
 - [ ] Casos edge tratados
 - [ ] Entrada inválida é rejeitada graciosamente
 
 ### Qualidade
+
 - [ ] Código é legível e auto-explicativo
 - [ ] Nomes de variáveis são descritivos
 - [ ] Funções têm responsabilidade única
 - [ ] Sem duplicação de código
 
 ### Erros
+
 - [ ] Tratamento de exceções adequado
 - [ ] Mensagens de erro são informativas
 - [ ] Logs de debug onde apropriado
 
 ### Testes
+
 - [ ] Testes cobrem casos principais
 - [ ] Testes cobrem casos edge
 - [ ] Testes são independentes
 
 ### Documentação
+
 - [ ] Docstrings presentes
 - [ ] Comentários onde código é complexo
 - [ ] README atualizado se necessário
@@ -1248,28 +1329,15 @@ flake8 agent_tools/
 
 #### Arquivos do Projeto
 
-- [ROADMAP.md](ROADMAP.md) - Fases de implementação
-- [PROJECT_STATUS.md](PROJECT_STATUS.md) - Status atual do projeto
-- [.kiro/specs/](/.kiro/specs/) - Especificações detalhadas para funcionalidades complexas
+- ROADMAP.md - Fases de implementação
+- PROJECT_STATUS.md - Status atual do projeto
+- .kiro/specs/ - Especificações detalhadas para funcionalidades complexas (ver metodologia DOE)
 
 ---
 
-## Apêndice D: Metodologia de Especificações (Specs)
+## Apêndice C: Metodologia de Especificações (Specs)
 
-### Quando Usar Specs vs. Implementação Direta
-
-#### Use Implementação Direta Para:
-- ✅ Correções de bugs simples
-- ✅ Melhorias pequenas em funcionalidades existentes
-- ✅ Refatorações localizadas
-- ✅ Atualizações de documentação
-
-#### Use Metodologia de Specs Para:
-- 🎯 Funcionalidades complexas (>1 dia de trabalho)
-- 🎯 Mudanças que afetam múltiplos componentes
-- 🎯 Funcionalidades com requisitos ambíguos
-- 🎯 Integrações com sistemas externos
-- 🎯 Funcionalidades que precisam de design cuidadoso
+Esta seção contém os templates detalhados para o **Fluxo de Desenvolvimento Orientado por Especificações (DOE)**.
 
 ### Estrutura de uma Spec Completa
 
@@ -1281,28 +1349,34 @@ flake8 agent_tools/
 ```
 
 #### Template: requirements.md
+
 ```markdown
 # Requirements: [Nome da Funcionalidade]
 
 ## Introdução
+
 Breve descrição do que será implementado e por quê.
 
 ## User Stories
 
 ### Story 1: [Título]
+
 **Como** [tipo de usuário]
 **Eu quero** [funcionalidade]
 **Para que** [benefício/valor]
 
 #### Critérios de Aceitação
+
 1. QUANDO [situação] ENTÃO sistema DEVE [comportamento]
 2. SE [condição] ENTÃO sistema DEVE [resposta]
 3. DADO [contexto] QUANDO [ação] ENTÃO [resultado esperado]
 
 ### Story 2: [Título]
+
 [Repetir estrutura...]
 
 ## Requisitos Não-Funcionais
+
 - Performance: [métricas específicas]
 - Usabilidade: [critérios de UX]
 - Compatibilidade: [restrições técnicas]
@@ -1310,27 +1384,33 @@ Breve descrição do que será implementado e por quê.
 ```
 
 #### Template: design.md
-```markdown
+
+````markdown
 # Design: [Nome da Funcionalidade]
 
 ## Visão Geral
+
 Descrição de alto nível da solução proposta.
 
 ## Arquitetura
 
 ### Componentes Principais
+
 1. **ComponenteA**: Responsabilidade X
 2. **ComponenteB**: Responsabilidade Y
 3. **ComponenteC**: Responsabilidade Z
 
 ### Fluxo de Dados
+
 ```mermaid
 graph LR
     A[Input] --> B[Processamento]
     B --> C[Output]
 ```
+````
 
 ### Interfaces
+
 ```python
 class NovaFuncionalidade:
     def metodo_principal(self, input: str) -> str:
@@ -1339,14 +1419,17 @@ class NovaFuncionalidade:
 ```
 
 ## Decisões de Design
+
 - **Decisão 1**: Escolhemos X porque Y
 - **Decisão 2**: Optamos por A ao invés de B devido a Z
 
 ## Considerações de Implementação
+
 - Dependências necessárias
 - Pontos de integração
 - Possíveis desafios técnicos
-```
+
+````
 
 #### Template: tasks.md
 ```markdown
@@ -1385,56 +1468,23 @@ class NovaFuncionalidade:
 - [ ] Testes passando (se implementados)
 - [ ] Documentação atualizada
 - [ ] Code review aprovado
-```
+````
 
 ### Workflow de Desenvolvimento com Specs
 
-```mermaid
-graph TD
-    A[Ideia Complexa] --> B[Criar Requirements]
-    B --> C[Review Requirements]
-    C --> D{Aprovado?}
-    D -->|Não| B
-    D -->|Sim| E[Criar Design]
-    E --> F[Review Design]
-    F --> G{Aprovado?}
-    G -->|Não| E
-    G -->|Sim| H[Criar Tasks]
-    H --> I[Review Tasks]
-    I --> J{Aprovado?}
-    J -->|Não| H
-    J -->|Sim| K[Implementar Tasks]
-    K --> L[Validar contra Requirements]
-    L --> M[Concluído]
-```
-
-### Exemplo Real: Sistema de Otimização
-
-O sistema de otimização implementado seguiu exatamente esta metodologia:
-
-1. **Requirements** (`.kiro/specs/otimizacao-grandes-volumes/requirements.md`)
-   - User stories para diferentes volumes de dados
-   - Critérios de aceitação específicos para performance
-
-2. **Design** (`.kiro/specs/otimizacao-grandes-volumes/design.md`)
-   - Arquitetura com DataVolumeManager, CacheManager, etc.
-   - Decisões técnicas documentadas
-
-3. **Tasks** (`.kiro/specs/otimizacao-grandes-volumes/tasks.md`)
-   - 32 tarefas específicas implementadas sequencialmente
-   - Cada tarefa referenciando requirements específicos
-
-**Resultado**: Sistema complexo implementado com sucesso, 40-60% melhoria de performance, 73 testes robustos.
+O fluxo de trabalho visual e um exemplo real podem ser encontrados na seção principal Metodologias de Fluxo de Trabalho.
 
 ### Benefícios da Metodologia de Specs
 
 #### Para Problemas Complexos
+
 - ✅ **Clareza**: Força definição clara antes da implementação
 - ✅ **Qualidade**: Design cuidadoso reduz retrabalho
 - ✅ **Testabilidade**: Critérios específicos facilitam testes
 - ✅ **Documentação**: Processo gera documentação automaticamente
 
 #### Para Colaboração
+
 - ✅ **Comunicação**: Specs servem como contrato claro
 - ✅ **Review**: Fácil revisar design antes de implementar
 - ✅ **Onboarding**: Novos desenvolvedores entendem rapidamente
@@ -1449,13 +1499,14 @@ O sistema de otimização implementado seguiu exatamente esta metodologia:
 
 ---
 
-## Apêndice E: Metodologias Avançadas de Desenvolvimento
+## Apêndice D: Metodologias Avançadas de Desenvolvimento
 
 ### Análise Incremental de Contexto (AIC)
 
 **Quando usar**: Ao trabalhar com codebases grandes ou problemas com muitas variáveis.
 
 #### Princípio
+
 Construir entendimento gradualmente, validando cada camada antes de avançar.
 
 ```python
@@ -1487,26 +1538,31 @@ def validate_understanding(question: str, context: dict):
 ```
 
 #### Exemplo Prático: Analisando Sistema de Cache
+
 ```markdown
 ## Análise Incremental: Sistema de Cache
 
 ### Camada 1: Componentes
+
 - CacheManager: Coordena operações
 - CacheEntry: Estrutura de dados
 - Configuração: optimization_config.json
 
 ### Camada 2: Fluxo
+
 1. Request → CacheManager.get()
 2. Se hit: retorna dados
 3. Se miss: processa + armazena
 4. Limpeza automática por TTL
 
 ### Camada 3: Integrações
+
 - DataVolumeManager usa cache
 - ResourceMonitor monitora uso
 - Configuração controla comportamento
 
 ### Síntese
+
 Cache híbrido (memória+disco) com invalidação inteligente
 ```
 
@@ -1515,46 +1571,56 @@ Cache híbrido (memória+disco) com invalidação inteligente
 **Quando usar**: Ao enfrentar bugs complexos ou comportamentos inesperados.
 
 #### Framework
+
 ```markdown
 ## Template DOH
 
 ### Hipótese
+
 **H1**: [Causa provável do problema]
 
 ### Predição
+
 **Se H1 for verdadeira, então**: [comportamento esperado]
 
 ### Teste
+
 **Experimento**: [como testar a hipótese]
 **Resultado**: [o que aconteceu]
 **Conclusão**: [hipótese confirmada/refutada]
 
 ### Próxima Ação
+
 - Se confirmada: implementar solução
 - Se refutada: formular H2
 ```
 
 #### Exemplo Real
-```markdown
+
+````markdown
 ### Problema: Cache não está funcionando
 
 #### Hipótese H1
+
 **H1**: TTL está muito baixo, causando expiração prematura
 
 **Predição**: Se aumentar TTL, cache hit rate deve melhorar
 
 **Teste**:
+
 ```python
 # Antes: TTL = 1 hora
 config.cache_ttl_hours = 24  # Teste: 24 horas
 # Medir hit rate por 1 dia
 ```
+````
 
 **Resultado**: Hit rate subiu de 30% para 75%
 **Conclusão**: H1 confirmada ✅
 
 #### Ação: Ajustar TTL padrão para 24h
-```
+
+````
 
 ### Padrão de Validação Contínua (PVC)
 
@@ -1605,42 +1671,49 @@ validator.assume(
 
 # Validar antes de prosseguir
 validator.validate_all()
-```
+````
 
 ### Metodologia de Refatoração Segura (MRS)
 
 **Quando usar**: Ao modificar código crítico ou complexo.
 
 #### Processo em 6 Etapas
+
 ```markdown
 ## MRS - Metodologia de Refatoração Segura
 
 ### 1. FOTOGRAFAR (Snapshot)
+
 - [ ] Commit atual: estado funcional
 - [ ] Testes passando: 100%
 - [ ] Documentar comportamento atual
 
 ### 2. CERCAR (Surround)
+
 - [ ] Criar testes que cobrem área a ser refatorada
 - [ ] Testes de integração para comportamento externo
 - [ ] Testes de unidade para lógica interna
 
 ### 3. ISOLAR (Isolate)
+
 - [ ] Identificar interfaces/contratos
 - [ ] Minimizar dependências
 - [ ] Criar abstrações se necessário
 
 ### 4. TRANSFORMAR (Transform)
+
 - [ ] Refatorar em pequenos passos
 - [ ] Executar testes após cada mudança
 - [ ] Manter funcionalidade externa inalterada
 
 ### 5. VALIDAR (Validate)
+
 - [ ] Todos os testes passam
 - [ ] Performance não degradou
 - [ ] Comportamento externo idêntico
 
 ### 6. LIMPAR (Clean)
+
 - [ ] Remover código morto
 - [ ] Atualizar documentação
 - [ ] Commit final com mensagem descritiva
@@ -1876,56 +1949,66 @@ A metodologia de specs continua sendo a base para funcionalidades complexas, mas
 
 ---
 
-## Apêndice F: Padrões de Comunicação e Colaboração
+## Apêndice E: Padrões de Comunicação e Colaboração
 
 ### Metodologia de Comunicação Estruturada (MCS)
 
 **Quando usar**: Ao reportar problemas, propor soluções ou documentar decisões.
 
 #### Template SBAR (Situation-Background-Assessment-Recommendation)
+
 ```markdown
 ## [TÍTULO DO PROBLEMA/PROPOSTA]
 
 ### Situação (O QUE)
+
 - Descrição objetiva do que está acontecendo
 - Fatos observáveis, sem interpretação
 
 ### Background (CONTEXTO)
+
 - Informações relevantes de contexto
 - Histórico que levou à situação atual
 - Tentativas anteriores de resolução
 
 ### Assessment (ANÁLISE)
+
 - Sua análise da situação
 - Possíveis causas identificadas
 - Impacto atual e potencial
 
 ### Recommendation (AÇÃO)
+
 - Ações específicas recomendadas
 - Próximos passos claros
 - Critérios de sucesso
 ```
 
 #### Exemplo Prático
+
 ```markdown
 ## Rate Limiting Causando Falhas Frequentes
 
 ### Situação
+
 - 15% das requisições para API Gemini retornam erro 429
 - Problema ocorre principalmente durante análise de projetos grandes
 - Usuários reportam frustração com falhas intermitentes
 
 ### Background
+
 - Limite atual: 60 req/min (API Gemini free tier)
 - Sistema faz múltiplas chamadas sequenciais sem controle
 - Problema identificado há 3 dias, sem solução implementada
 
 ### Assessment
+
 - Causa raiz: ausência de rate limiting no código
 - Impacto: experiência do usuário degradada
 - Risco: usuários podem abandonar ferramenta
 
 ### Recommendation
+
 - Implementar RateLimiter com delay adaptativo
 - Adicionar retry com backoff exponencial
 - Monitorar taxa de sucesso pós-implementação
@@ -1937,6 +2020,7 @@ A metodologia de specs continua sendo a base para funcionalidades complexas, mas
 **Quando usar**: Ao tomar decisões técnicas importantes que afetam o projeto.
 
 #### Template ADR (Architecture Decision Record)
+
 ```markdown
 # ADR-[NÚMERO]: [Título da Decisão]
 
@@ -1945,10 +2029,13 @@ A metodologia de specs continua sendo a base para funcionalidades complexas, mas
 **Decisores**: [Quem participou da decisão]
 
 ## Contexto
+
 Descrição da situação que motivou a decisão.
 
 ## Opções Consideradas
+
 1. **Opção A**: [Descrição]
+
    - Prós: [vantagens]
    - Contras: [desvantagens]
 
@@ -1957,48 +2044,57 @@ Descrição da situação que motivou a decisão.
    - Contras: [desvantagens]
 
 ## Decisão
+
 Opção escolhida e justificativa.
 
 ## Consequências
+
 - Positivas: [benefícios esperados]
 - Negativas: [trade-offs aceitos]
 - Neutras: [outros impactos]
 
 ## Notas de Implementação
+
 Detalhes técnicos relevantes para implementação.
 ```
 
 ### Metodologia de Code Review Estruturado (MCRS)
 
 #### Checklist de Review por Camadas
+
 ```markdown
 ## Code Review - Checklist Estruturado
 
 ### Camada 1: Funcionalidade
+
 - [ ] Código faz o que deveria fazer?
 - [ ] Casos edge estão cobertos?
 - [ ] Tratamento de erros adequado?
 - [ ] Performance aceitável?
 
 ### Camada 2: Qualidade
+
 - [ ] Código é legível e auto-explicativo?
 - [ ] Nomes são descritivos?
 - [ ] Funções têm responsabilidade única?
 - [ ] Sem duplicação desnecessária?
 
 ### Camada 3: Arquitetura
+
 - [ ] Segue padrões do projeto?
 - [ ] Integração com componentes existentes?
 - [ ] Não introduz dependências desnecessárias?
 - [ ] Mantém separação de responsabilidades?
 
 ### Camada 4: Manutenibilidade
+
 - [ ] Documentação adequada?
 - [ ] Testes cobrem funcionalidade?
 - [ ] Fácil de modificar no futuro?
 - [ ] Configurações externalizadas?
 
 ### Feedback Estruturado
+
 **Positivos**: [O que está bem feito]
 **Melhorias**: [Sugestões específicas]
 **Bloqueadores**: [Problemas que impedem merge]
@@ -2007,26 +2103,32 @@ Detalhes técnicos relevantes para implementação.
 ### Padrão de Comunicação de Progresso (PCP)
 
 #### Template de Status Update
+
 ```markdown
 ## Status Update - [Data]
 
 ### ✅ Concluído
+
 - [Item 1] - [Breve descrição do resultado]
 - [Item 2] - [Impacto/benefício alcançado]
 
 ### 🚧 Em Progresso
+
 - [Item 3] - [% completo] - [Previsão de conclusão]
 - [Item 4] - [Próximo milestone]
 
 ### 🔴 Bloqueadores
+
 - [Bloqueador 1] - [Impacto] - [Ação necessária]
 - [Bloqueador 2] - [Quem pode ajudar]
 
 ### 📋 Próximos Passos
+
 - [ ] [Ação 1] - [Responsável] - [Prazo]
 - [ ] [Ação 2] - [Dependências]
 
 ### 📊 Métricas
+
 - Testes passando: [X/Y]
 - Cobertura: [%]
 - Performance: [métrica relevante]
@@ -2035,30 +2137,36 @@ Detalhes técnicos relevantes para implementação.
 ### Metodologia de Onboarding Técnico (MOT)
 
 #### Framework para Transferência de Conhecimento
+
 ```markdown
 ## Onboarding Técnico - [Componente/Feature]
 
 ### Visão Geral (5 min)
+
 - **O que faz**: [Propósito em 1 frase]
 - **Por que existe**: [Problema que resolve]
 - **Como se encaixa**: [Relação com sistema maior]
 
 ### Arquitetura (15 min)
+
 - **Componentes principais**: [Lista com responsabilidades]
 - **Fluxo de dados**: [Diagrama ou descrição]
 - **Pontos de integração**: [Onde conecta com outros sistemas]
 
 ### Código Importante (20 min)
+
 - **Arquivo principal**: [Caminho e função principal]
 - **Configurações**: [Onde e como configurar]
 - **Testes**: [Como executar e interpretar]
 
 ### Cenários Comuns (15 min)
+
 - **Uso típico**: [Exemplo passo-a-passo]
 - **Debugging**: [Como investigar problemas]
 - **Modificações**: [Como fazer mudanças seguras]
 
 ### Recursos (5 min)
+
 - **Documentação**: [Links relevantes]
 - **Contatos**: [Quem procurar para dúvidas]
 - **Próximos passos**: [O que fazer depois]
@@ -2067,33 +2175,40 @@ Detalhes técnicos relevantes para implementação.
 ### Padrão de Retrospectiva Técnica (PRT)
 
 #### Template para Análise de Projetos/Sprints
+
 ```markdown
 ## Retrospectiva Técnica - [Período/Projeto]
 
 ### 🎯 Objetivos vs Resultados
-| Objetivo | Status | Comentário |
-|----------|--------|------------|
+
+| Objetivo | Status   | Comentário   |
+| -------- | -------- | ------------ |
 | [Meta 1] | ✅/❌/🔄 | [Observação] |
 | [Meta 2] | ✅/❌/🔄 | [Observação] |
 
 ### 🚀 O que funcionou bem
+
 - [Prática/Decisão 1] - [Por que foi efetiva]
 - [Prática/Decisão 2] - [Resultado positivo]
 
 ### 🔧 O que pode melhorar
+
 - [Área 1] - [Problema identificado] - [Sugestão de melhoria]
 - [Área 2] - [Impacto negativo] - [Ação proposta]
 
 ### 📚 Lições Aprendidas
+
 - **Técnica**: [Aprendizado técnico específico]
 - **Processo**: [Melhoria de processo identificada]
 - **Comunicação**: [Insight sobre colaboração]
 
 ### 🎯 Ações para Próximo Período
+
 - [ ] [Ação 1] - [Responsável] - [Prazo]
 - [ ] [Ação 2] - [Como medir sucesso]
 
 ### 📊 Métricas de Qualidade
+
 - **Bugs encontrados**: [Número] - [Tendência]
 - **Tempo de desenvolvimento**: [Estimado vs Real]
 - **Satisfação da equipe**: [1-5] - [Comentários]
@@ -2102,6 +2217,7 @@ Detalhes técnicos relevantes para implementação.
 ### Metodologia de Documentação Incremental (MDI)
 
 #### Princípio: Documentar conforme desenvolve
+
 ```python
 class IncrementalDocumentation:
     """Documenta decisões e conhecimento durante desenvolvimento."""
