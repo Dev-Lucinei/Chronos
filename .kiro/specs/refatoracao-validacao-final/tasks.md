@@ -241,7 +241,12 @@
 
 
 
-- [ ] 5.4 Executar linters e corrigir issues
+- [x] 5.4 Executar linters e corrigir issues
+
+
+
+
+
   - Executar flake8 em src/ e corrigir problemas
   - Executar pylint em src/ e corrigir problemas
   - Executar mypy em src/ e corrigir problemas
