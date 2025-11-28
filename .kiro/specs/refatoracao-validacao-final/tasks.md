@@ -196,7 +196,12 @@
   - Documentar processo de instalação
   - _Requisitos: 4.2, 4.5_
 
-- [ ] 5. Integrar Linters no Projeto
+- [x] 5. Integrar Linters no Projeto
+
+
+
+
+
   - Criar arquivo de configuração `.flake8`
   - Criar arquivo de configuração `.pylintrc`
   - Criar arquivo de configuração `mypy.ini`
@@ -204,7 +209,9 @@
   - Executar linters e corrigir issues existentes
   - _Requisitos: 5.1, 5.2, 5.3, 5.4, 5.5_
 
-- [ ] 5.1 Configurar flake8
+- [x] 5.1 Configurar flake8
+
+
   - Criar arquivo `.flake8` na raiz
   - Configurar max-line-length=100
   - Configurar max-complexity=10
@@ -212,7 +219,9 @@
   - Configurar ignores necessários (E203, W503)
   - _Requisitos: 5.1_
 
-- [ ] 5.2 Configurar pylint
+- [x] 5.2 Configurar pylint
+
+
   - Criar arquivo `.pylintrc` na raiz
   - Configurar max-line-length=100
   - Configurar limites de design (max-args=6, max-locals=15)
@@ -220,13 +229,17 @@
   - Desabilitar checks desnecessários
   - _Requisitos: 5.2_
 
-- [ ] 5.3 Configurar mypy
+- [x] 5.3 Configurar mypy
+
+
   - Criar arquivo `mypy.ini` na raiz
   - Configurar python_version=3.8
   - Habilitar warn_return_any e warn_unused_configs
   - Configurar ignore_missing_imports=True
   - Testar verificação de tipos
   - _Requisitos: 5.3_
+
+
 
 - [ ] 5.4 Executar linters e corrigir issues
   - Executar flake8 em src/ e corrigir problemas
