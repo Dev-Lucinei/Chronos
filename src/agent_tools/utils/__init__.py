@@ -10,7 +10,4 @@ Este módulo contém funções utilitárias e helpers:
 from .utils import get_project_files
 from .tool_registry import ToolRegistry
 
-__all__ = [
-    'get_project_files',
-    'ToolRegistry'
-]
+__all__ = ["get_project_files", "ToolRegistry"]

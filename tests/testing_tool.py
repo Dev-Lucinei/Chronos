@@ -5,6 +5,7 @@ from textwrap import dedent
 
 from gemini_api import call_gemini
 
+
 def scaffold_test_file(source_file_path: str, framework: str = "pytest") -> str:
     """
     Usa a API Gemini para gerar um esqueleto de arquivo de teste para um arquivo de código-fonte.

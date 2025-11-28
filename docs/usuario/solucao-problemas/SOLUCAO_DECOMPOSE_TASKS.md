@@ -60,7 +60,7 @@ Criar uma versão simplificada que funciona sem API:
 # Adicionar ao task_decomposition_tool.py
 def decompose_into_tasks_offline(design_document: str) -> str:
     """Versão offline que funciona sem API Gemini"""
-    
+
     # Template básico de decomposição
     template = f"""
 # Plano de Implementação
@@ -135,7 +135,7 @@ Decompor este design em tarefas executáveis:
 ## Componentes
 - Componente A
 - Componente B
-## Funcionalidades  
+## Funcionalidades
 - Funcionalidade 1
 - Funcionalidade 2
 ```
@@ -159,7 +159,7 @@ except Exception as e:
 
 ## 🎉 **CONCLUSÃO**
 
-**A ferramenta `decompose_tasks` está 100% funcional!** 
+**A ferramenta `decompose_tasks` está 100% funcional!**
 
 O problema é apenas a quota da API Gemini. Uma vez que a quota seja resetada ou uma nova chave seja configurada, a ferramenta funcionará perfeitamente no chat.
 

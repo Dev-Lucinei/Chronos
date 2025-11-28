@@ -8,4 +8,4 @@ for each supported language and framework.
 from .base import BaseCodeGenerator
 from .python_generator import PythonCodeGenerator
 
-__all__ = ['BaseCodeGenerator', 'PythonCodeGenerator']
+__all__ = ["BaseCodeGenerator", "PythonCodeGenerator"]

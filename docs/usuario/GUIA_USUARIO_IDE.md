@@ -1,6 +1,6 @@
 # 📘 Guia do Usuário - Agent Tools IDE
 
-**Versão**: 1.0  
+**Versão**: 1.0
 **Última Atualização**: 19 de Novembro de 2025
 
 ## 🎯 Bem-vindo à Agent Tools IDE
@@ -436,16 +436,16 @@ Se encontrar um problema:
 
 ### FAQ
 
-**P: A IDE funciona offline?**  
+**P: A IDE funciona offline?**
 R: Sim, mas funcionalidades de IA requerem internet.
 
-**P: Posso usar em produção?**  
+**P: Posso usar em produção?**
 R: Atualmente recomendado para desenvolvimento local.
 
-**P: Suporta extensões?**  
+**P: Suporta extensões?**
 R: Sistema de extensões planejado para Fase 4.
 
-**P: Como contribuir?**  
+**P: Como contribuir?**
 R: Consulte [CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 ---
@@ -465,6 +465,6 @@ R: Consulte [CONTRIBUTING.md](../../CONTRIBUTING.md)
 
 ---
 
-**Última Atualização**: 19 de Novembro de 2025  
-**Versão da IDE**: 1.0.0  
+**Última Atualização**: 19 de Novembro de 2025
+**Versão da IDE**: 1.0.0
 **Status**: Fases 1 e 2 completas | Fase 3 em desenvolvimento

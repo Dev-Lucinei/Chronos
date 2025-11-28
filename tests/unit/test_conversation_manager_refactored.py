@@ -11,8 +11,12 @@ from datetime import datetime
 
 from src.agent_tools.conversation.conversation_manager import ConversationManager
 from src.agent_tools.conversation.models import (
-    ConversationConfig, HistoryEntry, Entity, EntityType,
-    ResolvedText, ConversationContext
+    ConversationConfig,
+    HistoryEntry,
+    Entity,
+    EntityType,
+    ResolvedText,
+    ConversationContext,
 )
 
 
@@ -23,9 +27,7 @@ class TestConversationManagerRefactored:
     def config(self):
         """Create a test configuration."""
         return ConversationConfig(
-            max_history_entries=50,
-            token_limit=8000,
-            enable_reference_resolution=True
+            max_history_entries=50, token_limit=8000, enable_reference_resolution=True
         )
 
     @pytest.fixture
@@ -41,7 +43,7 @@ class TestConversationManagerRefactored:
             type=EntityType.FILE,
             first_mentioned=datetime.now(),
             last_mentioned=datetime.now(),
-            mention_count=1
+            mention_count=1,
         )
 
     def test_process_and_add_entry_basic(self, manager):
@@ -64,25 +66,21 @@ class TestConversationManagerRefactored:
         session_id = "test_session"
         content = "Test content"
         role = "agent"
-        options = {
-            'importance_score': 0.8,
-            'metadata': {'type': 'test', 'key': 'value'}
-        }
+        options = {"importance_score": 0.8, "metadata": {"type": "test", "key": "value"}}
 
         entry = manager._process_and_add_entry(content, role, session_id, options)
 
         # Note: importance_score is recalculated by strategy after add_entry
         # We just verify it's within valid range
         assert 0.1 <= entry.importance_score <= 1.0
-        assert entry.metadata == {'type': 'test', 'key': 'value'}
+        assert entry.metadata == {"type": "test", "key": "value"}
 
     def test_process_and_add_entry_extracts_entities(self, manager, mock_entity):
         """Test that _process_and_add_entry extracts entities."""
         session_id = "test_session"
         content = "Analyze test_file.py"
 
-        with patch.object(manager.context_resolver, 'extract_entities',
-                         return_value=[mock_entity]):
+        with patch.object(manager.context_resolver, "extract_entities", return_value=[mock_entity]):
             entry = manager._process_and_add_entry(content, "user", session_id)
 
             assert len(entry.entities) == 1
@@ -93,17 +91,16 @@ class TestConversationManagerRefactored:
         session_id = "test_session"
         user_input = "Test input"
 
-        with patch.object(manager, '_process_and_add_entry',
-                         return_value=HistoryEntry(
-                             content=user_input,
-                             role="user",
-                             session_id=session_id
-                         )) as mock_helper:
-            with patch.object(manager.context_resolver, 'resolve_references',
-                            return_value=ResolvedText(
-                                original_text=user_input,
-                                resolved_text=user_input
-                            )):
+        with patch.object(
+            manager,
+            "_process_and_add_entry",
+            return_value=HistoryEntry(content=user_input, role="user", session_id=session_id),
+        ) as mock_helper:
+            with patch.object(
+                manager.context_resolver,
+                "resolve_references",
+                return_value=ResolvedText(original_text=user_input, resolved_text=user_input),
+            ):
                 manager.process_user_input(user_input, session_id)
 
                 # Verify helper was called
@@ -118,12 +115,11 @@ class TestConversationManagerRefactored:
         session_id = "test_session"
         response = "Agent response"
 
-        with patch.object(manager, '_process_and_add_entry',
-                         return_value=HistoryEntry(
-                             content=response,
-                             role="agent",
-                             session_id=session_id
-                         )) as mock_helper:
+        with patch.object(
+            manager,
+            "_process_and_add_entry",
+            return_value=HistoryEntry(content=response, role="agent", session_id=session_id),
+        ) as mock_helper:
             manager.add_agent_response(response, session_id)
 
             # Verify helper was called
@@ -137,33 +133,31 @@ class TestConversationManagerRefactored:
         """Test add_agent_response with metadata."""
         session_id = "test_session"
         response = "Agent response"
-        metadata = {'key': 'value'}
+        metadata = {"key": "value"}
 
-        with patch.object(manager, '_process_and_add_entry',
-                         return_value=HistoryEntry(
-                             content=response,
-                             role="agent",
-                             session_id=session_id
-                         )) as mock_helper:
+        with patch.object(
+            manager,
+            "_process_and_add_entry",
+            return_value=HistoryEntry(content=response, role="agent", session_id=session_id),
+        ) as mock_helper:
             manager.add_agent_response(response, session_id, metadata)
 
             # Verify metadata was passed
             call_args = mock_helper.call_args
-            assert call_args[0][3] == {'metadata': metadata}
+            assert call_args[0][3] == {"metadata": metadata}
 
     def test_add_tool_execution_uses_helper(self, manager):
         """Verify that add_tool_execution uses _process_and_add_entry helper."""
         session_id = "test_session"
         tool_name = "test_tool"
-        parameters = {'param': 'value'}
+        parameters = {"param": "value"}
         result = "Tool result"
 
-        with patch.object(manager, '_process_and_add_entry',
-                         return_value=HistoryEntry(
-                             content="test",
-                             role="system",
-                             session_id=session_id
-                         )) as mock_helper:
+        with patch.object(
+            manager,
+            "_process_and_add_entry",
+            return_value=HistoryEntry(content="test", role="system", session_id=session_id),
+        ) as mock_helper:
             manager.add_tool_execution(tool_name, parameters, result, session_id)
 
             # Verify helper was called at least once
@@ -179,15 +173,14 @@ class TestConversationManagerRefactored:
         """Test add_tool_execution with result longer than 50 characters."""
         session_id = "test_session"
         tool_name = "test_tool"
-        parameters = {'param': 'value'}
+        parameters = {"param": "value"}
         result = "A" * 100  # Long result
 
-        with patch.object(manager, '_process_and_add_entry',
-                         return_value=HistoryEntry(
-                             content="test",
-                             role="system",
-                             session_id=session_id
-                         )) as mock_helper:
+        with patch.object(
+            manager,
+            "_process_and_add_entry",
+            return_value=HistoryEntry(content="test", role="system", session_id=session_id),
+        ) as mock_helper:
             manager.add_tool_execution(tool_name, parameters, result, session_id)
 
             # Should be called twice: once for command, once for result
@@ -196,6 +189,7 @@ class TestConversationManagerRefactored:
     def test_lazy_logging_format(self, manager):
         """Test that logging uses lazy formatting (not f-strings)."""
         import inspect
+
         source = inspect.getsource(ConversationManager)
 
         # Check that logger calls don't use f-strings
@@ -206,8 +200,9 @@ class TestConversationManagerRefactored:
     def test_no_trailing_whitespace(self, manager):
         """Test that the source file has no trailing whitespace."""
         import inspect
+
         source = inspect.getsource(ConversationManager)
-        lines = source.split('\n')
+        lines = source.split("\n")
 
         for i, line in enumerate(lines, 1):
             # Check for trailing whitespace (excluding empty lines)
@@ -217,11 +212,12 @@ class TestConversationManagerRefactored:
     def test_method_argument_count(self, manager):
         """Test that _process_and_add_entry has <= 5 arguments."""
         import inspect
+
         sig = inspect.signature(manager._process_and_add_entry)
         params = list(sig.parameters.values())
 
         # Exclude 'self' from count
-        param_count = len([p for p in params if p.name != 'self'])
+        param_count = len([p for p in params if p.name != "self"])
 
         assert param_count <= 5, f"Method has {param_count} arguments, should be <= 5"
 
@@ -231,8 +227,9 @@ class TestConversationManagerRefactored:
         content = "Test content"
 
         # Mock extract_entities to raise an exception
-        with patch.object(manager.context_resolver, 'extract_entities',
-                         side_effect=Exception("Test error")):
+        with patch.object(
+            manager.context_resolver, "extract_entities", side_effect=Exception("Test error")
+        ):
             # Should not raise, but handle gracefully
             entry = manager._process_and_add_entry(content, "user", session_id)
 
@@ -253,9 +250,9 @@ class TestConversationManagerRefactored:
 
         # Mock the context's to_dict method
         context = manager.history_manager.sessions[session_id]
-        with patch.object(context, 'to_dict', return_value={'test': 'data'}) as mock_to_dict:
+        with patch.object(context, "to_dict", return_value={"test": "data"}) as mock_to_dict:
             result = manager.export_conversation(session_id)
 
             # Verify to_dict was called
             mock_to_dict.assert_called_once()
-            assert result == {'test': 'data'}
+            assert result == {"test": "data"}

@@ -2,6 +2,7 @@ from textwrap import dedent
 
 from ..api.gemini_api import call_gemini
 
+
 def create_requirements_spec(task_description: str) -> str:
     """
     Usa a API Gemini para transformar uma descrição de tarefa em uma especificação YAML estruturada.

@@ -5,16 +5,20 @@ import logging
 import importlib
 from pathlib import Path
 
+
 class ToolExecutor:
     """
     Responsável por executar funções de ferramentas, seja por importação direta (preferencial)
     ou como subprocessos (legado).
     """
+
     def __init__(self, venv_python_path: str):
         self.venv_python_path = venv_python_path
         logging.info(f"ToolExecutor inicializado com Python do venv: {self.venv_python_path}")
 
-    def execute_tool(self, tool_script_path: str, function_name: str, args: dict) -> tuple[str, str, int]:
+    def execute_tool(
+        self, tool_script_path: str, function_name: str, args: dict
+    ) -> tuple[str, str, int]:
         """
         Executa uma função de ferramenta Python via importação direta.
 
@@ -29,11 +33,11 @@ class ToolExecutor:
         # Constrói o nome completo do módulo no formato 'src.agent_tools.tools.modulo'
         # Ex: 'src.agent_tools.tools.docs_tool'
         module_stem = Path(tool_script_path).stem
-        
+
         # Determinar o pacote correto baseado no caminho
-        if 'methodology' in tool_script_path:
+        if "methodology" in tool_script_path:
             full_module_name = f"src.agent_tools.methodology.{module_stem}"
-        elif 'tools' in tool_script_path:
+        elif "tools" in tool_script_path:
             full_module_name = f"src.agent_tools.tools.{module_stem}"
         else:
             # Fallback para estrutura antiga
@@ -41,7 +45,9 @@ class ToolExecutor:
             full_module_name = f"src.agent_tools.{package_name}.{module_stem}"
 
         if not function_name:
-            error_message = f"Erro: Nenhum nome de função foi fornecido para a ferramenta '{module_stem}'."
+            error_message = (
+                f"Erro: Nenhum nome de função foi fornecido para a ferramenta '{module_stem}'."
+            )
             logging.error(error_message)
             return "", error_message, 1
 
@@ -51,13 +57,19 @@ class ToolExecutor:
             tool_module = importlib.import_module(full_module_name)
             tool_function = getattr(tool_module, function_name)
 
-            logging.debug(f"Executando função '{function_name}' do módulo '{full_module_name}' com args: {args}")
-            
+            logging.debug(
+                f"Executando função '{function_name}' do módulo '{full_module_name}' com args: {args}"
+            )
+
             # Chama a função diretamente com os parâmetros desempacotados
             result = tool_function(**args)
-            
+
             logging.info(f"Função '{function_name}' executada com sucesso.")
-            return str(result), "", 0 # Retorna resultado como stdout, sem erro, e código de saída 0
+            return (
+                str(result),
+                "",
+                0,
+            )  # Retorna resultado como stdout, sem erro, e código de saída 0
 
         except Exception as e:
             error_message = f"Erro ao executar a ferramenta '{tool_script_path}' via import: {e}"

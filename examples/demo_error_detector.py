@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 # Adicionar src ao path
-sys.path.insert(0, 'src')
+sys.path.insert(0, "src")
 
 from agent_tools.script_testing import ErrorDetector, ErrorType
 
@@ -66,7 +66,7 @@ def main():
                     print(f"          Linha: {error.line_number}")
 
         if result.stdout and len(result.stdout) > 0:
-            stdout_preview = result.stdout[:100].replace('\n', ' ')
+            stdout_preview = result.stdout[:100].replace("\n", " ")
             print(f"    Stdout: {stdout_preview}...")
 
     # Estatísticas

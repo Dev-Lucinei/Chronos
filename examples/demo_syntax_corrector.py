@@ -67,7 +67,7 @@ def process_order(order_data,customer_name):
 '''
 
     # Criar arquivo temporário
-    with tempfile.NamedTemporaryFile(mode='w', suffix='.py', delete=False, encoding='utf-8') as f:
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".py", delete=False, encoding="utf-8") as f:
         temp_path = Path(f.name)
         f.write(problematic_code)
 
@@ -86,7 +86,7 @@ def main():
     print(f"   Script criado: {script_path}")
 
     # Ler código original
-    original_code = script_path.read_text(encoding='utf-8')
+    original_code = script_path.read_text(encoding="utf-8")
     print("\n2. Código original:")
     print("-" * 70)
     print(original_code[:500] + "..." if len(original_code) > 500 else original_code)
@@ -107,7 +107,7 @@ def main():
     print("-" * 70)
 
     # Exibir código corrigido
-    corrected_code = script_path.read_text(encoding='utf-8')
+    corrected_code = script_path.read_text(encoding="utf-8")
     print("\n6. Código corrigido:")
     print("-" * 70)
     print(corrected_code)
@@ -133,7 +133,7 @@ def main():
             print(f"\n   ... e mais {len(result.corrections) - 10} correções")
 
     # Verificar backup
-    backup_path = script_path.with_suffix(script_path.suffix + '.backup')
+    backup_path = script_path.with_suffix(script_path.suffix + ".backup")
     if backup_path.exists():
         print("\n9. Backup criado:")
         print(f"   {backup_path}")
@@ -158,5 +158,5 @@ def main():
     print("Concluído!")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

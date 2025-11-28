@@ -96,7 +96,7 @@
 
 ### Critérios de Aceitação Atendidos
 - [x] Verificar se todas as ferramentas em `src/agent_tools/tools/` são descobertas
-- [x] Verificar se todas as ferramentas em `src/agent_tools/methodology/` são descobertas  
+- [x] Verificar se todas as ferramentas em `src/agent_tools/methodology/` são descobertas
 - [x] Validar metadados extraídos automaticamente
 
 ### Próximos Passos

@@ -7,7 +7,4 @@ Este módulo contém as integrações com serviços externos:
 
 from .gemini_api import call_gemini, get_available_models
 
-__all__ = [
-    'call_gemini',
-    'get_available_models'
-]
+__all__ = ["call_gemini", "get_available_models"]

@@ -4,6 +4,7 @@ import time
 
 BASE_URL = "http://localhost:8000/api/mcp"
 
+
 def test_tool(tool_name, params, description):
     print(f"\n--- Testing {description} ({tool_name}) ---")
     url = f"{BASE_URL}/execute"
@@ -12,32 +13,37 @@ def test_tool(tool_name, params, description):
         "parameters": params,
         "context": {
             "workspace_root": "c:/Users/lucin/Downloads/6. Scripts/K@-75",
-            "current_file": "src/backend/main.py"
-        }
+            "current_file": "src/backend/main.py",
+        },
     }
-    
+
     start = time.time()
     try:
         print(f"Sending request to {url}...")
         response = requests.post(url, json=payload, timeout=60)
         duration = time.time() - start
-        
+
         print(f"Duration: {duration:.2f}s")
         print(f"Status: {response.status_code}")
-        
+
         if response.status_code == 200:
             data = response.json()
             if data.get("success"):
                 print("✅ SUCCESS")
                 result = data.get("result", "")
-                print(f"Result preview: {result[:200]}..." if len(str(result)) > 200 else f"Result: {result}")
+                print(
+                    f"Result preview: {result[:200]}..."
+                    if len(str(result)) > 200
+                    else f"Result: {result}"
+                )
             else:
                 print(f"❌ FAILED (API Error): {data.get('error')}")
         else:
             print(f"❌ FAILED (HTTP {response.status_code}): {response.text}")
-            
+
     except Exception as e:
         print(f"❌ FAILED (Exception): {str(e)}")
+
 
 # 1. Test List Tools
 print("\n--- Testing List Tools ---")
@@ -53,15 +59,7 @@ except Exception as e:
     print(f"❌ FAILED: {e}")
 
 # 2. Test Quality Tool (Local, Fast)
-test_tool(
-    "quality_tool", 
-    {"path": "src/backend/api"}, 
-    "Quality Analysis (Local)"
-)
+test_tool("quality_tool", {"path": "src/backend/api"}, "Quality Analysis (Local)")
 
 # 3. Test Explain Code (AI, Slower)
-test_tool(
-    "explain_code", 
-    {"code": "def hello(): return 'world'"}, 
-    "Explain Code (AI)"
-)
+test_tool("explain_code", {"code": "def hello(): return 'world'"}, "Explain Code (AI)")

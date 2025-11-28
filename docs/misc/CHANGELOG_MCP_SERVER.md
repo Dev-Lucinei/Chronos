@@ -280,7 +280,7 @@ e este projeto adere ao [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ### Tipos de Mudanças
 - **Adicionado** para novas funcionalidades
-- **Modificado** para mudanças em funcionalidades existentes  
+- **Modificado** para mudanças em funcionalidades existentes
 - **Descontinuado** para funcionalidades que serão removidas
 - **Removido** para funcionalidades removidas
 - **Corrigido** para correções de bugs

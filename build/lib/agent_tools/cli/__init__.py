@@ -8,4 +8,4 @@ Este módulo fornece a interface CLI principal para o sistema:
 
 from .main import main
 
-__all__ = ['main']
+__all__ = ["main"]

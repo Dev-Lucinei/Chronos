@@ -10,7 +10,7 @@
 
 ### 🎯 Ferramentas Principais Confirmadas
 1. **echo_tool** - Teste de conectividade
-2. **analyze_quality** - Análise de qualidade de código  
+2. **analyze_quality** - Análise de qualidade de código
 3. **generate_documentation** - Geração de documentação
 4. **self_correction_tool** - Auto-correção de código
 5. **create_action_plan** - Criação de planos de ação
@@ -50,7 +50,7 @@ Mostre as capacidades do servidor MCP
 #### Método B: MCP Gallery
 ```
 1. Ctrl+Shift+P → "MCP: Show Servers"
-2. Selecione "agent-tools-toolkit"  
+2. Selecione "agent-tools-toolkit"
 3. Visualize ferramentas disponíveis
 ```
 

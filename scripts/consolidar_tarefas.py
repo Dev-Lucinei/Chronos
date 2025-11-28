@@ -1,14 +1,15 @@
 import sys
-sys.path.insert(0, 'src')
+
+sys.path.insert(0, "src")
 from agent_tools.methodology import generate_spec
 
 # Especificação para consolidar todas as tarefas
-user_request = '''
+user_request = """
 Consolidar todas as tarefas pendentes do projeto Agent Tools Toolkit em um guia unificado de finalização:
 
 TAREFAS DE OTIMIZAÇÃO PENDENTES:
 - 3.3 Criar SummaryProcessor avançado
-- 4.1 Desenvolver análise inteligente de volume de dados  
+- 4.1 Desenvolver análise inteligente de volume de dados
 - 4.2 Criar seleção automática de estratégia de otimização
 - 5.1 Refatorar _prepare_tool_parameters no AgentPresenter
 - 5.2 Adicionar feedback visual de progresso
@@ -34,21 +35,21 @@ TAREFAS DE ANÁLISE DO PROJETO:
 - 4.2 Escrever documentação do usuário
 
 OBJETIVO: Criar um plano de finalização que priorize as tarefas mais críticas e permita completar o projeto de forma eficiente.
-'''
+"""
 
-print('🧠 GERANDO ESPECIFICAÇÃO CONSOLIDADA...')
-print('='*60)
+print("🧠 GERANDO ESPECIFICAÇÃO CONSOLIDADA...")
+print("=" * 60)
 
 try:
     result = generate_spec(user_request)
-    print('✅ Especificação consolidada gerada!')
-    print('📄 Tamanho:', len(result['requirements_content']), 'caracteres')
-    
+    print("✅ Especificação consolidada gerada!")
+    print("📄 Tamanho:", len(result["requirements_content"]), "caracteres")
+
     # Salvar especificação
-    with open('consolidacao_final_spec.md', 'w', encoding='utf-8') as f:
-        f.write(result['requirements_content'])
-    
-    print('💾 Especificação salva em: consolidacao_final_spec.md')
-    
+    with open("consolidacao_final_spec.md", "w", encoding="utf-8") as f:
+        f.write(result["requirements_content"])
+
+    print("💾 Especificação salva em: consolidacao_final_spec.md")
+
 except Exception as e:
-    print('❌ Erro:', str(e))
+    print("❌ Erro:", str(e))

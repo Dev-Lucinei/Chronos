@@ -140,4 +140,3 @@ scaffold_test_file('src/utils.py', 'pytest') -> Código Python com testes esquel
 ```
 
 ---
-

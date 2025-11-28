@@ -4,14 +4,14 @@
 
 ### ❌ Erro Original
 ```
-ERROR:root:Erro ao executar a ferramenta 'methodology_conductor.py' via import: 
+ERROR:root:Erro ao executar a ferramenta 'methodology_conductor.py' via import:
 No module named 'src.agent_tools.methodology.methodology_conductor'
 ```
 
 ### ✅ Solução Aplicada
 1. **Corrigido nome do arquivo** na configuração:
    - `methodology_conductor.py` → `conductor.py`
-   
+
 2. **Atualizado arquivos de configuração**:
    - `src/agent_tools/config/tools_config.json`
    - `src/agent_tools/config/tools.json`
@@ -183,7 +183,7 @@ print(f"Agent Tools: {agent_tools.__file__}")
 import json
 with open('src/agent_tools/config/tools_config.json') as f:
     config = json.load(f)
-    
+
 for tool in config['tools']:
     if 'methodology' in tool['script']:
         print(f"✅ {tool['intent']}: {tool['script']}")

@@ -14,12 +14,12 @@ Este módulo contém todas as ferramentas especializadas para desenvolvimento:
 
 # Importações das ferramentas (lazy loading para performance)
 __all__ = [
-    'architecture',
-    'chat',
-    'context', 
-    'docs',
-    'planning',
-    'quality',
-    'requirements',
-    'testing'
+    "architecture",
+    "chat",
+    "context",
+    "docs",
+    "planning",
+    "quality",
+    "requirements",
+    "testing",
 ]

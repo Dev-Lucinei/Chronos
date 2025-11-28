@@ -8,8 +8,12 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Any
 
 from .models import (
-    ConversationContext, ConversationConfig, HistoryEntry,
-    ResolvedText, Entity, OptimizationResult
+    ConversationContext,
+    ConversationConfig,
+    HistoryEntry,
+    ResolvedText,
+    Entity,
+    OptimizationResult,
 )
 from .history_manager import HistoryManager
 from .context_resolver import ContextResolver
@@ -35,12 +39,19 @@ class ConversationManager:
         # Cache para sessões ativas
         self._active_sessions: Dict[str, datetime] = {}
 
-        self.logger.info("ConversationManager inicializado com configuração: "
-                        "max_entries=%s, token_limit=%s",
-                        config.max_history_entries, config.token_limit)
+        self.logger.info(
+            "ConversationManager inicializado com configuração: " "max_entries=%s, token_limit=%s",
+            config.max_history_entries,
+            config.token_limit,
+        )
 
-    def _process_and_add_entry(self, content: str, role: str, session_id: str,
-                              entry_options: Optional[Dict[str, Any]] = None) -> HistoryEntry:
+    def _process_and_add_entry(
+        self,
+        content: str,
+        role: str,
+        session_id: str,
+        entry_options: Optional[Dict[str, Any]] = None,
+    ) -> HistoryEntry:
         """Helper para processar e adicionar entrada ao histórico.
 
         Args:
@@ -54,8 +65,8 @@ class ConversationManager:
         """
         try:
             options = entry_options or {}
-            importance_score = options.get('importance_score', 0.5)
-            metadata = options.get('metadata', {})
+            importance_score = options.get("importance_score", 0.5)
+            metadata = options.get("metadata", {})
 
             entities = self.context_resolver.extract_entities(content)
             context = self.history_manager.get_or_create_session(session_id)
@@ -69,7 +80,7 @@ class ConversationManager:
                 session_id=session_id,
                 entities=entities,
                 importance_score=importance_score,
-                metadata=metadata
+                metadata=metadata,
             )
 
             self.history_manager.add_entry(entry, session_id)
@@ -81,8 +92,8 @@ class ConversationManager:
                 content=content,
                 role=role,
                 session_id=session_id,
-                importance_score=options.get('importance_score', 0.5) if entry_options else 0.5,
-                metadata=options.get('metadata', {}) if entry_options else {}
+                importance_score=options.get("importance_score", 0.5) if entry_options else 0.5,
+                metadata=options.get("metadata", {}) if entry_options else {},
             )
             self.history_manager.add_entry(basic_entry, session_id)
             return basic_entry
@@ -104,10 +115,7 @@ class ConversationManager:
         if self.config.enable_reference_resolution:
             resolved_text = self.context_resolver.resolve_references(user_input, context)
         else:
-            resolved_text = ResolvedText(
-                original_text=user_input,
-                resolved_text=user_input
-            )
+            resolved_text = ResolvedText(original_text=user_input, resolved_text=user_input)
 
         # Processar e adicionar entrada
         entry = self._process_and_add_entry(user_input, "user", session_id)
@@ -115,14 +123,18 @@ class ConversationManager:
         # Atualizar sessão ativa
         self._active_sessions[session_id] = datetime.now()
 
-        self.logger.debug("Entrada processada para sessão %s: "
-                         "entidades=%s, resoluções=%s",
-                         session_id, len(entry.entities), len(resolved_text.resolutions))
+        self.logger.debug(
+            "Entrada processada para sessão %s: " "entidades=%s, resoluções=%s",
+            session_id,
+            len(entry.entities),
+            len(resolved_text.resolutions),
+        )
 
         return resolved_text
 
-    def add_agent_response(self, response: str, session_id: str,
-                          metadata: Optional[Dict[str, Any]] = None) -> None:
+    def add_agent_response(
+        self, response: str, session_id: str, metadata: Optional[Dict[str, Any]] = None
+    ) -> None:
         """
         Adiciona resposta do agente ao histórico.
 
@@ -132,16 +144,18 @@ class ConversationManager:
             metadata: Metadados adicionais (opcional)
         """
         entry = self._process_and_add_entry(
-            response, "agent", session_id,
-            {'metadata': metadata} if metadata else None
+            response, "agent", session_id, {"metadata": metadata} if metadata else None
         )
 
-        self.logger.debug("Resposta do agente adicionada à sessão %s: "
-                         "entidades=%s",
-                         session_id, len(entry.entities))
+        self.logger.debug(
+            "Resposta do agente adicionada à sessão %s: " "entidades=%s",
+            session_id,
+            len(entry.entities),
+        )
 
-    def add_tool_execution(self, tool_name: str, parameters: Dict[str, Any],
-                          result: str, session_id: str) -> None:
+    def add_tool_execution(
+        self, tool_name: str, parameters: Dict[str, Any], result: str, session_id: str
+    ) -> None:
         """
         Adiciona execução de ferramenta ao histórico.
 
@@ -153,32 +167,37 @@ class ConversationManager:
         """
         command_text = f"Executando ferramenta '{tool_name}' com parâmetros: {parameters}"
         self._process_and_add_entry(
-            command_text, "system", session_id,
+            command_text,
+            "system",
+            session_id,
             {
-                'importance_score': 0.8,
-                'metadata': {
-                    'type': 'tool_execution',
-                    'tool_name': tool_name,
-                    'parameters': parameters
-                }
-            }
+                "importance_score": 0.8,
+                "metadata": {
+                    "type": "tool_execution",
+                    "tool_name": tool_name,
+                    "parameters": parameters,
+                },
+            },
         )
 
         if len(result) > 50:
             self._process_and_add_entry(
-                f"Resultado da ferramenta '{tool_name}': {result}", "system", session_id,
+                f"Resultado da ferramenta '{tool_name}': {result}",
+                "system",
+                session_id,
                 {
-                    'importance_score': 0.7,
-                    'metadata': {
-                        'type': 'tool_result',
-                        'tool_name': tool_name,
-                        'result_length': len(result)
-                    }
-                }
+                    "importance_score": 0.7,
+                    "metadata": {
+                        "type": "tool_result",
+                        "tool_name": tool_name,
+                        "result_length": len(result),
+                    },
+                },
             )
 
-        self.logger.info("Execução de ferramenta '%s' registrada na sessão %s",
-                        tool_name, session_id)
+        self.logger.info(
+            "Execução de ferramenta '%s' registrada na sessão %s", tool_name, session_id
+        )
 
     def get_conversation_context(self, session_id: str) -> ConversationContext:
         """
@@ -192,8 +211,9 @@ class ConversationManager:
         """
         return self.history_manager.get_or_create_session(session_id)
 
-    def get_contextual_history(self, session_id: str, query: Optional[str] = None,
-                             limit: int = 10) -> List[HistoryEntry]:
+    def get_contextual_history(
+        self, session_id: str, query: Optional[str] = None, limit: int = 10
+    ) -> List[HistoryEntry]:
         """
         Obtém histórico contextual para uma sessão.
 
@@ -226,8 +246,7 @@ class ConversationManager:
         if success and session_id in self._active_sessions:
             del self._active_sessions[session_id]
 
-        self.logger.info("Conversa %s %s",
-                        session_id, 'limpa' if success else 'não encontrada')
+        self.logger.info("Conversa %s %s", session_id, "limpa" if success else "não encontrada")
         return success
 
     def optimize_conversation(self, session_id: str) -> Optional[OptimizationResult]:
@@ -244,8 +263,9 @@ class ConversationManager:
             return None
 
         result = self.history_manager.optimize_history(session_id)
-        self.logger.info("Otimização manual executada para sessão %s: %s",
-                        session_id, result.get_summary())
+        self.logger.info(
+            "Otimização manual executada para sessão %s: %s", session_id, result.get_summary()
+        )
 
         return result
 
@@ -288,8 +308,9 @@ class ConversationManager:
         context = self.history_manager.get_or_create_session(session_id)
         return self.context_resolver.get_current_focus(context)
 
-    def search_conversation_history(self, session_id: str, query: str,
-                                  limit: int = 5) -> List[HistoryEntry]:
+    def search_conversation_history(
+        self, session_id: str, query: str, limit: int = 5
+    ) -> List[HistoryEntry]:
         """
         Busca no histórico da conversa.
 
@@ -316,26 +337,25 @@ class ConversationManager:
         if session_id:
             # Estatísticas de uma sessão específica
             if session_id not in self.history_manager.sessions:
-                return {'error': 'Sessão não encontrada'}
+                return {"error": "Sessão não encontrada"}
 
             context = self.history_manager.sessions[session_id]
             return {
-                'session_id': session_id,
-                'total_interactions': context.total_interactions,
-                'history_entries': len(context.recent_history),
-                'total_tokens': context.estimate_total_tokens(),
-                'active_entities': len(context.current_entities),
-                'relevant_entities': len(context.get_relevant_entities()),
-                'created_at': context.created_at.isoformat(),
-                'last_activity': context.last_activity.isoformat(),
-                'has_summary': context.conversation_summary is not None
+                "session_id": session_id,
+                "total_interactions": context.total_interactions,
+                "history_entries": len(context.recent_history),
+                "total_tokens": context.estimate_total_tokens(),
+                "active_entities": len(context.current_entities),
+                "relevant_entities": len(context.get_relevant_entities()),
+                "created_at": context.created_at.isoformat(),
+                "last_activity": context.last_activity.isoformat(),
+                "has_summary": context.conversation_summary is not None,
             }
         # Estatísticas gerais
         general_stats = self.history_manager.get_statistics()
-        general_stats.update({
-            'active_sessions_count': len(self._active_sessions),
-            'config': self.config.to_dict()
-        })
+        general_stats.update(
+            {"active_sessions_count": len(self._active_sessions), "config": self.config.to_dict()}
+        )
         return general_stats
 
     def cleanup_old_sessions(self, max_age_hours: int = 24) -> int:
@@ -354,7 +374,8 @@ class ConversationManager:
         # Limpar do cache de sessões ativas
         cutoff_time = datetime.now() - timedelta(hours=max_age_hours)
         old_active_sessions = [
-            sid for sid, last_activity in self._active_sessions.items()
+            sid
+            for sid, last_activity in self._active_sessions.items()
             if last_activity < cutoff_time
         ]
 
@@ -364,8 +385,7 @@ class ConversationManager:
         total_removed = removed_count + len(old_active_sessions)
 
         if total_removed > 0:
-            self.logger.info("Limpeza concluída: %s sessões antigas removidas",
-                            total_removed)
+            self.logger.info("Limpeza concluída: %s sessões antigas removidas", total_removed)
 
         return total_removed
 
@@ -394,4 +414,3 @@ class ConversationManager:
         context = self.history_manager.sessions[session_id]
 
         return context.to_dict()
-

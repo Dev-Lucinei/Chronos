@@ -7,6 +7,7 @@ from winpty import PtyProcess
 
 logger = logging.getLogger(__name__)
 
+
 class TerminalManager:
     def __init__(self):
         self.active_terminals: Dict[str, PtyProcess] = {}
@@ -15,11 +16,7 @@ class TerminalManager:
         """Creates a new terminal session."""
         try:
             # Spawn PowerShell by default on Windows
-            process = PtyProcess.spawn(
-                ["powershell.exe"],
-                dimensions=(rows, cols),
-                cwd=os.getcwd()
-            )
+            process = PtyProcess.spawn(["powershell.exe"], dimensions=(rows, cols), cwd=os.getcwd())
             self.active_terminals[terminal_id] = process
             logger.info(f"Terminal {terminal_id} created.")
             return process
@@ -48,7 +45,7 @@ class TerminalManager:
             return
 
         loop = asyncio.get_event_loop()
-        
+
         try:
             while process.isalive():
                 # Read is blocking, so run in executor
@@ -61,5 +58,6 @@ class TerminalManager:
             logger.error(f"Error reading from terminal {terminal_id}: {e}")
         finally:
             self.close_terminal(terminal_id)
+
 
 terminal_manager = TerminalManager()

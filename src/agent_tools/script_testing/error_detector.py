@@ -16,6 +16,7 @@ from enum import Enum
 
 class ErrorType(Enum):
     """Tipos de erros detectados durante execução."""
+
     TIMEOUT = "timeout"
     RUNTIME_ERROR = "runtime_error"
     IMPORT_ERROR = "import_error"
@@ -37,6 +38,7 @@ class RuntimeErrorInfo:
         traceback: Traceback completo do erro
         line_number: Número da linha onde o erro ocorreu (se disponível)
     """
+
     error_type: ErrorType
     exception_type: str
     error_message: str
@@ -66,6 +68,7 @@ class RuntimeErrorResult:
         errors: Lista de erros detectados
         timed_out: True se a execução excedeu o timeout
     """
+
     path: Path
     success: bool
     exit_code: int
@@ -117,9 +120,7 @@ class ErrorDetector:
         self.timeout = timeout
 
     def detect_runtime_errors(
-        self,
-        script_path: Path | str,
-        timeout: Optional[int] = None
+        self, script_path: Path | str, timeout: Optional[int] = None
     ) -> RuntimeErrorResult:
         """
         Executa um script Python e detecta erros de runtime.
@@ -181,7 +182,7 @@ class ErrorDetector:
                 timeout=timeout,
                 cwd=script_path.parent,  # Executar no diretório do script
                 env=None,  # Herdar ambiente atual (isolamento básico)
-                check=False  # Não lançar exceção em exit code != 0
+                check=False,  # Não lançar exceção em exit code != 0
             )
 
             exit_code = result.returncode
@@ -196,30 +197,36 @@ class ErrorDetector:
             # Timeout excedido
             timed_out = True
             exit_code = -1
-            stdout = e.stdout.decode('utf-8') if e.stdout else ""
-            stderr = e.stderr.decode('utf-8') if e.stderr else ""
+            stdout = e.stdout.decode("utf-8") if e.stdout else ""
+            stderr = e.stderr.decode("utf-8") if e.stderr else ""
 
             # Criar erro de timeout
-            errors.append(RuntimeErrorInfo(
-                error_type=ErrorType.TIMEOUT,
-                exception_type="TimeoutError",
-                error_message=f"Execução excedeu o timeout de {timeout} segundos",
-                traceback="",
-                line_number=None
-            ))
+            errors.append(
+                RuntimeErrorInfo(
+                    error_type=ErrorType.TIMEOUT,
+                    exception_type="TimeoutError",
+                    error_message=f"Execução excedeu o timeout de {timeout} segundos",
+                    traceback="",
+                    line_number=None,
+                )
+            )
 
         except (OSError, PermissionError) as e:
             # Erro de sistema ou permissão durante execução
             exit_code = -1
             stderr = str(e)
 
-            errors.append(RuntimeErrorInfo(
-                error_type=ErrorType.PERMISSION_ERROR if isinstance(e, PermissionError) else ErrorType.UNKNOWN,
-                exception_type=type(e).__name__,
-                error_message=str(e),
-                traceback=traceback.format_exc(),
-                line_number=None
-            ))
+            errors.append(
+                RuntimeErrorInfo(
+                    error_type=ErrorType.PERMISSION_ERROR
+                    if isinstance(e, PermissionError)
+                    else ErrorType.UNKNOWN,
+                    exception_type=type(e).__name__,
+                    error_message=str(e),
+                    traceback=traceback.format_exc(),
+                    line_number=None,
+                )
+            )
 
         execution_time = time.time() - start_time
 
@@ -231,7 +238,7 @@ class ErrorDetector:
             stderr=stderr,
             execution_time=execution_time,
             errors=errors,
-            timed_out=timed_out
+            timed_out=timed_out,
         )
 
     def _parse_stderr(self, stderr: str, script_path: Path) -> List[RuntimeErrorInfo]:
@@ -254,18 +261,18 @@ class ErrorDetector:
             return errors
 
         # Tentar extrair informações do traceback
-        lines = stderr.strip().split('\n')
+        lines = stderr.strip().split("\n")
 
         # Procurar pela última linha que geralmente contém o tipo e mensagem do erro
         exception_line = None
         for line in reversed(lines):
-            if ':' in line and not line.startswith(' '):
+            if ":" in line and not line.startswith(" "):
                 exception_line = line
                 break
 
         if exception_line:
             # Extrair tipo de exceção e mensagem
-            parts = exception_line.split(':', 1)
+            parts = exception_line.split(":", 1)
             exception_type = parts[0].strip()
             error_message = parts[1].strip() if len(parts) > 1 else ""
 
@@ -275,22 +282,26 @@ class ErrorDetector:
             # Tentar extrair número da linha
             line_number = self._extract_line_number(stderr, script_path)
 
-            errors.append(RuntimeErrorInfo(
-                error_type=error_type,
-                exception_type=exception_type,
-                error_message=error_message,
-                traceback=stderr,
-                line_number=line_number
-            ))
+            errors.append(
+                RuntimeErrorInfo(
+                    error_type=error_type,
+                    exception_type=exception_type,
+                    error_message=error_message,
+                    traceback=stderr,
+                    line_number=line_number,
+                )
+            )
         else:
             # Erro genérico se não conseguir parsear
-            errors.append(RuntimeErrorInfo(
-                error_type=ErrorType.UNKNOWN,
-                exception_type="UnknownError",
-                error_message=stderr[:200],  # Primeiros 200 caracteres
-                traceback=stderr,
-                line_number=None
-            ))
+            errors.append(
+                RuntimeErrorInfo(
+                    error_type=ErrorType.UNKNOWN,
+                    exception_type="UnknownError",
+                    error_message=stderr[:200],  # Primeiros 200 caracteres
+                    traceback=stderr,
+                    line_number=None,
+                )
+            )
 
         return errors
 
@@ -306,13 +317,13 @@ class ErrorDetector:
         """
         exception_type_lower = exception_type.lower()
 
-        if 'import' in exception_type_lower or 'modulenotfound' in exception_type_lower:
+        if "import" in exception_type_lower or "modulenotfound" in exception_type_lower:
             return ErrorType.IMPORT_ERROR
-        elif 'syntax' in exception_type_lower:
+        elif "syntax" in exception_type_lower:
             return ErrorType.SYNTAX_ERROR
-        elif 'permission' in exception_type_lower:
+        elif "permission" in exception_type_lower:
             return ErrorType.PERMISSION_ERROR
-        elif 'filenotfound' in exception_type_lower or 'ioerror' in exception_type_lower:
+        elif "filenotfound" in exception_type_lower or "ioerror" in exception_type_lower:
             return ErrorType.FILE_NOT_FOUND
         else:
             return ErrorType.RUNTIME_ERROR
@@ -330,16 +341,16 @@ class ErrorDetector:
         """
         # Procurar por linhas no formato: File "path", line X
         script_name = script_path.name
-        lines = traceback_text.split('\n')
+        lines = traceback_text.split("\n")
 
         for line in lines:
-            if 'File' in line and script_name in line and 'line' in line:
+            if "File" in line and script_name in line and "line" in line:
                 # Extrair número da linha
                 try:
                     # Formato: File "path", line 123
-                    parts = line.split('line')
+                    parts = line.split("line")
                     if len(parts) > 1:
-                        line_num_str = parts[1].strip().split(',')[0].strip()
+                        line_num_str = parts[1].strip().split(",")[0].strip()
                         return int(line_num_str)
                 except (ValueError, IndexError):
                     continue
@@ -347,9 +358,7 @@ class ErrorDetector:
         return None
 
     def detect_multiple(
-        self,
-        script_paths: List[Path | str],
-        timeout: Optional[int] = None
+        self, script_paths: List[Path | str], timeout: Optional[int] = None
     ) -> List[RuntimeErrorResult]:
         """
         Detecta erros de runtime em múltiplos scripts.
@@ -375,18 +384,20 @@ class ErrorDetector:
                     exception_type="FileNotFoundError",
                     error_message=str(e),
                     traceback="",
-                    line_number=None
+                    line_number=None,
                 )
-                results.append(RuntimeErrorResult(
-                    path=path,
-                    success=False,
-                    exit_code=-1,
-                    stdout="",
-                    stderr=str(e),
-                    execution_time=0.0,
-                    errors=[error],
-                    timed_out=False
-                ))
+                results.append(
+                    RuntimeErrorResult(
+                        path=path,
+                        success=False,
+                        exit_code=-1,
+                        stdout="",
+                        stderr=str(e),
+                        execution_time=0.0,
+                        errors=[error],
+                        timed_out=False,
+                    )
+                )
 
         return results
 
@@ -427,8 +438,7 @@ class ErrorDetector:
         return [result.path for result in results if result.timed_out]
 
     def get_errors_by_type(
-        self,
-        results: List[RuntimeErrorResult]
+        self, results: List[RuntimeErrorResult]
     ) -> Dict[ErrorType, List[RuntimeErrorResult]]:
         """
         Agrupa resultados por tipo de erro.

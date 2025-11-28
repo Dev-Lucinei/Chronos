@@ -25,6 +25,7 @@ class PathReference:
         context: Contexto onde o path foi encontrado (ex: 'open()', 'Path()')
         column_offset: Offset da coluna (se disponível)
     """
+
     path_string: str
     line_number: int
     is_absolute: bool
@@ -48,6 +49,7 @@ class PathIssue:
         description: Descrição do problema
         suggestion: Sugestão de correção (se disponível)
     """
+
     issue_type: str
     path_reference: PathReference
     description: str
@@ -74,6 +76,7 @@ class PathValidationResult:
         absolute_paths: Set de paths absolutos hardcoded
         inconsistent_separators: Set de paths com separadores inconsistentes
     """
+
     path: Path
     path_references: List[PathReference] = field(default_factory=list)
     issues: List[PathIssue] = field(default_factory=list)
@@ -121,11 +124,30 @@ class PathValidator:
 
     # Funções que tipicamente recebem paths como argumentos
     PATH_FUNCTIONS = {
-        'open', 'Path', 'read', 'write', 'load', 'save',
-        'exists', 'isfile', 'isdir', 'join', 'abspath',
-        'relpath', 'dirname', 'basename', 'listdir',
-        'makedirs', 'mkdir', 'remove', 'rmdir', 'rename',
-        'copy', 'move', 'copyfile', 'copytree'
+        "open",
+        "Path",
+        "read",
+        "write",
+        "load",
+        "save",
+        "exists",
+        "isfile",
+        "isdir",
+        "join",
+        "abspath",
+        "relpath",
+        "dirname",
+        "basename",
+        "listdir",
+        "makedirs",
+        "mkdir",
+        "remove",
+        "rmdir",
+        "rename",
+        "copy",
+        "move",
+        "copyfile",
+        "copytree",
     }
 
     def __init__(self):
@@ -156,7 +178,7 @@ class PathValidator:
             raise FileNotFoundError(f"Arquivo não encontrado: {path}")
 
         # Ler o código fonte
-        with open(path, 'r', encoding='utf-8') as f:
+        with open(path, "r", encoding="utf-8") as f:
             source_code = f.read()
 
         # Criar resultado
@@ -174,10 +196,7 @@ class PathValidator:
         return result
 
     def _identify_paths(
-        self,
-        source_code: str,
-        script_path: Path,
-        result: PathValidationResult
+        self, source_code: str, script_path: Path, result: PathValidationResult
     ) -> None:
         """
         Identifica todas as strings que representam paths no código.
@@ -198,11 +217,7 @@ class PathValidator:
             # Se houver erro de sintaxe, usar regex como fallback
             self._extract_paths_with_regex(source_code, result)
 
-    def _extract_paths_from_ast(
-        self,
-        tree: ast.AST,
-        result: PathValidationResult
-    ) -> None:
+    def _extract_paths_from_ast(self, tree: ast.AST, result: PathValidationResult) -> None:
         """
         Extrai paths de uma árvore AST.
 
@@ -222,11 +237,7 @@ class PathValidator:
             elif isinstance(node, ast.Constant) and isinstance(node.value, str):
                 self._check_string_for_path(node.value, node.lineno, "string literal", result)
 
-    def _extract_from_function_call(
-        self,
-        node: ast.Call,
-        result: PathValidationResult
-    ) -> None:
+    def _extract_from_function_call(self, node: ast.Call, result: PathValidationResult) -> None:
         """
         Extrai paths de uma chamada de função.
 
@@ -251,20 +262,10 @@ class PathValidator:
             # Extrair argumentos string
             for arg in node.args:
                 if isinstance(arg, ast.Constant) and isinstance(arg.value, str):
-                    self._add_path_reference(
-                        arg.value,
-                        arg.lineno,
-                        context,
-                        arg.col_offset,
-                        result
-                    )
+                    self._add_path_reference(arg.value, arg.lineno, context, arg.col_offset, result)
 
     def _check_string_for_path(
-        self,
-        string_value: str,
-        line_number: int,
-        context: str,
-        result: PathValidationResult
+        self, string_value: str, line_number: int, context: str, result: PathValidationResult
     ) -> None:
         """
         Verifica se uma string parece ser um path.
@@ -279,13 +280,7 @@ class PathValidator:
         """
         # Verificar se a string parece um path
         if self._looks_like_path(string_value):
-            self._add_path_reference(
-                string_value,
-                line_number,
-                context,
-                None,
-                result
-            )
+            self._add_path_reference(string_value, line_number, context, None, result)
 
     def _looks_like_path(self, string_value: str) -> bool:
         """
@@ -298,26 +293,34 @@ class PathValidator:
             True se parece um path, False caso contrário
         """
         # Verificar se contém separadores de diretório
-        if '/' in string_value or '\\' in string_value:
+        if "/" in string_value or "\\" in string_value:
             return True
 
         # Verificar se tem extensão de arquivo comum
-        if '.' in string_value:
-            ext = string_value.split('.')[-1].lower()
+        if "." in string_value:
+            ext = string_value.split(".")[-1].lower()
             common_extensions = {
-                'py', 'txt', 'json', 'yaml', 'yml', 'xml', 'csv',
-                'log', 'md', 'rst', 'ini', 'cfg', 'conf', 'toml'
+                "py",
+                "txt",
+                "json",
+                "yaml",
+                "yml",
+                "xml",
+                "csv",
+                "log",
+                "md",
+                "rst",
+                "ini",
+                "cfg",
+                "conf",
+                "toml",
             }
             if ext in common_extensions:
                 return True
 
         return False
 
-    def _extract_paths_with_regex(
-        self,
-        source_code: str,
-        result: PathValidationResult
-    ) -> None:
+    def _extract_paths_with_regex(self, source_code: str, result: PathValidationResult) -> None:
         """
         Extrai paths usando regex (fallback quando AST falha).
 
@@ -325,7 +328,7 @@ class PathValidator:
             source_code: Código fonte do script
             result: PathValidationResult a ser atualizado
         """
-        lines = source_code.split('\n')
+        lines = source_code.split("\n")
 
         for line_num, line in enumerate(lines, start=1):
             for pattern in self.compiled_patterns:
@@ -333,11 +336,7 @@ class PathValidator:
                 for match in matches:
                     path_string = match.group(1)
                     self._add_path_reference(
-                        path_string,
-                        line_num,
-                        "regex match",
-                        match.start(),
-                        result
+                        path_string, line_num, "regex match", match.start(), result
                     )
 
     def _add_path_reference(
@@ -346,7 +345,7 @@ class PathValidator:
         line_number: int,
         context: str,
         column_offset: Optional[int],
-        result: PathValidationResult
+        result: PathValidationResult,
     ) -> None:
         """
         Adiciona uma referência de path ao resultado.
@@ -367,7 +366,7 @@ class PathValidator:
             line_number=line_number,
             is_absolute=is_absolute,
             context=context,
-            column_offset=column_offset
+            column_offset=column_offset,
         )
 
         result.path_references.append(reference)
@@ -387,20 +386,16 @@ class PathValidator:
             True se é absoluto, False se é relativo
         """
         # Path Unix/Linux absoluto: começa com /
-        if path_string.startswith('/'):
+        if path_string.startswith("/"):
             return True
 
         # Path Windows absoluto: C:\ ou similar
-        if len(path_string) >= 3 and path_string[1] == ':' and path_string[2] in ('\\', '/'):
+        if len(path_string) >= 3 and path_string[1] == ":" and path_string[2] in ("\\", "/"):
             return True
 
         return False
 
-    def _check_path_existence(
-        self,
-        result: PathValidationResult,
-        script_dir: Path
-    ) -> None:
+    def _check_path_existence(self, result: PathValidationResult, script_dir: Path) -> None:
         """
         Verifica existência de arquivos/diretórios referenciados.
 
@@ -434,7 +429,7 @@ class PathValidator:
                     issue_type="broken_reference",
                     path_reference=reference,
                     description=f"Path não existe: {resolved_path}",
-                    suggestion="Verificar se o path está correto ou se o arquivo foi movido"
+                    suggestion="Verificar se o path está correto ou se o arquivo foi movido",
                 )
                 result.issues.append(issue)
 
@@ -457,13 +452,13 @@ class PathValidator:
                     issue_type="portability",
                     path_reference=reference,
                     description="Path absoluto hardcoded detectado - pode causar problemas de portabilidade",
-                    suggestion="Considerar usar path relativo ou pathlib.Path"
+                    suggestion="Considerar usar path relativo ou pathlib.Path",
                 )
                 result.issues.append(issue)
 
             # Detectar separadores inconsistentes
-            has_forward_slash = '/' in path_string
-            has_backslash = '\\' in path_string
+            has_forward_slash = "/" in path_string
+            has_backslash = "\\" in path_string
 
             if has_forward_slash and has_backslash:
                 # Mistura de separadores
@@ -473,7 +468,7 @@ class PathValidator:
                     issue_type="inconsistent_separator",
                     path_reference=reference,
                     description="Path usa separadores inconsistentes (/ e \\)",
-                    suggestion="Usar pathlib.Path ou os.path.join para portabilidade"
+                    suggestion="Usar pathlib.Path ou os.path.join para portabilidade",
                 )
                 result.issues.append(issue)
 
@@ -485,14 +480,11 @@ class PathValidator:
                     issue_type="inconsistent_separator",
                     path_reference=reference,
                     description="Path usa backslash (\\) - específico do Windows",
-                    suggestion="Usar forward slash (/) ou pathlib.Path para portabilidade"
+                    suggestion="Usar forward slash (/) ou pathlib.Path para portabilidade",
                 )
                 result.issues.append(issue)
 
-    def validate_multiple(
-        self,
-        script_paths: List[Path | str]
-    ) -> List[PathValidationResult]:
+    def validate_multiple(self, script_paths: List[Path | str]) -> List[PathValidationResult]:
         """
         Valida paths em múltiplos scripts.
 
@@ -515,23 +507,17 @@ class PathValidator:
                 issue = PathIssue(
                     issue_type="validation_error",
                     path_reference=PathReference(
-                        path_string=str(path),
-                        line_number=0,
-                        is_absolute=True,
-                        context="file"
+                        path_string=str(path), line_number=0, is_absolute=True, context="file"
                     ),
                     description=f"Erro ao validar arquivo: {str(e)}",
-                    suggestion=None
+                    suggestion=None,
                 )
                 result.issues.append(issue)
                 results.append(result)
 
         return results
 
-    def get_scripts_with_issues(
-        self,
-        results: List[PathValidationResult]
-    ) -> List[Path]:
+    def get_scripts_with_issues(self, results: List[PathValidationResult]) -> List[Path]:
         """
         Filtra e retorna apenas os scripts com problemas de path.
 
@@ -543,10 +529,7 @@ class PathValidator:
         """
         return [result.path for result in results if result.issues]
 
-    def get_scripts_with_broken_references(
-        self,
-        results: List[PathValidationResult]
-    ) -> List[Path]:
+    def get_scripts_with_broken_references(self, results: List[PathValidationResult]) -> List[Path]:
         """
         Filtra e retorna apenas os scripts com referências quebradas.
 
@@ -559,8 +542,7 @@ class PathValidator:
         return [result.path for result in results if result.broken_references]
 
     def get_scripts_with_portability_issues(
-        self,
-        results: List[PathValidationResult]
+        self, results: List[PathValidationResult]
     ) -> List[Path]:
         """
         Filtra e retorna apenas os scripts com problemas de portabilidade.
@@ -572,6 +554,7 @@ class PathValidator:
             Lista de paths de scripts com problemas de portabilidade
         """
         return [
-            result.path for result in results
+            result.path
+            for result in results
             if result.absolute_paths or result.inconsistent_separators
         ]

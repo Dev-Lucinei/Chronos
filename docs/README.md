@@ -1,6 +1,6 @@
 # `agent-tools-toolkit`
 
-**Última Atualização**: 20 de Outubro de 2025  
+**Última Atualização**: 20 de Outubro de 2025
 **Versão**: 2.1.0 - Sistema de Otimização Estrutural e Documentação Profissional
 
 ## Visão Geral do Projeto
@@ -117,7 +117,7 @@ O objetivo é atuar como um "kit de ferramentas de agente de IA" ou um "assisten
 **Implementado entre 16-20 de Outubro de 2025:**
 
 - ✅ **Tarefa 6**: Sistema de detecção algorítmica de duplicação literal
-- ✅ **Tarefa 7**: Sistema completo de análise de redundância semântica  
+- ✅ **Tarefa 7**: Sistema completo de análise de redundância semântica
 - ✅ **Tarefa 8**: Sistema de detecção de obsolescência funcional
 - ✅ **Tarefa 9**: Sistema de consolidação de documentos fragmentados
 - ✅ **Tarefa 10**: Diretrizes de unificação baseadas em métricas de manutenibilidade
@@ -163,7 +163,7 @@ O projeto inclui um **sistema de chat interativo** revolucionário que permite u
 ##### ✨ **Novas Funcionalidades v2.0:**
 
 - **🌍 Capacidade Universal**: Processa qualquer tipo de documento técnico
-- **🛡️ Sistema Offline**: Funciona mesmo com API Gemini indisponível  
+- **🛡️ Sistema Offline**: Funciona mesmo com API Gemini indisponível
 - **📁 Carregamento Automático**: Detecta e carrega arquivos automaticamente
 - **📋 Resultado Completo**: Mostra documentos completos ao invés de resumos
 - **🔄 Fallback Inteligente**: Múltiplas camadas de recuperação
@@ -188,7 +188,7 @@ python src/agent_tools/run_agent.py
 **Ferramentas Básicas (6):**
 
 - 🔍 **Quality Tool** - Análise de qualidade de código
-- 📋 **Planning Tool** - Criação de planos de ação  
+- 📋 **Planning Tool** - Criação de planos de ação
 - 📚 **Docs Tool** - Geração de documentação
 - 📝 **Requirements Tool** - Criação de especificações
 - 🧪 **Testing Tool** - Geração de esqueletos de teste
@@ -215,7 +215,7 @@ A ferramenta **decompose_tasks** recebeu melhorias significativas:
 
 # Resultado: Plano completo de implementação com:
 # - Fases estruturadas
-# - Tarefas executáveis  
+# - Tarefas executáveis
 # - Estimativas de tempo
 # - Dependências claras
 # - Critérios de aceitação
@@ -289,7 +289,7 @@ O toolkit é composto por 14 ferramentas, divididas em dois conjuntos principais
 ```bash
 # Comandos especializados
 /spec              # Ajuda sobre especificações
-/impact            # Ajuda sobre análise de impacto  
+/impact            # Ajuda sobre análise de impacto
 /methodology       # Ajuda sobre ciclo metodológico
 
 # Linguagem natural

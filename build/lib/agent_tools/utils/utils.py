@@ -3,8 +3,9 @@ from pathlib import Path
 from typing import List
 
 # Conjunto padrão de diretórios e arquivos a serem ignorados ao analisar um projeto.
-DEFAULT_EXCLUDED_DIRS = {'venv', '__pycache__', '.git', '.checkpoints', 'node_modules', '.vscode'}
-DEFAULT_EXCLUDED_FILES = {'.env'}
+DEFAULT_EXCLUDED_DIRS = {"venv", "__pycache__", ".git", ".checkpoints", "node_modules", ".vscode"}
+DEFAULT_EXCLUDED_FILES = {".env"}
+
 
 def get_project_files(project_path: str, file_extensions: List[str] = None) -> List[Path]:
     """
@@ -20,7 +21,7 @@ def get_project_files(project_path: str, file_extensions: List[str] = None) -> L
         Uma lista de objetos Path para cada arquivo correspondente.
     """
     if file_extensions is None:
-        file_extensions = [''] # Inclui todos os arquivos se nenhuma extensão for especificada
+        file_extensions = [""]  # Inclui todos os arquivos se nenhuma extensão for especificada
 
     found_files = []
     for root, dirs, files in os.walk(project_path):

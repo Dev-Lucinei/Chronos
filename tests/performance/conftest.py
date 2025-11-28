@@ -8,9 +8,7 @@ import asyncio
 
 def pytest_configure(config):
     """Configuração global do pytest"""
-    config.addinivalue_line(
-        "markers", "asyncio: mark test as async"
-    )
+    config.addinivalue_line("markers", "asyncio: mark test as async")
 
 
 @pytest.fixture(scope="session")

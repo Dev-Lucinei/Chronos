@@ -32,8 +32,7 @@ class DocumentationWebPortal:
     documentação através de uma interface web responsiva.
     """
 
-    def __init__(self, base_path: str = "docs",
-                 inventory: Optional[DocumentationInventory] = None):
+    def __init__(self, base_path: str = "docs", inventory: Optional[DocumentationInventory] = None):
         """
         Inicializa o portal web.
 
@@ -47,7 +46,7 @@ class DocumentationWebPortal:
         self.app = FastAPI(
             title="Portal de Documentação",
             description="Portal centralizado de documentação com busca e navegação",
-            version="1.0.0"
+            version="1.0.0",
         )
 
         # Setup static files directory
@@ -57,6 +56,7 @@ class DocumentationWebPortal:
         # Setup routes
         self._setup_routes()
         self._create_static_files()
+
     def _setup_routes(self):
         """Configura as rotas FastAPI para o portal web."""
 
@@ -72,11 +72,11 @@ class DocumentationWebPortal:
                 content=main_content,
                 navigation=navigation,
                 breadcrumbs=breadcrumbs,
-                sidebar_items=[]
+                sidebar_items=[],
             )
 
             return HTMLResponse(content=html_content)
-        
+
         @self.app.get("/category/{category}", response_class=HTMLResponse)
         async def category_page(category: str):
             """Página de índice da categoria."""
@@ -84,8 +84,7 @@ class DocumentationWebPortal:
                 category_type = CategoryType(category.upper())
             except ValueError as exc:
                 raise HTTPException(
-                    status_code=404,
-                    detail=f"Categoria '{category}' não encontrada"
+                    status_code=404, detail=f"Categoria '{category}' não encontrada"
                 ) from exc
 
             content = self.portal.generate_category_index(category_type)
@@ -98,7 +97,7 @@ class DocumentationWebPortal:
                 content=content,
                 navigation=navigation,
                 breadcrumbs=breadcrumbs,
-                sidebar_items=sidebar_items
+                sidebar_items=sidebar_items,
             )
 
             return HTMLResponse(content=html_content)
@@ -111,8 +110,8 @@ class DocumentationWebPortal:
                 # conteúdo e metadados e que retorna um dict com 'title' e 'content'
                 doc_data = self.portal.get_document_content_and_metadata(path)
 
-                title = doc_data.get('title', 'Documento Sem Título')
-                content = doc_data.get('content', '# Documento Não Encontrado')
+                title = doc_data.get("title", "Documento Sem Título")
+                content = doc_data.get("content", "# Documento Não Encontrado")
 
                 # O sidebar pode ser o índice do documento (TOC) ou documentos relacionados
                 sidebar_items = self.portal.get_sidebar_navigation(f"/{path}")
@@ -122,22 +121,20 @@ class DocumentationWebPortal:
                     content=content,
                     navigation=self.portal.navigation_structure,
                     breadcrumbs=self.portal.generate_breadcrumbs(f"/{path}"),
-                    sidebar_items=sidebar_items
+                    sidebar_items=sidebar_items,
                 )
 
                 return HTMLResponse(content=html_content)
             except FileNotFoundError as exc:
                 raise HTTPException(
-                    status_code=404,
-                    detail=f"Documento '{path}' não encontrado"
+                    status_code=404, detail=f"Documento '{path}' não encontrado"
                 ) from exc
             except Exception as exc:
                 # Captura outros potenciais erros de análise/carregamento de conteúdo
                 raise HTTPException(
-                    status_code=500,
-                    detail=f"Erro ao carregar o documento: {exc}"
+                    status_code=500, detail=f"Erro ao carregar o documento: {exc}"
                 ) from exc
-        
+
         @self.app.get("/search", response_class=HTMLResponse)
         async def search_page(q: Optional[str] = Query(None)):
             """Página de busca com resultados."""
@@ -153,44 +150,40 @@ class DocumentationWebPortal:
                 content=content,
                 navigation=self.portal.navigation_structure,
                 breadcrumbs=self.portal.generate_breadcrumbs("/search"),
-                sidebar_items=[]
+                sidebar_items=[],
             )
 
             return HTMLResponse(content=html_content)
-        
+
         @self.app.get("/api/search")
         async def api_search(
             q: str = Query(..., description="Consulta de busca"),
             categories: Optional[List[str]] = Query(None),
             document_types: Optional[List[str]] = Query(None),
-            max_results: int = Query(50, ge=1, le=100)
+            max_results: int = Query(50, ge=1, le=100),
         ):
             """Endpoint da API para funcionalidade de busca."""
-            filters = {
-                'max_results': max_results
-            }
+            filters = {"max_results": max_results}
 
             if categories:
-                filters['categories'] = categories
+                filters["categories"] = categories
             if document_types:
-                filters['document_types'] = document_types
+                filters["document_types"] = document_types
 
             results = self.search_engine.search(q, **filters)
             return results.to_dict()
-        
+
         @self.app.get("/api/navigation")
         async def api_navigation():
             """Endpoint da API para estrutura de navegação."""
-            return {
-                "navigation": [item.to_dict() for item in self.portal.navigation_structure]
-            }
+            return {"navigation": [item.to_dict() for item in self.portal.navigation_structure]}
 
         @self.app.get("/api/document/{path:path}/relationships")
         async def api_document_relationships(path: str):
             """Endpoint da API para relacionamentos de documentos."""
             relationships = self.portal.get_document_relationships(path)
             return relationships
-        
+
         @self.app.get("/sitemap", response_class=HTMLResponse)
         async def sitemap_page():
             """Mapa completo do site com cross-references."""
@@ -201,11 +194,11 @@ class DocumentationWebPortal:
                 content=content,
                 navigation=self.portal.navigation_structure,
                 breadcrumbs=self.portal.generate_breadcrumbs("/sitemap"),
-                sidebar_items=[]
+                sidebar_items=[],
             )
 
             return HTMLResponse(content=html_content)
-        
+
         @self.app.get("/recent", response_class=HTMLResponse)
         async def recent_page():
             """Página de documentos recentes."""
@@ -217,27 +210,29 @@ class DocumentationWebPortal:
                 content=content,
                 navigation=self.portal.navigation_structure,
                 breadcrumbs=self.portal.generate_breadcrumbs("/recent"),
-                sidebar_items=[]
+                sidebar_items=[],
             )
 
             return HTMLResponse(content=html_content)
 
         # Mount static files
         self.app.mount("/static", StaticFiles(directory=str(self.static_dir)), name="static")
-    
+
     def _generate_html_page(
         self,
         title: str,
         content: str,
         navigation: List,
         breadcrumbs: List,
-        sidebar_items: Optional[List] = None
+        sidebar_items: Optional[List] = None,
     ) -> str:
         """Gera uma página HTML completa."""
         nav_html = ""
         for nav_item in navigation:
-            nav_html += (f'<a href="{nav_item.path}" class="nav-item">'
-                        f'{nav_item.icon} {nav_item.title}</a>')
+            nav_html += (
+                f'<a href="{nav_item.path}" class="nav-item">'
+                f"{nav_item.icon} {nav_item.title}</a>"
+            )
 
         breadcrumb_html = ""
         for crumb in breadcrumbs:
@@ -245,13 +240,14 @@ class DocumentationWebPortal:
                 # Não exibe o separador após o item atual
                 breadcrumb_html += f'<span class="current">{crumb.title}</span>'
             else:
-                breadcrumb_html += (f'<a href="{crumb.path}">{crumb.title}</a>'
-                                  f'<span class="separator">›</span>')
+                breadcrumb_html += (
+                    f'<a href="{crumb.path}">{crumb.title}</a>' f'<span class="separator">›</span>'
+                )
 
         # Remove o separador final se houver
         separator_span = '<span class="separator">›</span>'
         if breadcrumb_html.endswith(separator_span):
-            breadcrumb_html = breadcrumb_html[:-len(separator_span)]
+            breadcrumb_html = breadcrumb_html[: -len(separator_span)]
 
         sidebar_html = ""
         if sidebar_items:
@@ -261,14 +257,14 @@ class DocumentationWebPortal:
             for item in sidebar_items:
                 # Assumindo que os itens do sidebar têm 'path' e 'title'
                 sidebar_html += f'<li><a href="{item.path}">{item.title}</a></li>'
-            sidebar_html += '</ul></aside>'
+            sidebar_html += "</ul></aside>"
         else:
             # Ajusta o container para largura total se não houver sidebar
             wrapper_class = "content-wrapper no-sidebar"
 
         # Converte conteúdo markdown para HTML (conversão simples)
         html_content = self._markdown_to_html(content)
-        return f'''<!DOCTYPE html>
+        return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -290,7 +286,7 @@ class DocumentationWebPortal:
             </div>
         </div>
     </header>
-    
+
     <main class="main">
         <div class="container">
             <nav class="breadcrumbs">{breadcrumb_html}</nav>
@@ -309,29 +305,28 @@ class DocumentationWebPortal:
         </div>
     </footer>
 </body>
-</html>'''
+</html>"""
 
     def _markdown_to_html(self, markdown_text: str) -> str:
         """Conversão simples de markdown para HTML com suporte a code blocks."""
         html = markdown_text
 
         # 1. Block-level parsing for code blocks (requires state machine)
-        lines = html.split('\n')
+        lines = html.split("\n")
         processed_lines = []
         in_code_block = False
 
         for line in lines:
             line_stripped = line.strip()
 
-            if line_stripped.startswith('```'):
+            if line_stripped.startswith("```"):
                 if in_code_block:
-                    processed_lines.append('</code></pre>\n')
+                    processed_lines.append("</code></pre>\n")
                     in_code_block = False
                 else:
                     # Captura a linguagem (ex: python, javascript) após ```
                     lang = line_stripped[3:].strip()
-                    processed_lines.append(
-                        f'\n<pre><code class="language-{lang}">\n')
+                    processed_lines.append(f'\n<pre><code class="language-{lang}">\n')
                     in_code_block = True
                 continue
 
@@ -342,44 +337,45 @@ class DocumentationWebPortal:
 
             processed_lines.append(line)
 
-        html = '\n'.join(processed_lines)
+        html = "\n".join(processed_lines)
 
         # 2. Line-level/Inline parsing (using regex)
 
         # Headers (H1-H3)
-        html = re.sub(r'^\s*#\s+(.+)', r'<h1>\1</h1>', html, flags=re.MULTILINE)
-        html = re.sub(r'^\s*##\s+(.+)', r'<h2>\1</h2>', html, flags=re.MULTILINE)
-        html = re.sub(r'^\s*###\s+(.+)', r'<h3>\1</h3>', html, flags=re.MULTILINE)
+        html = re.sub(r"^\s*#\s+(.+)", r"<h1>\1</h1>", html, flags=re.MULTILINE)
+        html = re.sub(r"^\s*##\s+(.+)", r"<h2>\1</h2>", html, flags=re.MULTILINE)
+        html = re.sub(r"^\s*###\s+(.+)", r"<h3>\1</h3>", html, flags=re.MULTILINE)
 
         # Lists (simples não ordenadas)
         # O re.sub aqui é falho para listas aninhadas, mas mantém estilo original.
         # Em um ambiente real, seria recomendado usar uma biblioteca de Markdown.
-        html = re.sub(r'^\s*-\s+(.+)', r'<li>\1</li>', html, flags=re.MULTILINE)
+        html = re.sub(r"^\s*-\s+(.+)", r"<li>\1</li>", html, flags=re.MULTILINE)
         # Envolve blocos de <li> em <ul>
         # (Este regex é simplificado e pode quebrar com outros blocos entre <li>s)
-        html = re.sub(r'(<li>.+?</li>)', r'<ul>\1</ul>', html, flags=re.DOTALL)
+        html = re.sub(r"(<li>.+?</li>)", r"<ul>\1</ul>", html, flags=re.DOTALL)
 
         # Links
-        html = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', html)
+        html = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', html)
 
         # Negrito
-        html = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', html)
+        html = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", html)
 
         # Código Inline
-        html = re.sub(r'`([^`]+)`', r'<code>\1</code>', html)
+        html = re.sub(r"`([^`]+)`", r"<code>\1</code>", html)
 
         # Adiciona tags <p> (muito simplificado)
         # Converte novas linhas duplas em fechamento/abertura de parágrafo
-        html = f'<p>{html.strip()}</p>'
-        html = html.replace('\n\n', '</p><p>')
+        html = f"<p>{html.strip()}</p>"
+        html = html.replace("\n\n", "</p><p>")
 
         # Limpa tags <p> indesejadas ao redor de blocos (H1, UL, PRE)
-        html = re.sub(r'<p>(<h1>|<h2>|<h3>|<ul>|<pre)', r'\1', html)
-        html = re.sub(r'(</h1>|</h2>|</h3>|</ul>|</pre>)</p>', r'\1', html)
-        html = re.sub(r'(</h1>|</h2>|</h3>|</ul>|</pre>)\n', r'\1', html)
-        html = re.sub(r'\n(<h1>|<h2>|<h3>|<ul>|<pre)', r'\1', html)
+        html = re.sub(r"<p>(<h1>|<h2>|<h3>|<ul>|<pre)", r"\1", html)
+        html = re.sub(r"(</h1>|</h2>|</h3>|</ul>|</pre>)</p>", r"\1", html)
+        html = re.sub(r"(</h1>|</h2>|</h3>|</ul>|</pre>)\n", r"\1", html)
+        html = re.sub(r"\n(<h1>|<h2>|<h3>|<ul>|<pre)", r"\1", html)
 
         return html
+
     def _generate_search_content(self, query: str, results: Optional[Dict]) -> str:
         """Gera conteúdo dos resultados de busca."""
         if not results:
@@ -398,25 +394,26 @@ Encontrados {results['total_matches']} resultados em {results['search_time_ms']:
 
 """
 
-        if results['results']:
-            for result in results['results']:
-                doc = result['document']
+        if results["results"]:
+            for result in results["results"]:
+                doc = result["document"]
                 # Ajuste no link para usar a nova rota /document/{path}
                 content += f"""## [{doc['title']}](/document/{doc['path']})
 
 **Categoria:** {doc['category']} | **Tipo:** {doc['doc_type']} | **Pontuação:** {result['relevance_score']:.2f}
 
 """
-                if result['matched_snippets']:
-                    for snippet in result['matched_snippets']:
+                if result["matched_snippets"]:
+                    for snippet in result["matched_snippets"]:
                         content += f"> {snippet}\n\n"
 
-        if results.get('suggestions'):
+        if results.get("suggestions"):
             content += "\n## Você quis dizer?\n\n"
-            for suggestion in results['suggestions']:
+            for suggestion in results["suggestions"]:
                 content += f"- [{suggestion}](/search?q={suggestion})\n"
 
         return content
+
     def _generate_recent_content(self, recent_docs: List) -> str:
         """Gera conteúdo de documentos recentes."""
         content = "# Documentos Atualizados Recentemente\n\n"
@@ -439,7 +436,7 @@ Encontrados {results['total_matches']} resultados em {results['search_time_ms']:
         """Cria arquivos CSS e JavaScript para o portal web."""
 
         # CSS styles
-        css_content = '''
+        css_content = """
 /* Estilos do Portal de Documentação */
 * {
     margin: 0;
@@ -746,34 +743,34 @@ mark {
         flex-direction: column;
         gap: 1rem;
     }
-    
+
     .content-wrapper {
         grid-template-columns: 1fr;
     }
-    
+
     .sidebar {
         order: 2;
         position: static; /* Remove sticky em mobile */
     }
-    
+
     .search-box input {
         min-width: 150px;
     }
 }
-'''
+"""
 
         # JavaScript
-        js_content = '''
+        js_content = """
 // Documentation Portal JavaScript
 document.addEventListener('DOMContentLoaded', function() {
     // Search functionality
     const searchInput = document.querySelector('.search-box input[name="q"]');
-    
+
     // Auto-focus search on '/' key
     document.addEventListener('keydown', function(e) {
         // Verifica se a tecla é '/' e se o foco não está em um campo de formulário
-        if (e.key === '/' && !e.ctrlKey && !e.metaKey && 
-            document.activeElement.tagName !== 'INPUT' && 
+        if (e.key === '/' && !e.ctrlKey && !e.metaKey &&
+            document.activeElement.tagName !== 'INPUT' &&
             document.activeElement.tagName !== 'TEXTAREA' &&
             document.activeElement.tagName !== 'SELECT'
             ) {
@@ -781,11 +778,11 @@ document.addEventListener('DOMContentLoaded', function() {
             searchInput.focus();
         }
     });
-    
+
     // Highlight search terms in results (simplified)
     const urlParams = new URLSearchParams(window.location.search);
     const searchQuery = urlParams.get('q');
-    
+
     if (searchQuery && window.location.pathname === '/search') {
         highlightSearchTerms(searchQuery);
     }
@@ -807,7 +804,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function highlightSearchTerms(query) {
     // Escapa caracteres especiais e divide a query em termos
     const terms = query.toLowerCase().split(/\\s+/).filter(t => t.length > 2);
-    
+
     if (terms.length === 0) return;
 
     // Seleciona o conteúdo que deve ser destacado
@@ -836,11 +833,11 @@ function highlightSearchTerms(query) {
     while (node = walker.nextNode()) {
         textNodes.push(node);
     }
-    
+
     textNodes.forEach(textNode => {
         let text = textNode.textContent;
         let highlightedText = text;
-        
+
         terms.forEach(term => {
             // Cria regex para substituir o termo, ignorando caso
             const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\$&')})`, 'gi');
@@ -854,7 +851,7 @@ function highlightSearchTerms(query) {
         }
     });
 }
-'''
+"""
         # Write static files
         (self.static_dir / "style.css").write_text(css_content)
         (self.static_dir / "script.js").write_text(js_content)
@@ -874,8 +871,7 @@ function highlightSearchTerms(query) {
 
 
 def create_documentation_web_portal(
-    base_path: str = "docs",
-    inventory: Optional[DocumentationInventory] = None
+    base_path: str = "docs", inventory: Optional[DocumentationInventory] = None
 ) -> FastAPI:
     """
     Cria e configura um portal web de documentação.

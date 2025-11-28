@@ -132,6 +132,6 @@ Gere documentação para este projeto
 
 ## 🏆 Conclusão
 
-A implementação MCP foi **100% bem-sucedida**. O Agent Tools Toolkit está agora completamente integrado ao Kiro IDE através do Model Context Protocol, permitindo o uso natural das ferramentas no chat do IDE. 
+A implementação MCP foi **100% bem-sucedida**. O Agent Tools Toolkit está agora completamente integrado ao Kiro IDE através do Model Context Protocol, permitindo o uso natural das ferramentas no chat do IDE.
 
 O sistema está **pronto para produção** e pode ser expandido conforme necessário.

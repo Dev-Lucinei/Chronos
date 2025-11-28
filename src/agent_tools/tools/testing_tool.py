@@ -10,6 +10,7 @@ from typing import Optional, Tuple
 from ..api.gemini_api import call_gemini
 from ..utils.ui_feedback import ui
 
+
 def scaffold_test_file(source_file_path: str, framework: str = "pytest") -> str:
     """
     Usa a API Gemini para gerar um esqueleto de arquivo de teste para um arquivo de código-fonte.
@@ -43,13 +44,14 @@ def scaffold_test_file(source_file_path: str, framework: str = "pytest") -> str:
         {source_code}
         ---
         """
-        
+
         with ui.progress("Gerando scaffold de testes com IA..."):
             test_scaffold = call_gemini(dedent(prompt))
-            
+
         return test_scaffold
     else:
         return f"# O framework '{framework}' não é suportado nesta versão."
+
 
 def run_tests(test_path: str, verbose: bool = False) -> Tuple[bool, str]:
     """
@@ -77,7 +79,7 @@ def run_tests(test_path: str, verbose: bool = False) -> Tuple[bool, str]:
                 command,
                 capture_output=True,
                 text=True,
-                check=False  # Não levantar exceção em caso de falha nos testes
+                check=False,  # Não levantar exceção em caso de falha nos testes
             )
 
         output = result.stdout

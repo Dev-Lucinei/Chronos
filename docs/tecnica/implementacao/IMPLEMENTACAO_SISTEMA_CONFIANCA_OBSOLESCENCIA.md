@@ -239,7 +239,7 @@ custom_patterns = {
     python src/agent_tools/documentation/obsolescence_cli.py . \
       --report obsolescence_report.json \
       --confidence-threshold 0.8
-    
+
     # Falhar se muitos arquivos obsoletos
     python -c "
     import json

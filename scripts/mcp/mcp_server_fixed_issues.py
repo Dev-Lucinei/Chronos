@@ -20,12 +20,14 @@ if __name__ == "__main__":
     try:
         # Tenta importar o servidor MCP principal
         import mcp_server
+
         mcp_server.main()
     except ImportError:
         # Fallback para o servidor HTTP se MCP não estiver disponível
         print("MCP não disponível, iniciando servidor HTTP...")
         try:
             import start_mcp_server
+
             start_mcp_server.main()
         except ImportError:
             print("Erro: Nenhum servidor disponível")

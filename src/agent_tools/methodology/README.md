@@ -1,7 +1,7 @@
 # Sistema Metodológico - Agent Tools Toolkit
 
-**Versão**: 1.0.0  
-**Status**: Parcialmente Implementado (49% de aderência às especificações)  
+**Versão**: 1.0.0
+**Status**: Parcialmente Implementado (49% de aderência às especificações)
 **Data**: 10 de Novembro de 2025
 
 ## 🎯 Visão Geral
@@ -32,7 +32,7 @@ graph TD
     G --> H[PLANNING_DESIGN]
     H --> I[Placeholder - design_tool]
     I --> J[FINISHED]
-    
+
     style B fill:#f9f,stroke:#333,stroke-width:2px
     style E fill:#90EE90,stroke:#333,stroke-width:2px
     style G fill:#90EE90,stroke:#333,stroke-width:2px
@@ -43,7 +43,7 @@ graph TD
 
 ### 1. MethodologyConductor
 
-**Arquivo**: `methodology_conductor.py`  
+**Arquivo**: `methodology_conductor.py`
 **Status**: ✅ Funcional (Estados básicos implementados)
 
 #### Responsabilidades
@@ -65,10 +65,10 @@ graph TD
 def run_development_cycle(initial_request: str) -> str:
     """
     Executa o ciclo completo de desenvolvimento metodológico.
-    
+
     Args:
         initial_request: Solicitação inicial do usuário
-    
+
     Returns:
         str: Relatório detalhado do ciclo executado
     """
@@ -85,7 +85,7 @@ print(report)
 
 ### 2. SpecTool - Geração de Especificações
 
-**Arquivo**: `spec_tool.py`  
+**Arquivo**: `spec_tool.py`
 **Status**: ✅ Completamente Funcional
 
 #### Funcionalidade
@@ -96,10 +96,10 @@ Transforma descrições em linguagem natural em documentos de requisitos estrutu
 def generate_spec(description: str) -> Dict[str, str]:
     """
     Gera especificação de requisitos estruturada.
-    
+
     Args:
         description: Descrição em linguagem natural da funcionalidade
-    
+
     Returns:
         Dict contendo:
         - requirements_content: Documento Markdown estruturado
@@ -122,7 +122,7 @@ print(result['requirements_content'])
 
 ### 3. ImpactAnalysisTool - Análise de Impacto Sistêmico
 
-**Arquivo**: `impact_analysis_tool.py`  
+**Arquivo**: `impact_analysis_tool.py`
 **Status**: ✅ Completamente Funcional
 
 #### Funcionalidade
@@ -133,11 +133,11 @@ Analisa requisitos em relação ao contexto do código-fonte para identificar co
 def analyze_impact(requirements_content: str, codebase_context: str) -> Dict[str, Any]:
     """
     Analisa impacto de mudanças no sistema.
-    
+
     Args:
         requirements_content: Conteúdo dos requisitos em Markdown
         codebase_context: Contexto do código-fonte atual
-    
+
     Returns:
         Dict contendo:
         - direct_impact: Lista de componentes diretamente afetados
@@ -182,13 +182,13 @@ print(f"Componentes afetados: {result['direct_impact']}")
   "function": "generate_spec"
 },
 {
-  "intent": "analyze_impact", 
+  "intent": "analyze_impact",
   "script": "methodology/impact_analysis_tool.py",
   "function": "analyze_impact"
 },
 {
   "intent": "run_methodology",
-  "script": "methodology/methodology_conductor.py", 
+  "script": "methodology/methodology_conductor.py",
   "function": "run_development_cycle"
 }
 ```
@@ -259,5 +259,5 @@ Para contribuir com o sistema metodológico:
 
 ---
 
-**Mantido por**: Agent Tools Team  
+**Mantido por**: Agent Tools Team
 **Última atualização**: 10 de Novembro de 2025

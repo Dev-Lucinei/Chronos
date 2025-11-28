@@ -9,11 +9,7 @@ implements the required methods for generating code in that language.
 from abc import ABC, abstractmethod
 from typing import Dict, Any, Optional
 import re
-from ..models import (
-    GenerationContext,
-    GeneratedCode,
-    Language
-)
+from ..models import GenerationContext, GeneratedCode, Language
 
 
 class BaseCodeGenerator(ABC):
@@ -92,15 +88,15 @@ class BaseCodeGenerator(ABC):
         formatted_code = code
 
         # Remove trailing whitespace from each line
-        lines = formatted_code.split('\n')
+        lines = formatted_code.split("\n")
         lines = [line.rstrip() for line in lines]
-        formatted_code = '\n'.join(lines)
+        formatted_code = "\n".join(lines)
 
         # Ensure file ends with single newline
-        formatted_code = formatted_code.rstrip() + '\n'
+        formatted_code = formatted_code.rstrip() + "\n"
 
         # Remove multiple consecutive blank lines (max 2)
-        formatted_code = re.sub(r'\n{4,}', '\n\n\n', formatted_code)
+        formatted_code = re.sub(r"\n{4,}", "\n\n\n", formatted_code)
 
         # Apply language-specific style guide
         formatted_code = self._apply_language_style_guide(formatted_code)
@@ -184,10 +180,7 @@ class BaseCodeGenerator(ABC):
         return self._generation_count
 
     def create_generated_code(
-        self,
-        content: str,
-        file_path: str,
-        metadata: Optional[Dict[str, Any]] = None
+        self, content: str, file_path: str, metadata: Optional[Dict[str, Any]] = None
     ) -> GeneratedCode:
         """
         Create a GeneratedCode object with proper formatting.
@@ -212,18 +205,20 @@ class BaseCodeGenerator(ABC):
 
         # Build metadata
         final_metadata = metadata or {}
-        final_metadata.update({
-            'generator': self.__class__.__name__,
-            'language': self.language.value,
-            'generation_count': self._generation_count,
-            'style_guide_applied': True
-        })
+        final_metadata.update(
+            {
+                "generator": self.__class__.__name__,
+                "language": self.language.value,
+                "generation_count": self._generation_count,
+                "style_guide_applied": True,
+            }
+        )
 
         return GeneratedCode(
             content=formatted_content,
             file_path=file_path,
             language=self.language.value,
-            metadata=final_metadata
+            metadata=final_metadata,
         )
 
     def extract_component_name(self, description: str) -> str:
@@ -241,30 +236,27 @@ class BaseCodeGenerator(ABC):
         """
         # Remove common prefixes
         description = re.sub(
-            r'^(create|implement|add|build|generate|write)\s+',
-            '',
-            description,
-            flags=re.IGNORECASE
+            r"^(create|implement|add|build|generate|write)\s+", "", description, flags=re.IGNORECASE
         )
 
         # Extract first meaningful word or phrase
         words = description.split()
         if words:
             # Take first 1-3 words as component name
-            name = '_'.join(words[:min(3, len(words))])
+            name = "_".join(words[: min(3, len(words))])
             # Clean up non-alphanumeric characters
-            name = re.sub(r'[^\w\s]', '', name)
-            name = re.sub(r'\s+', '_', name)
+            name = re.sub(r"[^\w\s]", "", name)
+            name = re.sub(r"\s+", "_", name)
             return name.lower()
 
-        return 'component'
+        return "component"
 
     def format_docstring(
         self,
         description: str,
         args: Optional[Dict[str, str]] = None,
         returns: Optional[str] = None,
-        raises: Optional[Dict[str, str]] = None
+        raises: Optional[Dict[str, str]] = None,
     ) -> str:
         """
         Format a docstring according to the style guide.

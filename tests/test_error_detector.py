@@ -5,11 +5,7 @@ Testes para ErrorDetector - Detecção de Erros de Runtime
 import pytest
 import tempfile
 from pathlib import Path
-from src.agent_tools.script_testing import (
-    ErrorDetector,
-    RuntimeErrorResult,
-    ErrorType
-)
+from src.agent_tools.script_testing import ErrorDetector, RuntimeErrorResult, ErrorType
 
 
 @pytest.fixture
@@ -201,11 +197,13 @@ def test_custom_timeout(temp_script_dir):
 def test_stdout_stderr_capture(error_detector, temp_script_dir):
     """Testa captura de stdout e stderr."""
     script_path = temp_script_dir / "output.py"
-    script_path.write_text("""
+    script_path.write_text(
+        """
 import sys
 print('This is stdout')
 print('This is stderr', file=sys.stderr)
-""")
+"""
+    )
 
     result = error_detector.detect_runtime_errors(script_path)
 

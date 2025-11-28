@@ -4,6 +4,7 @@ import os
 from ..api.gemini_api import start_chat_session, get_available_models
 from ..core.view import ConsoleView
 
+
 def main():
     """
     Função principal para iniciar e gerenciar o chat interativo.
@@ -34,7 +35,7 @@ def main():
             if user_input.lower() in ["sair", "exit", "quit"]:
                 view.show_shutdown_message()
                 break
-            
+
             response = chat_session.send_message(user_input)
             view.display_message(f"\nAgente: {response.text}\n")
 
@@ -44,6 +45,7 @@ def main():
         except Exception as e:
             view.display_error(f"\nOcorreu um erro inesperado durante o chat: {e}")
             break
+
 
 if __name__ == "__main__":
     main()

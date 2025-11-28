@@ -11,9 +11,10 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+
 class IntentStrategy(ABC):
     """Classe base para estratégias de intenção."""
-    
+
     def __init__(self, file_loader: Callable[[str], Optional[str]] = None):
         self.file_loader = file_loader
 
@@ -43,9 +44,9 @@ class IntentStrategy(ABC):
         """Helper para encontrar nomes de arquivo no texto."""
         patterns = [
             r"['\"]([^'\"]+\.[a-zA-Z0-9]+)['\"]",  # Quoted filenames
-            r"\b([\w\-\.]+\.[a-zA-Z0-9]+)\b"       # Unquoted filenames
+            r"\b([\w\-\.]+\.[a-zA-Z0-9]+)\b",  # Unquoted filenames
         ]
-        
+
         for pattern in patterns:
             matches = re.findall(pattern, text)
             for match in matches:
@@ -57,84 +58,96 @@ class IntentStrategy(ABC):
 class DecomposeTasksStrategy(IntentStrategy):
     @property
     def intent_name(self) -> str:
-        return 'decompose_tasks'
+        return "decompose_tasks"
 
     @property
     def keywords(self) -> List[str]:
-        return ['decomp', 'tarefa', 'task', 'plano']
+        return ["decomp", "tarefa", "task", "plano"]
 
     def extract_parameters(self, user_input: str) -> Dict[str, Any]:
         parameters = {}
-        filename = self._find_filename(user_input, ['.md'])
-        
+        filename = self._find_filename(user_input, [".md"])
+
         if filename:
             content = None
             if self.file_loader:
                 content = self.file_loader(filename)
-            
+
             if content:
-                parameters['design_document'] = content
+                parameters["design_document"] = content
             else:
-                parameters['design_document'] = f"# Design do arquivo {filename}\n\nConteúdo não pôde ser carregado."
+                parameters[
+                    "design_document"
+                ] = f"# Design do arquivo {filename}\n\nConteúdo não pôde ser carregado."
         else:
-            if ':' in user_input:
-                parameters['design_document'] = user_input.split(':', 1)[1].strip()
+            if ":" in user_input:
+                parameters["design_document"] = user_input.split(":", 1)[1].strip()
             else:
-                parameters['design_document'] = "# Design Básico\n\nDetalhes pendentes."
-        
+                parameters["design_document"] = "# Design Básico\n\nDetalhes pendentes."
+
         return parameters
 
 
 class ExecuteSafelyStrategy(IntentStrategy):
     @property
     def intent_name(self) -> str:
-        return 'execute_safely'
+        return "execute_safely"
 
     @property
     def keywords(self) -> List[str]:
-        return ['execut', 'rodar', 'run']
+        return ["execut", "rodar", "run"]
 
     def extract_parameters(self, user_input: str) -> Dict[str, Any]:
         parameters = {}
-        code_match = re.search(r'código[:\s]*(.+)', user_input, re.IGNORECASE)
-        parameters['code'] = code_match.group(1).strip() if code_match else 'print("Hello World")'
+        code_match = re.search(r"código[:\s]*(.+)", user_input, re.IGNORECASE)
+        parameters["code"] = code_match.group(1).strip() if code_match else 'print("Hello World")'
         return parameters
 
 
 class ValidateImplementationStrategy(IntentStrategy):
     @property
     def intent_name(self) -> str:
-        return 'validate_implementation'
+        return "validate_implementation"
 
     @property
     def keywords(self) -> List[str]:
-        return ['valid', 'verific', 'check', 'validation_tool', 'aderencia', 'aderência', 'analise.*código', 'analisar.*código', 'valide.*implementação']
+        return [
+            "valid",
+            "verific",
+            "check",
+            "validation_tool",
+            "aderencia",
+            "aderência",
+            "analise.*código",
+            "analisar.*código",
+            "valide.*implementação",
+        ]
 
     def extract_parameters(self, user_input: str) -> Dict[str, Any]:
         parameters = {}
-        filename = self._find_filename(user_input, ['.py'])
-        
+        filename = self._find_filename(user_input, [".py"])
+
         if filename:
-            parameters['implementation_code'] = filename # Será carregado depois pelo Orchestrator
-            parameters['task_description'] = f"Validar implementação de {filename}"
+            parameters["implementation_code"] = filename  # Será carregado depois pelo Orchestrator
+            parameters["task_description"] = f"Validar implementação de {filename}"
         else:
-            parameters['implementation_code'] = "# Código não especificado"
-            parameters['task_description'] = "Validar implementação"
-        
+            parameters["implementation_code"] = "# Código não especificado"
+            parameters["task_description"] = "Validar implementação"
+
         return parameters
 
 
 class ChatStrategy(IntentStrategy):
     @property
     def intent_name(self) -> str:
-        return 'chat'
+        return "chat"
 
     @property
     def keywords(self) -> List[str]:
-        return ['chat', 'conversa', 'fale']
+        return ["chat", "conversa", "fale"]
 
     def extract_parameters(self, user_input: str) -> Dict[str, Any]:
-        return {'message': user_input}
+        return {"message": user_input}
 
 
 # Estratégias simples que não requerem extração complexa

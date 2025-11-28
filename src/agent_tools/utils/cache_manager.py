@@ -14,11 +14,13 @@ import logging
 CACHE_DIR = Path(".agent_tools/cache")
 CACHE_DB = CACHE_DIR / "gemini_cache.db"
 
+
 class CacheManager:
     """
     Gerencia o cache de respostas da API usando SQLite.
     """
-    def __init__(self, ttl_seconds: int = 86400): # Default 24h TTL
+
+    def __init__(self, ttl_seconds: int = 86400):  # Default 24h TTL
         self.ttl_seconds = ttl_seconds
         self._init_db()
 
@@ -27,7 +29,8 @@ class CacheManager:
         try:
             CACHE_DIR.mkdir(parents=True, exist_ok=True)
             with sqlite3.connect(CACHE_DB) as conn:
-                conn.execute("""
+                conn.execute(
+                    """
                     CREATE TABLE IF NOT EXISTS responses (
                         hash TEXT PRIMARY KEY,
                         prompt TEXT,
@@ -35,7 +38,8 @@ class CacheManager:
                         response TEXT,
                         timestamp REAL
                     )
-                """)
+                """
+                )
                 # Limpeza automática de itens expirados na inicialização
                 expiration_threshold = time.time() - self.ttl_seconds
                 conn.execute("DELETE FROM responses WHERE timestamp < ?", (expiration_threshold,))
@@ -45,7 +49,7 @@ class CacheManager:
     def _generate_hash(self, prompt: str, model: str) -> str:
         """Gera um hash único para o prompt e modelo."""
         content = f"{model}:{prompt}"
-        return hashlib.sha256(content.encode('utf-8')).hexdigest()
+        return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
     def get(self, prompt: str, model: str) -> Optional[str]:
         """Recupera uma resposta do cache se válida."""
@@ -53,11 +57,10 @@ class CacheManager:
             key_hash = self._generate_hash(prompt, model)
             with sqlite3.connect(CACHE_DB) as conn:
                 cursor = conn.execute(
-                    "SELECT response, timestamp FROM responses WHERE hash = ?", 
-                    (key_hash,)
+                    "SELECT response, timestamp FROM responses WHERE hash = ?", (key_hash,)
                 )
                 row = cursor.fetchone()
-                
+
                 if row:
                     response, timestamp = row
                     if time.time() - timestamp < self.ttl_seconds:
@@ -79,10 +82,11 @@ class CacheManager:
             with sqlite3.connect(CACHE_DB) as conn:
                 conn.execute(
                     "INSERT OR REPLACE INTO responses (hash, prompt, model, response, timestamp) VALUES (?, ?, ?, ?, ?)",
-                    (key_hash, prompt, model, response, time.time())
+                    (key_hash, prompt, model, response, time.time()),
                 )
         except Exception as e:
             logging.warning(f"Erro ao salvar no cache: {e}")
+
 
 # Instância global
 cache = CacheManager()

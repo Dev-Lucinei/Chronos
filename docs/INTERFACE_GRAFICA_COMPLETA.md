@@ -283,9 +283,9 @@ Um sistema CLI poderoso agora tem uma interface gráfica que o torna acessível 
 
 ---
 
-**Desenvolvido**: 17 de Novembro de 2025  
-**Versão**: 1.0.0  
-**Status**: ✅ Pronto para Produção  
-**Ferramentas**: 14/14 (100%)  
+**Desenvolvido**: 17 de Novembro de 2025
+**Versão**: 1.0.0
+**Status**: ✅ Pronto para Produção
+**Ferramentas**: 14/14 (100%)
 
 🎉 **Divirta-se usando a interface!** 🚀

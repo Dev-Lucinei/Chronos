@@ -6,7 +6,7 @@ Especificações e requisitos do projeto
 
 ### 📚 [Documentação Técnica](tecnica/)
 - Referência da API
-- Documentação de Arquitetura  
+- Documentação de Arquitetura
 - Detalhes de Implementação
 
 ### 👥 [Documentação do Usuário](usuario/)

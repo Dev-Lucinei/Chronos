@@ -2,13 +2,13 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 
 /**
  * Hook para monitorar performance da UI em tempo real
- * 
+ *
  * Métricas coletadas:
  * - FPS (Frames Per Second)
  * - Latência de eventos de UI
  * - Uso de memória (quando disponível)
  * - Detecção de jank (frames perdidos)
- * 
+ *
  * @param {Object} options - Opções de configuração
  * @param {boolean} options.enabled - Se o monitoramento está ativo (padrão: true)
  * @param {number} options.sampleInterval - Intervalo de amostragem em ms (padrão: 1000)
@@ -43,7 +43,7 @@ export const usePerformanceMonitor = (options = {}) => {
 
     const now = performance.now();
     const delta = now - lastTimeRef.current;
-    
+
     frameCountRef.current++;
     frameTimesRef.current.push(delta);
 
@@ -67,7 +67,7 @@ export const usePerformanceMonitor = (options = {}) => {
     const intervalId = setInterval(() => {
       const frameCount = frameCountRef.current;
       const fps = frameCount; // frames no último segundo
-      
+
       // Calcular latência média
       const avgLatency = latencySamplesRef.current.length > 0
         ? latencySamplesRef.current.reduce((a, b) => a + b, 0) / latencySamplesRef.current.length
@@ -126,7 +126,7 @@ export const usePerformanceMonitor = (options = {}) => {
   // Função para medir latência de eventos
   const measureLatency = useCallback((startTime) => {
     if (!enabled) return;
-    
+
     const latency = performance.now() - startTime;
     latencySamplesRef.current.push(latency);
   }, [enabled]);
@@ -134,7 +134,7 @@ export const usePerformanceMonitor = (options = {}) => {
   // Função para marcar início de operação
   const markOperationStart = useCallback((operationName) => {
     if (!enabled) return null;
-    
+
     const mark = `${operationName}-start`;
     performance.mark(mark);
     return mark;
@@ -143,22 +143,22 @@ export const usePerformanceMonitor = (options = {}) => {
   // Função para marcar fim de operação e medir
   const markOperationEnd = useCallback((operationName, startMark) => {
     if (!enabled || !startMark) return null;
-    
+
     const endMark = `${operationName}-end`;
     performance.mark(endMark);
-    
+
     try {
       performance.measure(operationName, startMark, endMark);
       const measure = performance.getEntriesByName(operationName)[0];
-      
+
       // Adicionar à latência
       latencySamplesRef.current.push(measure.duration);
-      
+
       // Limpar marks
       performance.clearMarks(startMark);
       performance.clearMarks(endMark);
       performance.clearMeasures(operationName);
-      
+
       return measure.duration;
     } catch (error) {
       console.warn('Error measuring performance:', error);
@@ -192,7 +192,7 @@ export const usePerformanceMonitor = (options = {}) => {
 
 /**
  * Hook simplificado para medir performance de uma operação específica
- * 
+ *
  * @param {string} operationName - Nome da operação
  * @returns {Object} Funções para iniciar e finalizar medição
  */
@@ -216,16 +216,16 @@ export const useOperationPerformance = (operationName) => {
       const measureName = `${operationName}-measure`;
       performance.measure(measureName, startMarkRef.current, endMark);
       const measure = performance.getEntriesByName(measureName)[0];
-      
+
       setDuration(measure.duration);
 
       // Limpar
       performance.clearMarks(startMarkRef.current);
       performance.clearMarks(endMark);
       performance.clearMeasures(measureName);
-      
+
       startMarkRef.current = null;
-      
+
       return measure.duration;
     } catch (error) {
       console.warn('Error measuring operation:', error);

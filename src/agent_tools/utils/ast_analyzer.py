@@ -7,6 +7,7 @@ import ast
 from typing import Dict, List, Optional, Any
 from dataclasses import dataclass, asdict
 
+
 @dataclass
 class FunctionInfo:
     name: str
@@ -15,6 +16,7 @@ class FunctionInfo:
     docstring: Optional[str]
     lineno: int
     decorators: List[str]
+
 
 @dataclass
 class ClassInfo:
@@ -25,12 +27,14 @@ class ClassInfo:
     lineno: int
     decorators: List[str]
 
+
 @dataclass
 class ModuleInfo:
     docstring: Optional[str]
     classes: List[ClassInfo]
     functions: List[FunctionInfo]
     imports: List[str]
+
 
 class ASTAnalyzer:
     """Analisador de código Python usando AST."""
@@ -61,10 +65,7 @@ class ASTAnalyzer:
                 imports.append(self._get_import_source(item))
 
         return ModuleInfo(
-            docstring=docstring,
-            classes=classes,
-            functions=functions,
-            imports=imports
+            docstring=docstring, classes=classes, functions=functions, imports=imports
         )
 
     def _visit_class(self, node: ast.ClassDef) -> ClassInfo:
@@ -83,17 +84,17 @@ class ASTAnalyzer:
             docstring=docstring,
             methods=methods,
             lineno=node.lineno,
-            decorators=decorators
+            decorators=decorators,
         )
 
     def _visit_function(self, node: [ast.FunctionDef, ast.AsyncFunctionDef]) -> FunctionInfo:
         docstring = ast.get_docstring(node)
         args = [arg.arg for arg in node.args.args]
-        
+
         returns = None
         if node.returns:
             returns = self._get_name(node.returns)
-            
+
         decorators = [self._get_name(d) for d in node.decorator_list]
 
         return FunctionInfo(
@@ -102,7 +103,7 @@ class ASTAnalyzer:
             returns=returns,
             docstring=docstring,
             lineno=node.lineno,
-            decorators=decorators
+            decorators=decorators,
         )
 
     def _get_name(self, node: Any) -> str:
@@ -116,7 +117,7 @@ class ASTAnalyzer:
         elif isinstance(node, ast.Constant):
             return str(node.value)
         elif isinstance(node, ast.Subscript):
-             return f"{self._get_name(node.value)}[{self._get_name(node.slice)}]"
+            return f"{self._get_name(node.value)}[{self._get_name(node.slice)}]"
         return "unknown"
 
     def _get_import_source(self, node: [ast.Import, ast.ImportFrom]) -> str:
@@ -127,6 +128,7 @@ class ASTAnalyzer:
             names = ", ".join([n.name for n in node.names])
             return f"from {module} import {names}"
         return ""
+
 
 def extract_code_structure(code: str) -> Dict[str, Any]:
     """Função utilitária de alto nível para análise."""

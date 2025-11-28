@@ -12,16 +12,18 @@ from ..optimization.data_volume_manager import DataVolumeManager
 from ..optimization.models import ProcessingType
 from ..core.view import ConsoleView
 
-def create_action_plan(task_description: str = None, context_content: str = None, 
-                      project_path: str = None) -> str:
+
+def create_action_plan(
+    task_description: str = None, context_content: str = None, project_path: str = None
+) -> str:
     """
     Gera plano de ação usando análise inteligente de contexto.
-    
+
     Args:
         task_description: Descrição da tarefa.
         context_content: Conteúdo de contexto adicional.
         project_path: Caminho do projeto para análise de código.
-        
+
     Returns:
         String com resultado da criação do plano.
     """
@@ -35,20 +37,20 @@ def create_action_plan(task_description: str = None, context_content: str = None
 
     prompt = f"""
     Você é um gerente de projetos de software de IA especializado em planejamento técnico.
-    
+
     Crie um plano de ação detalhado e acionável baseado no contexto analisado.
-    
+
     A saída DEVE ser EXCLUSIVAMENTE um documento YAML estruturado, sem texto adicional.
 
     **Estrutura YAML Obrigatória:**
-    
+
     ```yaml
     project_plan:
       metadata:
         created_date: [data atual]
         complexity_level: [low/medium/high]
         estimated_duration: [estimativa em semanas]
-        
+
       phases:
         - name: "Fase 1: [Nome da Fase]"
           description: "[Descrição da fase]"
@@ -60,7 +62,7 @@ def create_action_plan(task_description: str = None, context_content: str = None
               estimated_hours: [número]
               dependencies: []
               priority: [high/medium/low]
-              
+
         - name: "Fase 2: [Nome da Fase]"
           # ... mais fases
     ```
@@ -100,15 +102,17 @@ def create_action_plan(task_description: str = None, context_content: str = None
         return f"Erro ao gerar plano de ação: {e}"
 
 
-def create_technical_roadmap(project_path: str, goals: str = None, timeframe: str = "6 meses") -> str:
+def create_technical_roadmap(
+    project_path: str, goals: str = None, timeframe: str = "6 meses"
+) -> str:
     """
     Cria roadmap técnico baseado na análise do projeto atual.
-    
+
     Args:
         project_path: Caminho do projeto.
         goals: Objetivos específicos para o roadmap.
         timeframe: Prazo para o roadmap.
-        
+
     Returns:
         String com roadmap técnico.
     """
@@ -119,7 +123,7 @@ def create_technical_roadmap(project_path: str, goals: str = None, timeframe: st
 
     try:
         # Analisar projeto atual
-        project_files = get_project_files(project_path, file_extensions=['.py'])
+        project_files = get_project_files(project_path, file_extensions=[".py"])
         if not project_files:
             return "Nenhum arquivo Python encontrado no projeto."
 
@@ -139,14 +143,14 @@ def create_technical_roadmap(project_path: str, goals: str = None, timeframe: st
         # Usar estratégia otimizada
         console_view = ConsoleView()
         volume_manager = DataVolumeManager(console_view)
-        
+
         roadmap_config = {
-            'compression_ratio': 0.4,
-            'preserve_functions': True,
-            'preserve_classes': True,
-            'preserve_imports': True
+            "compression_ratio": 0.4,
+            "preserve_functions": True,
+            "preserve_classes": True,
+            "preserve_imports": True,
         }
-        
+
         processed_content = volume_manager.process_content_with_strategy(
             file_contents, ProcessingType.SUMMARY, roadmap_config
         )
@@ -171,10 +175,10 @@ def create_technical_roadmap(project_path: str, goals: str = None, timeframe: st
 def estimate_project_complexity(project_path: str) -> str:
     """
     Estima a complexidade de um projeto para planejamento.
-    
+
     Args:
         project_path: Caminho do projeto.
-        
+
     Returns:
         String com análise de complexidade.
     """
@@ -184,7 +188,7 @@ def estimate_project_complexity(project_path: str) -> str:
     print("🔍 Analisando complexidade do projeto...")
 
     try:
-        project_files = get_project_files(project_path, file_extensions=['.py'])
+        project_files = get_project_files(project_path, file_extensions=[".py"])
         if not project_files:
             return "Nenhum arquivo Python encontrado."
 
@@ -192,11 +196,11 @@ def estimate_project_complexity(project_path: str) -> str:
         total_files = len(project_files)
         total_lines = 0
         total_chars = 0
-        
+
         for file_path in project_files:
             try:
                 content = file_path.read_text(encoding="utf-8", errors="replace")
-                total_lines += len(content.split('\n'))
+                total_lines += len(content.split("\n"))
                 total_chars += len(content)
             except Exception:
                 continue
@@ -204,7 +208,7 @@ def estimate_project_complexity(project_path: str) -> str:
         # Processar amostra para análise qualitativa
         sample_files = project_files[:5]  # Primeiros 5 arquivos
         file_contents = []
-        
+
         for file_path in sample_files:
             try:
                 relative_path = file_path.relative_to(project_path)
@@ -216,13 +220,11 @@ def estimate_project_complexity(project_path: str) -> str:
         if file_contents:
             console_view = ConsoleView()
             volume_manager = DataVolumeManager(console_view)
-            
+
             processed_sample = volume_manager.process_content_with_strategy(
-                file_contents, ProcessingType.SUMMARY, {
-                    'compression_ratio': 0.3,
-                    'preserve_functions': True,
-                    'preserve_classes': True
-                }
+                file_contents,
+                ProcessingType.SUMMARY,
+                {"compression_ratio": 0.3, "preserve_functions": True, "preserve_classes": True},
             )
         else:
             processed_sample = "Não foi possível processar amostra do código."
@@ -238,32 +240,32 @@ def estimate_project_complexity(project_path: str) -> str:
         return f"Erro ao analisar complexidade: {e}"
 
 
-def _process_planning_context(task_description: Optional[str], 
-                            context_content: Optional[str],
-                            project_path: Optional[str]) -> str:
+def _process_planning_context(
+    task_description: Optional[str], context_content: Optional[str], project_path: Optional[str]
+) -> str:
     """
     Processa contexto para planejamento usando estratégias otimizadas.
-    
+
     Args:
         task_description: Descrição da tarefa.
         context_content: Contexto adicional.
         project_path: Caminho do projeto.
-        
+
     Returns:
         String com contexto processado.
     """
     context_parts = []
-    
+
     if task_description:
         context_parts.append(f"## 🎯 Descrição da Tarefa\n{task_description}")
-    
+
     if context_content:
         context_parts.append(f"## 📄 Contexto Adicional\n{context_content}")
-    
+
     # Analisar projeto se fornecido
     if project_path and Path(project_path).exists():
         try:
-            project_files = get_project_files(project_path, file_extensions=['.py'])
+            project_files = get_project_files(project_path, file_extensions=[".py"])
             if project_files:
                 file_contents = []
                 for file_path in project_files[:8]:  # Limitar para planejamento
@@ -273,76 +275,79 @@ def _process_planning_context(task_description: Optional[str],
                         file_contents.append((str(relative_path), content))
                     except Exception:
                         continue
-                
+
                 if file_contents:
                     console_view = ConsoleView()
                     volume_manager = DataVolumeManager(console_view)
-                    
+
                     processed_code = volume_manager.process_content_with_strategy(
-                        file_contents, ProcessingType.SUMMARY, {
-                            'compression_ratio': 0.4,
-                            'preserve_functions': True,
-                            'preserve_classes': True,
-                            'preserve_imports': True
-                        }
+                        file_contents,
+                        ProcessingType.SUMMARY,
+                        {
+                            "compression_ratio": 0.4,
+                            "preserve_functions": True,
+                            "preserve_classes": True,
+                            "preserve_imports": True,
+                        },
                     )
-                    
+
                     context_parts.append(f"## 💻 Análise do Projeto Atual\n{processed_code}")
         except Exception as e:
             context_parts.append(f"## ⚠️ Erro na Análise do Projeto\n{str(e)}")
-    
+
     return "\n\n".join(context_parts) if context_parts else "Contexto limitado fornecido."
 
 
-def _generate_technical_roadmap(processed_content: str, project_name: str, 
-                              goals: Optional[str], timeframe: str) -> str:
+def _generate_technical_roadmap(
+    processed_content: str, project_name: str, goals: Optional[str], timeframe: str
+) -> str:
     """
     Gera roadmap técnico detalhado.
-    
+
     Args:
         processed_content: Conteúdo processado do projeto.
         project_name: Nome do projeto.
         goals: Objetivos específicos.
         timeframe: Prazo do roadmap.
-        
+
     Returns:
         String com roadmap em Markdown.
     """
     prompt = f"""
     Você é um CTO experiente criando um roadmap técnico estratégico.
-    
+
     Crie um roadmap técnico para o projeto "{project_name}" com prazo de {timeframe}.
 
     **Estrutura do Roadmap:**
-    
+
     # 🗺️ Roadmap Técnico - {project_name}
-    
+
     ## 🎯 Objetivos Estratégicos
     [Objetivos principais para o período]
-    
+
     ## 📊 Situação Atual
     [Análise do estado atual do projeto]
-    
+
     ## 🚀 Marcos Principais
-    
+
     ### Q1 - Fundação
     - **Objetivo:** [objetivo do trimestre]
     - **Entregas:**
       - [ ] Entrega 1
       - [ ] Entrega 2
-    
+
     ### Q2 - Desenvolvimento
     - **Objetivo:** [objetivo do trimestre]
     - **Entregas:**
       - [ ] Entrega 1
       - [ ] Entrega 2
-    
+
     ## 🔧 Melhorias Técnicas
     [Refatorações e otimizações planejadas]
-    
+
     ## 📈 Métricas de Sucesso
     [Como medir o progresso]
-    
+
     ## ⚠️ Riscos e Mitigações
     [Principais riscos identificados]
 
@@ -358,18 +363,19 @@ def _generate_technical_roadmap(processed_content: str, project_name: str,
     return call_gemini(dedent(prompt))
 
 
-def _generate_complexity_analysis(project_name: str, total_files: int, total_lines: int, 
-                                total_chars: int, processed_sample: str) -> str:
+def _generate_complexity_analysis(
+    project_name: str, total_files: int, total_lines: int, total_chars: int, processed_sample: str
+) -> str:
     """
     Gera análise de complexidade do projeto.
-    
+
     Args:
         project_name: Nome do projeto.
         total_files: Total de arquivos.
         total_lines: Total de linhas.
         total_chars: Total de caracteres.
         processed_sample: Amostra processada do código.
-        
+
     Returns:
         String com análise de complexidade.
     """
@@ -385,34 +391,34 @@ def _generate_complexity_analysis(project_name: str, total_files: int, total_lin
 
     prompt = f"""
     Você é um analista de software sênior especializado em estimativas de projeto.
-    
+
     Analise a complexidade do projeto "{project_name}" e forneça estimativas de planejamento.
 
     **Estrutura da Análise:**
-    
+
     # 📊 Análise de Complexidade - {project_name}
-    
+
     ## 📈 Métricas Quantitativas
     - **Arquivos:** {total_files}
     - **Linhas de código:** {total_lines:,}
     - **Tamanho:** {total_chars:,} caracteres
     - **Complexidade estimada:** {complexity_level.upper()}
-    
+
     ## 🔍 Análise Qualitativa
     [Baseado na amostra de código analisada]
-    
+
     ## ⏱️ Estimativas de Tempo
     - **Desenvolvimento de features:** [estimativa]
     - **Refatoração:** [estimativa]
     - **Testes:** [estimativa]
     - **Documentação:** [estimativa]
-    
+
     ## 👥 Recursos Recomendados
     [Tamanho e perfil da equipe recomendada]
-    
+
     ## 🎯 Recomendações de Planejamento
     [Sugestões específicas para o planejamento]
-    
+
     ## ⚠️ Fatores de Risco
     [Aspectos que podem impactar o cronograma]
 

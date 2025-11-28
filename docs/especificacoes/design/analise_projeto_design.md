@@ -61,12 +61,12 @@ v             v                       v                       v
 
 ## Componentes
 
-### 1. Orquestrador (`src/analysis/report_generator.py`)  
+### 1. Orquestrador (`src/analysis/report_generator.py`)
 > **⚠️ Pendente** – Ainda não implementado. Planejado para futura versão.
 
 
 
-### 2. Coletor de Métricas (`src/analysis/metrics_collector.py`)  
+### 2. Coletor de Métricas (`src/analysis/metrics_collector.py`)
 > **⚠️ Pendente** – Ainda não implementado. Planejado para futura versão.
 *   **Responsabilidade:** Coletar métricas quantitativas sobre a base de código.
 *   **Funções Principais:**
@@ -74,7 +74,7 @@ v             v                       v                       v
     *   `collect_cyclomatic_complexity()`: Executa `radon cc src -j` e parseia a saída JSON para calcular uma média ou identificar os módulos mais complexos.
     *   `get_tool_metadata()`: Lê um arquivo `tools_manifest.yaml` na raiz do projeto para obter a lista das 14 ferramentas, seus status e descrições (atendendo ao CA01.1).
 
-### 3. Executor de Testes de Integração (`src/analysis/integration_test_runner.py`)  
+### 3. Executor de Testes de Integração (`src/analysis/integration_test_runner.py`)
 > **⚠️ Pendente** – Ainda não implementado. Planejado para futura versão.
 *   **Responsabilidade:** Executar a suíte de testes de integração e reportar um resumo dos resultados.
 *   **Funções Principais:**

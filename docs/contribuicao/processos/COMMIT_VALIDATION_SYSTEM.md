@@ -217,6 +217,6 @@ A implementação do **Sistema de Validação de Metadados** representa um marco
 
 O sistema está **pronto para produção** e fornece uma base sólida para as próximas implementações, especialmente o **Executor Genérico de Ferramentas** (Tarefa 3).
 
-**Versão**: 0.3.0  
-**Status**: ✅ **Concluído e Testado**  
+**Versão**: 0.3.0
+**Status**: ✅ **Concluído e Testado**
 **Próximo**: Tarefa 3 - Executor Genérico de Ferramentas

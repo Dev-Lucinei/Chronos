@@ -1,7 +1,7 @@
 # 📋 CHANGELOG - decompose_tasks v2.0
 
-**Data**: 13 de Dezembro de 2024  
-**Versão**: 2.0.0  
+**Data**: 13 de Dezembro de 2024
+**Versão**: 2.0.0
 **Tipo**: Major Release - Correções Críticas e Novas Funcionalidades
 
 ---
@@ -166,7 +166,7 @@ Versão 2.0 resolve problemas críticos da ferramenta `decompose_tasks` no chat 
 
 ### **Ferramentas com Resultado Completo**
 - ✅ `decompose_tasks` - Decomposição em tarefas
-- ✅ `generate_spec` - Geração de especificações  
+- ✅ `generate_spec` - Geração de especificações
 - ✅ `propose_design` - Design técnico
 - ✅ `analyze_impact` - Análise de impacto
 - ✅ `validate_implementation` - Validação de código
@@ -218,5 +218,5 @@ Versão 2.0 resolve problemas críticos da ferramenta `decompose_tasks` no chat 
 
 *A ferramenta decompose_tasks agora oferece capacidade universal, robustez excepcional e experiência de usuário superior.*
 
-**Lançamento**: 13 de Dezembro de 2024  
+**Lançamento**: 13 de Dezembro de 2024
 **Status**: ✅ Produção - Estável

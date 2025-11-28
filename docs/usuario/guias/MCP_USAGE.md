@@ -59,6 +59,6 @@ python start_mcp_server.py
 
 ## ✅ Resumo Final
 - **1 servidor principal:** `mcp_server.py`
-- **1 teste rápido:** `test_fixed_server.py`  
+- **1 teste rápido:** `test_fixed_server.py`
 - **1 suite de testes:** `tests/mcp_server/test_integration_end_to_end.py`
 - **Todos os redundantes foram removidos**

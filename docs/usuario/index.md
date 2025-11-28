@@ -1,6 +1,6 @@
 # 📚 Índice de Documentação - Agent Tools IDE
 
-**Versão**: 1.0  
+**Versão**: 1.0
 **Última Atualização**: 19 de Novembro de 2025
 
 ---
@@ -176,5 +176,5 @@ Encontrou um erro ou quer melhorar a documentação?
 
 ---
 
-**Mantido por**: Equipe Agent Tools  
+**Mantido por**: Equipe Agent Tools
 **Licença**: Mesma do projeto principal

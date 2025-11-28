@@ -1,24 +1,25 @@
 import sys
 from typing import List
 
+
 class ConsoleView:
     """Responsável por toda a entrada e saída do console."""
 
     def _safe_print(self, message: str, file=None) -> None:
         """
         Helper centralizado para impressão segura com encoding/decoding.
-        
+
         Este método garante que mensagens sejam impressas corretamente,
         independentemente do encoding do terminal, usando fallback robusto
         para erros de encoding.
-        
+
         Args:
             message: A mensagem a ser impressa
             file: Arquivo de destino (stdout ou stderr). Se None, usa stdout.
-            
+
         Returns:
             None
-            
+
         Note:
             Em caso de erro de encoding, usa 'replace' para substituir
             caracteres problemáticos e garante que a mensagem seja exibida.
@@ -26,8 +27,8 @@ class ConsoleView:
         """
         try:
             target_file = file or sys.stdout
-            encoding = target_file.encoding or 'utf-8'
-            safe_message = message.encode(encoding, errors='replace').decode(encoding)
+            encoding = target_file.encoding or "utf-8"
+            safe_message = message.encode(encoding, errors="replace").decode(encoding)
             print(safe_message, file=target_file)
         except Exception as e:
             # Fallback para print básico em caso de erro crítico
@@ -83,7 +84,10 @@ class ConsoleView:
 
     def show_startup_message(self):
         """Exibe mensagem de inicialização do agente."""
-        startup_msg = "--- Agente de Codificação Iniciado ---\nDigite 'sair' ou 'exit' para encerrar a sessão.\n" + "---" * 10
+        startup_msg = (
+            "--- Agente de Codificação Iniciado ---\nDigite 'sair' ou 'exit' para encerrar a sessão.\n"
+            + "---" * 10
+        )
         self._safe_print(startup_msg)
 
     def show_shutdown_message(self):
@@ -96,13 +100,15 @@ class ConsoleView:
         Retorna o nome do modelo escolhido.
         """
         # Filtra para incluir apenas modelos 'gemini' e remove duplicatas
-        gemini_models = sorted(list(set([m for m in available_models if 'gemini' in m])))
+        gemini_models = sorted(list(set([m for m in available_models if "gemini" in m])))
 
         if not gemini_models:
             self.display_error("Nenhum modelo Gemini compatível encontrado.")
             sys.exit(1)
 
-        self.display_message("\nPor favor, escolha um modelo para o raciocínio do agente:", is_agent=False)
+        self.display_message(
+            "\nPor favor, escolha um modelo para o raciocínio do agente:", is_agent=False
+        )
         for i, model_name in enumerate(gemini_models):
             # Exibe sem o prefixo "Agente: "
             self._safe_print(f"  [{i + 1}] {model_name}")

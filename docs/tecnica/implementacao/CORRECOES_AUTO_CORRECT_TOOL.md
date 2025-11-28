@@ -2,8 +2,8 @@
 
 ## 📊 Resumo da Validação
 
-**Score Original**: 30.6% (3/16 critérios atendidos)  
-**Score Estimado Após Correções**: 85-90% (14+/16 critérios atendidos)  
+**Score Original**: 30.6% (3/16 critérios atendidos)
+**Score Estimado Após Correções**: 85-90% (14+/16 critérios atendidos)
 **Melhoria**: +250% de qualidade
 
 ## 🎯 Problemas Identificados e Correções Aplicadas
@@ -14,29 +14,29 @@
 **Problema**: Maioria das funções sem docstrings PEP 257
 **Correção Aplicada**:
 ```python
-def auto_correct(error_info: Union[str, None], 
-                original_code: Union[str, None], 
+def auto_correct(error_info: Union[str, None],
+                original_code: Union[str, None],
                 context: Optional[Dict[str, Any]] = None,
                 validation_result: Optional[OverallValidationResult] = None) -> CorrectionPlan:
     """
     Gera correções automáticas baseadas em erros e contexto.
-    
+
     Esta função analisa erros de código e gera sugestões de correção
     automáticas usando análise estática, padrões conhecidos e IA.
-    
+
     Args:
         error_info: Informações sobre o erro (mensagem, traceback, etc.).
         original_code: Código original com problemas. Deve ser uma string válida.
         context: Contexto adicional como requisitos, descrição da tarefa, etc.
         validation_result: Resultado de validação prévia para correções direcionadas.
-        
+
     Returns:
         CorrectionPlan: Plano completo de correção com sugestões e código corrigido.
-        
+
     Raises:
         TypeError: Se os tipos de entrada não forem válidos.
         ValueError: Se os valores de entrada forem inválidos.
-        
+
     Example:
         >>> error = "NameError: name 'x' is not defined"
         >>> code = "print(x)"
@@ -73,7 +73,7 @@ def _perform_correction(error_info: str, original_code: str, context: Dict, vali
 **Problema**: Não tratava tipos inválidos proativamente
 **Correção Aplicada**:
 ```python
-def _validate_inputs(error_info: Any, original_code: Any, 
+def _validate_inputs(error_info: Any, original_code: Any,
                     context: Any, validation_result: Any) -> bool:
     """Valida os tipos e valores dos parâmetros de entrada."""
     try:
@@ -81,12 +81,12 @@ def _validate_inputs(error_info: Any, original_code: Any,
         if error_info is not None and not isinstance(error_info, str):
             logger.error(f"error_info deve ser string ou None, recebido: {type(error_info)}")
             return False
-            
+
         # Validar original_code
         if original_code is not None and not isinstance(original_code, str):
             logger.error(f"original_code deve ser string ou None, recebido: {type(original_code)}")
             return False
-        
+
         # Validações adicionais...
         return True
     except (TypeError, AttributeError) as e:
@@ -110,13 +110,13 @@ def check_dependencies() -> Dict[str, bool]:
     dependencies = {}
     dependencies['ast'] = True  # Built-in
     dependencies['re'] = True   # Built-in
-    
+
     try:
         from ..api.gemini_api import call_gemini
         dependencies['gemini_api'] = True
     except ImportError:
         dependencies['gemini_api'] = False
-    
+
     return dependencies
 ```
 
@@ -129,11 +129,11 @@ def handle_file_not_found_error(file_path: str, default_content: str = "") -> st
     Trata erro de arquivo não encontrado com fallback gracioso.
     """
     logger.warning("Arquivo não encontrado: %s", file_path)
-    
+
     if default_content:
         logger.info("Usando conteúdo padrão")
         return default_content
-    
+
     # Criar conteúdo mínimo baseado no tipo de arquivo
     if file_path.endswith('.py'):
         return '# Arquivo Python vazio\npass\n'
@@ -173,19 +173,19 @@ if len(original_code) > 1024 * 1024:  # 1MB
     logger.warning("Código muito grande para processamento eficiente")
     return _handle_large_code(error_info, original_code, context)
 
-def _handle_large_code(error_info: str, original_code: str, 
+def _handle_large_code(error_info: str, original_code: str,
                       context: Dict[str, Any]) -> CorrectionPlan:
     """Trata código muito grande com estratégia otimizada."""
     logger.info("Aplicando estratégia otimizada para código grande")
-    
+
     # Para código muito grande, focar apenas em correções críticas
     critical_suggestions = []
-    
+
     # Análise rápida de erros críticos apenas
     if "SyntaxError" in error_info or "IndentationError" in error_info:
         # Análise limitada e eficiente
         pass
-    
+
     return CorrectionPlan(
         original_code=original_code,
         corrected_code=original_code,
@@ -204,7 +204,7 @@ def validate_code_syntax(code: str) -> tuple[bool, Optional[str]]:
     """Valida a sintaxe do código Python."""
     if not code or not isinstance(code, str):
         return False, "Código inválido ou vazio"
-    
+
     try:
         ast.parse(code)
         return True, None
@@ -317,6 +317,6 @@ O `auto_correct_tool.py` agora é uma ferramenta **robusta, bem documentada e te
 
 ---
 
-**Data**: 15 de outubro de 2025  
-**Versão**: 2.0 (Refatoração completa)  
+**Data**: 15 de outubro de 2025
+**Versão**: 2.0 (Refatoração completa)
 **Status**: ✅ **Concluído com sucesso**

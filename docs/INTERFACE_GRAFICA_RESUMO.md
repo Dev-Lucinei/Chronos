@@ -250,7 +250,7 @@ A interface gráfica transforma o Agent Tools Toolkit de uma ferramenta CLI em u
 
 ---
 
-**Desenvolvido em**: 17 de Novembro de 2025  
-**Tempo Total**: ~2 horas  
-**Linhas de Código**: ~1,500  
+**Desenvolvido em**: 17 de Novembro de 2025
+**Tempo Total**: ~2 horas
+**Linhas de Código**: ~1,500
 **Ferramentas Integradas**: 14/14 (100%)

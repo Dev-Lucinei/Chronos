@@ -57,7 +57,7 @@
         },
         {
             "intent": "analyze_impact",
-            "script": "methodology/impact_analysis_tool.py", 
+            "script": "methodology/impact_analysis_tool.py",
             "function": "analyze_impact",
             "path_parameters": {
                 "requirements_content": false,

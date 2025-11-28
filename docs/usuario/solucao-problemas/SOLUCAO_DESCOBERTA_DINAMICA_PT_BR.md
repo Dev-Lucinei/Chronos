@@ -23,7 +23,7 @@
 ```python
 class DynamicToolDiscovery:
     """Sistema de descoberta dinâmica de ferramentas MCP."""
-    
+
     def discover_tools(self) -> Dict[str, Dict]:
         """Descobre todas as ferramentas disponíveis."""
         # Escaneia diretórios automaticamente
@@ -103,10 +103,10 @@ class DynamicToolDiscovery:
 def minha_nova_ferramenta(parametro: str) -> str:
     """
     Descrição da ferramenta em português brasileiro.
-    
+
     Args:
         parametro: Descrição do parâmetro
-        
+
     Returns:
         Resultado da operação
     """

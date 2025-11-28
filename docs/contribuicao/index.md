@@ -6,7 +6,7 @@ Diretrizes e recursos para contribuidores do projeto
 
 ### 📚 [Documentação Técnica](tecnica/)
 - Referência da API
-- Documentação de Arquitetura  
+- Documentação de Arquitetura
 - Detalhes de Implementação
 
 ### 👥 [Documentação do Usuário](usuario/)

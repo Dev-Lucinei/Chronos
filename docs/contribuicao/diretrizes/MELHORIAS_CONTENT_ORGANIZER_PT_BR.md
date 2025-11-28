@@ -133,7 +133,7 @@ O script `exemplo_uso_content_organizer.py` demonstra:
 
 ---
 
-**Status**: ✅ **Implementação Concluída**  
-**Testes**: ✅ **43/43 Passando**  
-**Documentação**: ✅ **Completa**  
+**Status**: ✅ **Implementação Concluída**
+**Testes**: ✅ **43/43 Passando**
+**Documentação**: ✅ **Completa**
 **Compatibilidade**: ✅ **Mantida**

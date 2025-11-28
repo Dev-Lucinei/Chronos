@@ -7,7 +7,7 @@ import tempfile
 from pathlib import Path
 
 # Adicionar src ao path
-sys.path.insert(0, 'src')
+sys.path.insert(0, "src")
 
 from agent_tools.script_testing import ErrorDetector, ErrorType
 
@@ -126,5 +126,6 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"\n✗ Erro durante validação: {e}")
         import traceback
+
         traceback.print_exc()
         sys.exit(1)

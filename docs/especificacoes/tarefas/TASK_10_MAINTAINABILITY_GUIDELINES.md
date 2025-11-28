@@ -131,7 +131,7 @@ weights = {
 #### Distribuição por Tipo de Profissional
 
 - **Projetos Críticos**: 60% Senior, 20% Architect, 20% Developer
-- **Projetos Altos**: 40% Senior, 10% Architect, 50% Developer  
+- **Projetos Altos**: 40% Senior, 10% Architect, 50% Developer
 - **Projetos Médios/Baixos**: 20% Senior, 5% Architect, 75% Developer
 - **QA**: 30% do tempo total para todos os projetos
 

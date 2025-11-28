@@ -42,7 +42,7 @@ Implementação completa do **Sistema ToolExecutor** com execução dinâmica, t
 **Tipos Suportados:**
 ```python
 - string: Conversão para str
-- integer: Conversão para int  
+- integer: Conversão para int
 - number: Conversão para float
 - boolean: Conversão inteligente (true/false, 1/0, yes/no)
 - array: Parse JSON ou conversão de lista
@@ -245,6 +245,6 @@ A implementação do **Sistema ToolExecutor** representa um marco fundamental no
 
 O sistema está **pronto para produção** e fornece uma base robusta para as próximas implementações, especialmente a **Refatoração de Endpoints** (Tarefa 4).
 
-**Versão**: 0.4.0  
-**Status**: ✅ **Concluído e Testado**  
+**Versão**: 0.4.0
+**Status**: ✅ **Concluído e Testado**
 **Próximo**: Tarefa 4 - Refatorar Endpoints do Servidor

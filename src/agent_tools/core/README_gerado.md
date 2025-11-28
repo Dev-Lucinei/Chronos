@@ -157,7 +157,7 @@ if __name__ == "__main__":
     try:
         usuario = buscar_usuario(1)
         log.info(f"Usuário encontrado: {usuario['nome']}")
-        
+
         # Tentando buscar um usuário que não existe
         buscar_usuario(99)
 

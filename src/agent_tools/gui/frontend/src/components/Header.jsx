@@ -12,7 +12,7 @@ const Header = ({ onAction, onToggleSidebar }) => {
         </div>
         <span className="app-title">Agent Tools IDE</span>
       </div>
-      
+
       <div className="header-center">
         {/* Placeholder for future breadcrumbs or command palette trigger */}
       </div>

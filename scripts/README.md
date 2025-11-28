@@ -44,7 +44,7 @@ Este diretório contém scripts para reorganizar a estrutura do Agent Tools Tool
 ```
 src/agent_tools/
 ├── core/           # Componentes centrais
-├── tools/          # Ferramentas individuais  
+├── tools/          # Ferramentas individuais
 ├── methodology/    # Sistema metodológico
 ├── optimization/   # Sistema de otimização
 ├── api/           # Interface com APIs
@@ -247,6 +247,6 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 ---
 
-**Criado por**: Agent Tools Team  
-**Data**: 10 de Novembro de 2025  
+**Criado por**: Agent Tools Team
+**Data**: 10 de Novembro de 2025
 **Versão**: 1.0.0

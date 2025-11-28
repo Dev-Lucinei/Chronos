@@ -3,6 +3,7 @@ import json
 import logging
 from typing import Dict, Any, Optional, List
 
+
 class ToolRegistry:
     """Armazena e gerencia as ferramentas disponíveis para o agente."""
 
@@ -20,20 +21,26 @@ class ToolRegistry:
             function: O nome da função principal dentro do script.
         """
         self.tools[intent] = {"script": script, "function": function}
-        logging.debug(f"Ferramenta '{intent}' registrada com script '{script}' e função '{function}'.")
+        logging.debug(
+            f"Ferramenta '{intent}' registrada com script '{script}' e função '{function}'."
+        )
 
     def load_tools_from_config(self, config_path: str):
         """Carrega e registra ferramentas a partir de um arquivo de configuração JSON."""
         try:
-            with open(config_path, 'r', encoding='utf-8') as f:
+            with open(config_path, "r", encoding="utf-8") as f:
                 config = json.load(f)
-            
+
             for tool in config.get("tools", []):
                 self.register_tool(tool["intent"], tool["script"], tool["function"])
         except FileNotFoundError:
-            logging.error(f"Arquivo de configuração de ferramentas não encontrado em: {config_path}")
+            logging.error(
+                f"Arquivo de configuração de ferramentas não encontrado em: {config_path}"
+            )
         except (json.JSONDecodeError, KeyError) as e:
-            logging.error(f"Erro ao parsear o arquivo de configuração de ferramentas {config_path}: {e}")
+            logging.error(
+                f"Erro ao parsear o arquivo de configuração de ferramentas {config_path}: {e}"
+            )
 
     def get_tool_info(self, intent: str) -> Optional[Dict[str, str]]:
         """Retorna o dicionário de informações de uma ferramenta pela sua intenção."""
@@ -54,8 +61,10 @@ class ToolRegistry:
         """Retorna um dicionário completo de intenções e suas informações associadas."""
         return self.tools
 
+
 class ApplicationState:
     """Contém o estado geral da aplicação (o 'Model' no padrão MVP)."""
+
     def __init__(self):
         self.tool_registry = ToolRegistry()
         self.reasoning_model: Optional[str] = None
@@ -73,7 +82,7 @@ class ApplicationState:
         """Formata o histórico da conversa para ser injetado em um prompt."""
         if not self.conversation_history:
             return "Nenhum histórico de conversa ainda."
-        
+
         formatted_history = "\n".join(
             [f"- {entry['role']}: {entry['content']}" for entry in self.conversation_history]
         )

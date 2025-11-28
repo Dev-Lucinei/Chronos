@@ -17,8 +17,8 @@ const SettingsPanel = () => {
           <h3>Appearance</h3>
           <div className="setting-item">
             <label>Theme</label>
-            <select 
-              value={currentTheme} 
+            <select
+              value={currentTheme}
               onChange={(e) => handleThemeChange(e.target.value)}
             >
               <option value="dark">Dark (Default)</option>

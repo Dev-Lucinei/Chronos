@@ -10,6 +10,7 @@ router = APIRouter(prefix="/api/fs", tags=["FileSystem"])
 WORKSPACE_ROOT = os.getcwd()
 fs_service = FileSystemService(WORKSPACE_ROOT)
 
+
 @router.get("/list", response_model=List[FileNode])
 async def list_files(path: str = ""):
     try:
@@ -18,6 +19,7 @@ async def list_files(path: str = ""):
         raise HTTPException(status_code=403, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 
 @router.get("/content")
 async def read_file(path: str):
@@ -28,6 +30,7 @@ async def read_file(path: str):
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
 
 @router.post("/save")
 async def save_file(path: str = Body(...), content: str = Body(...)):

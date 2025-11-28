@@ -9,4 +9,4 @@ Este módulo gerencia configurações do sistema, incluindo:
 
 from .smart_commit_config import SmartCommitConfig
 
-__all__ = ['SmartCommitConfig']
+__all__ = ["SmartCommitConfig"]

@@ -157,7 +157,7 @@ if result.circular_dependencies:
     print("⚠️ Dependências circulares detectadas!")
     for cycle in result.circular_dependencies:
         print(f"  Ciclo: {' → '.join([p.name for p in cycle.cycle])}")
-    
+
     # Scripts envolvidos
     scripts_in_cycles = result.graph.get_scripts_in_cycles()
     print(f"Scripts afetados: {len(scripts_in_cycles)}")

@@ -16,49 +16,53 @@ try:
         BarColumn,
         TaskProgressColumn,
         TimeElapsedColumn,
-        TimeRemainingColumn
+        TimeRemainingColumn,
     )
     from rich.theme import Theme
     from rich.logging import RichHandler
     import logging
-    
+
     HAS_RICH = True
 except ImportError:
     HAS_RICH = False
 
 # Tema personalizado para o Agent Tools
-custom_theme = Theme({
-    "info": "cyan",
-    "warning": "yellow",
-    "error": "bold red",
-    "success": "bold green",
-    "highlight": "magenta",
-    "dim": "dim white"
-})
+custom_theme = Theme(
+    {
+        "info": "cyan",
+        "warning": "yellow",
+        "error": "bold red",
+        "success": "bold green",
+        "highlight": "magenta",
+        "dim": "dim white",
+    }
+)
+
 
 class ProgressManager:
     """
     Gerenciador Singleton para feedback visual usando Rich.
     Gerencia console e barras de progresso de forma centralizada.
     """
+
     _instance = None
-    
+
     def __new__(cls):
         if cls._instance is None:
             cls._instance = super(ProgressManager, cls).__new__(cls)
             cls._instance._initialized = False
         return cls._instance
-    
+
     def __init__(self):
         if self._initialized:
             return
-            
+
         if HAS_RICH:
             self.console = Console(theme=custom_theme)
             self._progress = None
         else:
             self.console = None
-            
+
         self._initialized = True
 
     def print(self, text: str, style: str = None):
@@ -79,17 +83,12 @@ class ProgressManager:
             return
 
         # Mapeamento de ícones e estilos
-        icons = {
-            "info": "ℹ️",
-            "warning": "⚠️",
-            "error": "❌",
-            "success": "✅"
-        }
+        icons = {"info": "ℹ️", "warning": "⚠️", "error": "❌", "success": "✅"}
         style = level  # O nome do nível corresponde ao estilo no tema
-        
+
         icon = icons.get(level, "")
         formatted_msg = f"[{style}]{icon} {message}[/{style}]"
-        
+
         if self._progress:
             self._progress.console.print(formatted_msg)
         else:
@@ -99,7 +98,7 @@ class ProgressManager:
     def progress(self, description: str = "Processando...", total: Optional[int] = None):
         """
         Context manager para criar e gerenciar uma barra de progresso.
-        
+
         Args:
             description: Texto inicial da tarefa.
             total: Total de passos (None para spinner indeterminado).
@@ -115,14 +114,11 @@ class ProgressManager:
             SpinnerColumn(),
             TextColumn("[progress.description]{task.description}"),
         ]
-        
+
         if total is not None:
-            columns.extend([
-                BarColumn(),
-                TaskProgressColumn(),
-                TimeElapsedColumn(),
-                TimeRemainingColumn()
-            ])
+            columns.extend(
+                [BarColumn(), TaskProgressColumn(), TimeElapsedColumn(), TimeRemainingColumn()]
+            )
         else:
             columns.append(TimeElapsedColumn())
 
@@ -130,17 +126,19 @@ class ProgressManager:
             *columns,
             console=self.console,
             transient=True,  # Remove a barra ao finalizar
-            expand=True
+            expand=True,
         )
 
         with self._progress:
             task_id = self._progress.add_task(description, total=total)
             yield RichTask(self._progress, task_id)
-        
+
         self._progress = None
+
 
 class RichTask:
     """Wrapper para uma tarefa do Rich Progress."""
+
     def __init__(self, progress_instance, task_id):
         self.progress = progress_instance
         self.task_id = task_id
@@ -148,17 +146,23 @@ class RichTask:
     def update(self, advance: int = 0, description: str = None, total: int = None):
         """Atualiza o progresso da tarefa."""
         kwargs = {}
-        if advance: kwargs['advance'] = advance
-        if description: kwargs['description'] = description
-        if total: kwargs['total'] = total
-        
+        if advance:
+            kwargs["advance"] = advance
+        if description:
+            kwargs["description"] = description
+        if total:
+            kwargs["total"] = total
+
         self.progress.update(self.task_id, **kwargs)
+
 
 class FallbackTask:
     """Fallback para quando o Rich não está disponível."""
+
     def update(self, advance: int = 0, description: str = None, total: int = None):
         if description:
             print(f"➡️ {description}")
+
 
 # Instância global para uso fácil
 ui = ProgressManager()

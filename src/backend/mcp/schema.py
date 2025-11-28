@@ -12,6 +12,7 @@ from enum import Enum
 
 class ToolCategory(str, Enum):
     """Categories for organizing MCP tools"""
+
     ANALYSIS = "analysis"
     GENERATION = "generation"
     REFACTORING = "refactoring"
@@ -24,6 +25,7 @@ class ToolCategory(str, Enum):
 
 class ParameterSchema(BaseModel):
     """Schema for a tool parameter"""
+
     name: str
     type: str  # "string", "number", "boolean", "object", "array"
     description: str
@@ -33,6 +35,7 @@ class ParameterSchema(BaseModel):
 
 class MCPTool(BaseModel):
     """Represents a tool available via MCP"""
+
     name: str = Field(..., description="Unique identifier for the tool")
     display_name: str = Field(..., description="Human-readable name")
     description: str = Field(..., description="What the tool does")
@@ -43,6 +46,7 @@ class MCPTool(BaseModel):
 
 class ExecutionContext(BaseModel):
     """Context information for tool execution"""
+
     current_file: Optional[str] = None
     selected_code: Optional[str] = None
     cursor_position: Optional[Dict[str, int]] = None  # {"line": 10, "column": 5}
@@ -52,6 +56,7 @@ class ExecutionContext(BaseModel):
 
 class MCPExecutionRequest(BaseModel):
     """Request to execute an MCP tool"""
+
     tool_name: str = Field(..., description="Name of the tool to execute")
     parameters: Dict[str, Any] = Field(default_factory=dict)
     context: Optional[ExecutionContext] = None
@@ -59,6 +64,7 @@ class MCPExecutionRequest(BaseModel):
 
 class MCPExecutionResponse(BaseModel):
     """Response from tool execution"""
+
     success: bool
     result: Any = None
     error: Optional[str] = None
@@ -67,6 +73,7 @@ class MCPExecutionResponse(BaseModel):
 
 class MCPToolListResponse(BaseModel):
     """Response containing list of available tools"""
+
     tools: List[MCPTool]
     total_count: int
     categories: List[str]

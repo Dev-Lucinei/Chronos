@@ -13,6 +13,7 @@ from typing import Dict
 
 from ..api.gemini_api import call_gemini
 
+
 def generate_spec(description: str) -> Dict[str, str]:
     """
     Gera um documento de requisitos a partir de uma descrição de funcionalidade.
@@ -27,7 +28,8 @@ def generate_spec(description: str) -> Dict[str, str]:
     if not description:
         raise ValueError("A descrição da funcionalidade não pode ser vazia.")
 
-    prompt = dedent(f"""
+    prompt = dedent(
+        f"""
         Você é um Analista de Negócios Sênior especializado em engenharia de requisitos de software.
         Sua tarefa é converter uma descrição de alto nível de uma funcionalidade em um documento de requisitos formal e estruturado em Markdown.
 
@@ -44,7 +46,8 @@ def generate_spec(description: str) -> Dict[str, str]:
         ---
         {description}
         ---
-    """)
+    """
+    )
 
     try:
         requirements_content = call_gemini(prompt)

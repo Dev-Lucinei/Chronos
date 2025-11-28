@@ -1,9 +1,12 @@
 import sys
+
+
 class ToolRegistry:
     """
     Gerencia o registro e a descoberta de ferramentas disponíveis para o agente.
     Mapeia intenções a caminhos de scripts de ferramentas.
     """
+
     def __init__(self):
         self._tools = {}
 
@@ -15,7 +18,10 @@ class ToolRegistry:
             tool_script_path: O caminho relativo ou absoluto para o script da ferramenta.
         """
         self._tools[intent] = tool_script_path
-        print(f"DEBUG: Ferramenta '{intent}' registrada com script '{tool_script_path}'.", file=sys.stderr)
+        print(
+            f"DEBUG: Ferramenta '{intent}' registrada com script '{tool_script_path}'.",
+            file=sys.stderr,
+        )
 
     def get_tool_path(self, intent: str) -> str | None:
         """

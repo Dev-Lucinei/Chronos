@@ -12,7 +12,7 @@ $ErrorActionPreference = "Stop"
 
 function Write-Status {
     param($Message, $Level = "INFO")
-    
+
     $timestamp = Get-Date -Format "HH:mm:ss"
     $color = switch ($Level) {
         "SUCCESS" { "Green" }
@@ -20,7 +20,7 @@ function Write-Status {
         "WARNING" { "Yellow" }
         default { "White" }
     }
-    
+
     Write-Host "[$timestamp] $Message" -ForegroundColor $color
 }
 
@@ -35,37 +35,37 @@ function Test-GitRepository {
 
 function Create-SafetyBackup {
     param($BackupPath)
-    
+
     Write-Status "Criando backup de segurança..." "INFO"
-    
+
     if ($DryRun) {
         Write-Status "[DRY RUN] Backup seria criado em: $BackupPath" "INFO"
         return $true
     }
-    
+
     try {
         # Criar diretório de backup
         New-Item -ItemType Directory -Path $BackupPath -Force | Out-Null
-        
+
         # Backup dos arquivos principais
         $filesToBackup = @("pyproject.toml", "README.md")
-        
+
         foreach ($file in $filesToBackup) {
             if (Test-Path $file) {
                 Copy-Item $file "$BackupPath/" -Force
                 Write-Status "Backup criado: $file" "SUCCESS"
             }
         }
-        
+
         # Backup de diretórios importantes
         if (Test-Path "agent_tools") {
             Copy-Item "agent_tools" "$BackupPath/" -Recurse -Force
             Write-Status "Backup criado: agent_tools/" "SUCCESS"
         }
-        
+
         Write-Status "Backup completo criado em: $BackupPath" "SUCCESS"
         return $true
-        
+
     } catch {
         Write-Status "Erro ao criar backup: $($_.Exception.Message)" "ERROR"
         return $false
@@ -74,10 +74,10 @@ function Create-SafetyBackup {
 
 function Setup-GitBranch {
     param($BranchName)
-    
+
     if (-not (Test-GitRepository)) {
         Write-Status "Repositório Git não encontrado. Inicializando..." "WARNING"
-        
+
         if ($DryRun) {
             Write-Status "[DRY RUN] git init seria executado" "INFO"
             Write-Status "[DRY RUN] git add . seria executado" "INFO"
@@ -94,18 +94,18 @@ function Setup-GitBranch {
             }
         }
     }
-    
+
     Write-Status "Configurando branch de refatoracao: $BranchName" "INFO"
-    
+
     if ($DryRun) {
         Write-Status "[DRY RUN] git checkout -b $BranchName seria executado" "INFO"
         return $true
     }
-    
+
     try {
         # Verificar se a branch já existe
         $branchExists = git branch --list $BranchName
-        
+
         if ($branchExists) {
             Write-Status "Branch $BranchName já existe. Fazendo checkout..." "INFO"
             git checkout $BranchName
@@ -113,10 +113,10 @@ function Setup-GitBranch {
             Write-Status "Criando nova branch: $BranchName" "INFO"
             git checkout -b $BranchName
         }
-        
+
         Write-Status "Branch de refatoracao configurada: $BranchName" "SUCCESS"
         return $true
-        
+
     } catch {
         Write-Status "Erro ao configurar branch: $($_.Exception.Message)" "ERROR"
         return $false
@@ -125,9 +125,9 @@ function Setup-GitBranch {
 
 function Validate-Environment {
     Write-Status "Validando ambiente de desenvolvimento..." "INFO"
-    
+
     $allValid = $true
-    
+
     # Verificar Python
     try {
         $pythonVersion = python --version 2>&1
@@ -136,7 +136,7 @@ function Validate-Environment {
         Write-Status "Python não encontrado!" "ERROR"
         $allValid = $false
     }
-    
+
     # Verificar Git
     try {
         $gitVersion = git --version 2>&1
@@ -145,7 +145,7 @@ function Validate-Environment {
         Write-Status "Git não encontrado!" "ERROR"
         $allValid = $false
     }
-    
+
     # Verificar estrutura do projeto
     if (Test-Path "pyproject.toml") {
         Write-Status "Arquivo encontrado: pyproject.toml" "SUCCESS"
@@ -153,23 +153,23 @@ function Validate-Environment {
         Write-Status "Arquivo não encontrado: pyproject.toml" "ERROR"
         $allValid = $false
     }
-    
+
     if (Test-Path "agent_tools") {
         Write-Status "Diretório encontrado: agent_tools" "SUCCESS"
     } else {
         Write-Status "Diretório não encontrado: agent_tools" "ERROR"
         $allValid = $false
     }
-    
+
     return $allValid
 }
 
 function Setup-LoggingSystem {
     Write-Status "Configurando sistema de logging..." "INFO"
-    
+
     # Criar estrutura de diretórios para logs
     $logDirs = @("logs", "logs/backups", "logs/operations", "logs/validation")
-    
+
     foreach ($dir in $logDirs) {
         if (-not (Test-Path $dir)) {
             if ($DryRun) {
@@ -180,7 +180,7 @@ function Setup-LoggingSystem {
             }
         }
     }
-    
+
     Write-Status "Sistema de logging configurado" "SUCCESS"
     return $true
 }

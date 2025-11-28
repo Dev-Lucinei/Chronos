@@ -1,6 +1,6 @@
 # Relatório de Análise - Projeto K@-75
 
-**Data:** 2024-12-19  
+**Data:** 2024-12-19
 **Ferramenta:** Sistema de Teste e Correção de Scripts
 
 ---

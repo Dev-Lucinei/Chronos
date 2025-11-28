@@ -15,36 +15,36 @@ from .models import DocumentType
 
 class Template:
     """Represents a documentation template."""
-    
+
     def __init__(self, name: str, content: str, placeholders: Dict[str, str] = None):
         """Initialize template with content and placeholders."""
         self.name = name
         self.content = content
         self.placeholders = placeholders or {}
-    
+
     def render(self, **kwargs) -> str:
         """Render template with provided values."""
         rendered = self.content
-        
+
         # Replace placeholders
         for placeholder, default_value in self.placeholders.items():
             value = kwargs.get(placeholder, default_value)
             rendered = rendered.replace(f"{{{{{placeholder}}}}}", str(value))
-        
+
         return rendered
 
 
 class TemplateEngine:
     """Engine for applying templates to documentation."""
-    
+
     def __init__(self):
         """Initialize template engine with built-in templates."""
         self.templates = {}
         self._load_builtin_templates()
-    
+
     def _load_builtin_templates(self):
         """Load built-in templates for different document types."""
-        
+
         # Main documentation portal template
         self.templates[DocumentType.README] = Template(
             name="main_index",
@@ -56,7 +56,7 @@ class TemplateEngine:
 
 ### 📚 [Documentação Técnica](tecnica/)
 - Referência da API
-- Documentação de Arquitetura  
+- Documentação de Arquitetura
 - Detalhes de Implementação
 
 ### 👥 [Documentação do Usuário](usuario/)
@@ -88,13 +88,13 @@ class TemplateEngine:
                 "title": "Documentação do Projeto",
                 "description": "Bem-vindo ao portal de documentação do projeto.",
                 "last_updated": datetime.now().strftime("%d/%m/%Y"),
-                "total_docs": "0"
-            }
+                "total_docs": "0",
+            },
         )
-        
+
         # Technical index template
         self.templates["technical_index"] = Template(
-            name="technical_index", 
+            name="technical_index",
             content="""# Documentação Técnica
 
 Esta seção contém documentação técnica para desenvolvedores e administradores de sistema.
@@ -119,12 +119,12 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
 """,
             placeholders={
                 "api_docs": "- Nenhuma documentação de API disponível",
-                "architecture_docs": "- Nenhuma documentação de arquitetura disponível", 
+                "architecture_docs": "- Nenhuma documentação de arquitetura disponível",
                 "implementation_docs": "- Nenhuma documentação de implementação disponível",
-                "last_updated": datetime.now().strftime("%d/%m/%Y")
-            }
+                "last_updated": datetime.now().strftime("%d/%m/%Y"),
+            },
         )
-        
+
         # API documentation template
         self.templates[DocumentType.API] = Template(
             name="api_template",
@@ -178,18 +178,18 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "description": "Documentação da API do serviço.",
                 "overview": "Esta API fornece funcionalidades para...",
                 "authentication": "### Autenticação por Token\n\nTodos os endpoints requerem autenticação via token Bearer.",
-                "endpoints": "### GET /api/v1/endpoint\n\n**Descrição:** Descrição do endpoint\n\n**Parâmetros:**\n- `param1` (string): Descrição do parâmetro\n\n**Resposta:**\n```json\n{\n  \"status\": \"success\",\n  \"data\": {}\n}\n```",
-                "data_models": "### Modelo Principal\n\n```json\n{\n  \"id\": \"string\",\n  \"name\": \"string\",\n  \"created_at\": \"datetime\"\n}\n```",
-                "error_handling": "### Formato de Erro Padrão\n\n```json\n{\n  \"error\": {\n    \"code\": \"ERROR_CODE\",\n    \"message\": \"Descrição do erro\",\n    \"details\": {}\n  }\n}\n```",
-                "examples": "### Exemplo de Requisição\n\n```bash\ncurl -X GET \"https://api.example.com/v1/endpoint\" \\\n  -H \"Authorization: Bearer YOUR_TOKEN\"\n```",
+                "endpoints": '### GET /api/v1/endpoint\n\n**Descrição:** Descrição do endpoint\n\n**Parâmetros:**\n- `param1` (string): Descrição do parâmetro\n\n**Resposta:**\n```json\n{\n  "status": "success",\n  "data": {}\n}\n```',
+                "data_models": '### Modelo Principal\n\n```json\n{\n  "id": "string",\n  "name": "string",\n  "created_at": "datetime"\n}\n```',
+                "error_handling": '### Formato de Erro Padrão\n\n```json\n{\n  "error": {\n    "code": "ERROR_CODE",\n    "message": "Descrição do erro",\n    "details": {}\n  }\n}\n```',
+                "examples": '### Exemplo de Requisição\n\n```bash\ncurl -X GET "https://api.example.com/v1/endpoint" \\\n  -H "Authorization: Bearer YOUR_TOKEN"\n```',
                 "rate_limiting": "- 1000 requisições por hora por token\n- Headers de rate limit incluídos na resposta",
                 "status_codes": "- `200` - Sucesso\n- `400` - Requisição inválida\n- `401` - Não autorizado\n- `404` - Recurso não encontrado\n- `500` - Erro interno do servidor",
                 "versioning": "A API utiliza versionamento semântico. Versão atual: v1",
                 "version": "1.0.0",
-                "last_updated": datetime.now().strftime("%Y-%m-%d")
-            }
+                "last_updated": datetime.now().strftime("%Y-%m-%d"),
+            },
         )
-        
+
         # Architecture documentation template
         self.templates[DocumentType.ARCHITECTURE] = Template(
             name="architecture_template",
@@ -256,10 +256,10 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "security": "- Autenticação JWT\n- HTTPS obrigatório\n- Validação de entrada\n- Rate limiting",
                 "scalability": "- Arquitetura horizontal\n- Load balancing\n- Auto-scaling baseado em métricas",
                 "version": "1.0",
-                "last_updated": datetime.now().strftime("%Y-%m-%d")
-            }
+                "last_updated": datetime.now().strftime("%Y-%m-%d"),
+            },
         )
-        
+
         # Implementation documentation template
         self.templates[DocumentType.IMPLEMENTATION] = Template(
             name="implementation_template",
@@ -331,10 +331,10 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "troubleshooting": "### Problemas Comuns\n\n**Erro de Conexão com Banco**\n- Verificar se PostgreSQL está rodando\n- Validar credenciais no arquivo .env\n\n**Performance Lenta**\n- Verificar índices do banco\n- Analisar queries lentas",
                 "contributing": "1. Fork o projeto\n2. Crie uma branch para sua feature\n3. Commit suas mudanças\n4. Push para a branch\n5. Abra um Pull Request",
                 "version": "1.0",
-                "last_updated": datetime.now().strftime("%Y-%m-%d")
-            }
+                "last_updated": datetime.now().strftime("%Y-%m-%d"),
+            },
         )
-        
+
         # User guide template
         self.templates[DocumentType.USER_GUIDE] = Template(
             name="user_guide_template",
@@ -404,10 +404,10 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "faq": "**P: Como altero minha senha?**\nR: Acesse Configurações > Segurança > Alterar Senha\n\n**P: Posso usar o sistema offline?**\nR: Não, o sistema requer conexão com a internet",
                 "related_docs": "- [Manual de Administração](admin-guide.md)\n- [Documentação da API](api-docs.md)\n- [Guia de Troubleshooting](troubleshooting.md)",
                 "support": "### Canais de Suporte\n\n- **Email:** suporte@empresa.com\n- **Chat:** Disponível no sistema\n- **Telefone:** (11) 1234-5678\n- **Horário:** Segunda a Sexta, 9h às 18h",
-                "last_updated": datetime.now().strftime("%Y-%m-%d")
-            }
+                "last_updated": datetime.now().strftime("%Y-%m-%d"),
+            },
         )
-        
+
         # Tutorial template
         self.templates[DocumentType.TUTORIAL] = Template(
             name="tutorial_template",
@@ -469,10 +469,10 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "additional_resources": "- [Documentação Oficial](https://docs.example.com)\n- [Vídeos Tutoriais](https://youtube.com/playlist)\n- [Comunidade](https://forum.example.com)",
                 "known_issues": "- **Problema 1:** Descrição e solução\n- **Problema 2:** Descrição e solução",
                 "level": "Iniciante",
-                "last_updated": datetime.now().strftime("%Y-%m-%d")
-            }
+                "last_updated": datetime.now().strftime("%Y-%m-%d"),
+            },
         )
-        
+
         # Troubleshooting template
         self.templates[DocumentType.TROUBLESHOOTING] = Template(
             name="troubleshooting_template",
@@ -532,10 +532,10 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "logs_monitoring": "### Localização dos Logs\n\n- **Logs do Sistema:** `/var/log/sistema/`\n- **Logs de Erro:** `/var/log/sistema/error.log`\n- **Logs de Acesso:** `/var/log/sistema/access.log`\n\n### Monitoramento\n\n- Dashboard: `https://monitor.sistema.com`\n- Alertas por email configurados",
                 "support_escalation": "### Contate o Suporte Quando:\n\n- Problema persiste após seguir este guia\n- Erro crítico que impede o trabalho\n- Suspeita de problema de segurança\n- Necessidade de recuperação de dados\n\n### Informações para o Suporte:\n\n- Descrição detalhada do problema\n- Passos para reproduzir\n- Mensagens de erro (screenshots)\n- Horário em que ocorreu\n- Navegador e versão utilizados",
                 "diagnostic_tools": "### Ferramentas Úteis\n\n- **Console do Navegador:** F12 > Console\n- **Network Tab:** F12 > Network\n- **Teste de Velocidade:** speedtest.net\n- **DNS Lookup:** nslookup sistema.com",
-                "last_updated": datetime.now().strftime("%Y-%m-%d")
-            }
+                "last_updated": datetime.now().strftime("%Y-%m-%d"),
+            },
         )
-        
+
         # Requirements template
         self.templates[DocumentType.REQUIREMENTS] = Template(
             name="requirements_template",
@@ -579,10 +579,10 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "constraints": "### Técnicas\n- Deve usar tecnologias existentes no projeto\n- Compatível com banco de dados atual\n\n### Negócio\n- Orçamento limitado a R$ X\n- Prazo de entrega: [data]\n\n### Regulamentares\n- Conformidade com LGPD\n- Padrões de acessibilidade WCAG 2.1",
                 "dependencies": "- Integração com sistema X deve estar funcionando\n- API Y deve estar disponível\n- Módulo Z deve ser implementado primeiro",
                 "version": "1.0",
-                "last_updated": datetime.now().strftime("%Y-%m-%d")
-            }
+                "last_updated": datetime.now().strftime("%Y-%m-%d"),
+            },
         )
-        
+
         # Design template
         self.templates[DocumentType.DESIGN] = Template(
             name="design_template",
@@ -651,10 +651,10 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "testing_strategy": "### Tipos de Teste\n\n- **Unitários:** Testar componentes isoladamente\n- **Integração:** Testar interação entre componentes\n- **E2E:** Testar fluxos completos\n- **Performance:** Testar sob carga\n\n### Cobertura de Testes\n\n- Meta: 80% de cobertura\n- Foco em lógica de negócio crítica",
                 "implementation_phases": "### Fase 1: Estrutura Base\n- Modelos de dados\n- Interfaces básicas\n\n### Fase 2: Lógica de Negócio\n- Serviços principais\n- Validações\n\n### Fase 3: Interface do Usuário\n- Componentes de UI\n- Integração frontend/backend\n\n### Fase 4: Testes e Otimização\n- Testes automatizados\n- Otimizações de performance",
                 "version": "1.0",
-                "last_updated": datetime.now().strftime("%Y-%m-%d")
-            }
+                "last_updated": datetime.now().strftime("%Y-%m-%d"),
+            },
         )
-        
+
         # Tasks template
         self.templates[DocumentType.TASKS] = Template(
             name="tasks_template",
@@ -708,10 +708,10 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "completion_criteria": "### Critérios de Aceitação\n\n- [ ] Todos os requisitos implementados\n- [ ] Testes automatizados passando\n- [ ] Code review aprovado\n- [ ] Documentação atualizada\n- [ ] Deploy em ambiente de teste realizado\n\n### Definição de Pronto\n\n- Código revisado e aprovado\n- Testes unitários com cobertura > 80%\n- Documentação técnica atualizada\n- Funcionalidade testada em ambiente de staging",
                 "risks": "### Riscos Identificados\n\n**Risco 1: Dependência externa indisponível**\n- Probabilidade: Média\n- Impacto: Alto\n- Mitigação: Implementar fallback ou mock\n\n**Risco 2: Complexidade técnica subestimada**\n- Probabilidade: Alta\n- Impacto: Médio\n- Mitigação: Adicionar buffer de tempo, consultar especialista",
                 "version": "1.0",
-                "last_updated": datetime.now().strftime("%Y-%m-%d")
-            }
+                "last_updated": datetime.now().strftime("%Y-%m-%d"),
+            },
         )
-        
+
         # Executive report template
         self.templates[DocumentType.EXECUTIVE_REPORT] = Template(
             name="executive_report_template",
@@ -777,10 +777,10 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "business_impact": "### Impacto Positivo\n\n**Operacional:**\n- Redução de 40% no tempo de processamento\n- Automatização de 80% das tarefas manuais\n- Melhoria na experiência do usuário\n\n**Financeiro:**\n- Economia anual projetada: R$ 200.000\n- Redução de custos operacionais: 25%\n- Aumento de receita potencial: R$ 150.000/ano\n\n**Estratégico:**\n- Posicionamento competitivo melhorado\n- Capacidade de expansão para novos mercados\n- Base tecnológica sólida para futuras inovações",
                 "report_date": datetime.now().strftime("%d/%m/%Y"),
                 "author": "Equipe de Projeto",
-                "period": f"{datetime.now().strftime('%B %Y')}"
-            }
+                "period": f"{datetime.now().strftime('%B %Y')}",
+            },
         )
-        
+
         # Summary template
         self.templates[DocumentType.SUMMARY] = Template(
             name="summary_template",
@@ -824,10 +824,10 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "recommended_actions": "### Ações Imediatas (1-2 semanas)\n\n- [ ] Ação 1: Descrição e responsável\n- [ ] Ação 2: Descrição e responsável\n- [ ] Ação 3: Descrição e responsável\n\n### Ações de Médio Prazo (1-3 meses)\n\n- [ ] Ação A: Descrição e cronograma\n- [ ] Ação B: Descrição e cronograma\n\n### Ações Estratégicas (3-12 meses)\n\n- [ ] Iniciativa X: Descrição e objetivos\n- [ ] Iniciativa Y: Descrição e objetivos",
                 "next_steps": "### Próximas Reuniões\n\n- **Revisão semanal:** Toda segunda-feira às 9h\n- **Reunião mensal:** Primeira sexta-feira do mês\n- **Apresentação para diretoria:** [Data a definir]\n\n### Acompanhamento\n\n- Relatório de progresso quinzenal\n- Dashboard atualizado em tempo real\n- Alertas automáticos para desvios",
                 "date": datetime.now().strftime("%d/%m/%Y"),
-                "source": "Relatórios mensais e análise de dados"
-            }
+                "source": "Relatórios mensais e análise de dados",
+            },
         )
-        
+
         # Roadmap template
         self.templates[DocumentType.ROADMAP] = Template(
             name="roadmap_template",
@@ -896,10 +896,10 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "resources": "### Recursos Humanos\n\n**Equipe Atual:** 15 pessoas\n**Expansão Planejada:** +8 pessoas\n\n| Função | Atual | Q2 | Q3 | Q4 |\n|--------|-------|----|----|----|\n| Desenvolvedores | 8 | 10 | 12 | 12 |\n| QA Engineers | 2 | 3 | 3 | 4 |\n| DevOps | 1 | 2 | 2 | 2 |\n| Product Managers | 2 | 2 | 3 | 3 |\n| Designers | 2 | 2 | 2 | 2 |\n\n### Orçamento\n\n- **Q1:** R$ 400.000 (executado)\n- **Q2:** R$ 500.000 (aprovado)\n- **Q3:** R$ 600.000 (em aprovação)\n- **Q4:** R$ 500.000 (planejado)",
                 "success_metrics": "### KPIs Principais\n\n| Métrica | Atual | Meta Q2 | Meta Q4 |\n|---------|-------|---------|----------|\n| Usuários Ativos | 10.000 | 25.000 | 50.000 |\n| NPS | 7.5 | 8.5 | 9.0 |\n| Receita Mensal | R$ 100k | R$ 200k | R$ 400k |\n| Uptime | 99.5% | 99.8% | 99.9% |\n\n### Métricas de Produto\n\n- **Adoção:** % de usuários usando novas funcionalidades\n- **Engajamento:** Tempo médio de sessão\n- **Retenção:** % de usuários ativos após 30 dias\n- **Satisfação:** Score de satisfação do cliente\n\n### Métricas Técnicas\n\n- **Performance:** Tempo de resposta médio\n- **Qualidade:** Número de bugs em produção\n- **Produtividade:** Velocity das equipes\n- **Cobertura:** % de código coberto por testes",
                 "period": "2024",
-                "last_updated": datetime.now().strftime("%d/%m/%Y")
-            }
+                "last_updated": datetime.now().strftime("%d/%m/%Y"),
+            },
         )
-        
+
         # Contributing guidelines template
         self.templates[DocumentType.GUIDELINES] = Template(
             name="contributing_template",
@@ -965,29 +965,31 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 "bug_reporting": "### 🐛 Como Reportar Bugs\n\n**Antes de reportar:**\n1. Verifique se já existe uma issue similar\n2. Teste na versão mais recente\n3. Reproduza o bug consistentemente\n\n**Template de Bug Report:**\n\n```markdown\n## Descrição do Bug\nDescrição clara e concisa do problema.\n\n## Passos para Reproduzir\n1. Vá para '...'\n2. Clique em '...'\n3. Role para baixo até '...'\n4. Veja o erro\n\n## Comportamento Esperado\nO que deveria acontecer.\n\n## Comportamento Atual\nO que realmente acontece.\n\n## Screenshots\nSe aplicável, adicione screenshots.\n\n## Ambiente\n- OS: [ex: Windows 10]\n- Navegador: [ex: Chrome 91]\n- Versão: [ex: 1.2.3]\n\n## Informações Adicionais\nQualquer outra informação relevante.\n```",
                 "feature_requests": "### 💡 Sugerindo Melhorias\n\n**Antes de sugerir:**\n1. Verifique se já existe uma issue similar\n2. Considere se a funcionalidade se alinha com os objetivos do projeto\n3. Pense em implementações alternativas\n\n**Template de Feature Request:**\n\n```markdown\n## Problema a Resolver\nDescreva o problema que esta funcionalidade resolveria.\n\n## Solução Proposta\nDescreva a solução que você gostaria de ver.\n\n## Alternativas Consideradas\nDescreva alternativas que você considerou.\n\n## Contexto Adicional\nQualquer outra informação relevante.\n\n## Mockups/Wireframes\nSe aplicável, adicione mockups ou wireframes.\n```\n\n### 🗳️ Processo de Avaliação\n\n1. **Triagem:** Maintainers avaliam a proposta\n2. **Discussão:** Comunidade discute a implementação\n3. **Aprovação:** Proposta é aprovada ou rejeitada\n4. **Implementação:** Desenvolvimento da funcionalidade",
                 "getting_help": "### 🆘 Canais de Suporte\n\n**💬 Discussões**\n- [GitHub Discussions](https://github.com/usuario/projeto/discussions)\n- Ideal para: Perguntas gerais, ideias, feedback\n\n**💬 Chat**\n- [Discord](https://discord.gg/projeto)\n- [Slack](https://projeto.slack.com)\n- Ideal para: Conversas rápidas, networking\n\n**📧 Email**\n- Maintainers: maintainers@projeto.com\n- Suporte: support@projeto.com\n- Ideal para: Questões privadas, parcerias\n\n**📚 Recursos**\n- [Documentação](https://docs.projeto.com)\n- [FAQ](https://projeto.com/faq)\n- [Tutoriais](https://projeto.com/tutorials)\n- [Blog](https://blog.projeto.com)\n\n### 🕐 Horários de Suporte\n\n- **Discussões/Issues:** 24/7 (resposta em até 48h)\n- **Chat:** Segunda a Sexta, 9h às 18h (GMT-3)\n- **Email:** Segunda a Sexta, 9h às 18h (GMT-3)\n\n### 🌍 Comunidade\n\n- **Twitter:** [@projeto](https://twitter.com/projeto)\n- **LinkedIn:** [Projeto](https://linkedin.com/company/projeto)\n- **YouTube:** [Canal do Projeto](https://youtube.com/projeto)",
-                "last_updated": datetime.now().strftime("%d/%m/%Y")
-            }
+                "last_updated": datetime.now().strftime("%d/%m/%Y"),
+            },
         )
-    
+
     def get_template(self, doc_type: DocumentType) -> Optional[Template]:
         """Get template for document type."""
         return self.templates.get(doc_type)
-    
+
     def get_template_by_name(self, name: str) -> Optional[Template]:
         """Get template by name."""
         for template in self.templates.values():
-            if hasattr(template, 'name') and template.name == name:
+            if hasattr(template, "name") and template.name == name:
                 return template
         return None
-    
-    def apply_template(self, content: str, template: Template, preserve_content: bool = True, **kwargs) -> str:
+
+    def apply_template(
+        self, content: str, template: Template, preserve_content: bool = True, **kwargs
+    ) -> str:
         """Apply template to content, optionally preserving existing content."""
         if not preserve_content:
             return template.render(**kwargs)
-        
+
         # Extract existing content sections
         existing_sections = self._extract_sections(content)
-        
+
         # Merge with template placeholders
         template_kwargs = {}
         for placeholder, default_value in template.placeholders.items():
@@ -997,109 +999,117 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 template_kwargs[placeholder] = kwargs[placeholder]
             else:
                 template_kwargs[placeholder] = default_value
-        
+
         return template.render(**template_kwargs)
-    
+
     def _extract_sections(self, content: str) -> Dict[str, str]:
         """Extract sections from existing content."""
         sections = {}
-        lines = content.split('\n')
+        lines = content.split("\n")
         current_section = None
         current_content = []
-        
+
         for line in lines:
             # Check for markdown headers
-            if line.strip().startswith('#'):
+            if line.strip().startswith("#"):
                 # Save previous section
                 if current_section and current_content:
-                    sections[current_section.lower().replace(' ', '_')] = '\n'.join(current_content).strip()
-                
+                    sections[current_section.lower().replace(" ", "_")] = "\n".join(
+                        current_content
+                    ).strip()
+
                 # Start new section
-                current_section = line.strip().lstrip('#').strip()
+                current_section = line.strip().lstrip("#").strip()
                 current_content = []
             else:
                 if current_section:
                     current_content.append(line)
-        
+
         # Save last section
         if current_section and current_content:
-            sections[current_section.lower().replace(' ', '_')] = '\n'.join(current_content).strip()
-        
+            sections[current_section.lower().replace(" ", "_")] = "\n".join(current_content).strip()
+
         return sections
-    
+
     def validate_format(self, document: str, doc_type: DocumentType) -> Dict[str, Any]:
         """Validate document format against template."""
         template = self.get_template(doc_type)
         if not template:
             return {"valid": False, "errors": ["No template available for document type"]}
-        
+
         errors = []
         warnings = []
-        
+
         # Check for required sections based on template
         required_sections = self._get_required_sections(template)
         existing_sections = set(self._extract_sections(document).keys())
-        
+
         for section in required_sections:
             if section not in existing_sections:
                 errors.append(f"Missing required section: {section}")
-        
+
         # Check document structure
-        if not document.strip().startswith('#'):
+        if not document.strip().startswith("#"):
             warnings.append("Document should start with a title (# header)")
-        
+
         # Check for empty sections
         sections = self._extract_sections(document)
         for section_name, content in sections.items():
             if not content.strip():
                 warnings.append(f"Empty section: {section_name}")
-        
+
         return {
             "valid": len(errors) == 0,
             "errors": errors,
             "warnings": warnings,
-            "score": max(0, 100 - len(errors) * 20 - len(warnings) * 5)
+            "score": max(0, 100 - len(errors) * 20 - len(warnings) * 5),
         }
-    
+
     def _get_required_sections(self, template: Template) -> List[str]:
         """Extract required sections from template."""
         sections = []
-        lines = template.content.split('\n')
-        
+        lines = template.content.split("\n")
+
         for line in lines:
-            if line.strip().startswith('#'):
-                section_name = line.strip().lstrip('#').strip()
+            if line.strip().startswith("#"):
+                section_name = line.strip().lstrip("#").strip()
                 # Skip placeholder sections
-                if not (section_name.startswith('{{') and section_name.endswith('}}')):
-                    sections.append(section_name.lower().replace(' ', '_'))
-        
+                if not (section_name.startswith("{{") and section_name.endswith("}}")):
+                    sections.append(section_name.lower().replace(" ", "_"))
+
         return sections
-    
+
     def create_document_from_template(self, doc_type: DocumentType, **kwargs) -> str:
         """Create a new document from template."""
         template = self.get_template(doc_type)
         if not template:
             raise ValueError(f"No template available for document type: {doc_type}")
-        
+
         return template.render(**kwargs)
-    
+
     def add_custom_template(self, doc_type: DocumentType, template: Template):
         """Add a custom template for a document type."""
         self.templates[doc_type] = template
-    
+
     def list_available_templates(self) -> List[str]:
         """List all available template names."""
-        return [template.name for template in self.templates.values() if hasattr(template, 'name')]
-    
-    def auto_apply_template(self, file_path: str, content: str, doc_type: DocumentType = None, 
-                           preserve_content: bool = True, **kwargs) -> str:
+        return [template.name for template in self.templates.values() if hasattr(template, "name")]
+
+    def auto_apply_template(
+        self,
+        file_path: str,
+        content: str,
+        doc_type: DocumentType = None,
+        preserve_content: bool = True,
+        **kwargs,
+    ) -> str:
         """Automatically apply appropriate template based on document type or content analysis."""
         from pathlib import Path
-        
+
         # Determine document type if not provided
         if doc_type is None:
             doc_type = self._auto_detect_document_type(file_path, content)
-        
+
         # Get appropriate template
         template = self.get_template(doc_type)
         if not template:
@@ -1107,308 +1117,339 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
             template = self.get_template(DocumentType.README)
             if not template:
                 raise ValueError(f"No template available for document type: {doc_type}")
-        
+
         # Extract metadata from existing content
         metadata = self._extract_document_metadata(content, file_path)
-        
+
         # Merge metadata with provided kwargs
         template_kwargs = {**metadata, **kwargs}
-        
+
         # Apply template
         return self.apply_template(content, template, preserve_content, **template_kwargs)
-    
+
     def _auto_detect_document_type(self, file_path: str, content: str) -> DocumentType:
         """Automatically detect document type based on file path and content."""
         from pathlib import Path
-        
+
         path = Path(file_path)
         filename = path.name.lower()
         path_str = str(path).lower()
         content_lower = content.lower()
-        
+
         # Check filename patterns (Portuguese and English)
-        if 'readme' in filename or 'leiame' in filename:
+        if "readme" in filename or "leiame" in filename:
             return DocumentType.README
-        if 'changelog' in filename or 'mudanças' in filename or 'alterações' in filename:
+        if "changelog" in filename or "mudanças" in filename or "alterações" in filename:
             return DocumentType.CHANGELOG
-        if ('requirements' in filename or 'requirement' in filename or 
-            'requisitos' in filename or 'requisito' in filename):
+        if (
+            "requirements" in filename
+            or "requirement" in filename
+            or "requisitos" in filename
+            or "requisito" in filename
+        ):
             return DocumentType.REQUIREMENTS
-        if 'design' in filename or 'projeto' in filename:
+        if "design" in filename or "projeto" in filename:
             return DocumentType.DESIGN
-        if ('tasks' in filename or 'task' in filename or 
-            'tarefas' in filename or 'tarefa' in filename):
+        if (
+            "tasks" in filename
+            or "task" in filename
+            or "tarefas" in filename
+            or "tarefa" in filename
+        ):
             return DocumentType.TASKS
-        if 'api' in filename or 'api' in path_str:
+        if "api" in filename or "api" in path_str:
             return DocumentType.API
-        if ('architecture' in filename or 'arch' in filename or 
-            'arquitetura' in filename):
+        if "architecture" in filename or "arch" in filename or "arquitetura" in filename:
             return DocumentType.ARCHITECTURE
-        if ('guide' in filename or 'tutorial' in filename or 
-            'guia' in filename or 'manual' in filename):
-            if 'user' in filename or 'usuario' in filename or 'usuário' in filename:
+        if (
+            "guide" in filename
+            or "tutorial" in filename
+            or "guia" in filename
+            or "manual" in filename
+        ):
+            if "user" in filename or "usuario" in filename or "usuário" in filename:
                 return DocumentType.USER_GUIDE
             return DocumentType.TUTORIAL
-        if ('troubleshoot' in filename or 'faq' in filename or 
-            'solução' in filename or 'problemas' in filename):
+        if (
+            "troubleshoot" in filename
+            or "faq" in filename
+            or "solução" in filename
+            or "problemas" in filename
+        ):
             return DocumentType.TROUBLESHOOTING
-        if 'roadmap' in filename or 'roteiro' in filename:
+        if "roadmap" in filename or "roteiro" in filename:
             return DocumentType.ROADMAP
-        if ('guideline' in filename or 'contributing' in filename or 
-            'diretrizes' in filename or 'contribuição' in filename):
+        if (
+            "guideline" in filename
+            or "contributing" in filename
+            or "diretrizes" in filename
+            or "contribuição" in filename
+        ):
             return DocumentType.GUIDELINES
-        
+
         # Check content patterns
-        if ('api reference' in content_lower or 'endpoint' in content_lower or
-            'referência da api' in content_lower):
+        if (
+            "api reference" in content_lower
+            or "endpoint" in content_lower
+            or "referência da api" in content_lower
+        ):
             return DocumentType.API
-        if (('user story' in content_lower and 'acceptance criteria' in content_lower) or
-            ('história de usuário' in content_lower and 'critérios de aceitação' in content_lower)):
+        if ("user story" in content_lower and "acceptance criteria" in content_lower) or (
+            "história de usuário" in content_lower and "critérios de aceitação" in content_lower
+        ):
             return DocumentType.REQUIREMENTS
-        if (('architecture' in content_lower and 'component' in content_lower) or
-            ('arquitetura' in content_lower and 'componente' in content_lower)):
+        if ("architecture" in content_lower and "component" in content_lower) or (
+            "arquitetura" in content_lower and "componente" in content_lower
+        ):
             return DocumentType.ARCHITECTURE
-        if (('implementation plan' in content_lower or 'task list' in content_lower) or
-            ('plano de implementação' in content_lower or 'lista de tarefas' in content_lower)):
+        if ("implementation plan" in content_lower or "task list" in content_lower) or (
+            "plano de implementação" in content_lower or "lista de tarefas" in content_lower
+        ):
             return DocumentType.TASKS
-        if (('executive summary' in content_lower or 'status report' in content_lower) or
-            ('resumo executivo' in content_lower or 'relatório de status' in content_lower)):
+        if ("executive summary" in content_lower or "status report" in content_lower) or (
+            "resumo executivo" in content_lower or "relatório de status" in content_lower
+        ):
             return DocumentType.EXECUTIVE_REPORT
-        if (('how to' in content_lower or 'step by step' in content_lower) or
-            ('como fazer' in content_lower or 'passo a passo' in content_lower)):
+        if ("how to" in content_lower or "step by step" in content_lower) or (
+            "como fazer" in content_lower or "passo a passo" in content_lower
+        ):
             return DocumentType.USER_GUIDE
-        
+
         # Check path-based detection
-        if '/docs/technical/' in path_str or '/technical/' in path_str:
+        if "/docs/technical/" in path_str or "/technical/" in path_str:
             return DocumentType.IMPLEMENTATION
-        if '/docs/user/' in path_str or '/user/' in path_str:
+        if "/docs/user/" in path_str or "/user/" in path_str:
             return DocumentType.USER_GUIDE
-        if '/docs/specs/' in path_str or '/specs/' in path_str:
+        if "/docs/specs/" in path_str or "/specs/" in path_str:
             return DocumentType.REQUIREMENTS
-        if '/docs/executive/' in path_str or '/executive/' in path_str:
+        if "/docs/executive/" in path_str or "/executive/" in path_str:
             return DocumentType.EXECUTIVE_REPORT
-        if '/docs/contributing/' in path_str or '/contributing/' in path_str:
+        if "/docs/contributing/" in path_str or "/contributing/" in path_str:
             return DocumentType.GUIDELINES
-        
+
         # Default fallback
         return DocumentType.README
-    
+
     def _extract_document_metadata(self, content: str, file_path: str) -> Dict[str, str]:
         """Extract metadata from existing document content."""
         from pathlib import Path
         import re
-        
+
         metadata = {}
-        lines = content.split('\n')
-        
+        lines = content.split("\n")
+
         # Extract title
         title = self._extract_title_from_content(content, Path(file_path).name)
-        metadata['title'] = title
-        
+        metadata["title"] = title
+
         # Extract description (usually first paragraph after title)
         description = self._extract_description_from_content(content)
-        metadata['description'] = description
-        
+        metadata["description"] = description
+
         # Extract version if present
-        version_match = re.search(r'(?:version|versão):\s*([^\n]+)', content, re.IGNORECASE)
+        version_match = re.search(r"(?:version|versão):\s*([^\n]+)", content, re.IGNORECASE)
         if version_match:
-            metadata['version'] = version_match.group(1).strip()
+            metadata["version"] = version_match.group(1).strip()
         else:
-            metadata['version'] = '1.0'
-        
+            metadata["version"] = "1.0"
+
         # Extract author if present
-        author_match = re.search(r'(?:author|autor|by|por):\s*([^\n]+)', content, re.IGNORECASE)
+        author_match = re.search(r"(?:author|autor|by|por):\s*([^\n]+)", content, re.IGNORECASE)
         if author_match:
-            metadata['author'] = author_match.group(1).strip()
+            metadata["author"] = author_match.group(1).strip()
         else:
-            metadata['author'] = 'Equipe de Desenvolvimento'
-        
+            metadata["author"] = "Equipe de Desenvolvimento"
+
         # Set current date
-        metadata['last_updated'] = datetime.now().strftime("%d/%m/%Y")
-        metadata['report_date'] = datetime.now().strftime("%d/%m/%Y")
-        
+        metadata["last_updated"] = datetime.now().strftime("%d/%m/%Y")
+        metadata["report_date"] = datetime.now().strftime("%d/%m/%Y")
+
         return metadata
-    
+
     def _extract_title_from_content(self, content: str, filename: str) -> str:
         """Extract title from document content."""
-        lines = content.split('\n')
-        
+        lines = content.split("\n")
+
         # Look for markdown h1 title
         for line in lines[:10]:
             line = line.strip()
-            if line.startswith('# '):
+            if line.startswith("# "):
                 title = line[2:].strip()
                 # Clean up common prefixes
-                title = re.sub(r'^(Documento de |Especificação de |Guia de |Manual de |Relatório de )', 
-                              '', title, flags=re.IGNORECASE)
+                title = re.sub(
+                    r"^(Documento de |Especificação de |Guia de |Manual de |Relatório de )",
+                    "",
+                    title,
+                    flags=re.IGNORECASE,
+                )
                 return title
-        
+
         # Look for HTML title
-        title_match = re.search(r'<title>(.*?)</title>', content, re.IGNORECASE)
+        title_match = re.search(r"<title>(.*?)</title>", content, re.IGNORECASE)
         if title_match:
             return title_match.group(1).strip()
-        
+
         # Use filename as fallback
-        title = filename.replace('_', ' ').replace('-', ' ').rsplit('.', 1)[0]
-        return ' '.join(word.capitalize() for word in title.split())
-    
+        title = filename.replace("_", " ").replace("-", " ").rsplit(".", 1)[0]
+        return " ".join(word.capitalize() for word in title.split())
+
     def _extract_description_from_content(self, content: str) -> str:
         """Extract description from document content."""
-        lines = content.split('\n')
-        
+        lines = content.split("\n")
+
         # Skip title and empty lines, find first paragraph
         in_content = False
         description_lines = []
-        
+
         for line in lines:
             line = line.strip()
-            
+
             # Skip title
-            if line.startswith('#'):
+            if line.startswith("#"):
                 in_content = True
                 continue
-            
+
             # Skip empty lines at the beginning
             if not in_content and not line:
                 continue
-            
+
             # Start collecting description
             if in_content:
                 if not line:  # Empty line ends description
                     break
-                if line.startswith('#'):  # Next section starts
+                if line.startswith("#"):  # Next section starts
                     break
-                if line.startswith('---'):  # Separator
+                if line.startswith("---"):  # Separator
                     break
-                
+
                 description_lines.append(line)
-        
-        description = ' '.join(description_lines).strip()
-        
+
+        description = " ".join(description_lines).strip()
+
         # Fallback description
         if not description:
             description = "Documentação do projeto."
-        
+
         return description
-    
-    def batch_apply_templates(self, file_mappings: List[Dict[str, Any]], 
-                             preserve_content: bool = True) -> Dict[str, Any]:
+
+    def batch_apply_templates(
+        self, file_mappings: List[Dict[str, Any]], preserve_content: bool = True
+    ) -> Dict[str, Any]:
         """Apply templates to multiple files in batch."""
-        results = {
-            'success': [],
-            'errors': [],
-            'skipped': []
-        }
-        
+        results = {"success": [], "errors": [], "skipped": []}
+
         for mapping in file_mappings:
             try:
-                file_path = mapping['file_path']
-                content = mapping.get('content', '')
-                doc_type = mapping.get('doc_type')
-                custom_kwargs = mapping.get('kwargs', {})
-                
+                file_path = mapping["file_path"]
+                content = mapping.get("content", "")
+                doc_type = mapping.get("doc_type")
+                custom_kwargs = mapping.get("kwargs", {})
+
                 # Apply template
                 new_content = self.auto_apply_template(
                     file_path=file_path,
                     content=content,
                     doc_type=doc_type,
                     preserve_content=preserve_content,
-                    **custom_kwargs
+                    **custom_kwargs,
                 )
-                
-                results['success'].append({
-                    'file_path': file_path,
-                    'doc_type': doc_type or self._auto_detect_document_type(file_path, content),
-                    'new_content': new_content
-                })
-                
+
+                results["success"].append(
+                    {
+                        "file_path": file_path,
+                        "doc_type": doc_type or self._auto_detect_document_type(file_path, content),
+                        "new_content": new_content,
+                    }
+                )
+
             except Exception as e:
-                results['errors'].append({
-                    'file_path': mapping.get('file_path', 'unknown'),
-                    'error': str(e)
-                })
-        
+                results["errors"].append(
+                    {"file_path": mapping.get("file_path", "unknown"), "error": str(e)}
+                )
+
         return results
-    
-    def create_project_template_config(self, project_name: str, project_description: str) -> Dict[str, Any]:
+
+    def create_project_template_config(
+        self, project_name: str, project_description: str
+    ) -> Dict[str, Any]:
         """Create a project-specific template configuration."""
         return {
-            'project_name': project_name,
-            'project_description': project_description,
-            'default_author': 'Equipe de Desenvolvimento',
-            'default_version': '1.0',
-            'language': 'pt-br',
-            'template_overrides': {
+            "project_name": project_name,
+            "project_description": project_description,
+            "default_author": "Equipe de Desenvolvimento",
+            "default_version": "1.0",
+            "language": "pt-br",
+            "template_overrides": {
                 # Project-specific template customizations can be added here
-                'common_placeholders': {
-                    'project_name': project_name,
-                    'project_description': project_description,
-                    'company_name': 'Sua Empresa',
-                    'support_email': 'suporte@empresa.com',
-                    'website': 'https://empresa.com'
+                "common_placeholders": {
+                    "project_name": project_name,
+                    "project_description": project_description,
+                    "company_name": "Sua Empresa",
+                    "support_email": "suporte@empresa.com",
+                    "website": "https://empresa.com",
                 }
             },
-            'auto_detection_rules': {
+            "auto_detection_rules": {
                 # Custom rules for document type detection
-                'filename_patterns': {},
-                'content_patterns': {},
-                'path_patterns': {}
-            }
+                "filename_patterns": {},
+                "content_patterns": {},
+                "path_patterns": {},
+            },
         }
-    
+
     def apply_project_config(self, config: Dict[str, Any]):
         """Apply project-specific configuration to template engine."""
-        if 'template_overrides' in config:
-            overrides = config['template_overrides']
-            
+        if "template_overrides" in config:
+            overrides = config["template_overrides"]
+
             # Apply common placeholders to all templates
-            if 'common_placeholders' in overrides:
-                common_placeholders = overrides['common_placeholders']
-                
+            if "common_placeholders" in overrides:
+                common_placeholders = overrides["common_placeholders"]
+
                 for template in self.templates.values():
-                    if hasattr(template, 'placeholders'):
+                    if hasattr(template, "placeholders"):
                         template.placeholders.update(common_placeholders)
-    
+
     def validate_template_application(self, content: str, doc_type: DocumentType) -> Dict[str, Any]:
         """Validate if template was applied correctly to content."""
         template = self.get_template(doc_type)
         if not template:
             return {
-                'valid': False,
-                'errors': ['Template not found for document type'],
-                'warnings': [],
-                'score': 0
+                "valid": False,
+                "errors": ["Template not found for document type"],
+                "warnings": [],
+                "score": 0,
             }
-        
+
         return self.validate_format(content, doc_type)
-    
+
     def validate_template_conformance(self, content: str, doc_type: DocumentType) -> Dict[str, Any]:
         """Validate document conformance with template structure and requirements."""
         template = self.get_template(doc_type)
         if not template:
             return {
-                'valid': False,
-                'errors': ['No template available for document type'],
-                'warnings': [],
-                'conformance_score': 0.0,
-                'missing_sections': [],
-                'extra_sections': [],
-                'placeholder_coverage': 0.0
+                "valid": False,
+                "errors": ["No template available for document type"],
+                "warnings": [],
+                "conformance_score": 0.0,
+                "missing_sections": [],
+                "extra_sections": [],
+                "placeholder_coverage": 0.0,
             }
-        
+
         errors = []
         warnings = []
         missing_sections = []
         extra_sections = []
-        
+
         # Extract template structure and content sections
         template_sections = self._extract_template_sections(template.content)
         content_sections = self._extract_sections(content)
-        
+
         # Create flexible section matching
         template_section_keywords = self._extract_section_keywords(template_sections)
         content_section_keywords = self._extract_section_keywords(list(content_sections.keys()))
-        
+
         # Find missing required sections using flexible matching
         matched_sections = set()
         for template_keyword in template_section_keywords:
@@ -1418,7 +1459,7 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                     matched_sections.add(template_keyword)
                     found_match = True
                     break
-            
+
             if not found_match:
                 missing_sections.append(template_keyword)
                 # Only treat as error if it's a core section
@@ -1426,7 +1467,7 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                     errors.append(f"Missing required section: {template_keyword}")
                 else:
                     warnings.append(f"Missing recommended section: {template_keyword}")
-        
+
         # Find extra sections
         for content_keyword in content_section_keywords:
             found_match = False
@@ -1434,141 +1475,153 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
                 if self._sections_match(template_keyword, content_keyword):
                     found_match = True
                     break
-            
+
             if not found_match:
                 extra_sections.append(content_keyword)
-        
+
         # Check placeholder coverage
         placeholder_coverage = self._calculate_placeholder_coverage(content, template)
-        
+
         # Validate document structure matches template expectations
         structure_issues = self._validate_document_structure(content, template)
-        errors.extend([issue for issue in structure_issues if issue.startswith('Error:')])
-        warnings.extend([issue for issue in structure_issues if issue.startswith('Warning:')])
-        
+        errors.extend([issue for issue in structure_issues if issue.startswith("Error:")])
+        warnings.extend([issue for issue in structure_issues if issue.startswith("Warning:")])
+
         # Calculate conformance score
         conformance_score = self._calculate_conformance_score(
-            len([s for s in missing_sections if self._is_core_section(s, doc_type)]), 
-            len(extra_sections), 
-            placeholder_coverage, 
-            len(errors), 
-            len(warnings)
+            len([s for s in missing_sections if self._is_core_section(s, doc_type)]),
+            len(extra_sections),
+            placeholder_coverage,
+            len(errors),
+            len(warnings),
         )
-        
+
         return {
-            'valid': len(errors) == 0,
-            'errors': errors,
-            'warnings': warnings,
-            'conformance_score': conformance_score,
-            'missing_sections': missing_sections,
-            'extra_sections': extra_sections,
-            'placeholder_coverage': placeholder_coverage,
-            'template_sections_found': len(matched_sections),
-            'template_sections_total': len(template_section_keywords)
+            "valid": len(errors) == 0,
+            "errors": errors,
+            "warnings": warnings,
+            "conformance_score": conformance_score,
+            "missing_sections": missing_sections,
+            "extra_sections": extra_sections,
+            "placeholder_coverage": placeholder_coverage,
+            "template_sections_found": len(matched_sections),
+            "template_sections_total": len(template_section_keywords),
         }
-    
+
     def _extract_template_sections(self, template_content: str) -> List[str]:
         """Extract section headers from template content."""
         sections = []
-        lines = template_content.split('\n')
-        
+        lines = template_content.split("\n")
+
         for line in lines:
             line = line.strip()
-            if line.startswith('#') and not line.startswith('{{') and not line.endswith('}}'):
+            if line.startswith("#") and not line.startswith("{{") and not line.endswith("}}"):
                 # Extract section name, removing markdown header syntax
-                section_name = line.lstrip('#').strip()
+                section_name = line.lstrip("#").strip()
                 # Skip placeholder sections
-                if not (section_name.startswith('{{') and section_name.endswith('}}')):
+                if not (section_name.startswith("{{") and section_name.endswith("}}")):
                     sections.append(section_name)
-        
+
         return sections
-    
+
     def _calculate_placeholder_coverage(self, content: str, template: Template) -> float:
         """Calculate how well the content covers template placeholders."""
         if not template.placeholders:
             return 100.0
-        
+
         covered_placeholders = 0
         total_placeholders = len(template.placeholders)
-        
+
         # Check if content has meaningful content for each placeholder area
         content_sections = self._extract_sections(content)
-        
+
         for placeholder_key in template.placeholders.keys():
             # Convert placeholder key to section name format
-            section_key = placeholder_key.lower().replace('_', ' ')
-            
+            section_key = placeholder_key.lower().replace("_", " ")
+
             # Check if there's a corresponding section with content
             found_content = False
             for section_name, section_content in content_sections.items():
-                if (section_key in section_name.lower() or 
-                    placeholder_key.lower() in section_name.lower()):
+                if (
+                    section_key in section_name.lower()
+                    or placeholder_key.lower() in section_name.lower()
+                ):
                     if section_content.strip() and len(section_content.strip()) > 10:
                         found_content = True
                         break
-            
+
             if found_content:
                 covered_placeholders += 1
-        
-        return (covered_placeholders / total_placeholders) * 100.0 if total_placeholders > 0 else 100.0
-    
+
+        return (
+            (covered_placeholders / total_placeholders) * 100.0 if total_placeholders > 0 else 100.0
+        )
+
     def _validate_document_structure(self, content: str, template: Template) -> List[str]:
         """Validate document structure against template expectations."""
         issues = []
-        
+
         # Check if document starts with title
-        lines = content.split('\n')
+        lines = content.split("\n")
         first_content_line = next((line for line in lines if line.strip()), "")
-        
-        if not first_content_line.startswith('#'):
+
+        if not first_content_line.startswith("#"):
             issues.append("Warning: Document should start with a title (# header)")
-        
+
         # Check for proper markdown structure
-        headers = [line for line in lines if line.strip().startswith('#')]
+        headers = [line for line in lines if line.strip().startswith("#")]
         if len(headers) < 2:
             issues.append("Warning: Document should have multiple sections")
-        
+
         # Validate header hierarchy
         prev_level = 0
         for header in headers:
-            level = len(header) - len(header.lstrip('#'))
+            level = len(header) - len(header.lstrip("#"))
             if level > prev_level + 1:
-                issues.append(f"Warning: Header level jump detected (from h{prev_level} to h{level})")
+                issues.append(
+                    f"Warning: Header level jump detected (from h{prev_level} to h{level})"
+                )
             prev_level = level
-        
+
         # Check for empty sections
         sections = self._extract_sections(content)
         for section_name, section_content in sections.items():
             if not section_content.strip():
                 issues.append(f"Warning: Empty section detected: {section_name}")
-        
+
         return issues
-    
-    def _calculate_conformance_score(self, missing_sections: int, extra_sections: int, 
-                                   placeholder_coverage: float, errors: int, warnings: int) -> float:
+
+    def _calculate_conformance_score(
+        self,
+        missing_sections: int,
+        extra_sections: int,
+        placeholder_coverage: float,
+        errors: int,
+        warnings: int,
+    ) -> float:
         """Calculate overall conformance score."""
         base_score = 100.0
-        
+
         # Deduct for missing sections (major issue)
         base_score -= missing_sections * 20
-        
+
         # Small deduction for extra sections (not necessarily bad)
         base_score -= extra_sections * 2
-        
+
         # Factor in placeholder coverage
         coverage_factor = placeholder_coverage / 100.0
         base_score *= coverage_factor
-        
+
         # Deduct for validation issues
         base_score -= errors * 10
         base_score -= warnings * 3
-        
+
         return max(0.0, min(100.0, base_score))
-    
+
     def generate_conformance_report(self, content: str, doc_type: DocumentType) -> str:
         """Generate a human-readable conformance report."""
         validation_result = self.validate_template_conformance(content, doc_type)
-        
+
         report_lines = [
             f"# Template Conformance Report",
             f"",
@@ -1582,63 +1635,70 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
             f"- Placeholder coverage: {validation_result['placeholder_coverage']:.1f}%",
             f"- Errors: {len(validation_result['errors'])}",
             f"- Warnings: {len(validation_result['warnings'])}",
-            f""
+            f"",
         ]
-        
-        if validation_result['missing_sections']:
-            report_lines.extend([
-                f"## ❌ Missing Required Sections",
-                f"",
-                *[f"- {section}" for section in validation_result['missing_sections']],
-                f""
-            ])
-        
-        if validation_result['extra_sections']:
-            report_lines.extend([
-                f"## ℹ️ Additional Sections",
-                f"",
-                *[f"- {section}" for section in validation_result['extra_sections']],
-                f""
-            ])
-        
-        if validation_result['errors']:
-            report_lines.extend([
-                f"## ❌ Errors",
-                f"",
-                *[f"- {error}" for error in validation_result['errors']],
-                f""
-            ])
-        
-        if validation_result['warnings']:
-            report_lines.extend([
-                f"## ⚠️ Warnings",
-                f"",
-                *[f"- {warning}" for warning in validation_result['warnings']],
-                f""
-            ])
-        
-        if validation_result['valid']:
-            report_lines.extend([
-                f"## ✅ Recommendations",
-                f"",
-                f"The document conforms well to the template structure. Consider:",
-                f"- Reviewing any additional sections to ensure they add value",
-                f"- Ensuring all sections have meaningful content",
-                f"- Following project style guidelines"
-            ])
+
+        if validation_result["missing_sections"]:
+            report_lines.extend(
+                [
+                    f"## ❌ Missing Required Sections",
+                    f"",
+                    *[f"- {section}" for section in validation_result["missing_sections"]],
+                    f"",
+                ]
+            )
+
+        if validation_result["extra_sections"]:
+            report_lines.extend(
+                [
+                    f"## ℹ️ Additional Sections",
+                    f"",
+                    *[f"- {section}" for section in validation_result["extra_sections"]],
+                    f"",
+                ]
+            )
+
+        if validation_result["errors"]:
+            report_lines.extend(
+                [f"## ❌ Errors", f"", *[f"- {error}" for error in validation_result["errors"]], f""]
+            )
+
+        if validation_result["warnings"]:
+            report_lines.extend(
+                [
+                    f"## ⚠️ Warnings",
+                    f"",
+                    *[f"- {warning}" for warning in validation_result["warnings"]],
+                    f"",
+                ]
+            )
+
+        if validation_result["valid"]:
+            report_lines.extend(
+                [
+                    f"## ✅ Recommendations",
+                    f"",
+                    f"The document conforms well to the template structure. Consider:",
+                    f"- Reviewing any additional sections to ensure they add value",
+                    f"- Ensuring all sections have meaningful content",
+                    f"- Following project style guidelines",
+                ]
+            )
         else:
-            report_lines.extend([
-                f"## 🔧 Recommended Actions",
-                f"",
-                f"To improve conformance:",
-                f"- Add missing required sections",
-                f"- Fix structural errors",
-                f"- Review and address warnings",
-                f"- Consider using the template applicator to restructure the document"
-            ])
-        
-        return '\n'.join(report_lines)
-    
+            report_lines.extend(
+                [
+                    f"## 🔧 Recommended Actions",
+                    f"",
+                    f"To improve conformance:",
+                    f"- Add missing required sections",
+                    f"- Fix structural errors",
+                    f"- Review and address warnings",
+                    f"- Consider using the template applicator to restructure the document",
+                ]
+            )
+
+        return "\n".join(report_lines)
+
     def _extract_section_keywords(self, sections: List[str]) -> List[str]:
         """Extract keywords from section names for flexible matching."""
         keywords = []
@@ -1646,61 +1706,72 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
             # Normalize section name
             normalized = section.lower().strip()
             # Remove common words and punctuation
-            normalized = re.sub(r'[^\w\s]', '', normalized)
-            normalized = re.sub(r'\b(de|da|do|das|dos|e|and|or|the|a|an)\b', '', normalized)
-            normalized = re.sub(r'\s+', '_', normalized.strip())
+            normalized = re.sub(r"[^\w\s]", "", normalized)
+            normalized = re.sub(r"\b(de|da|do|das|dos|e|and|or|the|a|an)\b", "", normalized)
+            normalized = re.sub(r"\s+", "_", normalized.strip())
             if normalized:
                 keywords.append(normalized)
         return keywords
-    
+
     def _sections_match(self, template_keyword: str, content_keyword: str) -> bool:
         """Check if template and content sections match flexibly."""
         # Direct match
         if template_keyword == content_keyword:
             return True
-        
+
         # Partial match (either contains the other)
         if template_keyword in content_keyword or content_keyword in template_keyword:
             return True
-        
+
         # Keyword-based matching for common section types
         section_mappings = {
-            'visao_geral': ['overview', 'introduction', 'intro', 'about'],
-            'overview': ['visao_geral', 'introduction', 'intro', 'about'],
-            'autenticacao': ['authentication', 'auth', 'login'],
-            'authentication': ['autenticacao', 'auth', 'login'],
-            'endpoints': ['api', 'routes', 'methods'],
-            'api': ['endpoints', 'routes', 'methods'],
-            'exemplos': ['examples', 'samples', 'demo'],
-            'examples': ['exemplos', 'samples', 'demo'],
-            'instalacao': ['installation', 'install', 'setup'],
-            'installation': ['instalacao', 'install', 'setup'],
-            'configuracao': ['configuration', 'config', 'settings'],
-            'configuration': ['configuracao', 'config', 'settings'],
-            'uso': ['usage', 'how_to_use', 'getting_started'],
-            'usage': ['uso', 'how_to_use', 'getting_started'],
-            'troubleshooting': ['solucao_problemas', 'faq', 'problems'],
-            'solucao_problemas': ['troubleshooting', 'faq', 'problems']
+            "visao_geral": ["overview", "introduction", "intro", "about"],
+            "overview": ["visao_geral", "introduction", "intro", "about"],
+            "autenticacao": ["authentication", "auth", "login"],
+            "authentication": ["autenticacao", "auth", "login"],
+            "endpoints": ["api", "routes", "methods"],
+            "api": ["endpoints", "routes", "methods"],
+            "exemplos": ["examples", "samples", "demo"],
+            "examples": ["exemplos", "samples", "demo"],
+            "instalacao": ["installation", "install", "setup"],
+            "installation": ["instalacao", "install", "setup"],
+            "configuracao": ["configuration", "config", "settings"],
+            "configuration": ["configuracao", "config", "settings"],
+            "uso": ["usage", "how_to_use", "getting_started"],
+            "usage": ["uso", "how_to_use", "getting_started"],
+            "troubleshooting": ["solucao_problemas", "faq", "problems"],
+            "solucao_problemas": ["troubleshooting", "faq", "problems"],
         }
-        
+
         # Check if template keyword maps to content keyword
         if template_keyword in section_mappings:
             return content_keyword in section_mappings[template_keyword]
-        
+
         # Check reverse mapping
         if content_keyword in section_mappings:
             return template_keyword in section_mappings[content_keyword]
-        
+
         return False
-    
+
     def _is_core_section(self, section_keyword: str, doc_type: DocumentType) -> bool:
         """Determine if a section is core/required for the document type."""
         core_sections = {
-            DocumentType.API: ['visao_geral', 'overview', 'endpoints', 'autenticacao', 'authentication'],
-            DocumentType.USER_GUIDE: ['introducao', 'introduction', 'primeiros_passos', 'getting_started'],
-            DocumentType.REQUIREMENTS: ['introducao', 'introduction', 'requisitos', 'requirements'],
-            DocumentType.DESIGN: ['visao_geral', 'overview', 'arquitetura', 'architecture'],
-            DocumentType.README: ['titulo', 'title', 'descricao', 'description']
+            DocumentType.API: [
+                "visao_geral",
+                "overview",
+                "endpoints",
+                "autenticacao",
+                "authentication",
+            ],
+            DocumentType.USER_GUIDE: [
+                "introducao",
+                "introduction",
+                "primeiros_passos",
+                "getting_started",
+            ],
+            DocumentType.REQUIREMENTS: ["introducao", "introduction", "requisitos", "requirements"],
+            DocumentType.DESIGN: ["visao_geral", "overview", "arquitetura", "architecture"],
+            DocumentType.README: ["titulo", "title", "descricao", "description"],
         }
-        
+
         return section_keyword in core_sections.get(doc_type, [])

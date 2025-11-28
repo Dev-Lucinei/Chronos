@@ -7,9 +7,13 @@ from ..api.gemini_api import call_gemini
 from ..utils.utils import get_project_files
 from ..optimization.processing_strategies import ProcessingStrategy
 from ..optimization.models import (
-    DataContext, OptimizationConfig, ProcessingType,
-    SummaryConfig, BatchConfig
+    DataContext,
+    OptimizationConfig,
+    ProcessingType,
+    SummaryConfig,
+    BatchConfig,
 )
+
 
 def _get_single_file_report(file_path: str, source_code: str) -> str:
     """Gera um relatório de qualidade para um único arquivo."""
@@ -31,6 +35,7 @@ def _get_single_file_report(file_path: str, source_code: str) -> str:
     """
     return call_gemini(dedent(prompt))
 
+
 def analyze_code_quality(path_to_analyze: str) -> str:
     """
     Analisa qualidade de código usando estratégias inteligentes de processamento.
@@ -46,8 +51,8 @@ def analyze_code_quality(path_to_analyze: str) -> str:
         try:
             source_code = Path(path_to_analyze).read_text(encoding="utf-8", errors="replace")
             # Para arquivos únicos muito grandes, usar estratégia de stream
-            if len(source_code) > 300_000: # Usar um valor fixo ou do config
-                config = OptimizationConfig() # Carregar config padrão
+            if len(source_code) > 300_000:  # Usar um valor fixo ou do config
+                config = OptimizationConfig()  # Carregar config padrão
                 return _analyze_large_single_file(project_name, source_code, config)
             else:
                 return _get_single_file_report(project_name, source_code)
@@ -62,9 +67,9 @@ def analyze_code_quality(path_to_analyze: str) -> str:
         summary_compression_ratio=0.4,  # Menos compressão para preservar detalhes
         preserve_functions=True,
         preserve_imports=True,
-        preserve_code_blocks=True
+        preserve_code_blocks=True,
     )
-    
+
     processing_strategy = ProcessingStrategy(config)
 
     # --- Lógica para Diretório (agora o único caso restante) ---
@@ -72,15 +77,15 @@ def analyze_code_quality(path_to_analyze: str) -> str:
         return f"Erro: O caminho '{path_to_analyze}' não é um arquivo ou diretório válido."
 
     print(f"🔍 Analisando projeto '{project_name}' com estratégias inteligentes...", file=sys.stderr)
-    
-    found_files = get_project_files(path_to_analyze, file_extensions=['.py'])
+
+    found_files = get_project_files(path_to_analyze, file_extensions=[".py"])
     if not found_files:
         return f"Erro: Nenhum arquivo .py encontrado no diretório '{path_to_analyze}'."
 
     # Calcular métricas do projeto
     total_chars = 0
     file_types = {}
-    
+
     for file_path in found_files:
         try:
             content = file_path.read_text(encoding="utf-8", errors="replace")
@@ -97,7 +102,7 @@ def analyze_code_quality(path_to_analyze: str) -> str:
         files=found_files,
         total_size=total_chars,
         file_types=file_types,
-        estimated_tokens=total_chars // 4
+        estimated_tokens=total_chars // 4,
     )
 
     # Selecionar estratégia automaticamente
@@ -119,7 +124,7 @@ def analyze_code_quality(path_to_analyze: str) -> str:
 def _analyze_small_project(files: list, project_path: str, project_name: str) -> str:
     """Analisa projeto pequeno de uma vez."""
     print("📝 Análise direta de projeto pequeno...", file=sys.stderr)
-    
+
     project_files = []
     for file_path in files:
         try:
@@ -128,9 +133,11 @@ def _analyze_small_project(files: list, project_path: str, project_name: str) ->
             project_files.append((str(relative_path), content))
         except Exception as e:
             print(f"⚠️ Erro ao ler {file_path}: {e}", file=sys.stderr)
-    
-    source_code = "\n---\n".join([f"# Arquivo: {path}\n\n{content}" for path, content in project_files])
-    
+
+    source_code = "\n---\n".join(
+        [f"# Arquivo: {path}\n\n{content}" for path, content in project_files]
+    )
+
     prompt = f"""
     Você é um revisor de código sênior e especialista em arquitetura de software.
     Analise este projeto Python e gere um relatório de qualidade holístico.
@@ -146,23 +153,28 @@ def _analyze_small_project(files: list, project_path: str, project_name: str) ->
     {source_code}
     ---
     """
-    
+
     return call_gemini(dedent(prompt))
 
 
-def _analyze_with_batch_strategy(files: list, project_path: str, project_name: str, config: OptimizationConfig) -> str:
+def _analyze_with_batch_strategy(
+    files: list, project_path: str, project_name: str, config: OptimizationConfig
+) -> str:
     """Analisa projeto usando estratégia de lotes."""
     print("📦 Análise em lotes otimizados...", file=sys.stderr)
-    
+
     # Criar lotes de arquivos
     batch_size = config.default_batch_size
-    batches = [files[i:i + batch_size] for i in range(0, len(files), batch_size)]
-    
+    batches = [files[i : i + batch_size] for i in range(0, len(files), batch_size)]
+
     individual_reports = []
-    
+
     for batch_num, batch in enumerate(batches, 1):
-        print(f"📋 Processando lote {batch_num}/{len(batches)} ({len(batch)} arquivos)...", file=sys.stderr)
-        
+        print(
+            f"📋 Processando lote {batch_num}/{len(batches)} ({len(batch)} arquivos)...",
+            file=sys.stderr,
+        )
+
         for file_path in batch:
             try:
                 content = file_path.read_text(encoding="utf-8", errors="replace")
@@ -171,10 +183,10 @@ def _analyze_with_batch_strategy(files: list, project_path: str, project_name: s
                 individual_reports.append(f"### 📄 {relative_path}\n\n{report}\n")
             except Exception as e:
                 print(f"⚠️ Erro ao processar {file_path}: {e}", file=sys.stderr)
-    
+
     # Síntese final inteligente
     print("🧠 Gerando síntese inteligente do projeto...", file=sys.stderr)
-    
+
     synthesis_prompt = f"""
     Você é um arquiteto de software sênior. Sintetize os relatórios de qualidade abaixo em uma análise holística.
 
@@ -189,24 +201,26 @@ def _analyze_with_batch_strategy(files: list, project_path: str, project_name: s
     {chr(10).join(individual_reports)}
     ---
     """
-    
+
     final_report = call_gemini(dedent(synthesis_prompt))
     return f"# 🎯 Relatório de Qualidade: {project_name}\n\n" + final_report
 
 
-def _analyze_with_summary_strategy(files: list, project_path: str, project_name: str, config: OptimizationConfig) -> str:
+def _analyze_with_summary_strategy(
+    files: list, project_path: str, project_name: str, config: OptimizationConfig
+) -> str:
     """Analisa projeto usando estratégia de sumarização inteligente."""
     print("🧠 Análise com sumarização inteligente...", file=sys.stderr)
-    
+
     # Configuração específica para análise de qualidade
     summary_config = SummaryConfig(
         compression_ratio=0.4,  # Preservar mais detalhes
         preserve_functions=True,
         preserve_classes=True,
         preserve_imports=True,
-        preserve_code_blocks=True
+        preserve_code_blocks=True,
     )
-    
+
     # Combinar todo o código
     combined_content = ""
     for file_path in files:
@@ -216,11 +230,11 @@ def _analyze_with_summary_strategy(files: list, project_path: str, project_name:
             combined_content += f"--- {relative_path} ---\n{content}\n\n"
         except Exception as e:
             print(f"⚠️ Erro ao ler {file_path}: {e}", file=sys.stderr)
-    
+
     # Usar SummaryProcessor
     processing_strategy = ProcessingStrategy(config)
     result = processing_strategy.summary_processor.process_summary(combined_content, summary_config)
-    
+
     # Análise de qualidade sobre o conteúdo sumarizado
     quality_prompt = f"""
     Você é um revisor de código sênior. Analise o projeto sumarizado abaixo e gere um relatório de qualidade.
@@ -235,15 +249,15 @@ def _analyze_with_summary_strategy(files: list, project_path: str, project_name:
     ---
     {result.processed_content}
     ---
-    
+
     **Métricas do Processamento:**
     - Tamanho original: {result.original_size:,} caracteres
     - Tamanho processado: {result.processed_size:,} caracteres
     - Taxa de compressão: {result.compression_ratio:.2%}
     """
-    
+
     quality_analysis = call_gemini(dedent(quality_prompt))
-    
+
     return f"""# 🎯 Relatório de Qualidade (Análise Inteligente): {project_name}
 
 ## 📊 Métricas de Processamento
@@ -262,17 +276,17 @@ def _analyze_with_summary_strategy(files: list, project_path: str, project_name:
 def _analyze_large_single_file(filename: str, content: str, config: OptimizationConfig) -> str:
     """Analisa arquivo único muito grande usando estratégia de stream."""
     print(f"🌊 Análise em stream de arquivo grande ({len(content):,} chars)...", file=sys.stderr)
-    
+
     # Dividir em chunks para análise
     chunk_size = config.stream_chunk_size
     chunks = []
-    
+
     for i in range(0, len(content), chunk_size):
-        chunk = content[i:i + chunk_size]
+        chunk = content[i : i + chunk_size]
         chunks.append(chunk)
-    
+
     print(f"📊 Arquivo dividido em {len(chunks)} chunks para análise...", file=sys.stderr)
-    
+
     # Analisar chunks importantes (primeiro, último e alguns do meio)
     important_chunks = []
     if len(chunks) > 0:
@@ -282,12 +296,12 @@ def _analyze_large_single_file(filename: str, content: str, config: Optimization
         important_chunks.append(("Meio", chunks[mid_idx]))
     if len(chunks) > 1:
         important_chunks.append(("Final", chunks[-1]))
-    
+
     chunk_analyses = []
     for section, chunk in important_chunks:
         analysis = _get_single_file_report(f"{filename} - {section}", chunk)
         chunk_analyses.append(f"### 📍 Análise da seção: {section}\n\n{analysis}\n")
-    
+
     # Síntese final
     synthesis_prompt = f"""
     Você é um revisor de código sênior. Analise as seções de um arquivo grande e gere um relatório consolidado.
@@ -305,9 +319,9 @@ def _analyze_large_single_file(filename: str, content: str, config: Optimization
     {chr(10).join(chunk_analyses)}
     ---
     """
-    
+
     final_analysis = call_gemini(dedent(synthesis_prompt))
-    
+
     return f"""# 🎯 Relatório de Qualidade (Arquivo Grande): {filename}
 
 ## 📊 Métricas do Arquivo

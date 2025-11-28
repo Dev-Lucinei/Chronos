@@ -109,7 +109,7 @@ src/agent_tools/config/optimization_config.json       [EXISTENTE - Validado]
 ```python
 # NOVO
 def _show_optimization_stats(self) -> None
-def _show_cache_stats(self) -> None  
+def _show_cache_stats(self) -> None
 def _show_optimization_report(self) -> None
 def _test_optimization_config(self) -> None
 def _reset_optimization_metrics(self) -> None
@@ -258,6 +258,6 @@ O Sistema de Otimização para Grandes Volumes está **100% funcional** e pronto
 
 ---
 
-*Changelog gerado em: 21 de Janeiro de 2025*  
-*Versão: 2.0.0*  
+*Changelog gerado em: 21 de Janeiro de 2025*
+*Versão: 2.0.0*
 *Tipo: Major Release*

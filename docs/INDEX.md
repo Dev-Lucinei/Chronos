@@ -6,7 +6,7 @@ Bem-vindo ao portal abrangente de documentação do Agent Tools Toolkit. Este po
 
 ### 📚 [Documentação Técnica](tecnica/)
 - Referência da API
-- Documentação de Arquitetura  
+- Documentação de Arquitetura
 - Detalhes de Implementação
 - 🔷 [Blueprint do Projeto](blueprint.md)
 

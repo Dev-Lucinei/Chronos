@@ -16,8 +16,10 @@ from ..optimization.data_volume_manager import DataVolumeManager
 from ..optimization.models import ProcessingType
 from ..core.view import ConsoleView
 
-def analyze_impact(requirements_content: str, codebase_context: str = None, 
-                  project_path: str = None) -> Dict[str, Any]:
+
+def analyze_impact(
+    requirements_content: str, codebase_context: str = None, project_path: str = None
+) -> Dict[str, Any]:
     """
     Analisa impacto de requisitos usando processamento inteligente de contexto.
 
@@ -37,10 +39,11 @@ def analyze_impact(requirements_content: str, codebase_context: str = None,
     # Processar contexto do código usando estratégias otimizadas
     processed_codebase = _process_codebase_context(codebase_context, project_path)
 
-    prompt = dedent(f"""
+    prompt = dedent(
+        f"""
         Você é um Arquiteto de Software Sênior especializado em Análise de Impacto Sistêmico.
-        
-        Analise os requisitos fornecidos e o contexto do código-fonte processado para prever 
+
+        Analise os requisitos fornecidos e o contexto do código-fonte processado para prever
         o impacto das mudanças no sistema.
 
         **Instruções:**
@@ -73,40 +76,41 @@ def analyze_impact(requirements_content: str, codebase_context: str = None,
         ---
         {processed_codebase}
         ---
-    """)
+    """
+    )
 
     try:
         response_text = call_gemini(prompt)
-        
+
         # Tentar parsear JSON
         try:
             # Limpar resposta se estiver envolvida em blocos de código markdown
             cleaned_response = response_text.strip()
-            if cleaned_response.startswith('```json'):
+            if cleaned_response.startswith("```json"):
                 cleaned_response = cleaned_response[7:]  # Remove ```json
-            if cleaned_response.startswith('```'):
-                cleaned_response = cleaned_response[3:]   # Remove ```
-            if cleaned_response.endswith('```'):
+            if cleaned_response.startswith("```"):
+                cleaned_response = cleaned_response[3:]  # Remove ```
+            if cleaned_response.endswith("```"):
                 cleaned_response = cleaned_response[:-3]  # Remove ``` final
-            
+
             cleaned_response = cleaned_response.strip()
-            
+
             result = json.loads(cleaned_response)
-            
+
             # Validar estrutura básica
             required_fields = ["direct_impact", "indirect_impact", "risk_level", "testing_strategy"]
             for field in required_fields:
                 if field not in result:
                     result[field] = _get_default_value(field)
-            
+
             print(f"✅ Análise concluída - Risco: {result.get('risk_level', 'unknown').upper()}")
             return result
-            
+
         except json.JSONDecodeError:
             # Fallback: extrair informações da resposta em texto
             print("⚠️ Resposta não é JSON válido, extraindo informações...")
             return _extract_impact_from_text(response_text)
-            
+
     except Exception as e:
         raise RuntimeError(f"Erro ao chamar API para análise de impacto: {e}") from e
 
@@ -114,11 +118,11 @@ def analyze_impact(requirements_content: str, codebase_context: str = None,
 def analyze_impact_from_project(requirements_content: str, project_path: str) -> Dict[str, Any]:
     """
     Analisa impacto usando análise completa do projeto.
-    
+
     Args:
         requirements_content: Conteúdo dos requisitos.
         project_path: Caminho do projeto.
-        
+
     Returns:
         Dicionário com análise de impacto detalhada.
     """
@@ -129,10 +133,10 @@ def analyze_impact_from_project(requirements_content: str, project_path: str) ->
 
     # Analisar estrutura do projeto
     project_structure = _analyze_project_structure(project_path)
-    
+
     # Processar código do projeto
     processed_code = _process_project_code(project_path)
-    
+
     # Combinar contextos
     combined_context = f"""
 ## 📁 Estrutura do Projeto
@@ -144,24 +148,26 @@ def analyze_impact_from_project(requirements_content: str, project_path: str) ->
 
     # Executar análise de impacto
     impact_analysis = analyze_impact(requirements_content, combined_context)
-    
+
     # Enriquecer com informações específicas do projeto
     impact_analysis["project_metrics"] = _calculate_project_metrics(project_path)
     impact_analysis["affected_modules"] = _identify_affected_modules(
         impact_analysis.get("direct_impact", []), project_path
     )
-    
+
     return impact_analysis
 
 
-def estimate_change_complexity(requirements_content: str, project_path: str = None) -> Dict[str, Any]:
+def estimate_change_complexity(
+    requirements_content: str, project_path: str = None
+) -> Dict[str, Any]:
     """
     Estima complexidade de mudanças baseada nos requisitos.
-    
+
     Args:
         requirements_content: Conteúdo dos requisitos.
         project_path: Caminho do projeto (opcional).
-        
+
     Returns:
         Dicionário com estimativa de complexidade.
     """
@@ -173,9 +179,9 @@ def estimate_change_complexity(requirements_content: str, project_path: str = No
 
     prompt = f"""
     Você é um especialista em estimativas de software.
-    
+
     Analise os requisitos e estime a complexidade das mudanças necessárias.
-    
+
     Responda APENAS com JSON seguindo este schema:
     {{
       "complexity_score": 1-10,
@@ -200,18 +206,18 @@ def estimate_change_complexity(requirements_content: str, project_path: str = No
 
     try:
         response = call_gemini(dedent(prompt))
-        
+
         # Limpar resposta se estiver envolvida em blocos de código markdown
         cleaned_response = response.strip()
-        if cleaned_response.startswith('```json'):
+        if cleaned_response.startswith("```json"):
             cleaned_response = cleaned_response[7:]  # Remove ```json
-        if cleaned_response.startswith('```'):
-            cleaned_response = cleaned_response[3:]   # Remove ```
-        if cleaned_response.endswith('```'):
+        if cleaned_response.startswith("```"):
+            cleaned_response = cleaned_response[3:]  # Remove ```
+        if cleaned_response.endswith("```"):
             cleaned_response = cleaned_response[:-3]  # Remove ``` final
-        
+
         cleaned_response = cleaned_response.strip()
-        
+
         return json.loads(cleaned_response)
     except (json.JSONDecodeError, Exception) as e:
         print(f"⚠️ Erro na estimativa: {e}")
@@ -221,33 +227,34 @@ def estimate_change_complexity(requirements_content: str, project_path: str = No
             "estimated_hours": 40,
             "confidence_level": 0.5,
             "complexity_factors": ["Análise limitada"],
-            "error": str(e)
+            "error": str(e),
         }
 
 
-def _process_codebase_context(codebase_context: Optional[str], 
-                            project_path: Optional[str]) -> str:
+def _process_codebase_context(codebase_context: Optional[str], project_path: Optional[str]) -> str:
     """
     Processa contexto do código usando estratégias otimizadas.
-    
+
     Args:
         codebase_context: Contexto fornecido diretamente.
         project_path: Caminho do projeto para análise.
-        
+
     Returns:
         String com contexto processado.
     """
     if codebase_context and project_path:
         # Combinar contexto fornecido com análise do projeto
         project_context = _process_project_code(project_path)
-        return f"## Contexto Fornecido\n{codebase_context}\n\n## Análise do Projeto\n{project_context}"
-    
+        return (
+            f"## Contexto Fornecido\n{codebase_context}\n\n## Análise do Projeto\n{project_context}"
+        )
+
     elif codebase_context:
         return codebase_context
-    
+
     elif project_path:
         return _process_project_code(project_path)
-    
+
     else:
         return "Nenhum contexto de código-fonte fornecido."
 
@@ -255,16 +262,16 @@ def _process_codebase_context(codebase_context: Optional[str],
 def _process_project_code(project_path: str, sample_only: bool = False) -> str:
     """
     Processa código do projeto usando estratégias otimizadas.
-    
+
     Args:
         project_path: Caminho do projeto.
         sample_only: Se deve processar apenas uma amostra.
-        
+
     Returns:
         String com código processado.
     """
     try:
-        project_files = get_project_files(project_path, file_extensions=['.py'])
+        project_files = get_project_files(project_path, file_extensions=[".py"])
         if not project_files:
             return "Nenhum arquivo Python encontrado no projeto."
 
@@ -288,20 +295,20 @@ def _process_project_code(project_path: str, sample_only: bool = False) -> str:
         # Usar estratégia otimizada
         console_view = ConsoleView()
         volume_manager = DataVolumeManager(console_view)
-        
+
         # Configuração para análise de impacto
         impact_config = {
-            'compression_ratio': 0.3,  # Preservar mais detalhes
-            'preserve_functions': True,
-            'preserve_classes': True,
-            'preserve_imports': True,
-            'preserve_code_blocks': True
+            "compression_ratio": 0.3,  # Preservar mais detalhes
+            "preserve_functions": True,
+            "preserve_classes": True,
+            "preserve_imports": True,
+            "preserve_code_blocks": True,
         }
-        
+
         processed_content = volume_manager.process_content_with_strategy(
             file_contents, ProcessingType.SUMMARY, impact_config
         )
-        
+
         return processed_content
 
     except Exception as e:
@@ -311,16 +318,16 @@ def _process_project_code(project_path: str, sample_only: bool = False) -> str:
 def _analyze_project_structure(project_path: str) -> str:
     """
     Analisa estrutura do projeto.
-    
+
     Args:
         project_path: Caminho do projeto.
-        
+
     Returns:
         String com análise da estrutura.
     """
     try:
-        project_files = get_project_files(project_path, file_extensions=['.py'])
-        
+        project_files = get_project_files(project_path, file_extensions=[".py"])
+
         # Organizar por diretórios
         directories = {}
         for file_path in project_files:
@@ -349,24 +356,24 @@ def _analyze_project_structure(project_path: str) -> str:
 def _calculate_project_metrics(project_path: str) -> Dict[str, Any]:
     """
     Calcula métricas básicas do projeto.
-    
+
     Args:
         project_path: Caminho do projeto.
-        
+
     Returns:
         Dicionário com métricas.
     """
     try:
-        project_files = get_project_files(project_path, file_extensions=['.py'])
-        
+        project_files = get_project_files(project_path, file_extensions=[".py"])
+
         total_files = len(project_files)
         total_lines = 0
         total_chars = 0
-        
+
         for file_path in project_files:
             try:
                 content = file_path.read_text(encoding="utf-8", errors="replace")
-                total_lines += len(content.split('\n'))
+                total_lines += len(content.split("\n"))
                 total_chars += len(content)
             except Exception:
                 continue
@@ -375,7 +382,7 @@ def _calculate_project_metrics(project_path: str) -> Dict[str, Any]:
             "total_files": total_files,
             "total_lines": total_lines,
             "total_chars": total_chars,
-            "avg_lines_per_file": total_lines // total_files if total_files > 0 else 0
+            "avg_lines_per_file": total_lines // total_files if total_files > 0 else 0,
         }
 
     except Exception:
@@ -385,38 +392,38 @@ def _calculate_project_metrics(project_path: str) -> Dict[str, Any]:
 def _identify_affected_modules(direct_impact: list, project_path: str) -> list:
     """
     Identifica módulos afetados baseado no impacto direto.
-    
+
     Args:
         direct_impact: Lista de arquivos diretamente impactados.
         project_path: Caminho do projeto.
-        
+
     Returns:
         Lista de módulos afetados.
     """
     affected_modules = []
-    
+
     for file_path in direct_impact:
         # Extrair módulo do caminho
-        if '/' in file_path:
-            module = file_path.split('/')[0]
+        if "/" in file_path:
+            module = file_path.split("/")[0]
             if module not in affected_modules:
                 affected_modules.append(module)
         else:
             # Arquivo na raiz
-            module = file_path.replace('.py', '')
+            module = file_path.replace(".py", "")
             if module not in affected_modules:
                 affected_modules.append(module)
-    
+
     return affected_modules
 
 
 def _get_default_value(field: str) -> Any:
     """
     Retorna valor padrão para campos obrigatórios.
-    
+
     Args:
         field: Nome do campo.
-        
+
     Returns:
         Valor padrão apropriado.
     """
@@ -426,19 +433,19 @@ def _get_default_value(field: str) -> Any:
         "risk_level": "medium",
         "testing_strategy": "Testes unitários e de integração recomendados",
         "risk_factors": ["Análise limitada"],
-        "estimated_effort_hours": 40
+        "estimated_effort_hours": 40,
     }
-    
+
     return defaults.get(field, "N/A")
 
 
 def _extract_impact_from_text(response_text: str) -> Dict[str, Any]:
     """
     Extrai informações de impacto de resposta em texto.
-    
+
     Args:
         response_text: Resposta em texto da API.
-        
+
     Returns:
         Dicionário com informações extraídas.
     """
@@ -455,5 +462,5 @@ def _extract_impact_from_text(response_text: str) -> Dict[str, Any]:
         "risk_level": risk_level,
         "testing_strategy": "Análise manual da resposta necessária",
         "raw_response": response_text,
-        "extraction_method": "text_fallback"
+        "extraction_method": "text_fallback",
     }

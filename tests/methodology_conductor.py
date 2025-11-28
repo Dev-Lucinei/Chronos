@@ -14,13 +14,16 @@ from typing import Dict, Any
 # Serão importadas à medida que forem sendo criadas.
 from agent_tools.methodology.spec_tool import generate_spec
 from agent_tools.methodology.impact_analysis_tool import analyze_impact
+
 # from .design_tool import propose_design
 # from .task_decomposition_tool import decompose_into_tasks
 
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+
 
 class DevelopmentState(Enum):
     """Define os estados do ciclo de vida de desenvolvimento do agente."""
+
     IDLE = auto()
     ANALYZING_REQUIREMENTS = auto()
     ANALYZING_IMPACT = auto()
@@ -32,6 +35,7 @@ class DevelopmentState(Enum):
     DOCUMENTING = auto()
     FINISHED = auto()
     FAILED = auto()
+
 
 class MethodologyConductor:
     """
@@ -59,7 +63,7 @@ class MethodologyConductor:
             initial_request: A solicitação inicial do usuário para a funcionalidade.
         """
         logging.info(f"Iniciando ciclo de desenvolvimento para: '{initial_request}'")
-        self.artifacts['initial_request'] = initial_request
+        self.artifacts["initial_request"] = initial_request
         self.state = DevelopmentState.ANALYZING_REQUIREMENTS
 
         while self.state not in [DevelopmentState.FINISHED, DevelopmentState.FAILED]:
@@ -98,10 +102,10 @@ class MethodologyConductor:
         """
         logging.info("Estado: Análise de Requisitos. Invocando spec_tool...")
         # Chama a ferramenta real para gerar os requisitos.
-        result = generate_spec(self.artifacts['initial_request'])
-        self.artifacts['requirements_content'] = result['requirements_content']
+        result = generate_spec(self.artifacts["initial_request"])
+        self.artifacts["requirements_content"] = result["requirements_content"]
         logging.info("Requisitos gerados com sucesso.")
-        self.state = DevelopmentState.ANALYZING_IMPACT # Transição para o próximo estado
+        self.state = DevelopmentState.ANALYZING_IMPACT  # Transição para o próximo estado
 
     def _handle_impact_analysis(self):
         """
@@ -112,18 +116,18 @@ class MethodologyConductor:
         # Por enquanto, o contexto do código-fonte é simulado.
         # Uma implementação futura irá escanear o projeto.
         codebase_context = "Estrutura de arquivos atual: agent_tools/, tests/, run_agent.py"
-        
-        result = analyze_impact(self.artifacts['requirements_content'], codebase_context)
-        self.artifacts['impact_analysis'] = result
+
+        result = analyze_impact(self.artifacts["requirements_content"], codebase_context)
+        self.artifacts["impact_analysis"] = result
         logging.info("Análise de impacto concluída.")
-        self.state = DevelopmentState.PLANNING_DESIGN # Transição para o próximo estado
+        self.state = DevelopmentState.PLANNING_DESIGN  # Transição para o próximo estado
 
     def _handle_design_planning(self):
         """Handler para o estado PLANNING_DESIGN."""
         logging.info("Estado: Planejamento do Design. Invocando design_tool...")
         # Placeholder
         print("... (simulando chamada à design_tool) ...")
-        self.artifacts['design_content'] = "# Design Simulado"
+        self.artifacts["design_content"] = "# Design Simulado"
         logging.info("Design proposto com sucesso.")
         # A próxima transição seria para PLANNING_TASKS
-        self.state = DevelopmentState.FINISHED # Finalizando por enquanto
+        self.state = DevelopmentState.FINISHED  # Finalizando por enquanto

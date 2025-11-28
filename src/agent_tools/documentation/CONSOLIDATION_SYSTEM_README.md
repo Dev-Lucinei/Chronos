@@ -161,7 +161,7 @@ O sistema funciona sem as dependências opcionais, usando:
 
 🎯 **TAREFA 9 COMPLETA** - Todos os subtasks implementados e testados:
 - ✅ 9.1 Algoritmos de clustering de documentos
-- ✅ 9.2 Métricas de coerência informacional  
+- ✅ 9.2 Métricas de coerência informacional
 - ✅ 9.3 Recomendações de merge com análise de impacto
 
 O sistema está pronto para uso e atende a todos os requisitos especificados na documentação do projeto.

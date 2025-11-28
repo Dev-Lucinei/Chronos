@@ -12,7 +12,7 @@ from src.agent_tools.codegen.models import (
     Language,
     SpecificationData,
     TargetConfig,
-    DesignData
+    DesignData,
 )
 
 
@@ -27,7 +27,7 @@ class ConcreteCodeGenerator(BaseCodeGenerator):
         return self.create_generated_code(
             content="# Test code\nprint('Hello, World!')\n",
             file_path="test_file",
-            metadata={"test": True}
+            metadata={"test": True},
         )
 
     def get_file_extension(self) -> str:
@@ -86,15 +86,10 @@ class TestBaseCodeGenerator:
         generator = ConcreteCodeGenerator(Language.PYTHON)
 
         spec_data = SpecificationData(
-            requirements=[],
-            design=DesignData(overview="Test", architecture="Test"),
-            tasks=[]
+            requirements=[], design=DesignData(overview="Test", architecture="Test"), tasks=[]
         )
         target_config = TargetConfig(language=Language.PYTHON)
-        context = GenerationContext(
-            spec_data=spec_data,
-            target_config=target_config
-        )
+        context = GenerationContext(spec_data=spec_data, target_config=target_config)
 
         assert generator.validate_context(context) is True
 
@@ -103,15 +98,10 @@ class TestBaseCodeGenerator:
         generator = ConcreteCodeGenerator(Language.PYTHON)
 
         spec_data = SpecificationData(
-            requirements=[],
-            design=DesignData(overview="Test", architecture="Test"),
-            tasks=[]
+            requirements=[], design=DesignData(overview="Test", architecture="Test"), tasks=[]
         )
         target_config = TargetConfig(language=Language.JAVASCRIPT)
-        context = GenerationContext(
-            spec_data=spec_data,
-            target_config=target_config
-        )
+        context = GenerationContext(spec_data=spec_data, target_config=target_config)
 
         assert generator.validate_context(context) is False
 
@@ -147,9 +137,7 @@ class TestBaseCodeGenerator:
         generator = ConcreteCodeGenerator(Language.PYTHON)
 
         code = generator.create_generated_code(
-            content="print('test')",
-            file_path="test_file",
-            metadata={"custom": "value"}
+            content="print('test')", file_path="test_file", metadata={"custom": "value"}
         )
 
         assert isinstance(code, GeneratedCode)
@@ -163,10 +151,7 @@ class TestBaseCodeGenerator:
         """Test that create_generated_code adds file extension."""
         generator = ConcreteCodeGenerator(Language.PYTHON)
 
-        code = generator.create_generated_code(
-            content="print('test')",
-            file_path="test_file"
-        )
+        code = generator.create_generated_code(content="print('test')", file_path="test_file")
 
         assert code.file_path.endswith(".py")
 
@@ -174,7 +159,9 @@ class TestBaseCodeGenerator:
         """Test extracting component names from descriptions."""
         generator = ConcreteCodeGenerator(Language.PYTHON)
 
-        assert generator.extract_component_name("Create user authentication") == "user_authentication"
+        assert (
+            generator.extract_component_name("Create user authentication") == "user_authentication"
+        )
         assert generator.extract_component_name("Implement data validator") == "data_validator"
         assert generator.extract_component_name("Add error handler") == "error_handler"
         assert generator.extract_component_name("user service") == "user_service"
@@ -192,7 +179,7 @@ class TestBaseCodeGenerator:
 
         docstring = generator.format_docstring(
             "This is a test function.",
-            args={"param1": "First parameter", "param2": "Second parameter"}
+            args={"param1": "First parameter", "param2": "Second parameter"},
         )
 
         assert "Args:" in docstring
@@ -204,8 +191,7 @@ class TestBaseCodeGenerator:
         generator = ConcreteCodeGenerator(Language.PYTHON)
 
         docstring = generator.format_docstring(
-            "This is a test function.",
-            returns="The result value"
+            "This is a test function.", returns="The result value"
         )
 
         assert "Returns:" in docstring
@@ -217,7 +203,7 @@ class TestBaseCodeGenerator:
 
         docstring = generator.format_docstring(
             "This is a test function.",
-            raises={"ValueError": "If value is invalid", "TypeError": "If type is wrong"}
+            raises={"ValueError": "If value is invalid", "TypeError": "If type is wrong"},
         )
 
         assert "Raises:" in docstring

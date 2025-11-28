@@ -5,13 +5,8 @@ import time
 url = "http://localhost:8000/api/mcp/execute"
 payload = {
     "tool_name": "chat",
-    "parameters": {
-        "message": "Hello"
-    },
-    "context": {
-        "current_file": None,
-        "selected_code": None
-    }
+    "parameters": {"message": "Hello"},
+    "context": {"current_file": None, "selected_code": None},
 }
 
 print(f"Sending request to {url}...")

@@ -18,7 +18,7 @@ MESSAGES = {
     "scanning_directory": "📁 Escaneando diretório: {directory}",
     "execution_success": "✅ Ferramenta {name} executada com sucesso",
     "parameter_required": "❌ Erro: Parâmetro obrigatório '{param}' não fornecido",
-    "operation_completed": "✅ Operação concluída com sucesso"
+    "operation_completed": "✅ Operação concluída com sucesso",
 }
 
 # Configurações de resposta
@@ -26,8 +26,9 @@ RESPONSE_CONFIG = {
     "always_portuguese": True,
     "use_brazilian_terms": True,
     "professional_tone": True,
-    "include_emojis": True
+    "include_emojis": True,
 }
+
 
 def get_message(key: str, **kwargs) -> str:
     """Retorna mensagem localizada em português brasileiro."""
@@ -36,6 +37,7 @@ def get_message(key: str, **kwargs) -> str:
         return message.format(**kwargs)
     except KeyError:
         return message
+
 
 def ensure_portuguese_response(text: str) -> str:
     """Garante que a resposta esteja em português brasileiro."""
@@ -54,11 +56,11 @@ def ensure_portuguese_response(text: str) -> str:
         "Quality": "Qualidade",
         "Testing": "Testes",
         "Requirements": "Requisitos",
-        "Architecture": "Arquitetura"
+        "Architecture": "Arquitetura",
     }
-    
+
     result = text
     for english, portuguese in replacements.items():
         result = result.replace(english, portuguese)
-    
+
     return result

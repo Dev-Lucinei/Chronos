@@ -5,13 +5,14 @@ Ferramenta de geração de documentação.
 from pathlib import Path
 import json
 
+
 def generate_project_documentation(path: str) -> str:
     """
     Gera documentação abrangente para um projeto de software.
-    
+
     Args:
         path: Caminho do diretório raiz do projeto
-        
+
     Returns:
         Estrutura de documentação gerada
     """
@@ -19,24 +20,25 @@ def generate_project_documentation(path: str) -> str:
         project_path = Path(path)
         if not project_path.exists():
             return f"❌ Erro: Diretório não encontrado: {path}"
-        
+
         # Analisa estrutura do projeto
         analysis = _analyze_project_structure(project_path)
-        
+
         # Gera documentação baseada na análise
         return _generate_documentation_structure(project_path, analysis)
-        
+
     except Exception as e:
         return f"❌ Erro na geração de documentação: {str(e)}"
+
 
 def create_readme_template(project_name: str, description: str = "") -> str:
     """
     Cria template de README.md para um projeto.
-    
+
     Args:
         project_name: Nome do projeto
         description: Descrição opcional do projeto
-        
+
     Returns:
         Template de README.md
     """
@@ -94,9 +96,10 @@ Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para ma
 Desenvolvido com ❤️ por [Seu Nome]
 """
         return f"📝 Template de README.md criado:\n\n{template}"
-        
+
     except Exception as e:
         return f"❌ Erro ao criar template: {str(e)}"
+
 
 def _analyze_project_structure(project_path: Path) -> dict:
     """Analisa a estrutura do projeto."""
@@ -108,38 +111,41 @@ def _analyze_project_structure(project_path: Path) -> dict:
         "config_files": [],
         "directories": [d for d in project_path.rglob("*") if d.is_dir()],
         "has_tests": False,
-        "has_docs": False
+        "has_docs": False,
     }
-    
+
     # Procura arquivos de configuração
     config_patterns = ["*.json", "*.yaml", "*.yml", "*.toml", "*.ini", "*.cfg"]
     for pattern in config_patterns:
         analysis["config_files"].extend(project_path.glob(pattern))
-    
+
     # Verifica se tem testes
     test_dirs = ["test", "tests", "__tests__"]
     analysis["has_tests"] = any(
         d.name.lower() in test_dirs for d in analysis["directories"]
     ) or any("test" in f.name.lower() for f in analysis["python_files"])
-    
+
     # Verifica se tem documentação
     doc_dirs = ["doc", "docs", "documentation"]
-    analysis["has_docs"] = any(
-        d.name.lower() in doc_dirs for d in analysis["directories"]
-    ) or len(analysis["md_files"]) > 0
-    
+    analysis["has_docs"] = (
+        any(d.name.lower() in doc_dirs for d in analysis["directories"])
+        or len(analysis["md_files"]) > 0
+    )
+
     return analysis
+
 
 def _generate_documentation_structure(project_path: Path, analysis: dict) -> str:
     """Gera estrutura de documentação baseada na análise."""
-    
+
     sections = []
-    
+
     # Seção de visão geral
     sections.append("## 📋 Estrutura de Documentação Gerada")
-    
+
     # Análise de arquivos
-    sections.append(f"""
+    sections.append(
+        f"""
 ### 📊 Análise do Projeto:
 - **Arquivos Python**: {len(analysis['python_files'])}
 - **Arquivos JavaScript**: {len(analysis['js_files'])}
@@ -149,10 +155,12 @@ def _generate_documentation_structure(project_path: Path, analysis: dict) -> str
 - **Diretórios**: {len(analysis['directories'])}
 - **Tem testes**: {'✅ Sim' if analysis['has_tests'] else '❌ Não'}
 - **Tem documentação**: {'✅ Sim' if analysis['has_docs'] else '❌ Não'}
-""")
-    
+"""
+    )
+
     # Seções de documentação recomendadas
-    sections.append("""
+    sections.append(
+        """
 ### 📚 Seções de Documentação Recomendadas:
 
 #### 1. **README.md Principal**
@@ -184,41 +192,46 @@ def _generate_documentation_structure(project_path: Path, analysis: dict) -> str
 - Configuração de ambiente
 - Monitoramento e logs
 - Backup e recuperação
-""")
-    
+"""
+    )
+
     # Recomendações específicas
     recommendations = []
-    
-    if not analysis['has_tests']:
+
+    if not analysis["has_tests"]:
         recommendations.append("- Implementar testes automatizados")
-    
-    if not analysis['has_docs']:
+
+    if not analysis["has_docs"]:
         recommendations.append("- Criar diretório de documentação")
-    
-    if len(analysis['config_files']) == 0:
+
+    if len(analysis["config_files"]) == 0:
         recommendations.append("- Adicionar arquivos de configuração")
-    
-    if len(analysis['md_files']) == 0:
+
+    if len(analysis["md_files"]) == 0:
         recommendations.append("- Criar README.md principal")
-    
+
     if recommendations:
-        sections.append(f"""
+        sections.append(
+            f"""
 ### ✅ Próximos Passos Recomendados:
 {chr(10).join(recommendations)}
 - Configurar documentação automática (Sphinx, JSDoc)
 - Implementar versionamento de documentação
 - Adicionar diagramas e imagens explicativas
-""")
-    
+"""
+        )
+
     # Ferramentas sugeridas
-    sections.append("""
+    sections.append(
+        """
 ### 🛠️ Ferramentas de Documentação Sugeridas:
 - **Python**: Sphinx, MkDocs, pdoc
 - **JavaScript/TypeScript**: JSDoc, TypeDoc, Docusaurus
 - **Geral**: GitBook, Notion, Confluence
 - **Diagramas**: Mermaid, PlantUML, Draw.io
-""")
-    
+"""
+    )
+
     result = f"""📚 Documentação Gerada - {project_path.name}
 
 📁 **Projeto**: {project_path.absolute()}
@@ -229,5 +242,5 @@ def _generate_documentation_structure(project_path: Path, analysis: dict) -> str
 ✅ **Documentação estruturada criada com sucesso!**
 Revise e personalize o conteúdo conforme necessário.
 """
-    
+
     return result

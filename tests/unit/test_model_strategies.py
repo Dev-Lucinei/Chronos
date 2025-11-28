@@ -4,6 +4,7 @@ from agent_tools.conversation.models import HistoryEntry, Entity, EntityType
 from agent_tools.conversation.strategies.importance import ImportanceCalculationStrategy
 from agent_tools.conversation.strategies.relevance import EntityRelevanceStrategy
 
+
 class TestImportanceStrategy:
     def test_calculate_importance_default(self):
         entry = HistoryEntry(content="Simple content")
@@ -18,15 +19,26 @@ class TestImportanceStrategy:
         assert score >= 0.8
 
     def test_calculate_importance_with_entities(self):
-        entity = Entity(name="Test", type=EntityType.FILE, first_mentioned=datetime.now(), last_mentioned=datetime.now())
+        entity = Entity(
+            name="Test",
+            type=EntityType.FILE,
+            first_mentioned=datetime.now(),
+            last_mentioned=datetime.now(),
+        )
         entry = HistoryEntry(content="Content with entity that is long enough", entities=[entity])
         score = ImportanceCalculationStrategy.calculate(entry)
         # Base 0.5 + 0.05 (1 entity) = 0.55
         assert score == 0.55
 
+
 class TestRelevanceStrategy:
     def test_calculate_relevance_fresh(self):
-        entity = Entity(name="Fresh", type=EntityType.FILE, first_mentioned=datetime.now(), last_mentioned=datetime.now())
+        entity = Entity(
+            name="Fresh",
+            type=EntityType.FILE,
+            first_mentioned=datetime.now(),
+            last_mentioned=datetime.now(),
+        )
         score = EntityRelevanceStrategy.calculate(entity)
         # Recency near 1.0, Frequency 1.0 -> ~1.0
         assert score > 0.9
@@ -41,8 +53,13 @@ class TestRelevanceStrategy:
         assert 0.4 < score < 0.6
 
     def test_calculate_relevance_frequency(self):
-        entity = Entity(name="Frequent", type=EntityType.FILE, first_mentioned=datetime.now(), last_mentioned=datetime.now())
-        entity.mention_count = 11 # +1.0 boost
+        entity = Entity(
+            name="Frequent",
+            type=EntityType.FILE,
+            first_mentioned=datetime.now(),
+            last_mentioned=datetime.now(),
+        )
+        entity.mention_count = 11  # +1.0 boost
         score = EntityRelevanceStrategy.calculate(entity)
         # Recency ~1.0 * Frequency (1.0 + 1.0) = ~2.0
         assert score > 1.9

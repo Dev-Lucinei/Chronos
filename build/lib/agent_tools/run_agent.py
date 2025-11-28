@@ -10,7 +10,7 @@ def main():
     app_state = ApplicationState()
     app_view = ConsoleView()
     presenter = AgentPresenter(model=app_state, view=app_view)
-    
+
     # Inicia o agente
     presenter.run()
 

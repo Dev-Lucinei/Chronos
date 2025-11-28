@@ -194,11 +194,11 @@ Exemplo de ferramenta:
 def minha_ferramenta(texto: str, opcoes: dict = None) -> str:
     """
     Descrição da minha ferramenta.
-    
+
     Args:
         texto: Texto de entrada
         opcoes: Opções adicionais (opcional)
-    
+
     Returns:
         Resultado processado
     """

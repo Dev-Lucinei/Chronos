@@ -14,12 +14,18 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 import csv
 
-from .duplication_detector import DuplicationDetector, DuplicationMatch, DuplicationGroup, DuplicationSeverity
+from .duplication_detector import (
+    DuplicationDetector,
+    DuplicationMatch,
+    DuplicationGroup,
+    DuplicationSeverity,
+)
 
 
 @dataclass
 class DuplicationReport:
     """Comprehensive duplication analysis report."""
+
     project_root: str
     scan_timestamp: datetime = field(default_factory=datetime.now)
     total_files_scanned: int = 0

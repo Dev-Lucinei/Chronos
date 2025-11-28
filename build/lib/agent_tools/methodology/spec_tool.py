@@ -12,9 +12,10 @@ from textwrap import dedent
 from typing import Dict
 
 # Adiciona o diretório pai ao path para permitir a importação de gemini_api
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 from ..api.gemini_api import call_gemini
+
 
 def generate_spec(description: str) -> Dict[str, str]:
     """
@@ -30,7 +31,8 @@ def generate_spec(description: str) -> Dict[str, str]:
     if not description:
         raise ValueError("A descrição da funcionalidade não pode ser vazia.")
 
-    prompt = dedent(f"""
+    prompt = dedent(
+        f"""
         Você é um Analista de Negócios Sênior especializado em engenharia de requisitos de software.
         Sua tarefa é converter uma descrição de alto nível de uma funcionalidade em um documento de requisitos formal e estruturado em Markdown.
 
@@ -47,7 +49,8 @@ def generate_spec(description: str) -> Dict[str, str]:
         ---
         {description}
         ---
-    """)
+    """
+    )
 
     try:
         requirements_content = call_gemini(prompt)

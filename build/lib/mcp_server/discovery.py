@@ -25,9 +25,11 @@ import inspect
 import importlib.util
 from pathlib import Path
 from typing import Dict, List, Optional, Callable, Any
+
 try:
     from watchdog.observers import Observer
     from watchdog.events import FileSystemEventHandler
+
     WATCHDOG_AVAILABLE = True
 except ImportError:
     Observer = None
@@ -42,6 +44,7 @@ from .tool_descriptions import enhance_tool_definition
 
 logger = logging.getLogger(__name__)
 
+
 class ToolDiscovery:
     """Sistema de descoberta dinâmica de ferramentas."""
 
@@ -52,16 +55,13 @@ class ToolDiscovery:
         Args:
             scan_paths: Lista de caminhos para escanear. Se None, usa os padrões.
         """
-        self.scan_paths = scan_paths or [
-            "src/agent_tools/tools",
-            "src/agent_tools/methodology"
-        ]
+        self.scan_paths = scan_paths or ["src/agent_tools/tools", "src/agent_tools/methodology"]
         self._discovered_tools: Dict[str, ToolDefinition] = {}
         self._tool_functions: Dict[str, Callable[..., Any]] = {}
         self._observer: Optional[Observer] = None
         self._refresh_callbacks: List[Callable] = []
         self._lock = threading.Lock()
-        
+
     def scan_directories(self) -> Dict[str, ToolDefinition]:
         """
         Escaneia os diretórios configurados em busca de ferramentas.
@@ -82,7 +82,7 @@ class ToolDiscovery:
 
             logger.info("Descobertas %d ferramentas", len(self._discovered_tools))
             return self._discovered_tools.copy()
-    
+
     def _scan_directory(self, directory_path: str) -> None:
         """
         Escaneia um diretório específico em busca de ferramentas.
@@ -114,7 +114,7 @@ class ToolDiscovery:
                 logger.error("Erro de sintaxe ao processar arquivo %s: %s", py_file, e)
             except OSError as e:
                 logger.error("Erro de sistema ao processar arquivo %s: %s", py_file, e)
-    
+
     def extract_tool_metadata(self, module_path: str) -> List[tuple[ToolDefinition, Callable]]:
         """
         Extrai metadados de ferramentas de um módulo Python.
@@ -167,7 +167,7 @@ class ToolDiscovery:
                 logger.error("Erro de importação ao carregar módulo %s: %s", module_path, e)
                 # Se falhar o carregamento dinâmico, usa apenas informações estáticas
                 for func_name, func_info in static_info.items():
-                    if func_info.get('is_public', False):
+                    if func_info.get("is_public", False):
                         tool_def = self._create_static_tool_definition(func_name, func_info)
                         if tool_def:
                             # Aplicar descrições aprimoradas se disponíveis
@@ -192,7 +192,7 @@ class ToolDiscovery:
             logger.error("Erro de valor ao extrair metadados de %s: %s", module_path, e)
 
         return tools
-    
+
     def _extract_static_info(self, module_path: str) -> Dict[str, Dict]:
         """
         Extrai informações estáticas do módulo usando AST.
@@ -206,7 +206,7 @@ class ToolDiscovery:
         functions_info = {}
 
         try:
-            with open(module_path, 'r', encoding='utf-8') as f:
+            with open(module_path, "r", encoding="utf-8") as f:
                 content = f.read()
 
             tree = ast.parse(content)
@@ -214,11 +214,11 @@ class ToolDiscovery:
             for node in ast.walk(tree):
                 if isinstance(node, ast.FunctionDef):
                     func_info = {
-                        'name': node.name,
-                        'docstring': ast.get_docstring(node),
-                        'is_public': not node.name.startswith('_'),
-                        'args': [arg.arg for arg in node.args.args],
-                        'line_number': node.lineno
+                        "name": node.name,
+                        "docstring": ast.get_docstring(node),
+                        "is_public": not node.name.startswith("_"),
+                        "args": [arg.arg for arg in node.args.args],
+                        "line_number": node.lineno,
                     }
                     functions_info[node.name] = func_info
 
@@ -230,7 +230,7 @@ class ToolDiscovery:
             logger.debug("Erro de sintaxe na análise estática de %s: %s", module_path, e)
 
         return functions_info
-    
+
     def _setup_import_paths(self, module_path: str) -> None:
         """
         Configura os caminhos de importação necessários para resolver imports relativos.
@@ -257,8 +257,10 @@ class ToolDiscovery:
         module_dir = os.path.dirname(module_path)
         if module_dir not in sys.path:
             sys.path.insert(0, module_dir)
-    
-    def _create_static_tool_definition(self, name: str, func_info: Dict) -> Optional[ToolDefinition]:
+
+    def _create_static_tool_definition(
+        self, name: str, func_info: Dict
+    ) -> Optional[ToolDefinition]:
         """
         Cria uma ToolDefinition usando apenas informações estáticas.
 
@@ -270,22 +272,20 @@ class ToolDiscovery:
             ToolDefinition ou None
         """
         try:
-            description = self._extract_description(func_info.get('docstring', ''))
+            description = self._extract_description(func_info.get("docstring", ""))
 
             # Cria parâmetros básicos baseados nos argumentos
             parameters = []
-            for arg_name in func_info.get('args', []):
-                parameters.append(ToolParameter(
-                    name=arg_name,
-                    type='string',  # Tipo padrão
-                    description=f"Parâmetro {arg_name}"
-                ))
+            for arg_name in func_info.get("args", []):
+                parameters.append(
+                    ToolParameter(
+                        name=arg_name,
+                        type="string",  # Tipo padrão
+                        description=f"Parâmetro {arg_name}",
+                    )
+                )
 
-            return ToolDefinition(
-                name=name,
-                description=description,
-                parameters=parameters
-            )
+            return ToolDefinition(name=name, description=description, parameters=parameters)
 
         except KeyError as e:
             logger.error("Erro de chave ao criar definição estática para %s: %s", name, e)
@@ -293,7 +293,7 @@ class ToolDiscovery:
         except TypeError as e:
             logger.error("Erro de tipo ao criar definição estática para %s: %s", name, e)
             return None
-    
+
     def _is_tool_function(self, name: str, func: Callable) -> bool:
         """
         Determina se uma função deve ser considerada uma ferramenta.
@@ -322,7 +322,7 @@ class ToolDiscovery:
             return False
         except TypeError:
             return False
-    
+
     def _create_tool_definition(self, name: str, func: Callable) -> Optional[ToolDefinition]:
         """
         Cria uma ToolDefinition a partir de uma função.
@@ -341,11 +341,7 @@ class ToolDiscovery:
             # Extrai parâmetros da assinatura
             parameters = self._extract_parameters(func)
 
-            return ToolDefinition(
-                name=name,
-                description=description,
-                parameters=parameters
-            )
+            return ToolDefinition(name=name, description=description, parameters=parameters)
 
         except AttributeError as e:
             logger.error("Erro de atributo ao criar definição para %s: %s", name, e)
@@ -353,7 +349,7 @@ class ToolDiscovery:
         except TypeError as e:
             logger.error("Erro de tipo ao criar definição para %s: %s", name, e)
             return None
-    
+
     def _extract_description(self, docstring: str) -> str:
         """
         Extrai a descrição da docstring.
@@ -368,14 +364,14 @@ class ToolDiscovery:
             return "Ferramenta sem descrição"
 
         # Pega a primeira linha não vazia da docstring
-        lines = docstring.strip().split('\n')
+        lines = docstring.strip().split("\n")
         for line in lines:
             line = line.strip()
             if line and not line.startswith('"""') and not line.startswith("'''"):
                 return line
 
         return "Ferramenta sem descrição"
-    
+
     def _extract_parameters(self, func: Callable) -> List[ToolParameter]:
         """
         Extrai parâmetros da assinatura da função.
@@ -398,11 +394,9 @@ class ToolDiscovery:
                 # Extrai descrição do parâmetro da docstring
                 param_description = self._extract_parameter_description(func.__doc__, param_name)
 
-                parameters.append(ToolParameter(
-                    name=param_name,
-                    type=param_type,
-                    description=param_description
-                ))
+                parameters.append(
+                    ToolParameter(name=param_name, type=param_type, description=param_description)
+                )
 
         except ValueError as e:
             logger.error("Erro de valor ao extrair parâmetros de %s: %s", func.__name__, e)
@@ -412,7 +406,7 @@ class ToolDiscovery:
             logger.error("Erro de atributo ao extrair parâmetros de %s: %s", func.__name__, e)
 
         return parameters
-    
+
     def _get_parameter_type(self, param: inspect.Parameter) -> str:
         """
         Determina o tipo de um parâmetro.
@@ -424,25 +418,25 @@ class ToolDiscovery:
             String representando o tipo
         """
         if param.annotation != inspect.Parameter.empty:
-            if hasattr(param.annotation, '__name__'):
+            if hasattr(param.annotation, "__name__"):
                 type_name = param.annotation.__name__
             else:
                 type_name = str(param.annotation)
 
             # Mapeia tipos Python para tipos MCP
             type_mapping = {
-                'str': 'string',
-                'int': 'integer',
-                'float': 'number',
-                'bool': 'boolean',
-                'list': 'array',
-                'dict': 'object'
+                "str": "string",
+                "int": "integer",
+                "float": "number",
+                "bool": "boolean",
+                "list": "array",
+                "dict": "object",
             }
 
-            return type_mapping.get(type_name, 'string')
+            return type_mapping.get(type_name, "string")
 
-        return 'string'  # Tipo padrão
-    
+        return "string"  # Tipo padrão
+
     def _extract_parameter_description(self, docstring: str, param_name: str) -> str:
         """
         Extrai a descrição de um parâmetro da docstring.
@@ -458,27 +452,27 @@ class ToolDiscovery:
             return f"Parâmetro {param_name}"
 
         # Procura por seções Args: na docstring
-        lines = docstring.split('\n')
+        lines = docstring.split("\n")
         in_args_section = False
 
         for line in lines:
             line = line.strip()
 
-            if line.lower().startswith('args:'):
+            if line.lower().startswith("args:"):
                 in_args_section = True
                 continue
 
             if in_args_section:
-                if line.lower().startswith('returns:') or line.lower().startswith('raises:'):
+                if line.lower().startswith("returns:") or line.lower().startswith("raises:"):
                     break
 
                 if line.startswith(f"{param_name}:") or line.startswith(f"{param_name} "):
                     # Extrai a descrição após o nome do parâmetro
-                    desc = line.split(':', 1)[-1].strip()
+                    desc = line.split(":", 1)[-1].strip()
                     return desc if desc else f"Parâmetro {param_name}"
 
         return f"Parâmetro {param_name}"
-    
+
     def _determine_category(self, module_path: str) -> str:
         """
         Determina a categoria da ferramenta baseada no caminho.
@@ -494,7 +488,7 @@ class ToolDiscovery:
         if "tools" in module_path:
             return "tools"
         return "general"
-    
+
     def get_tool_function(self, tool_name: str) -> Optional[Callable[..., Any]]:
         """
         Obtém a função executável de uma ferramenta.
@@ -515,7 +509,7 @@ class ToolDiscovery:
             Lista de ToolDefinition
         """
         return list(self._discovered_tools.values())
-    
+
     def start_watching(self) -> None:
         """
         Inicia o monitoramento de mudanças no sistema de arquivos.
@@ -537,7 +531,7 @@ class ToolDiscovery:
 
         self._observer.start()
         logger.info("Sistema de monitoramento de arquivos iniciado")
-    
+
     def stop_watching(self) -> None:
         """
         Para o monitoramento de mudanças no sistema de arquivos.
@@ -559,7 +553,7 @@ class ToolDiscovery:
             callback: Função a ser chamada
         """
         self._refresh_callbacks.append(callback)
-    
+
     def _on_file_change(self, file_path: str) -> None:
         """
         Callback chamado quando um arquivo é modificado.
@@ -567,7 +561,7 @@ class ToolDiscovery:
         Args:
             file_path: Caminho do arquivo modificado
         """
-        if file_path.endswith('.py') and not os.path.basename(file_path).startswith('__'):
+        if file_path.endswith(".py") and not os.path.basename(file_path).startswith("__"):
             logger.info("Arquivo modificado detectado: %s", file_path)
 
             # Aguarda um pouco para evitar múltiplas atualizações
@@ -587,6 +581,7 @@ class ToolDiscovery:
 
 
 if WATCHDOG_AVAILABLE:
+
     class ToolChangeHandler(FileSystemEventHandler):
         """Handler para eventos de mudança no sistema de arquivos."""
 
@@ -608,7 +603,7 @@ if WATCHDOG_AVAILABLE:
             Args:
                 event: Evento de modificação
             """
-            if not event.is_directory and event.src_path.endswith('.py'):
+            if not event.is_directory and event.src_path.endswith(".py"):
                 # Evita múltiplas chamadas para o mesmo arquivo
                 now = time.time()
                 last_mod = self._last_modified.get(event.src_path, 0)
@@ -616,9 +611,12 @@ if WATCHDOG_AVAILABLE:
                 if now - last_mod > 2:  # Aguarda 2 segundos entre modificações
                     self._last_modified[event.src_path] = now
                     self.callback(event.src_path)
+
 else:
+
     class ToolChangeHandler:
         """Handler stub quando watchdog não está disponível."""
+
         def __init__(self, callback: Callable[[str], None]):
             self.callback = callback
 

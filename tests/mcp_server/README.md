@@ -264,13 +264,13 @@ def test_tool_execution_with_timeout(self, executor, mock_registry):
     def slow_function():
         time.sleep(10)
         return "never reached"
-    
+
     mock_registry.get_tool_function.return_value = slow_function
     config = ExecutionConfig(timeout_seconds=0.1)
-    
+
     # Act
     result = executor.execute_tool("slow_tool", {}, config)
-    
+
     # Assert
     assert result.status == ExecutionStatus.TIMEOUT
     assert "timeout" in result.error_message.lower()

@@ -19,6 +19,7 @@ import uuid
 
 class EntityType(Enum):
     """Tipos de entidades que podem ser rastreadas na conversa."""
+
     FILE = "file"
     PROJECT = "project"
     TOOL = "tool"
@@ -29,15 +30,17 @@ class EntityType(Enum):
 
 class ResolutionType(Enum):
     """Tipos de resolução de referências."""
-    PRONOUN = "pronoun"           # "ele", "isso", "aquilo"
-    REFERENCE = "reference"       # "o arquivo anterior", "aquele projeto"
-    IMPLICIT = "implicit"         # "também", "além disso"
+
+    PRONOUN = "pronoun"  # "ele", "isso", "aquilo"
+    REFERENCE = "reference"  # "o arquivo anterior", "aquele projeto"
+    IMPLICIT = "implicit"  # "também", "além disso"
     DEMONSTRATIVE = "demonstrative"  # "esse", "aquele"
 
 
 @dataclass
 class Entity:
     """Representa uma entidade mencionada na conversa."""
+
     name: str
     type: EntityType
     first_mentioned: datetime
@@ -61,20 +64,21 @@ class Entity:
     def to_dict(self) -> Dict[str, Any]:
         """Converte entidade para dicionário."""
         return {
-            'name': self.name,
-            'type': self.type.value,
-            'first_mentioned': self.first_mentioned.isoformat(),
-            'last_mentioned': self.last_mentioned.isoformat(),
-            'mention_count': self.mention_count,
-            'aliases': self.aliases,
-            'context_info': self.context_info,
-            'relevance_score': self.relevance_score
+            "name": self.name,
+            "type": self.type.value,
+            "first_mentioned": self.first_mentioned.isoformat(),
+            "last_mentioned": self.last_mentioned.isoformat(),
+            "mention_count": self.mention_count,
+            "aliases": self.aliases,
+            "context_info": self.context_info,
+            "relevance_score": self.relevance_score,
         }
 
 
 @dataclass
 class HistoryEntry:
     """Entrada individual no histórico de conversa."""
+
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
     timestamp: datetime = field(default_factory=datetime.now)
     role: str = "user"  # 'user' | 'agent'
@@ -95,28 +99,29 @@ class HistoryEntry:
         if entity not in self.entities:
             self.entities.append(entity)
 
-    def calculate_importance(self, context: Optional['ConversationContext'] = None) -> float:
+    def calculate_importance(self, context: Optional["ConversationContext"] = None) -> float:
         """Delegate importance calculation to strategy."""
         return ImportanceCalculationStrategy.calculate(self, context)
 
     def to_dict(self) -> Dict[str, Any]:
         """Converte entrada para dicionário."""
         return {
-            'id': self.id,
-            'timestamp': self.timestamp.isoformat(),
-            'role': self.role,
-            'content': self.content,
-            'metadata': self.metadata,
-            'entities': [entity.to_dict() for entity in self.entities],
-            'importance_score': self.importance_score,
-            'session_id': self.session_id,
-            'tokens_estimated': self.tokens_estimated
+            "id": self.id,
+            "timestamp": self.timestamp.isoformat(),
+            "role": self.role,
+            "content": self.content,
+            "metadata": self.metadata,
+            "entities": [entity.to_dict() for entity in self.entities],
+            "importance_score": self.importance_score,
+            "session_id": self.session_id,
+            "tokens_estimated": self.tokens_estimated,
         }
 
 
 @dataclass
 class Resolution:
     """Representa uma resolução de referência."""
+
     original_phrase: str
     resolved_phrase: str
     entity: Optional[Entity]
@@ -132,6 +137,7 @@ class Resolution:
 @dataclass
 class ResolvedText:
     """Texto com referências resolvidas."""
+
     original_text: str
     resolved_text: str
     resolutions: List[Resolution] = field(default_factory=list)
@@ -155,6 +161,7 @@ class ResolvedText:
 @dataclass
 class ConversationContext:
     """Contexto completo de uma conversa."""
+
     session_id: str
     recent_history: List[HistoryEntry] = field(default_factory=list)
     current_entities: List[Entity] = field(default_factory=list)
@@ -226,7 +233,7 @@ class ConversationContext:
             entity_names = [e.name for e in relevant_entities[:3]]
             summary_parts.append(f"Contexto atual: {', '.join(entity_names)}")
         if self.active_files:
-            files_str = ', '.join(self.active_files[:3])
+            files_str = ", ".join(self.active_files[:3])
             if len(self.active_files) > 3:
                 files_str += f" (e mais {len(self.active_files) - 3})"
             summary_parts.append(f"Arquivos: {files_str}")
@@ -237,20 +244,21 @@ class ConversationContext:
     def to_dict(self) -> Dict[str, Any]:
         """Converte contexto para dicionário."""
         return {
-            'session_id': self.session_id,
-            'recent_history': [entry.to_dict() for entry in self.recent_history],
-            'current_entities': [entity.to_dict() for entity in self.current_entities],
-            'active_files': self.active_files,
-            'conversation_summary': self.conversation_summary,
-            'total_interactions': self.total_interactions,
-            'created_at': self.created_at.isoformat(),
-            'last_activity': self.last_activity.isoformat()
+            "session_id": self.session_id,
+            "recent_history": [entry.to_dict() for entry in self.recent_history],
+            "current_entities": [entity.to_dict() for entity in self.current_entities],
+            "active_files": self.active_files,
+            "conversation_summary": self.conversation_summary,
+            "total_interactions": self.total_interactions,
+            "created_at": self.created_at.isoformat(),
+            "last_activity": self.last_activity.isoformat(),
         }
 
 
 @dataclass
 class HistorySummary:
     """Resumo de um segmento do histórico."""
+
     original_entries: List[HistoryEntry]
     summary_text: str
     preserved_entities: List[Entity]
@@ -271,6 +279,7 @@ class HistorySummary:
 @dataclass
 class OptimizationPlan:
     """Plano para otimização do histórico."""
+
     keep_recent: int
     summarize_older: bool
     preserve_entities: bool
@@ -281,7 +290,10 @@ class OptimizationPlan:
         """Determina se uma entrada deve ser preservada."""
         if entry.importance_score >= 0.8:
             return True
-        if any(keyword in entry.content.lower() for keyword in ['executando ferramenta', 'resultado:', 'erro:']):
+        if any(
+            keyword in entry.content.lower()
+            for keyword in ["executando ferramenta", "resultado:", "erro:"]
+        ):
             return True
         return False
 
@@ -289,6 +301,7 @@ class OptimizationPlan:
 @dataclass
 class ConversationConfig:
     """Configuração do sistema conversacional."""
+
     max_history_entries: int = 50
     token_limit: int = 8000
     summarize_after_interactions: int = 20
@@ -302,30 +315,31 @@ class ConversationConfig:
     importance_decay_hours: float = 24.0
 
     @classmethod
-    def from_dict(cls, config_dict: Dict[str, Any]) -> 'ConversationConfig':
+    def from_dict(cls, config_dict: Dict[str, Any]) -> "ConversationConfig":
         """Cria configuração a partir de dicionário."""
         return cls(**{k: v for k, v in config_dict.items() if hasattr(cls, k)})
 
     def to_dict(self) -> Dict[str, Any]:
         """Converte configuração para dicionário."""
         return {
-            'max_history_entries': self.max_history_entries,
-            'token_limit': self.token_limit,
-            'summarize_after_interactions': self.summarize_after_interactions,
-            'summary_compression_ratio': self.summary_compression_ratio,
-            'enable_reference_resolution': self.enable_reference_resolution,
-            'entity_tracking_enabled': self.entity_tracking_enabled,
-            'auto_optimize_history': self.auto_optimize_history,
-            'preserve_recent_count': self.preserve_recent_count,
-            'min_entity_relevance': self.min_entity_relevance,
-            'min_resolution_confidence': self.min_resolution_confidence,
-            'importance_decay_hours': self.importance_decay_hours,
+            "max_history_entries": self.max_history_entries,
+            "token_limit": self.token_limit,
+            "summarize_after_interactions": self.summarize_after_interactions,
+            "summary_compression_ratio": self.summary_compression_ratio,
+            "enable_reference_resolution": self.enable_reference_resolution,
+            "entity_tracking_enabled": self.entity_tracking_enabled,
+            "auto_optimize_history": self.auto_optimize_history,
+            "preserve_recent_count": self.preserve_recent_count,
+            "min_entity_relevance": self.min_entity_relevance,
+            "min_resolution_confidence": self.min_resolution_confidence,
+            "importance_decay_hours": self.importance_decay_hours,
         }
 
 
 @dataclass
 class OptimizationResult:
     """Resultado de uma otimização do histórico."""
+
     entries_before: int
     entries_after: int
     tokens_before: int
@@ -356,6 +370,7 @@ class OptimizationResult:
             f"{self.tokens_before} → {self.tokens_after} tokens "
             f"({self.space_saved_percent:.1f}% redução) em {self.optimization_time:.2f}s"
         )
+
 
 # Type aliases
 ConversationSession = Dict[str, ConversationContext]

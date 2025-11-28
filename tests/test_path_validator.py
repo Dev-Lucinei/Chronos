@@ -8,7 +8,7 @@ from src.agent_tools.script_testing import (
     PathValidator,
     PathValidationResult,
     PathReference,
-    PathIssue
+    PathIssue,
 )
 
 
@@ -22,7 +22,8 @@ def path_validator():
 def temp_test_file(tmp_path):
     """Fixture que cria um arquivo de teste temporário."""
     test_file = tmp_path / "test_script.py"
-    test_file.write_text("""
+    test_file.write_text(
+        """
 import os
 from pathlib import Path
 
@@ -47,7 +48,9 @@ mixed_path = "data/files\\\\test.txt"
 
 # String normal (não é path)
 message = "Hello, World!"
-""", encoding='utf-8')
+""",
+        encoding="utf-8",
+    )
     return test_file
 
 
@@ -100,10 +103,7 @@ def test_detect_portability_issues(path_validator, temp_test_file):
     result = path_validator.validate_paths(temp_test_file)
 
     # Deve detectar problemas de portabilidade
-    portability_issues = [
-        issue for issue in result.issues
-        if issue.issue_type == "portability"
-    ]
+    portability_issues = [issue for issue in result.issues if issue.issue_type == "portability"]
     assert len(portability_issues) > 0
 
 
@@ -118,7 +118,8 @@ def test_detect_inconsistent_separators(path_validator, temp_test_file):
 def test_extract_from_function_calls(path_validator, tmp_path):
     """Testa extração de paths de chamadas de função."""
     test_file = tmp_path / "test_functions.py"
-    test_file.write_text("""
+    test_file.write_text(
+        """
 import os
 from pathlib import Path
 
@@ -128,13 +129,16 @@ with open("file1.txt") as f:
 
 Path("file2.txt").exists()
 os.path.exists("file3.txt")
-""", encoding='utf-8')
+""",
+        encoding="utf-8",
+    )
 
     result = path_validator.validate_paths(test_file)
 
     # Deve ter detectado paths em chamadas de função
     function_refs = [
-        ref for ref in result.path_references
+        ref
+        for ref in result.path_references
         if "open()" in ref.context or "Path()" in ref.context or "exists()" in ref.context
     ]
     assert len(function_refs) >= 2
@@ -146,9 +150,12 @@ def test_validate_multiple_scripts(path_validator, tmp_path):
     files = []
     for i in range(3):
         test_file = tmp_path / f"test_{i}.py"
-        test_file.write_text(f"""
+        test_file.write_text(
+            f"""
 path = "file_{i}.txt"
-""", encoding='utf-8')
+""",
+            encoding="utf-8",
+        )
         files.append(test_file)
 
     results = path_validator.validate_multiple(files)
@@ -161,16 +168,22 @@ def test_get_scripts_with_issues(path_validator, tmp_path):
     """Testa filtragem de scripts com problemas."""
     # Criar arquivo com problemas
     file_with_issues = tmp_path / "with_issues.py"
-    file_with_issues.write_text("""
+    file_with_issues.write_text(
+        """
 path = "/absolute/path/file.txt"
-""", encoding='utf-8')
+""",
+        encoding="utf-8",
+    )
 
     # Criar arquivo sem problemas (path existente)
     file_without_issues = tmp_path / "without_issues.py"
-    file_without_issues.write_text("""
+    file_without_issues.write_text(
+        """
 # Sem paths
 x = 42
-""", encoding='utf-8')
+""",
+        encoding="utf-8",
+    )
 
     results = path_validator.validate_multiple([file_with_issues, file_without_issues])
     scripts_with_issues = path_validator.get_scripts_with_issues(results)
@@ -216,10 +229,7 @@ def test_is_absolute_path(path_validator):
 def test_path_reference_str(path_validator):
     """Testa representação string de PathReference."""
     ref = PathReference(
-        path_string="/etc/config.json",
-        line_number=10,
-        is_absolute=True,
-        context="open()"
+        path_string="/etc/config.json", line_number=10, is_absolute=True, context="open()"
     )
 
     str_repr = str(ref)
@@ -232,17 +242,14 @@ def test_path_reference_str(path_validator):
 def test_path_issue_str(path_validator):
     """Testa representação string de PathIssue."""
     ref = PathReference(
-        path_string="/etc/config.json",
-        line_number=10,
-        is_absolute=True,
-        context="open()"
+        path_string="/etc/config.json", line_number=10, is_absolute=True, context="open()"
     )
 
     issue = PathIssue(
         issue_type="portability",
         path_reference=ref,
         description="Path absoluto detectado",
-        suggestion="Usar path relativo"
+        suggestion="Usar path relativo",
     )
 
     str_repr = str(issue)
@@ -265,10 +272,13 @@ def test_syntax_error_handling(path_validator, tmp_path):
     """Testa tratamento de erro de sintaxe."""
     # Criar arquivo com erro de sintaxe
     bad_file = tmp_path / "bad_syntax.py"
-    bad_file.write_text("""
+    bad_file.write_text(
+        """
 def broken(
     # Sintaxe inválida
-""", encoding='utf-8')
+""",
+        encoding="utf-8",
+    )
 
     # Deve usar regex como fallback
     result = path_validator.validate_paths(bad_file)

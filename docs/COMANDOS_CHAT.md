@@ -54,7 +54,7 @@ Implemente API de usuários do zero
 ### **Básicas (6):**
 - Análise de qualidade
 - Criar plano
-- Gerar documentação  
+- Gerar documentação
 - Criar requisitos
 - Esqueleto de teste
 - Propor arquitetura

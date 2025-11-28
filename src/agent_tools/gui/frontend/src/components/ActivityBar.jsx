@@ -4,7 +4,7 @@ import './ActivityBar.css';
 const ActivityBar = ({ activeView, onViewSelect, onChatToggle, isChatOpen }) => {
   return (
     <div className="activity-bar">
-      <div 
+      <div
         className={`activity-item ${activeView === 'explorer' ? 'active' : ''}`}
         onClick={() => onViewSelect('explorer')}
         title="Explorer"
@@ -16,7 +16,7 @@ const ActivityBar = ({ activeView, onViewSelect, onChatToggle, isChatOpen }) => 
           </svg>
         </div>
       </div>
-      <div 
+      <div
         className={`activity-item ${activeView === 'search' ? 'active' : ''}`}
         onClick={() => onViewSelect('search')}
         title="Search"
@@ -28,7 +28,7 @@ const ActivityBar = ({ activeView, onViewSelect, onChatToggle, isChatOpen }) => 
           </svg>
         </div>
       </div>
-      <div 
+      <div
         className={`activity-item ${activeView === 'tools' ? 'active' : ''}`}
         onClick={() => onViewSelect('tools')}
         title="Tools"
@@ -43,7 +43,7 @@ const ActivityBar = ({ activeView, onViewSelect, onChatToggle, isChatOpen }) => 
           </svg>
         </div>
       </div>
-      <div 
+      <div
         className={`activity-item ${activeView === 'performance' ? 'active' : ''}`}
         onClick={() => onViewSelect('performance')}
         title="Performance"
@@ -58,7 +58,7 @@ const ActivityBar = ({ activeView, onViewSelect, onChatToggle, isChatOpen }) => 
         </div>
       </div>
       <div className="spacer" />
-      <div 
+      <div
         className={`activity-item ${activeView === 'chat' ? 'active' : ''}`}
         onClick={() => onViewSelect('chat')}
         title="AI Chat"
@@ -70,7 +70,7 @@ const ActivityBar = ({ activeView, onViewSelect, onChatToggle, isChatOpen }) => 
           </svg>
         </div>
       </div>
-      <div 
+      <div
         className={`activity-item ${activeView === 'settings' ? 'active' : ''}`}
         onClick={() => onViewSelect('settings')}
         title="Settings"

@@ -21,7 +21,7 @@ Write-Host "`nCriando nova estrutura de diretorios..." -ForegroundColor Cyan
 # Criar estrutura de diretórios
 $directories = @(
     "src/agent_tools/core",
-    "src/agent_tools/tools", 
+    "src/agent_tools/tools",
     "src/agent_tools/methodology",
     "src/agent_tools/optimization",
     "src/agent_tools/api",
@@ -66,7 +66,7 @@ Write-Host "`nMovendo ferramentas..." -ForegroundColor Cyan
 # Mover ferramentas
 $toolFiles = @(
     "architecture_tool.py",
-    "chat_tool.py", 
+    "chat_tool.py",
     "context_tool.py",
     "docs_tool.py",
     "planning_tool.py",
@@ -78,7 +78,7 @@ $toolFiles = @(
 foreach ($tool in $toolFiles) {
     $source = "agent_tools/$tool"
     $dest = "src/agent_tools/tools/$tool"
-    
+
     if (Test-Path $source) {
         if (-not $DryRun) {
             Copy-Item $source $dest -Force
@@ -185,7 +185,7 @@ Write-Host "`nCriando arquivos __init__.py..." -ForegroundColor Cyan
 # Criar arquivos __init__.py
 $initFiles = @(
     "src/agent_tools/__init__.py",
-    "src/agent_tools/core/__init__.py", 
+    "src/agent_tools/core/__init__.py",
     "src/agent_tools/tools/__init__.py",
     "src/agent_tools/methodology/__init__.py",
     "src/agent_tools/optimization/__init__.py",

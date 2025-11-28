@@ -11,6 +11,7 @@ import uuid
 
 class EntityType(Enum):
     """Tipos de entidades que podem ser rastreadas na conversa."""
+
     FILE = "file"
     PROJECT = "project"
     TOOL = "tool"
@@ -21,15 +22,17 @@ class EntityType(Enum):
 
 class ResolutionType(Enum):
     """Tipos de resolução de referências."""
-    PRONOUN = "pronoun"           # "ele", "isso", "aquilo"
-    REFERENCE = "reference"       # "o arquivo anterior", "aquele projeto"
-    IMPLICIT = "implicit"         # "também", "além disso"
+
+    PRONOUN = "pronoun"  # "ele", "isso", "aquilo"
+    REFERENCE = "reference"  # "o arquivo anterior", "aquele projeto"
+    IMPLICIT = "implicit"  # "também", "além disso"
     DEMONSTRATIVE = "demonstrative"  # "esse", "aquele"
 
 
 @dataclass
 class Entity:
     """Representa uma entidade mencionada na conversa."""
+
     name: str
     type: EntityType
     first_mentioned: datetime
@@ -38,26 +41,26 @@ class Entity:
     aliases: List[str] = field(default_factory=list)
     context_info: Dict[str, Any] = field(default_factory=dict)
     relevance_score: float = 1.0
-    
+
     def update_mention(self, alias: Optional[str] = None) -> None:
         """Atualiza informações de menção da entidade."""
         self.last_mentioned = datetime.now()
         self.mention_count += 1
-        
+
         if alias and alias not in self.aliases:
             self.aliases.append(alias)
-    
+
     def calculate_relevance(self) -> float:
         """Calcula score de relevância baseado em recência e frequência."""
         now = datetime.now()
         time_diff = (now - self.last_mentioned).total_seconds()
-        
+
         # Score baseado em recência (decai exponencialmente)
         recency_score = max(0.1, 1.0 / (1 + time_diff / 3600))  # 1 hora = fator 2
-        
+
         # Score baseado em frequência (logarítmico)
         frequency_score = min(2.0, 1.0 + (self.mention_count - 1) * 0.1)
-        
+
         self.relevance_score = recency_score * frequency_score
         return self.relevance_score
 
@@ -65,6 +68,7 @@ class Entity:
 @dataclass
 class HistoryEntry:
     """Entrada individual no histórico de conversa."""
+
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
     timestamp: datetime = field(default_factory=datetime.now)
     role: str = "user"  # 'user' | 'agent'
@@ -74,41 +78,43 @@ class HistoryEntry:
     importance_score: float = 0.5
     session_id: str = ""
     tokens_estimated: int = 0
-    
+
     def __post_init__(self):
         """Calcula estimativa de tokens após inicialização."""
         if not self.tokens_estimated:
             self.tokens_estimated = len(self.content) // 4  # Aproximação: 4 chars = 1 token
-    
+
     def add_entity(self, entity: Entity) -> None:
         """Adiciona uma entidade à entrada."""
         if entity not in self.entities:
             self.entities.append(entity)
-    
-    def calculate_importance(self, context: Optional['ConversationContext'] = None) -> float:
+
+    def calculate_importance(self, context: Optional["ConversationContext"] = None) -> float:
         """Calcula score de importância da entrada."""
         score = 0.5  # Score base
-        
+
         # Boost para comandos e execuções de ferramentas
-        if any(keyword in self.content.lower() for keyword in 
-               ['executando', 'ferramenta', 'comando', 'resultado']):
+        if any(
+            keyword in self.content.lower()
+            for keyword in ["executando", "ferramenta", "comando", "resultado"]
+        ):
             score += 0.3
-        
+
         # Boost para menções de entidades importantes
         if self.entities:
             entity_boost = min(0.2, len(self.entities) * 0.05)
             score += entity_boost
-        
+
         # Boost para interações recentes
         if context:
             time_diff = (datetime.now() - self.timestamp).total_seconds()
             if time_diff < 300:  # Últimos 5 minutos
                 score += 0.2
-        
+
         # Penalidade para entradas muito curtas
         if len(self.content) < 20:
             score -= 0.1
-        
+
         self.importance_score = max(0.1, min(1.0, score))
         return self.importance_score
 
@@ -116,13 +122,14 @@ class HistoryEntry:
 @dataclass
 class Resolution:
     """Representa uma resolução de referência."""
+
     original_phrase: str
     resolved_phrase: str
     entity: Optional[Entity]
     confidence: float
     resolution_type: ResolutionType
     context_used: str = ""
-    
+
     def is_confident(self) -> bool:
         """Verifica se a resolução tem confiança suficiente."""
         return self.confidence >= 0.7
@@ -131,21 +138,22 @@ class Resolution:
 @dataclass
 class ResolvedText:
     """Texto com referências resolvidas."""
+
     original_text: str
     resolved_text: str
     resolutions: List[Resolution] = field(default_factory=list)
     confidence_score: float = 1.0
-    
+
     def __post_init__(self):
         """Calcula score de confiança geral."""
         if self.resolutions:
             total_confidence = sum(r.confidence for r in self.resolutions)
             self.confidence_score = total_confidence / len(self.resolutions)
-    
+
     def has_resolutions(self) -> bool:
         """Verifica se há resoluções aplicadas."""
         return len(self.resolutions) > 0
-    
+
     def get_confident_resolutions(self) -> List[Resolution]:
         """Retorna apenas resoluções com alta confiança."""
         return [r for r in self.resolutions if r.is_confident()]
@@ -154,6 +162,7 @@ class ResolvedText:
 @dataclass
 class ConversationContext:
     """Contexto completo de uma conversa."""
+
     session_id: str
     recent_history: List[HistoryEntry] = field(default_factory=list)
     current_entities: List[Entity] = field(default_factory=list)
@@ -162,22 +171,22 @@ class ConversationContext:
     total_interactions: int = 0
     created_at: datetime = field(default_factory=datetime.now)
     last_activity: datetime = field(default_factory=datetime.now)
-    
+
     def update_activity(self) -> None:
         """Atualiza timestamp da última atividade."""
         self.last_activity = datetime.now()
-    
+
     def add_entry(self, entry: HistoryEntry) -> None:
         """Adiciona entrada ao histórico recente."""
         entry.session_id = self.session_id
         self.recent_history.append(entry)
         self.total_interactions += 1
         self.update_activity()
-        
+
         # Atualizar entidades
         for entity in entry.entities:
             self.update_entity(entity)
-    
+
     def update_entity(self, entity: Entity) -> None:
         """Atualiza ou adiciona entidade ao contexto."""
         existing = self.find_entity(entity.name, entity.type)
@@ -185,7 +194,7 @@ class ConversationContext:
             existing.update_mention()
         else:
             self.current_entities.append(entity)
-    
+
     def find_entity(self, name: str, entity_type: EntityType) -> Optional[Entity]:
         """Encontra entidade por nome e tipo."""
         for entity in self.current_entities:
@@ -194,69 +203,68 @@ class ConversationContext:
             if name in entity.aliases:
                 return entity
         return None
-    
+
     def get_recent_entities(self, limit: int = 5) -> List[Entity]:
         """Retorna entidades mais recentemente mencionadas."""
         sorted_entities = sorted(
-            self.current_entities,
-            key=lambda e: e.last_mentioned,
-            reverse=True
+            self.current_entities, key=lambda e: e.last_mentioned, reverse=True
         )
         return sorted_entities[:limit]
-    
+
     def get_relevant_entities(self, threshold: float = 0.5) -> List[Entity]:
         """Retorna entidades com relevância acima do threshold."""
         relevant = []
         for entity in self.current_entities:
             if entity.calculate_relevance() >= threshold:
                 relevant.append(entity)
-        
+
         return sorted(relevant, key=lambda e: e.relevance_score, reverse=True)
-    
+
     def estimate_total_tokens(self) -> int:
         """Estima total de tokens no histórico."""
         return sum(entry.tokens_estimated for entry in self.recent_history)
-    
+
     def get_context_summary(self) -> str:
         """Gera resumo do contexto atual."""
         if not self.recent_history:
             return "Nenhuma conversa iniciada."
-        
+
         summary_parts = []
-        
+
         # Informações básicas
         summary_parts.append(f"Sessão com {self.total_interactions} interações")
-        
+
         # Entidades ativas
         relevant_entities = self.get_relevant_entities()
         if relevant_entities:
             entity_names = [e.name for e in relevant_entities[:3]]
             summary_parts.append(f"Contexto atual: {', '.join(entity_names)}")
-        
+
         # Arquivos ativos
         if self.active_files:
-            files_str = ', '.join(self.active_files[:3])
+            files_str = ", ".join(self.active_files[:3])
             if len(self.active_files) > 3:
                 files_str += f" (e mais {len(self.active_files) - 3})"
             summary_parts.append(f"Arquivos: {files_str}")
-        
+
         # Resumo da conversa se disponível
         if self.conversation_summary:
             summary_parts.append(f"Resumo: {self.conversation_summary[:100]}...")
-        
+
         return " | ".join(summary_parts)
 
 
 @dataclass
 class HistorySummary:
     """Resumo de um segmento do histórico."""
+
     original_entries: List[HistoryEntry]
     summary_text: str
     preserved_entities: List[Entity]
     compression_ratio: float
     created_at: datetime = field(default_factory=datetime.now)
     metadata: Dict[str, Any] = field(default_factory=dict)
-    
+
     def __post_init__(self):
         """Calcula ratio de compressão."""
         if self.original_entries:
@@ -270,75 +278,80 @@ class HistorySummary:
 @dataclass
 class OptimizationPlan:
     """Plano para otimização do histórico."""
+
     keep_recent: int
     summarize_older: bool
     preserve_entities: bool
     target_token_count: int
     compression_strategy: str = "intelligent"  # 'intelligent' | 'aggressive' | 'conservative'
-    
+
     def should_preserve_entry(self, entry: HistoryEntry) -> bool:
         """Determina se uma entrada deve ser preservada."""
         # Sempre preservar entradas com alta importância
         if entry.importance_score >= 0.8:
             return True
-        
+
         # Preservar comandos e resultados importantes
-        if any(keyword in entry.content.lower() for keyword in 
-               ['executando ferramenta', 'resultado:', 'erro:']):
+        if any(
+            keyword in entry.content.lower()
+            for keyword in ["executando ferramenta", "resultado:", "erro:"]
+        ):
             return True
-        
+
         return False
 
 
 @dataclass
 class ConversationConfig:
     """Configuração do sistema conversacional."""
+
     # Limites de histórico
     max_history_entries: int = 50
     token_limit: int = 8000
-    
+
     # Sumarização
     summarize_after_interactions: int = 20
     summary_compression_ratio: float = 0.4
-    
+
     # Resolução de referências
     enable_reference_resolution: bool = True
     entity_tracking_enabled: bool = True
-    
+
     # Otimização
     auto_optimize_history: bool = True
     preserve_recent_count: int = 10
-    
+
     # Scores e thresholds
     min_entity_relevance: float = 0.3
     min_resolution_confidence: float = 0.7
     importance_decay_hours: float = 24.0
-    
+
     @classmethod
-    def from_dict(cls, config_dict: Dict[str, Any]) -> 'ConversationConfig':
+    def from_dict(cls, config_dict: Dict[str, Any]) -> "ConversationConfig":
         """Cria configuração a partir de dicionário."""
         return cls(**{k: v for k, v in config_dict.items() if hasattr(cls, k)})
-    
+
     def to_dict(self) -> Dict[str, Any]:
         """Converte configuração para dicionário."""
         return {
-            'max_history_entries': self.max_history_entries,
-            'token_limit': self.token_limit,
-            'summarize_after_interactions': self.summarize_after_interactions,
-            'summary_compression_ratio': self.summary_compression_ratio,
-            'enable_reference_resolution': self.enable_reference_resolution,
-            'entity_tracking_enabled': self.entity_tracking_enabled,
-            'auto_optimize_history': self.auto_optimize_history,
-            'preserve_recent_count': self.preserve_recent_count,
-            'min_entity_relevance': self.min_entity_relevance,
-            'min_resolution_confidence': self.min_resolution_confidence,
-            'importance_decay_hours': self.importance_decay_hours
+            "max_history_entries": self.max_history_entries,
+            "token_limit": self.token_limit,
+            "summarize_after_interactions": self.summarize_after_interactions,
+            "summary_compression_ratio": self.summary_compression_ratio,
+            "enable_reference_resolution": self.enable_reference_resolution,
+            "entity_tracking_enabled": self.entity_tracking_enabled,
+            "auto_optimize_history": self.auto_optimize_history,
+            "preserve_recent_count": self.preserve_recent_count,
+            "min_entity_relevance": self.min_entity_relevance,
+            "min_resolution_confidence": self.min_resolution_confidence,
+            "importance_decay_hours": self.importance_decay_hours,
         }
 
 
 @dataclass
 class OptimizationResult:
     """Resultado de uma otimização do histórico."""
+
     entries_before: int
     entries_after: int
     tokens_before: int
@@ -347,21 +360,21 @@ class OptimizationResult:
     entities_preserved: int
     optimization_time: float
     strategy_used: str
-    
+
     @property
     def compression_ratio(self) -> float:
         """Calcula ratio de compressão de tokens."""
         if self.tokens_before == 0:
             return 1.0
         return self.tokens_after / self.tokens_before
-    
+
     @property
     def space_saved_percent(self) -> float:
         """Calcula percentual de espaço economizado."""
         if self.tokens_before == 0:
             return 0.0
         return (1 - self.compression_ratio) * 100
-    
+
     def get_summary(self) -> str:
         """Gera resumo da otimização."""
         return (

@@ -28,6 +28,7 @@ class CorrectionAction:
         confidence: Nível de confiança da correção (0.0 a 1.0)
         applied: Se a correção foi aplicada
     """
+
     type: str
     description: str
     file_path: Path
@@ -40,9 +41,11 @@ class CorrectionAction:
     def __str__(self) -> str:
         """Retorna representação legível da ação."""
         status = "✓ Aplicada" if self.applied else "○ Pendente"
-        return (f"{status} [{self.type}] {self.file_path.name}:{self.line_number}\n"
-                f"  {self.description}\n"
-                f"  Confiança: {self.confidence:.0%}")
+        return (
+            f"{status} [{self.type}] {self.file_path.name}:{self.line_number}\n"
+            f"  {self.description}\n"
+            f"  Confiança: {self.confidence:.0%}"
+        )
 
 
 @dataclass
@@ -59,6 +62,7 @@ class ImportCorrectionResult:
         backup_created: Se um backup foi criado
         syntax_valid_after: Se a sintaxe permanece válida após correções
     """
+
     path: Path
     corrections: List[CorrectionAction]
     unused_imports_removed: int = 0
@@ -75,7 +79,9 @@ class ImportCorrectionResult:
         result += f"  Imports faltantes adicionados: {self.missing_imports_added}\n"
         result += f"  Imports organizados: {'Sim' if self.imports_organized else 'Não'}\n"
         result += f"  Backup criado: {'Sim' if self.backup_created else 'Não'}\n"
-        result += f"  Sintaxe válida após correções: {'Sim' if self.syntax_valid_after else 'Não'}\n"
+        result += (
+            f"  Sintaxe válida após correções: {'Sim' if self.syntax_valid_after else 'Não'}\n"
+        )
 
         if self.corrections:
             result += f"\nCorreções aplicadas ({len(self.corrections)}):\n"
@@ -127,7 +133,7 @@ class AutoCorrector:
             backup_created = self._create_backup(path)
 
         # Ler código fonte
-        with open(path, 'r', encoding='utf-8') as f:
+        with open(path, "r", encoding="utf-8") as f:
             original_code = f.read()
 
         # Lista de correções
@@ -150,8 +156,7 @@ class AutoCorrector:
         for correction in unused_imports:
             if correction.confidence >= 0.8:
                 corrected_code = corrected_code.replace(
-                    correction.original_code,
-                    correction.corrected_code
+                    correction.original_code, correction.corrected_code
                 )
                 correction.applied = True
                 unused_removed += 1
@@ -159,10 +164,7 @@ class AutoCorrector:
         # Adicionar imports faltantes
         for correction in missing_imports:
             if correction.confidence >= 0.8:
-                corrected_code = self._add_import_to_code(
-                    corrected_code,
-                    correction.corrected_code
-                )
+                corrected_code = self._add_import_to_code(corrected_code, correction.corrected_code)
                 correction.applied = True
                 missing_added += 1
 
@@ -176,7 +178,7 @@ class AutoCorrector:
             imports_organized = True
 
         # 5. Escrever código corrigido
-        with open(path, 'w', encoding='utf-8') as f:
+        with open(path, "w", encoding="utf-8") as f:
             f.write(corrected_code)
 
         # 6. Validar sintaxe após correções
@@ -189,7 +191,7 @@ class AutoCorrector:
             missing_imports_added=missing_added,
             imports_organized=imports_organized,
             backup_created=backup_created,
-            syntax_valid_after=syntax_valid
+            syntax_valid_after=syntax_valid,
         )
 
     def _find_unused_imports(self, script_path: Path, source_code: str) -> List[CorrectionAction]:
@@ -226,22 +228,24 @@ class AutoCorrector:
             if isinstance(imp_stmt, ast.Import):
                 # import module [as alias]
                 for alias in imp_stmt.names:
-                    name_to_check = alias.asname if alias.asname else alias.name.split('.')[0]
+                    name_to_check = alias.asname if alias.asname else alias.name.split(".")[0]
 
                     if name_to_check not in used_names:
-                        corrections.append(CorrectionAction(
-                            type='REMOVE_IMPORT',
-                            description=f"Remover import não utilizado: {alias.name}",
-                            file_path=script_path,
-                            line_number=line_num,
-                            original_code=line_text,
-                            corrected_code='',
-                            confidence=0.95
-                        ))
+                        corrections.append(
+                            CorrectionAction(
+                                type="REMOVE_IMPORT",
+                                description=f"Remover import não utilizado: {alias.name}",
+                                file_path=script_path,
+                                line_number=line_num,
+                                original_code=line_text,
+                                corrected_code="",
+                                confidence=0.95,
+                            )
+                        )
 
             elif isinstance(imp_stmt, ast.ImportFrom):
                 # from module import name [as alias]
-                if imp_stmt.names[0].name == '*':
+                if imp_stmt.names[0].name == "*":
                     # from module import * - não remover (pode ser usado)
                     continue
 
@@ -254,15 +258,17 @@ class AutoCorrector:
 
                 if unused_names and len(unused_names) == len(imp_stmt.names):
                     # Todos os nomes não são usados - remover linha inteira
-                    corrections.append(CorrectionAction(
-                        type='REMOVE_IMPORT',
-                        description=f"Remover import não utilizado: from {imp_stmt.module} import {', '.join(unused_names)}",
-                        file_path=script_path,
-                        line_number=line_num,
-                        original_code=line_text,
-                        corrected_code='',
-                        confidence=0.95
-                    ))
+                    corrections.append(
+                        CorrectionAction(
+                            type="REMOVE_IMPORT",
+                            description=f"Remover import não utilizado: from {imp_stmt.module} import {', '.join(unused_names)}",
+                            file_path=script_path,
+                            line_number=line_num,
+                            original_code=line_text,
+                            corrected_code="",
+                            confidence=0.95,
+                        )
+                    )
 
         return corrections
 
@@ -296,15 +302,17 @@ class AutoCorrector:
 
             if module:
                 import_statement = f"import {module}"
-                corrections.append(CorrectionAction(
-                    type='ADD_IMPORT',
-                    description=f"Adicionar import faltante: {import_statement}",
-                    file_path=script_path,
-                    line_number=1,
-                    original_code='',
-                    corrected_code=import_statement,
-                    confidence=0.7
-                ))
+                corrections.append(
+                    CorrectionAction(
+                        type="ADD_IMPORT",
+                        description=f"Adicionar import faltante: {import_statement}",
+                        file_path=script_path,
+                        line_number=1,
+                        original_code="",
+                        corrected_code=import_statement,
+                        confidence=0.7,
+                    )
+                )
 
         return corrections
 
@@ -352,7 +360,7 @@ class AutoCorrector:
                 else:
                     third_party_imports.append(line_text.strip())
             elif isinstance(imp_stmt, ast.ImportFrom):
-                module_name = imp_stmt.module or ''
+                module_name = imp_stmt.module or ""
                 if self.script_analyzer._is_stdlib_module(module_name):
                     stdlib_imports.append(line_text.strip())
                 elif self.script_analyzer._is_local_module(module_name, script_path):
@@ -373,42 +381,49 @@ class AutoCorrector:
 
         if third_party_imports:
             if organized_imports:
-                organized_imports.append('')  # Linha em branco
+                organized_imports.append("")  # Linha em branco
             organized_imports.extend(third_party_imports)
 
         if local_imports:
             if organized_imports:
-                organized_imports.append('')  # Linha em branco
+                organized_imports.append("")  # Linha em branco
             organized_imports.extend(local_imports)
 
         # Substituir seção de imports no código
-        new_imports_section = '\n'.join(organized_imports) + '\n\n'
+        new_imports_section = "\n".join(organized_imports) + "\n\n"
 
         # Encontrar onde termina a seção de imports
-        lines = source_code.split('\n')
+        lines = source_code.split("\n")
         import_end_line = 0
 
         for i, line in enumerate(lines):
             stripped = line.strip()
-            if stripped and not stripped.startswith('#') and not stripped.startswith('"""') and not stripped.startswith("'''"):
-                if not (stripped.startswith('import ') or stripped.startswith('from ')):
+            if (
+                stripped
+                and not stripped.startswith("#")
+                and not stripped.startswith('"""')
+                and not stripped.startswith("'''")
+            ):
+                if not (stripped.startswith("import ") or stripped.startswith("from ")):
                     import_end_line = i
                     break
 
         # Remover imports antigos e adicionar novos
-        original_imports = '\n'.join(lines[:import_end_line])
+        original_imports = "\n".join(lines[:import_end_line])
 
         return CorrectionAction(
-            type='ORGANIZE_IMPORTS',
+            type="ORGANIZE_IMPORTS",
             description="Organizar e ordenar imports (stdlib, third-party, local)",
             file_path=script_path,
             line_number=1,
             original_code=original_imports,
-            corrected_code=new_imports_section.rstrip('\n'),
-            confidence=0.9
+            corrected_code=new_imports_section.rstrip("\n"),
+            confidence=0.9,
         )
 
-    def _extract_imports_with_lines(self, tree: ast.AST, source_code: str) -> List[Tuple[ast.stmt, int, str]]:
+    def _extract_imports_with_lines(
+        self, tree: ast.AST, source_code: str
+    ) -> List[Tuple[ast.stmt, int, str]]:
         """
         Extrai imports com números de linha e texto original.
 
@@ -420,12 +435,12 @@ class AutoCorrector:
             Lista de tuplas (import_node, line_number, line_text)
         """
         imports = []
-        lines = source_code.split('\n')
+        lines = source_code.split("\n")
 
         for node in ast.walk(tree):
             if isinstance(node, (ast.Import, ast.ImportFrom)):
                 line_num = node.lineno
-                line_text = lines[line_num - 1] if line_num <= len(lines) else ''
+                line_text = lines[line_num - 1] if line_num <= len(lines) else ""
                 imports.append((node, line_num, line_text))
 
         return imports
@@ -479,7 +494,7 @@ class AutoCorrector:
                 defined_names.add(node.name)
             elif isinstance(node, ast.Import):
                 for alias in node.names:
-                    name = alias.asname if alias.asname else alias.name.split('.')[0]
+                    name = alias.asname if alias.asname else alias.name.split(".")[0]
                     defined_names.add(name)
             elif isinstance(node, ast.ImportFrom):
                 for alias in node.names:
@@ -506,29 +521,29 @@ class AutoCorrector:
         """
         # Mapeamento de nomes comuns para módulos
         common_imports = {
-            'Path': 'pathlib',
-            'datetime': 'datetime',
-            'timedelta': 'datetime',
-            'defaultdict': 'collections',
-            'Counter': 'collections',
-            'OrderedDict': 'collections',
-            'namedtuple': 'collections',
-            'dataclass': 'dataclasses',
-            'field': 'dataclasses',
-            'List': 'typing',
-            'Dict': 'typing',
-            'Set': 'typing',
-            'Tuple': 'typing',
-            'Optional': 'typing',
-            'Union': 'typing',
-            'Any': 'typing',
-            'Callable': 'typing',
-            're': 're',
-            'json': 'json',
-            'os': 'os',
-            'sys': 'sys',
-            'subprocess': 'subprocess',
-            'argparse': 'argparse',
+            "Path": "pathlib",
+            "datetime": "datetime",
+            "timedelta": "datetime",
+            "defaultdict": "collections",
+            "Counter": "collections",
+            "OrderedDict": "collections",
+            "namedtuple": "collections",
+            "dataclass": "dataclasses",
+            "field": "dataclasses",
+            "List": "typing",
+            "Dict": "typing",
+            "Set": "typing",
+            "Tuple": "typing",
+            "Optional": "typing",
+            "Union": "typing",
+            "Any": "typing",
+            "Callable": "typing",
+            "re": "re",
+            "json": "json",
+            "os": "os",
+            "sys": "sys",
+            "subprocess": "subprocess",
+            "argparse": "argparse",
         }
 
         return common_imports.get(name)
@@ -544,22 +559,22 @@ class AutoCorrector:
         Returns:
             Código com import adicionado
         """
-        lines = source_code.split('\n')
+        lines = source_code.split("\n")
 
         # Encontrar onde adicionar o import (após outros imports ou no início)
         insert_position = 0
 
         for i, line in enumerate(lines):
             stripped = line.strip()
-            if stripped.startswith('import ') or stripped.startswith('from '):
+            if stripped.startswith("import ") or stripped.startswith("from "):
                 insert_position = i + 1
-            elif stripped and not stripped.startswith('#'):
+            elif stripped and not stripped.startswith("#"):
                 break
 
         # Inserir import
         lines.insert(insert_position, import_statement)
 
-        return '\n'.join(lines)
+        return "\n".join(lines)
 
     def _create_backup(self, file_path: Path) -> bool:
         """
@@ -572,10 +587,10 @@ class AutoCorrector:
             True se backup foi criado com sucesso
         """
         try:
-            backup_path = file_path.with_suffix(file_path.suffix + '.backup')
-            with open(file_path, 'r', encoding='utf-8') as f:
+            backup_path = file_path.with_suffix(file_path.suffix + ".backup")
+            with open(file_path, "r", encoding="utf-8") as f:
                 content = f.read()
-            with open(backup_path, 'w', encoding='utf-8') as f:
+            with open(backup_path, "w", encoding="utf-8") as f:
                 f.write(content)
             return True
         except (IOError, OSError):

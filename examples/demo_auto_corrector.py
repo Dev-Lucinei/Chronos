@@ -17,9 +17,9 @@ from src.agent_tools.script_testing import AutoCorrector
 
 def demo_basic_correction():
     """Demonstra correção básica de imports."""
-    print("="*70)
+    print("=" * 70)
     print("DEMO 1: Correção Básica de Imports")
-    print("="*70)
+    print("=" * 70)
 
     # Criar script de exemplo com problemas
     test_code = """import os
@@ -40,7 +40,7 @@ result = process_file('test.txt')
 """
 
     # Criar arquivo temporário
-    with tempfile.NamedTemporaryFile(mode='w', suffix='.py', delete=False, encoding='utf-8') as f:
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".py", delete=False, encoding="utf-8") as f:
         f.write(test_code)
         temp_path = Path(f.name)
 
@@ -71,23 +71,23 @@ result = process_file('test.txt')
 
         print("\n📄 Código Corrigido:")
         print("-" * 70)
-        corrected_code = temp_path.read_text(encoding='utf-8')
+        corrected_code = temp_path.read_text(encoding="utf-8")
         print(corrected_code)
 
     finally:
         # Cleanup
         if temp_path.exists():
             temp_path.unlink()
-        backup_path = temp_path.with_suffix(temp_path.suffix + '.backup')
+        backup_path = temp_path.with_suffix(temp_path.suffix + ".backup")
         if backup_path.exists():
             backup_path.unlink()
 
 
 def demo_import_organization():
     """Demonstra organização de imports."""
-    print("\n\n" + "="*70)
+    print("\n\n" + "=" * 70)
     print("DEMO 2: Organização de Imports (PEP 8)")
-    print("="*70)
+    print("=" * 70)
 
     # Script com imports desorganizados
     test_code = """from pathlib import Path
@@ -106,7 +106,7 @@ d = defaultdict(list)
 # requests não é usado - será removido
 """
 
-    with tempfile.NamedTemporaryFile(mode='w', suffix='.py', delete=False, encoding='utf-8') as f:
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".py", delete=False, encoding="utf-8") as f:
         f.write(test_code)
         temp_path = Path(f.name)
 
@@ -127,7 +127,7 @@ d = defaultdict(list)
 
         print("\n📄 Código Corrigido:")
         print("-" * 70)
-        corrected_code = temp_path.read_text(encoding='utf-8')
+        corrected_code = temp_path.read_text(encoding="utf-8")
         print(corrected_code)
 
         print("\n💡 Observação:")
@@ -143,9 +143,9 @@ d = defaultdict(list)
 
 def demo_missing_imports():
     """Demonstra adição de imports faltantes."""
-    print("\n\n" + "="*70)
+    print("\n\n" + "=" * 70)
     print("DEMO 3: Adição de Imports Faltantes")
-    print("="*70)
+    print("=" * 70)
 
     # Script com nomes não definidos
     test_code = """
@@ -159,7 +159,7 @@ def process_data():
     return data
 """
 
-    with tempfile.NamedTemporaryFile(mode='w', suffix='.py', delete=False, encoding='utf-8') as f:
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".py", delete=False, encoding="utf-8") as f:
         f.write(test_code)
         temp_path = Path(f.name)
 
@@ -178,12 +178,12 @@ def process_data():
         if result.corrections:
             print("\n📝 Imports Adicionados:")
             for correction in result.corrections:
-                if correction.type == 'ADD_IMPORT' and correction.applied:
+                if correction.type == "ADD_IMPORT" and correction.applied:
                     print(f"  • {correction.corrected_code}")
 
         print("\n📄 Código Corrigido:")
         print("-" * 70)
-        corrected_code = temp_path.read_text(encoding='utf-8')
+        corrected_code = temp_path.read_text(encoding="utf-8")
         print(corrected_code)
 
     finally:
@@ -193,9 +193,9 @@ def process_data():
 
 def demo_complete_workflow():
     """Demonstra workflow completo de correção."""
-    print("\n\n" + "="*70)
+    print("\n\n" + "=" * 70)
     print("DEMO 4: Workflow Completo de Correção")
-    print("="*70)
+    print("=" * 70)
 
     # Script com múltiplos problemas
     test_code = """import json
@@ -223,7 +223,7 @@ result = analyze_file('data.txt')
 print(result)
 """
 
-    with tempfile.NamedTemporaryFile(mode='w', suffix='.py', delete=False, encoding='utf-8') as f:
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".py", delete=False, encoding="utf-8") as f:
         f.write(test_code)
         temp_path = Path(f.name)
 
@@ -251,7 +251,7 @@ print(result)
 
         print("\n📄 Código Corrigido:")
         print("-" * 70)
-        corrected_code = temp_path.read_text(encoding='utf-8')
+        corrected_code = temp_path.read_text(encoding="utf-8")
         print(corrected_code)
 
         print("\n✅ Resultado:")
@@ -264,16 +264,16 @@ print(result)
     finally:
         if temp_path.exists():
             temp_path.unlink()
-        backup_path = temp_path.with_suffix(temp_path.suffix + '.backup')
+        backup_path = temp_path.with_suffix(temp_path.suffix + ".backup")
         if backup_path.exists():
             backup_path.unlink()
 
 
 def main():
     """Executa todas as demos."""
-    print("\n" + "="*70)
+    print("\n" + "=" * 70)
     print("AutoCorrector - Sistema de Correcao Automatica de Imports")
-    print("="*70)
+    print("=" * 70)
     print("\nEste sistema corrige automaticamente problemas de imports em Python:")
     print("  • Remove imports não utilizados")
     print("  • Adiciona imports faltantes")
@@ -287,15 +287,16 @@ def main():
         demo_missing_imports()
         demo_complete_workflow()
 
-        print("\n\n" + "="*70)
+        print("\n\n" + "=" * 70)
         print("✅ Todas as demos executadas com sucesso!")
-        print("="*70)
+        print("=" * 70)
 
     except Exception as e:
         print(f"\n❌ Erro durante execução: {e}")
         import traceback
+
         traceback.print_exc()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

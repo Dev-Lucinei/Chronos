@@ -16,7 +16,7 @@ class TestContextTool:
     def test_save_load_list_checkpoint(self, monkeypatch, temp_dir):
         """Testa ciclo completo de checkpoint: salvar, listar e carregar."""
         checkpoint_dir = temp_dir / ".checkpoints"
-        monkeypatch.setattr('agent_tools.tools.context_tool.CHECKPOINT_DIR', str(checkpoint_dir))
+        monkeypatch.setattr("agent_tools.tools.context_tool.CHECKPOINT_DIR", str(checkpoint_dir))
 
         checkpoint_name = "test_run"
         dummy_state = {
@@ -44,7 +44,7 @@ class TestContextTool:
     def test_save_checkpoint_creates_directory(self, monkeypatch, temp_dir):
         """Testa que o diretório de checkpoints é criado se não existir."""
         checkpoint_dir = temp_dir / "new_checkpoints"
-        monkeypatch.setattr('agent_tools.tools.context_tool.CHECKPOINT_DIR', str(checkpoint_dir))
+        monkeypatch.setattr("agent_tools.tools.context_tool.CHECKPOINT_DIR", str(checkpoint_dir))
 
         save_checkpoint("test", files_modified=["test.py"], plan_status={}, history=[])
 
@@ -54,7 +54,7 @@ class TestContextTool:
     def test_load_nonexistent_checkpoint(self, monkeypatch, temp_dir):
         """Testa carregamento de checkpoint inexistente."""
         checkpoint_dir = temp_dir / ".checkpoints"
-        monkeypatch.setattr('agent_tools.tools.context_tool.CHECKPOINT_DIR', str(checkpoint_dir))
+        monkeypatch.setattr("agent_tools.tools.context_tool.CHECKPOINT_DIR", str(checkpoint_dir))
 
         result = load_checkpoint("nonexistent")
         assert result == {}
@@ -63,7 +63,7 @@ class TestContextTool:
         """Testa listagem quando diretório está vazio."""
         checkpoint_dir = temp_dir / ".checkpoints"
         checkpoint_dir.mkdir()
-        monkeypatch.setattr('agent_tools.tools.context_tool.CHECKPOINT_DIR', str(checkpoint_dir))
+        monkeypatch.setattr("agent_tools.tools.context_tool.CHECKPOINT_DIR", str(checkpoint_dir))
 
         checkpoints = list_checkpoints()
         assert checkpoints == []
@@ -71,13 +71,13 @@ class TestContextTool:
     def test_save_checkpoint_with_complex_data(self, monkeypatch, temp_dir):
         """Testa salvamento com dados complexos."""
         checkpoint_dir = temp_dir / ".checkpoints"
-        monkeypatch.setattr('agent_tools.tools.context_tool.CHECKPOINT_DIR', str(checkpoint_dir))
+        monkeypatch.setattr("agent_tools.tools.context_tool.CHECKPOINT_DIR", str(checkpoint_dir))
 
         complex_data = {
             "nested": {"deep": {"value": 42}},
             "list": [1, 2, {"key": "value"}],
             "boolean": True,
-            "null": None
+            "null": None,
         }
 
         save_checkpoint("complex", files_modified=[], plan_status=complex_data, history=[])
@@ -88,12 +88,12 @@ class TestContextTool:
         assert loaded["plan_status"]["boolean"] is True
         assert loaded["plan_status"]["null"] is None
 
-    @patch('agent_tools.tools.context_tool.json.dump')
+    @patch("agent_tools.tools.context_tool.json.dump")
     def test_save_checkpoint_json_error(self, mock_json_dump, monkeypatch, temp_dir):
         """Testa tratamento de erro na serialização JSON."""
         checkpoint_dir = temp_dir / ".checkpoints"
-        monkeypatch.setattr('agent_tools.tools.context_tool.CHECKPOINT_DIR', str(checkpoint_dir))
-        
+        monkeypatch.setattr("agent_tools.tools.context_tool.CHECKPOINT_DIR", str(checkpoint_dir))
+
         mock_json_dump.side_effect = Exception("JSON Error")
 
         # Deve lançar exceção (função não trata erro)
@@ -104,7 +104,7 @@ class TestContextTool:
         """Testa que apenas arquivos .json são listados."""
         checkpoint_dir = temp_dir / ".checkpoints"
         checkpoint_dir.mkdir()
-        monkeypatch.setattr('agent_tools.tools.context_tool.CHECKPOINT_DIR', str(checkpoint_dir))
+        monkeypatch.setattr("agent_tools.tools.context_tool.CHECKPOINT_DIR", str(checkpoint_dir))
 
         # Criar arquivos de teste
         (checkpoint_dir / "valid.json").write_text('{"name": "valid"}')

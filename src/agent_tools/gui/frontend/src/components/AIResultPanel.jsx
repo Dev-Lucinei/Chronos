@@ -49,24 +49,24 @@ export default function AIResultPanel({ isOpen, onClose, result }) {
           <h3>{getTitle(result.type)}</h3>
         </div>
         <div className="ai-result-actions">
-          <button 
-            className="action-btn" 
+          <button
+            className="action-btn"
             onClick={handleCopy}
             title="Copiar"
           >
             {copied ? '✓' : '📋'}
           </button>
           {(result.type === 'test' || result.type === 'refactor') && (
-            <button 
-              className="action-btn" 
+            <button
+              className="action-btn"
               onClick={handleApply}
               title="Aplicar ao editor"
             >
               ✏️
             </button>
           )}
-          <button 
-            className="action-btn close-btn" 
+          <button
+            className="action-btn close-btn"
             onClick={onClose}
             title="Fechar"
           >

@@ -2,8 +2,8 @@
 
 ## 📊 Status Geral
 
-**Versão Atual**: 0.2.0  
-**Data**: 15 de outubro de 2025  
+**Versão Atual**: 0.2.0
+**Data**: 15 de outubro de 2025
 **Status**: ✅ **Funcional** - Pronto para uso em desenvolvimento
 
 ## 🎯 Objetivos Alcançados
@@ -148,7 +148,7 @@ from ..api.gemini_api import call_gemini
 from ..utils.utils import get_project_files
 ```
 
-**Impacto**: 
+**Impacto**:
 - ✅ Metadados extraídos via análise estática
 - ⚠️ Execução limitada (placeholders criados)
 - ✅ Funcionalidade do servidor não comprometida

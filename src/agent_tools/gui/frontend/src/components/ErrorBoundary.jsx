@@ -19,7 +19,7 @@ class ErrorBoundary extends React.Component {
   componentDidCatch(error, errorInfo) {
     // Log erro para monitoramento
     console.error('ErrorBoundary capturou erro:', error, errorInfo);
-    
+
     // Atualizar estado com detalhes do erro
     this.setState(prevState => ({
       error,
@@ -62,7 +62,7 @@ class ErrorBoundary extends React.Component {
             <p className="error-message">
               {componentName} encontrou um erro inesperado.
             </p>
-            
+
             {error && (
               <details className="error-details">
                 <summary>Detalhes técnicos</summary>
@@ -74,16 +74,16 @@ class ErrorBoundary extends React.Component {
             )}
 
             <div className="error-actions">
-              <button 
-                className="btn-primary" 
+              <button
+                className="btn-primary"
                 onClick={this.handleReset}
               >
                 🔄 Tentar Novamente
               </button>
-              
+
               {errorCount > 2 && (
-                <button 
-                  className="btn-secondary" 
+                <button
+                  className="btn-secondary"
                   onClick={this.handleReload}
                 >
                   ↻ Recarregar Página

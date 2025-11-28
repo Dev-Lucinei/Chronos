@@ -18,7 +18,7 @@ class TestQualityTool:
         assert "Erro: O caminho" in result
         assert "não foi encontrado" in result
 
-    @patch('agent_tools.tools.quality_tool.call_gemini')
+    @patch("agent_tools.tools.quality_tool.call_gemini")
     def test_analyze_single_file_mock(self, mock_call_gemini):
         """Testa análise de arquivo único com mock."""
         mock_call_gemini.return_value = "Relatório de arquivo único."
@@ -31,18 +31,18 @@ class TestQualityTool:
             prompt = mock_call_gemini.call_args[0][0]
             assert "models.py" in prompt
 
-    @patch('agent_tools.tools.quality_tool.call_gemini')
+    @patch("agent_tools.tools.quality_tool.call_gemini")
     def test_analyze_with_api_error(self, mock_call_gemini):
         """Testa tratamento de erro da API."""
         mock_call_gemini.side_effect = Exception("API Error")
 
         # Usar arquivo existente
         result = analyze_code_quality("src/agent_tools/optimization/models.py")
-        
+
         # Deve tratar erro graciosamente
         assert isinstance(result, str)
 
-    @patch('agent_tools.tools.quality_tool.call_gemini')
+    @patch("agent_tools.tools.quality_tool.call_gemini")
     def test_analyze_directory_mock(self, mock_call_gemini):
         """Testa análise de diretório com mock."""
         mock_call_gemini.return_value = "Relatório de diretório."

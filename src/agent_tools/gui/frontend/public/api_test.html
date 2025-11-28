@@ -14,7 +14,7 @@
 </head>
 <body>
     <h1>API Diagnostic Tool</h1>
-    
+
     <h2>1. File System Test</h2>
     <button onclick="testFS('src')">List 'src'</button>
     <button onclick="testFS('src/backend')">List 'src/backend'</button>
@@ -39,7 +39,7 @@
                 const response = await fetch(url);
                 const data = await response.json();
                 const duration = performance.now() - start;
-                
+
                 resultDiv.innerHTML = `<pre class="${response.ok ? 'success' : 'error'}">Status: ${response.status}\nDuration: ${duration.toFixed(2)}ms\nData: ${JSON.stringify(data, null, 2)}</pre>`;
             } catch (e) {
                 resultDiv.innerHTML = `<pre class="error">Error: ${e.message}</pre>`;
@@ -57,7 +57,7 @@
                 const response = await fetch(url);
                 const data = await response.json();
                 const duration = performance.now() - start;
-                
+
                 resultDiv.innerHTML = `<pre class="${response.ok ? 'success' : 'error'}">Status: ${response.status}\nDuration: ${duration.toFixed(2)}ms\nData: ${JSON.stringify(data, null, 2)}</pre>`;
             } catch (e) {
                 resultDiv.innerHTML = `<pre class="error">Error: ${e.message}</pre>`;
@@ -83,7 +83,7 @@
                 });
                 const data = await response.json();
                 const duration = performance.now() - start;
-                
+
                 resultDiv.innerHTML = `<pre class="${response.ok ? 'success' : 'error'}">Status: ${response.status}\nDuration: ${duration.toFixed(2)}ms\nData: ${JSON.stringify(data, null, 2)}</pre>`;
             } catch (e) {
                 resultDiv.innerHTML = `<pre class="error">Error: ${e.message}</pre>`;

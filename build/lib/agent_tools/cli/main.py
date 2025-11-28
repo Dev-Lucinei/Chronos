@@ -15,6 +15,7 @@ sys.path.insert(0, str(src_path))
 
 from agent_tools.core import AgentPresenter, ApplicationState, ConsoleView
 
+
 def main():
     """Função principal que inicializa e executa o agente."""
     try:
@@ -25,13 +26,14 @@ def main():
 
         # Inicia o agente
         presenter.run()
-        
+
     except KeyboardInterrupt:
         print("\n👋 Até logo!")
         sys.exit(0)
     except Exception as e:
         print(f"❌ Erro inesperado: {e}")
         sys.exit(1)
+
 
 if __name__ == "__main__":
     main()

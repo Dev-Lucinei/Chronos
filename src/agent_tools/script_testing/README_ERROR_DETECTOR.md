@@ -174,10 +174,10 @@ for error in result.errors:
     print(f"Tipo: {error.error_type.value}")
     print(f"Exceção: {error.exception_type}")
     print(f"Mensagem: {error.error_message}")
-    
+
     if error.line_number:
         print(f"Linha: {error.line_number}")
-    
+
     if error.traceback:
         print("Traceback:")
         print(error.traceback)

@@ -21,30 +21,30 @@ function Write-Log {
 # Função para atualizar imports em um arquivo
 function Update-ImportsInFile {
     param($FilePath, $ImportMappings)
-    
+
     if (-not (Test-Path $FilePath)) {
         return
     }
-    
+
     $content = Get-Content $FilePath -Raw
     $originalContent = $content
     $updated = $false
-    
+
     foreach ($mapping in $ImportMappings.GetEnumerator()) {
         $oldImport = $mapping.Key
         $newImport = $mapping.Value
-        
+
         if ($content -match [regex]::Escape($oldImport)) {
             $content = $content -replace [regex]::Escape($oldImport), $newImport
             $updated = $true
             Write-Log "  📝 $FilePath: $oldImport -> $newImport" "Cyan"
         }
     }
-    
+
     if ($updated -and -not $DryRun) {
         Set-Content -Path $FilePath -Value $content -NoNewline
     }
-    
+
     return $updated
 }
 
@@ -55,7 +55,7 @@ $importMappings = @{
     "from .state import" = "from .core.state import"
     "from .view import" = "from .core.view import"
     "from .tool_executor import" = "from .core.tool_executor import"
-    
+
     # Tools imports
     "from .architecture_tool import" = "from .tools.architecture_tool import"
     "from .chat_tool import" = "from .tools.chat_tool import"
@@ -65,12 +65,12 @@ $importMappings = @{
     "from .quality_tool import" = "from .tools.quality_tool import"
     "from .requirements_tool import" = "from .tools.requirements_tool import"
     "from .testing_tool import" = "from .tools.testing_tool import"
-    
+
     # Methodology imports
     "from .methodology_conductor import" = "from .methodology.conductor import"
     "from .spec_tool import" = "from .methodology.spec_tool import"
     "from .impact_analysis_tool import" = "from .methodology.impact_analysis_tool import"
-    
+
     # Optimization imports
     "from .cache_manager import" = "from .optimization.cache_manager import"
     "from .data_volume_manager import" = "from .optimization.data_volume_manager import"
@@ -78,20 +78,20 @@ $importMappings = @{
     "from .optimization_config import" = "from .optimization.config import"
     "from .processing_strategies import" = "from .optimization.processing_strategies import"
     "from .resource_monitor import" = "from .optimization.resource_monitor import"
-    
+
     # API imports
     "from .gemini_api import" = "from .api.gemini_api import"
-    
+
     # Utils imports
     "from .utils import" = "from .utils.utils import"
     "from .tool_registry import" = "from .utils.tool_registry import"
-    
+
     # Absolute imports para relative
     "import agent_tools.core" = "from ..core import agent_presenter"
     "import agent_tools.state" = "from ..core import state"
     "import agent_tools.view" = "from ..core import view"
     "import agent_tools.gemini_api" = "from ..api import gemini_api"
-    
+
     # Config paths
     "agent_tools/tools_config.json" = "src/agent_tools/config/tools_config.json"
     "agent_tools/optimization_config.json" = "src/agent_tools/config/optimization_config.json"
@@ -160,14 +160,14 @@ Write-Host "`n🧪 FASE 7: Atualizando imports nos testes" -ForegroundColor Mage
 $testFiles = Get-ChildItem "tests" -Recurse -Filter "*.py" -ErrorAction SilentlyContinue
 foreach ($file in $testFiles) {
     Write-Log "🔧 Atualizando: $($file.FullName)" "Yellow"
-    
+
     # Mapeamentos específicos para testes
     $testImportMappings = @{
         "from agent_tools." = "from src.agent_tools."
         "import agent_tools." = "import src.agent_tools."
         "from agent_tools import" = "from src.agent_tools import"
     }
-    
+
     Update-ImportsInFile $file.FullName ($importMappings + $testImportMappings)
 }
 
@@ -178,7 +178,7 @@ $mainInitContent = @"
 """
 Agent Tools Toolkit - Sistema de Ferramentas de IA para Desenvolvimento
 
-Um toolkit abrangente de ferramentas CLI alimentadas por IA, projetado para 
+Um toolkit abrangente de ferramentas CLI alimentadas por IA, projetado para
 aumentar a produtividade do desenvolvedor através de automação inteligente.
 """
 
@@ -204,7 +204,7 @@ from .api.gemini_api import call_gemini
 
 __all__ = [
     'AgentPresenter',
-    'ApplicationState', 
+    'ApplicationState',
     'ConsoleView',
     'MethodologyConductor',
     'generate_spec',
@@ -225,20 +225,20 @@ Write-Host "`n⚙️  FASE 9: Atualizando pyproject.toml" -ForegroundColor Magen
 # Atualizar pyproject.toml para nova estrutura
 if (Test-Path "pyproject.toml") {
     $pyprojectContent = Get-Content "pyproject.toml" -Raw
-    
+
     # Atualizações necessárias
     $pyprojectUpdates = @{
         'where = \["."\]' = 'where = ["src"]'
         'include = \["agent_tools\*"\]' = 'include = ["agent_tools*"]'
     }
-    
+
     foreach ($update in $pyprojectUpdates.GetEnumerator()) {
         if ($pyprojectContent -match $update.Key) {
             $pyprojectContent = $pyprojectContent -replace $update.Key, $update.Value
             Write-Log "📝 Atualizando pyproject.toml: $($update.Key) -> $($update.Value)" "Cyan"
         }
     }
-    
+
     if (-not $DryRun) {
         Set-Content -Path "pyproject.toml" -Value $pyprojectContent -NoNewline
     }

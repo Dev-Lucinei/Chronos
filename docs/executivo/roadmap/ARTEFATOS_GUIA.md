@@ -222,7 +222,7 @@ downloadResult()
 ```
 1. Executar Design Tool v1
    → Resultado não ideal
-   
+
 2. Ajustar parâmetros
    → Executar Design Tool v2
    → Melhor resultado
@@ -356,7 +356,7 @@ ext_map = {
 ```python
 filename = f"{artifact.get('tool_name', 'artifact').replace(' ', '_')}_{artifact.get('timestamp', '').replace(':', '-')}{ext}"
 
-# Para: 
+# Para:
 filename = f"artifact_{artifact_id}_{tool_id}{ext}"
 ```
 
@@ -437,7 +437,7 @@ O sistema de artefatos transforma a interface gráfica em uma ferramenta complet
 
 ---
 
-**Implementado**: 17 de Novembro de 2025  
-**Versão**: 2.1.0  
-**Status**: ✅ Funcional  
+**Implementado**: 17 de Novembro de 2025
+**Versão**: 2.1.0
+**Status**: ✅ Funcional
 **Cobertura**: 100% das ferramentas

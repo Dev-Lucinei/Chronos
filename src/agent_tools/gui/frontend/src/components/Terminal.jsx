@@ -24,10 +24,10 @@ const Terminal = () => {
 
     const fitAddon = new FitAddon();
     term.loadAddon(fitAddon);
-    
+
     term.open(terminalRef.current);
     fitAddon.fit();
-    
+
     xtermRef.current = term;
     fitAddonRef.current = fitAddon;
 

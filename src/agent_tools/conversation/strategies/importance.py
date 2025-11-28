@@ -8,6 +8,7 @@ Extracted from HistoryEntry.calculate_importance in models.py.
 from datetime import datetime
 from typing import Optional
 
+
 class ImportanceCalculationStrategy:
     """Calculate importance score for a HistoryEntry based on content, entities, and recency."""
 
@@ -19,8 +20,10 @@ class ImportanceCalculationStrategy:
         """
         score = 0.5  # base score
         # Boost for commands and tool executions
-        if any(keyword in entry.content.lower() for keyword in [
-                'executando', 'ferramenta', 'comando', 'resultado']):
+        if any(
+            keyword in entry.content.lower()
+            for keyword in ["executando", "ferramenta", "comando", "resultado"]
+        ):
             score += 0.3
         # Boost for important entities
         if entry.entities:

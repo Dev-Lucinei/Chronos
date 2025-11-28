@@ -26,25 +26,28 @@ from ..optimization.models import DataContext
 
 logger = logging.getLogger(__name__)
 
+
 class AgentOrchestrator:
     """
     Orquestrador central que contém a lógica de "inteligência" do agente.
     Pode ser usado tanto pelo CLI (AgentPresenter) quanto pelo Backend (AIService).
     """
-    
+
     # Constantes
     INTENT_UNKNOWN = "unknown"
     CONTEXT_SIZE_THRESHOLD = 50000
-    PROMPTS_DIR = os.path.join(os.path.dirname(__file__), '..', 'config', 'prompts')
+    PROMPTS_DIR = os.path.join(os.path.dirname(__file__), "..", "config", "prompts")
 
-    def __init__(self, 
-                 tool_registry: Any, 
-                 conversation_manager: Any = None, 
-                 data_volume_manager: Optional[DataVolumeManager] = None,
-                 model_name: str = "gemini-1.5-flash"):
+    def __init__(
+        self,
+        tool_registry: Any,
+        conversation_manager: Any = None,
+        data_volume_manager: Optional[DataVolumeManager] = None,
+        model_name: str = "gemini-1.5-flash",
+    ):
         """
         Inicializa o orquestrador.
-        
+
         Args:
             tool_registry: Registro de ferramentas para consulta de metadados.
             conversation_manager: Gerenciador de conversação (opcional).
@@ -59,37 +62,39 @@ class AgentOrchestrator:
     def _load_prompt(self, filename: str) -> str:
         """Carrega um template de prompt de um arquivo."""
         try:
-            with open(os.path.join(self.PROMPTS_DIR, filename), 'r', encoding='utf-8') as f:
+            with open(os.path.join(self.PROMPTS_DIR, filename), "r", encoding="utf-8") as f:
                 return f.read()
         except FileNotFoundError:
             logger.error(f"Arquivo de prompt não encontrado: {filename}")
             return ""
 
-    async def interpret_intent_async(self, user_input: str, session_id: str = None) -> Dict[str, Any]:
+    async def interpret_intent_async(
+        self, user_input: str, session_id: str = None
+    ) -> Dict[str, Any]:
         """
         Versão assíncrona da interpretação de intenção (para uso no Backend).
         """
         # Lógica simplificada para o backend por enquanto, focada em usar o prompt
         # Em uma implementação completa, replicaríamos a lógica de contexto do conversation_manager
-        
-        prompt_template = self._load_prompt('interpret_intent.prompt')
+
+        prompt_template = self._load_prompt("interpret_intent.prompt")
         if not prompt_template:
-             # Fallback prompt se arquivo não existir
-             prompt_template = """
+            # Fallback prompt se arquivo não existir
+            prompt_template = """
              Analise a entrada do usuário e determine a intenção e parâmetros.
              Entrada: {user_input}
              Responda apenas com JSON: {{ "intent": "...", "parameters": {{...}} }}
              """
-        
+
         prompt = prompt_template.format(
             history="Histórico não disponível no modo async simples",
             user_input=user_input,
             entities_context="",
-            conversation_summary=""
+            conversation_summary="",
         )
-        
+
         try:
-            response_text = await call_gemini_async(dedent(prompt))
+            response_text = await call_gemini_async(dedent(prompt), model_name=self.model_name)
             return self._parse_json_response(response_text, user_input)
         except Exception as e:
             logger.error(f"Erro ao interpretar intenção async: {e}")
@@ -105,34 +110,34 @@ class AgentOrchestrator:
 
         # Processar entrada com contexto conversacional
         resolved_input = self.conversation_manager.process_user_input(user_input, session_id)
-        
+
         # Obter contexto
         conversation_context = self.conversation_manager.get_conversation_context(session_id)
         contextual_history = self.conversation_manager.get_contextual_history(session_id, limit=5)
-        
+
         # Formatar histórico
         history_parts = []
         for entry in contextual_history:
             role_prefix = "Usuário" if entry.role == "user" else "Agente"
             history_parts.append(f"{role_prefix}: {entry.content}")
         formatted_history = "\n".join(history_parts) if history_parts else "Nenhum histórico"
-        
+
         # Entidades
         active_entities = self.conversation_manager.get_active_entities(session_id, limit=5)
         entities_context = ""
         if active_entities:
             entities_context = f"Entidades ativas: {', '.join([e.name for e in active_entities])}"
-        
+
         input_to_process = resolved_input.resolved_text
-        
-        prompt_template = self._load_prompt('interpret_intent.prompt')
+
+        prompt_template = self._load_prompt("interpret_intent.prompt")
         prompt = prompt_template.format(
             history=formatted_history,
             user_input=input_to_process,
             entities_context=entities_context,
-            conversation_summary=conversation_context.get_context_summary()
+            conversation_summary=conversation_context.get_context_summary(),
         )
-        
+
         try:
             response_text = call_gemini(dedent(prompt), model_name=self.model_name)
             return self._parse_json_response(response_text, user_input)
@@ -146,25 +151,36 @@ class AgentOrchestrator:
             json_str = response_text.split("```json")[1].split("```")[0].strip()
             return json.loads(json_str)
         elif "{" in response_text:
-             match = re.search(r'\{.*\}', response_text, re.DOTALL)
-             if match:
-                 return json.loads(match.group(0))
-        
+            match = re.search(r"\{.*\}", response_text, re.DOTALL)
+            if match:
+                return json.loads(match.group(0))
+
         logger.warning(f"Resposta não contém JSON esperado: {response_text}")
         return {"intent": "unknown", "parameters": {}}
 
     def _handle_api_error(self, error: Exception, user_input: str) -> Dict[str, Any]:
         """Verifica se deve fazer fallback offline."""
         error_str = str(error).lower()
-        should_fallback = any(keyword in error_str for keyword in [
-            "quota", "429", "cota", "timeout", "503", "connection", 
-            "rate limit", "exceeded", "unavailable", "failed to connect"
-        ])
-        
+        should_fallback = any(
+            keyword in error_str
+            for keyword in [
+                "quota",
+                "429",
+                "cota",
+                "timeout",
+                "503",
+                "connection",
+                "rate limit",
+                "exceeded",
+                "unavailable",
+                "failed to connect",
+            ]
+        )
+
         if should_fallback:
             logger.info("API Gemini indisponível. Tentando interpretação offline...")
             return self.interpret_intent_offline(user_input)
-        
+
         return {"intent": "unknown", "parameters": {}}
 
     def interpret_intent_offline(self, user_input: str) -> Dict[str, Any]:
@@ -172,10 +188,11 @@ class AgentOrchestrator:
         Interpretação offline de intenções usando IntentResolutionService.
         """
         # Lazy import para evitar ciclo se houver, e inicialização sob demanda
-        if not hasattr(self, '_intent_resolver'):
+        if not hasattr(self, "_intent_resolver"):
             from .intent.resolver import IntentResolutionService
+
             self._intent_resolver = IntentResolutionService(self.try_load_file_content)
-            
+
         return self._intent_resolver.resolve(user_input)
 
     # Métodos _extract_offline_parameters e _find_filename removidos (refatorados para IntentResolutionService)
@@ -186,13 +203,13 @@ class AgentOrchestrator:
         """
         resolved_params = self.resolve_parameter_paths(parameters.copy())
         prepared_params = resolved_params.copy()
-    
+
         if "context_files" in resolved_params:
             self._process_context_files(resolved_params["context_files"], prepared_params)
-        
+
         # Detectar e carregar arquivos mencionados como parâmetros
         prepared_params = self.detect_and_load_file_parameters(prepared_params)
-    
+
         return prepared_params
 
     def _process_context_files(self, context_files: List[str], prepared_params: Dict[str, Any]):
@@ -200,7 +217,7 @@ class AgentOrchestrator:
         files_to_process = []
         total_size = 0
         file_types = {}
-        
+
         for path_str in context_files:
             path_obj = Path(path_str)
             if not path_obj.exists():
@@ -211,7 +228,7 @@ class AgentOrchestrator:
                 files_to_process.extend(dir_files)
             else:
                 files_to_process.append(path_obj)
-        
+
         # Calcular estatísticas
         for file_path in files_to_process:
             try:
@@ -220,7 +237,7 @@ class AgentOrchestrator:
                 file_types[file_ext] = file_types.get(file_ext, 0) + 1
             except Exception:
                 pass
-        
+
         if files_to_process:
             # Se temos um DataVolumeManager, usamos ele
             if self.data_volume_manager and total_size > self.CONTEXT_SIZE_THRESHOLD:
@@ -232,7 +249,7 @@ class AgentOrchestrator:
                         file_contents.append((str(file_path), content))
                     except Exception:
                         pass
-                
+
                 processed_content = self.data_volume_manager.process_content(file_contents)
                 prepared_params["context_content"] = processed_content
             else:
@@ -247,7 +264,7 @@ class AgentOrchestrator:
                 prepared_params["context_content"] = "\n\n".join(file_contents)
         else:
             prepared_params["context_content"] = ""
-        
+
         if "context_files" in prepared_params:
             del prepared_params["context_files"]
 
@@ -268,7 +285,7 @@ class AgentOrchestrator:
                 parameters[key] = [self._resolve_single_path(p) for p in parameters[key]]
             elif not is_list and isinstance(parameters[key], str):
                 parameters[key] = self._resolve_single_path(parameters[key])
-        
+
         return parameters
 
     def _resolve_single_path(self, p: str) -> str:
@@ -276,12 +293,12 @@ class AgentOrchestrator:
         abs_path_from_cwd = os.path.abspath(p)
         if os.path.exists(abs_path_from_cwd):
             return abs_path_from_cwd
-        
-        src_path = os.path.abspath(os.path.join(os.getcwd(), 'src', p))
+
+        src_path = os.path.abspath(os.path.join(os.getcwd(), "src", p))
         if os.path.exists(src_path):
             return src_path
 
-        project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+        project_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
         abs_path_from_project = os.path.join(project_dir, p)
         if os.path.exists(abs_path_from_project):
             return abs_path_from_project
@@ -293,36 +310,41 @@ class AgentOrchestrator:
         Detecta se parâmetros contêm nomes de arquivo e carrega o conteúdo automaticamente.
         """
         processed_params = parameters.copy()
-        
+
         # Lógica específica para validate_implementation
-        if 'implementation_code' in processed_params:
-            code_param = processed_params['implementation_code']
-            if (isinstance(code_param, str) and len(code_param) < 200 and 
-                code_param.endswith('.py') and '\n' not in code_param):
-                
+        if "implementation_code" in processed_params:
+            code_param = processed_params["implementation_code"]
+            if (
+                isinstance(code_param, str)
+                and len(code_param) < 200
+                and code_param.endswith(".py")
+                and "\n" not in code_param
+            ):
                 file_content = self.try_load_file_content(code_param)
                 if file_content:
-                    processed_params['implementation_code'] = file_content
+                    processed_params["implementation_code"] = file_content
 
         # Padrões genéricos
         file_parameter_patterns = {
-            'source_file_path': ['.py', '.js', '.ts', '.java', '.cpp', '.c'],
-            'requirements_file': ['.md', '.txt', '.yaml', '.yml'],
-            'design_document': ['.md', '.txt'],
-            'code': ['.py', '.js', '.ts']
+            "source_file_path": [".py", ".js", ".ts", ".java", ".cpp", ".c"],
+            "requirements_file": [".md", ".txt", ".yaml", ".yml"],
+            "design_document": [".md", ".txt"],
+            "code": [".py", ".js", ".ts"],
         }
-        
+
         for param_name, extensions in file_parameter_patterns.items():
             if param_name in processed_params:
                 param_value = processed_params[param_name]
-                if (isinstance(param_value, str) and len(param_value) < 200 and
-                    any(param_value.endswith(ext) for ext in extensions) and
-                    '\n' not in param_value):
-                    
+                if (
+                    isinstance(param_value, str)
+                    and len(param_value) < 200
+                    and any(param_value.endswith(ext) for ext in extensions)
+                    and "\n" not in param_value
+                ):
                     file_content = self.try_load_file_content(param_value)
                     if file_content:
                         processed_params[param_name] = file_content
-        
+
         return processed_params
 
     def try_load_file_content(self, filename: str) -> Optional[str]:
@@ -338,14 +360,14 @@ class AgentOrchestrator:
             f"agent_tools/methodology/{filename}",
             f"agent_tools/tools/{filename}",
             f"methodology/{filename}",
-            f"tools/{filename}"
+            f"tools/{filename}",
         ]
-        
+
         for file_path in search_paths:
             try:
-                with open(file_path, 'r', encoding='utf-8') as f:
+                with open(file_path, "r", encoding="utf-8") as f:
                     return f.read()
             except (FileNotFoundError, OSError):
                 continue
-        
+
         return None

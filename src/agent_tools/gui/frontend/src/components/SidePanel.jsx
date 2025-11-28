@@ -31,8 +31,8 @@ const SidePanel = ({ activeView, onSelectTool, onFileSelect }) => {
     <div className="side-panel">
       <div className="side-panel-header">
         <span>
-          {activeView === 'explorer' ? 'EXPLORER' : 
-           activeView === 'search' ? 'SEARCH' : 
+          {activeView === 'explorer' ? 'EXPLORER' :
+           activeView === 'search' ? 'SEARCH' :
            activeView === 'performance' ? 'PERFORMANCE' :
            activeView === 'chat' ? 'AI CHAT' :
            activeView === 'settings' ? 'SETTINGS' : 'TOOLS'}
@@ -45,7 +45,7 @@ const SidePanel = ({ activeView, onSelectTool, onFileSelect }) => {
         {activeView === 'explorer' && (
           <FileExplorer onFileSelect={onFileSelect} />
         )}
-        
+
         {activeView === 'search' && (
           <SearchPanel onFileSelect={onFileSelect} />
         )}
@@ -74,8 +74,8 @@ const SidePanel = ({ activeView, onSelectTool, onFileSelect }) => {
                   <div className="loading">Loading...</div>
                 ) : (
                   tools.map(tool => (
-                    <div 
-                      key={tool.name} 
+                    <div
+                      key={tool.name}
                       className="tool-item"
                       onClick={() => onSelectTool({ ...tool, id: tool.name })}
                     >

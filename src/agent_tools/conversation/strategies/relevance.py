@@ -8,6 +8,7 @@ Extracted from Entity.calculate_relevance in models.py.
 from datetime import datetime
 from typing import Optional
 
+
 class EntityRelevanceStrategy:
     """Calculate relevance score for an Entity based on recency and frequency."""
 

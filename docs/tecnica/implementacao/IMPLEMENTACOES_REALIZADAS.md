@@ -27,10 +27,10 @@ import re
 for blocked in config.blocked_imports:
     import_patterns = [
         f"import {blocked}\\b",  # import seguido de word boundary
-        f"from {blocked}\\b",    # from seguido de word boundary  
+        f"from {blocked}\\b",    # from seguido de word boundary
         f"\\b{blocked}\\(",      # função chamada com word boundary
     ]
-    
+
     for pattern in import_patterns:
         if re.search(pattern, code):
             return {'safe': False, 'reason': f"Import bloqueado detectado: {blocked}"}
@@ -55,11 +55,11 @@ for blocked in config.blocked_imports:
 
 #### **Solução Implementada**
 ```python
-def _validate_functional(criterion: ValidationCriteria, 
+def _validate_functional(criterion: ValidationCriteria,
                         implementation_code: str,
                         task_description: str) -> ValidationResult:
     """Valida aspectos funcionais do código."""
-    
+
     # Verificar se o código tem imports relativos (indicando que é um módulo)
     if 'from ..' in implementation_code or 'from .' in implementation_code:
         # Para módulos com imports relativos, fazer apenas validação estática
@@ -79,7 +79,7 @@ def _validate_functional(criterion: ValidationCriteria,
                 score=0.0,
                 message=f"Erro de sintaxe: {str(e)}"
             )
-    
+
     # Para código standalone, tentar execução no sandbox
     # ... resto da implementação
 ```
@@ -110,23 +110,23 @@ def _detect_and_load_file_parameters(self, parameters: Dict[str, Any]) -> Dict[s
     Detecta se parâmetros contêm nomes de arquivo e carrega o conteúdo automaticamente.
     """
     processed_params = parameters.copy()
-    
+
     # Para validate_implementation, verificar se implementation_code é um arquivo
     if 'implementation_code' in processed_params:
         code_param = processed_params['implementation_code']
-        
+
         # Detectar se é um nome de arquivo
-        if (isinstance(code_param, str) and 
+        if (isinstance(code_param, str) and
             len(code_param) < 200 and  # Nomes de arquivo são curtos
             ('.' in code_param and code_param.endswith('.py')) and
             '\n' not in code_param):  # Código real tem quebras de linha
-            
+
             # Tentar ler o arquivo
             file_content = self._try_load_file_content(code_param)
             if file_content:
                 processed_params['implementation_code'] = file_content
                 logging.info(f"Arquivo {code_param} carregado automaticamente")
-    
+
     return processed_params
 ```
 
@@ -145,7 +145,7 @@ def _try_load_file_content(self, filename: str) -> str:
         f"src/{filename}",
         # ... outros caminhos
     ]
-    
+
     for file_path in search_paths:
         try:
             with open(file_path, 'r', encoding='utf-8') as f:
@@ -154,7 +154,7 @@ def _try_load_file_content(self, filename: str) -> str:
                 return content
         except FileNotFoundError:
             continue
-    
+
     return None
 ```
 
@@ -163,7 +163,7 @@ def _try_load_file_content(self, filename: str) -> str:
 elif intent == 'validate_implementation':
     # Extrair arquivo mencionado e descrição da tarefa
     import re
-    
+
     # Procurar por arquivos .py mencionados em diferentes formatos
     file_patterns = [
         r'`([^`]+\.py)`',           # `arquivo.py`
@@ -172,14 +172,14 @@ elif intent == 'validate_implementation':
         r'\b(\w+\.py)\b',           # arquivo.py (word boundary)
         # ... outros padrões
     ]
-    
+
     filename = None
     for pattern in file_patterns:
         file_match = re.search(pattern, user_input, re.IGNORECASE)
         if file_match:
             filename = file_match.group(1)
             break
-    
+
     if filename:
         parameters['implementation_code'] = filename  # Será processado automaticamente
         parameters['task_description'] = f"Validar implementação da ferramenta {filename}"
@@ -396,6 +396,6 @@ O sistema Agent Tools Toolkit agora oferece uma experiência muito mais fluida e
 
 ---
 
-*Documentação gerada em: Janeiro 2025*  
-*Versão do Sistema: 2.1.1*  
+*Documentação gerada em: Janeiro 2025*
+*Versão do Sistema: 2.1.1*
 *Status: Implementações Concluídas e Testadas*

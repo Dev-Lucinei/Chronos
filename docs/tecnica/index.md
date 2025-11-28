@@ -6,7 +6,7 @@ Esta seção contém documentação técnica para desenvolvedores e administrado
 
 ### 📚 [Documentação Técnica](tecnica/)
 - Referência da API
-- Documentação de Arquitetura  
+- Documentação de Arquitetura
 - Detalhes de Implementação
 
 ### 👥 [Documentação do Usuário](usuario/)

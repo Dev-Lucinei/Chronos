@@ -111,12 +111,12 @@ page.metadata = {
 def calculate_similarity(doc1, doc2):
     # Similaridade Jaccard
     jaccard = intersection / union
-    
+
     # Boosts por categoria/tipo
     category_boost = 0.2 if same_category else 0.0
     type_boost = 0.1 if same_type else 0.0
     dependency_boost = 0.3 if has_dependency else 0.0
-    
+
     return min(1.0, jaccard + category_boost + type_boost + dependency_boost)
 ```
 

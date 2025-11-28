@@ -12,10 +12,10 @@ Criei `validate_semantic_analysis_script.py` usando o sistema de validação do 
 ```python
 class SemanticAnalysisValidator:
     """Validador para o script de análise semântica."""
-    
+
     def validate_script_performance(self):
         # Teste 1: Verificar imports
-        # Teste 2: Verificar inicialização do sistema  
+        # Teste 2: Verificar inicialização do sistema
         # Teste 3: Testar com escopo limitado
         # Teste 4: Verificar método problemático
 ```
@@ -68,7 +68,7 @@ for md_file in docs_dir.rglob("*.md"):
         # Verificar se arquivo existe
         if not md_file.exists() or not md_file.is_file():
             continue
-        
+
         with open(md_file, 'r', encoding='utf-8') as f:
             content = f.read()
         # ... processamento

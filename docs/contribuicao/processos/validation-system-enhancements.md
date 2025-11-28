@@ -154,7 +154,7 @@ validator = ValidationSystem("/path/to/project")
 
 # Validação completa com conformidade de template
 result = validator.validate_with_template_conformance(
-    "docs/api/endpoints.md", 
+    "docs/api/endpoints.md",
     DocumentType.API
 )
 

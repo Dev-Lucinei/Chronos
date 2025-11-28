@@ -26,7 +26,7 @@ const FileEditor = ({ file, isActive }) => {
 
   const handleEditorDidMount = (editor, monaco) => {
     editorRef.current = editor;
-    
+
     // Add Smart Actions to context menu
     editor.addAction({
       id: 'ai-explain-code',
@@ -36,12 +36,12 @@ const FileEditor = ({ file, isActive }) => {
       run: async (ed) => {
         const selection = ed.getSelection();
         const selectedText = ed.getModel().getValueInRange(selection);
-        
+
         if (!selectedText) {
           alert('Please select some code first');
           return;
         }
-        
+
         try {
           const response = await fetch('/api/mcp/execute', {
             method: 'POST',
@@ -52,7 +52,7 @@ const FileEditor = ({ file, isActive }) => {
               context: { current_file: file.path }
             })
           });
-          
+
           const data = await response.json();
           if (data.success) {
             // Show result in a modal or output panel
@@ -65,7 +65,7 @@ const FileEditor = ({ file, isActive }) => {
         }
       }
     });
-    
+
     editor.addAction({
       id: 'ai-generate-tests',
       label: '🧪 AI: Generate Tests',
@@ -74,12 +74,12 @@ const FileEditor = ({ file, isActive }) => {
       run: async (ed) => {
         const selection = ed.getSelection();
         const selectedText = ed.getModel().getValueInRange(selection);
-        
+
         if (!selectedText) {
           alert('Please select some code first');
           return;
         }
-        
+
         try {
           const response = await fetch('/api/mcp/execute', {
             method: 'POST',
@@ -90,7 +90,7 @@ const FileEditor = ({ file, isActive }) => {
               context: { current_file: file.path }
             })
           });
-          
+
           const data = await response.json();
           if (data.success) {
             alert(data.result);
@@ -102,7 +102,7 @@ const FileEditor = ({ file, isActive }) => {
         }
       }
     });
-    
+
     editor.addAction({
       id: 'ai-refactor-code',
       label: '♻️ AI: Refactor Code',
@@ -111,12 +111,12 @@ const FileEditor = ({ file, isActive }) => {
       run: async (ed) => {
         const selection = ed.getSelection();
         const selectedText = ed.getModel().getValueInRange(selection);
-        
+
         if (!selectedText) {
           alert('Please select some code first');
           return;
         }
-        
+
         try {
           const response = await fetch('/api/mcp/execute', {
             method: 'POST',
@@ -127,7 +127,7 @@ const FileEditor = ({ file, isActive }) => {
               context: { current_file: file.path }
             })
           });
-          
+
           const data = await response.json();
           if (data.success) {
             alert(data.result);
@@ -139,7 +139,7 @@ const FileEditor = ({ file, isActive }) => {
         }
       }
     });
-    
+
     editor.addAction({
       id: 'ai-find-bugs',
       label: '🐛 AI: Find Bugs',
@@ -148,12 +148,12 @@ const FileEditor = ({ file, isActive }) => {
       run: async (ed) => {
         const selection = ed.getSelection();
         const selectedText = ed.getModel().getValueInRange(selection);
-        
+
         if (!selectedText) {
           alert('Please select some code first');
           return;
         }
-        
+
         try {
           const response = await fetch('/api/mcp/execute', {
             method: 'POST',
@@ -164,7 +164,7 @@ const FileEditor = ({ file, isActive }) => {
               context: { current_file: file.path }
             })
           });
-          
+
           const data = await response.json();
           if (data.success) {
             alert(data.result);
@@ -257,13 +257,13 @@ const ToolEditor = ({ tool, isActive }) => {
             <div key={param.name} className="form-group">
               <label>{param.label || param.name} {param.required && '*'}</label>
               {param.type === 'textarea' || param.type === 'code' ? (
-                <textarea 
+                <textarea
                   value={params[param.name] || ''}
                   onChange={e => handleParamChange(param.name, e.target.value)}
                   rows={5}
                 />
               ) : (
-                <input 
+                <input
                   type="text"
                   value={params[param.name] || ''}
                   onChange={e => handleParamChange(param.name, e.target.value)}
@@ -272,8 +272,8 @@ const ToolEditor = ({ tool, isActive }) => {
             </div>
           ))}
         </div>
-        <button 
-          className="execute-btn" 
+        <button
+          className="execute-btn"
           onClick={handleExecute}
           disabled={executing}
         >
@@ -310,8 +310,8 @@ const Editor = ({ openEditors, activeEditorId, onSelectTab, onCloseTab }) => {
     <div className="editor-container">
       <div className="editor-tabs">
         {openEditors.map(tab => (
-          <div 
-            key={tab.tabId} 
+          <div
+            key={tab.tabId}
             className={`tab ${tab.tabId === activeEditorId ? 'active' : ''}`}
             onClick={() => onSelectTab(tab.tabId)}
           >
@@ -321,7 +321,7 @@ const Editor = ({ openEditors, activeEditorId, onSelectTab, onCloseTab }) => {
           </div>
         ))}
       </div>
-      
+
       {openEditors.map(tab => (
         <React.Fragment key={tab.tabId}>
           {tab.type === 'file' ? (

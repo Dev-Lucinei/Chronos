@@ -12,10 +12,10 @@ Write-Host "Modo: $(if ($DryRun) { 'DRY RUN (simulacao)' } else { 'EXECUCAO REAL
 # Funcao para mover arquivo com verificacao
 function Move-FileWithCheck {
     param($Source, $Destination)
-    
+
     if (Test-Path $Source) {
         $destDir = Split-Path $Destination -Parent
-        
+
         # Criar diretorio de destino se nao existir
         if (-not (Test-Path $destDir)) {
             if (-not $DryRun) {
@@ -23,18 +23,18 @@ function Move-FileWithCheck {
             }
             Write-Host "Criando diretorio: $destDir" -ForegroundColor Green
         }
-        
+
         # Verificar se arquivo ja existe no destino
         if (Test-Path $Destination) {
             Write-Host "Arquivo ja existe no destino: $Destination" -ForegroundColor Yellow
             return $false
         }
-        
+
         # Mover arquivo
         if (-not $DryRun) {
             Move-Item $Source $Destination -Force
         }
-        
+
         Write-Host "Movendo: $Source -> $Destination" -ForegroundColor Cyan
         return $true
     } else {
@@ -184,7 +184,7 @@ if ($DryRun) {
     Write-Host ".\scripts\move_agent_tools_remaining.ps1" -ForegroundColor White
 } else {
     Write-Host "`nReorganizacao dos arquivos agent_tools/ concluida!" -ForegroundColor Green
-    
+
     # Verificar se o diretorio agent_tools esta vazio (exceto __pycache__ e __init__.py)
     $remainingFiles = Get-ChildItem "agent_tools" -File | Where-Object { $_.Name -ne "__init__.py" }
     if ($remainingFiles.Count -eq 0) {

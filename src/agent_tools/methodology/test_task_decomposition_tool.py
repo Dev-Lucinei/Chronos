@@ -3,8 +3,8 @@ import unittest
 from src.agent_tools.methodology.task_decomposition_tool import decompose_into_tasks
 import re
 
-class TestTaskDecompositionTool(unittest.TestCase):
 
+class TestTaskDecompositionTool(unittest.TestCase):
     def test_decompose_into_tasks_initial(self):
         """
         Testa a função com um documento de design de exemplo para garantir que ela retorna uma estrutura válida.
@@ -29,5 +29,6 @@ Os seguintes componentes existentes serão modificados:
         self.assertIsInstance(tasks_document, str)
         self.assertIn("# Plano de Implementação - Tarefas", tasks_document)
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     unittest.main()

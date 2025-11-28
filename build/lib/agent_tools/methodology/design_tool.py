@@ -9,6 +9,7 @@ from typing import Dict, Any
 
 from ..api.gemini_api import call_gemini
 
+
 def propose_design(requirements_content: str, impact_analysis: Dict[str, Any] = None) -> str:
     """
     Gera um documento de design baseado em requisitos e análise de impacto.
@@ -33,30 +34,31 @@ def propose_design(requirements_content: str, impact_analysis: Dict[str, Any] = 
         - Estratégia de teste: {impact_analysis.get('testing_strategy', 'N/A')}
         """
 
-    prompt = dedent(f"""
+    prompt = dedent(
+        f"""
         Você é um Arquiteto de Software Sênior especializado em design de sistemas.
-        
+
         Crie um documento de design técnico baseado nos requisitos fornecidos.
 
         **Estrutura do Documento:**
-        
+
         # Design Técnico
-        
+
         ## Visão Geral
         [Resumo da solução proposta]
-        
+
         ## Arquitetura
         [Descrição da arquitetura escolhida]
-        
+
         ## Componentes
         [Detalhamento dos componentes principais]
-        
+
         ## Interfaces
         [APIs e interfaces entre componentes]
-        
+
         ## Fluxo de Dados
         [Como os dados fluem pelo sistema]
-        
+
         ## Considerações Técnicas
         [Decisões técnicas importantes]
 
@@ -66,7 +68,8 @@ def propose_design(requirements_content: str, impact_analysis: Dict[str, Any] = 
         ---
 
         {impact_context}
-    """)
+    """
+    )
 
     try:
         design_document = call_gemini(prompt)

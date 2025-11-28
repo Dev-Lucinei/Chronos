@@ -10,15 +10,15 @@ from . import CommandHandler
 
 class SpecHelpHandler(CommandHandler):
     """Handler para exibir ajuda sobre geração de especificações."""
-    
+
     @property
     def command_names(self) -> list[str]:
         return ["/spec"]
-    
+
     @property
     def category(self) -> str:
         return "methodology"
-    
+
     def execute(self) -> bool:
         """Exibe ajuda sobre geração de especificações."""
         help_text = """
@@ -43,15 +43,15 @@ A ferramenta irá gerar:
 
 class ImpactHelpHandler(CommandHandler):
     """Handler para exibir ajuda sobre análise de impacto."""
-    
+
     @property
     def command_names(self) -> list[str]:
         return ["/impact"]
-    
+
     @property
     def category(self) -> str:
         return "methodology"
-    
+
     def execute(self) -> bool:
         """Exibe ajuda sobre análise de impacto."""
         help_text = """
@@ -76,15 +76,15 @@ A ferramenta irá analisar:
 
 class MethodologyHelpHandler(CommandHandler):
     """Handler para exibir ajuda sobre ciclo metodológico."""
-    
+
     @property
     def command_names(self) -> list[str]:
         return ["/methodology"]
-    
+
     @property
     def category(self) -> str:
         return "methodology"
-    
+
     def execute(self) -> bool:
         """Exibe ajuda sobre o ciclo metodológico completo."""
         help_text = """
@@ -117,15 +117,15 @@ Estados da máquina:
 
 class MethodologyCommandsHelpHandler(CommandHandler):
     """Handler para exibir todos os comandos metodológicos."""
-    
+
     @property
     def command_names(self) -> list[str]:
         return ["/methodology-help"]
-    
+
     @property
     def category(self) -> str:
         return "methodology"
-    
+
     def execute(self) -> bool:
         """Exibe todos os comandos metodológicos disponíveis."""
         help_text = """
@@ -134,7 +134,7 @@ class MethodologyCommandsHelpHandler(CommandHandler):
 /spec
     Ajuda sobre geração de especificações
 
-/impact  
+/impact
     Ajuda sobre análise de impacto sistêmico
 
 /methodology
@@ -152,7 +152,7 @@ class MethodologyCommandsHelpHandler(CommandHandler):
 
 === Status das Ferramentas ===
 ✅ spec_tool - Funcional
-✅ impact_analysis_tool - Funcional  
+✅ impact_analysis_tool - Funcional
 ⚠️ methodology_conductor - Parcialmente funcional
 🔄 design_tool - Em desenvolvimento
 🔄 task_decomposition_tool - Em desenvolvimento

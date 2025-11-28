@@ -9,7 +9,6 @@ from .models import (
     # Enums
     EntityType,
     ResolutionType,
-    
     # Modelos principais
     Entity,
     HistoryEntry,
@@ -20,11 +19,10 @@ from .models import (
     OptimizationPlan,
     ConversationConfig,
     OptimizationResult,
-    
     # Tipos auxiliares
     ConversationSession,
     EntityMap,
-    HistorySegment
+    HistorySegment,
 )
 
 from .conversation_manager import ConversationManager
@@ -33,31 +31,28 @@ from .context_resolver import ContextResolver, ReferenceTracker, EntityExtractor
 
 __all__ = [
     # Enums
-    'EntityType',
-    'ResolutionType',
-    
+    "EntityType",
+    "ResolutionType",
     # Modelos principais
-    'Entity',
-    'HistoryEntry', 
-    'Resolution',
-    'ResolvedText',
-    'ConversationContext',
-    'HistorySummary',
-    'OptimizationPlan',
-    'ConversationConfig',
-    'OptimizationResult',
-    
+    "Entity",
+    "HistoryEntry",
+    "Resolution",
+    "ResolvedText",
+    "ConversationContext",
+    "HistorySummary",
+    "OptimizationPlan",
+    "ConversationConfig",
+    "OptimizationResult",
     # Classes principais
-    'ConversationManager',
-    'HistoryManager',
-    'ContextResolver',
-    'ReferenceTracker',
-    'EntityExtractor',
-    
+    "ConversationManager",
+    "HistoryManager",
+    "ContextResolver",
+    "ReferenceTracker",
+    "EntityExtractor",
     # Tipos auxiliares
-    'ConversationSession',
-    'EntityMap',
-    'HistorySegment'
+    "ConversationSession",
+    "EntityMap",
+    "HistorySegment",
 ]
 
-__version__ = '1.0.0'
+__version__ = "1.0.0"

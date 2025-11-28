@@ -19,29 +19,40 @@ from .retry_decorator import retry_with_backoff
 load_dotenv()
 
 # Gather all GEMINI_API_KEY* variables
-API_KEYS = sorted([value for key, value in os.environ.items() if key.startswith("GEMINI_API_KEY") and value])
+API_KEYS = sorted(
+    [value for key, value in os.environ.items() if key.startswith("GEMINI_API_KEY") and value]
+)
 CURRENT_KEY_INDEX = 0
+
 
 def _configure_api(api_key: str) -> bool:
     """Configure the Gemini API with the given key."""
     try:
         genai.configure(api_key=api_key)
-        logging.info(f"API Gemini configurada com sucesso com a chave de índice {CURRENT_KEY_INDEX}.")
+        logging.info(
+            f"API Gemini configurada com sucesso com a chave de índice {CURRENT_KEY_INDEX}."
+        )
         return True
     except Exception as e:
-        logging.error(f"Erro ao configurar a API Gemini com a chave de índice {CURRENT_KEY_INDEX}: {e}")
+        logging.error(
+            f"Erro ao configurar a API Gemini com a chave de índice {CURRENT_KEY_INDEX}: {e}"
+        )
         return False
+
 
 def _switch_api_key() -> bool:
     """Switch to the next available API key when quota is exhausted."""
     global CURRENT_KEY_INDEX
     CURRENT_KEY_INDEX += 1
     if CURRENT_KEY_INDEX < len(API_KEYS):
-        logging.warning(f"Cota da chave anterior excedida. Tentando a próxima chave (índice {CURRENT_KEY_INDEX})...")
+        logging.warning(
+            f"Cota da chave anterior excedida. Tentando a próxima chave (índice {CURRENT_KEY_INDEX})..."
+        )
         return _configure_api(API_KEYS[CURRENT_KEY_INDEX])
     else:
         logging.error("Todas as chaves de API disponíveis excederam a cota.")
         return False
+
 
 # Initial configuration
 if not API_KEYS:
@@ -49,6 +60,7 @@ if not API_KEYS:
     IS_CONFIGURED = False
 else:
     IS_CONFIGURED = _configure_api(API_KEYS[CURRENT_KEY_INDEX])
+
 
 def get_available_models() -> List[str]:
     """List models that support content generation."""
@@ -65,6 +77,7 @@ def get_available_models() -> List[str]:
         logging.error(f"Erro ao listar os modelos: {e}")
         return []
 
+
 PRIORITY_ORDER = [
     "models/gemini-2.0-flash",
     "models/gemini-2.0-pro",
@@ -72,6 +85,7 @@ PRIORITY_ORDER = [
     "gemini-flash-latest",
     "gemini-pro-latest",
 ]
+
 
 def _priority_rank(name: str) -> int:
     n = name.lower()
@@ -92,6 +106,7 @@ def _priority_rank(name: str) -> int:
         base = 60
     return base
 
+
 def check_model_quota(model_name: str) -> bool:
     """Return True if model can be called without quota error."""
     if not IS_CONFIGURED:
@@ -106,17 +121,22 @@ def check_model_quota(model_name: str) -> bool:
             return False
         return False
 
+
 def get_models_with_quota_sorted() -> List[str]:
     """Return models with quota, sorted by priority."""
     models = get_available_models()
     with_quota = [m for m in models if check_model_quota(m)]
     return sorted(with_quota, key=_priority_rank, reverse=True)
 
+
 # Cache manager import (kept at module level)
 from ..utils.cache_manager import cache
 
+
 @retry_with_backoff(max_retries=3, backoff_factor=2.0)
-def call_gemini(prompt: str, model_name: str = "gemini-pro-latest", timeout: int = 60, use_cache: bool = True) -> str:
+def call_gemini(
+    prompt: str, model_name: str = "gemini-pro-latest", timeout: int = 60, use_cache: bool = True
+) -> str:
     """Call Gemini API with retry and optional caching.
 
     Args:
@@ -162,6 +182,7 @@ def call_gemini(prompt: str, model_name: str = "gemini-pro-latest", timeout: int
 
     try:
         import concurrent.futures
+
         with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
             future = executor.submit(_make_call)
             try:
@@ -173,7 +194,9 @@ def call_gemini(prompt: str, model_name: str = "gemini-pro-latest", timeout: int
     except Exception as e:
         return f"Erro inesperado na execução da API: {e}"
 
+
 import asyncio
+
 
 @retry_with_backoff(max_retries=3, backoff_factor=2.0)
 async def call_gemini_async(prompt: str, model_name: str = None) -> str:
@@ -182,6 +205,7 @@ async def call_gemini_async(prompt: str, model_name: str = None) -> str:
         return "Erro: A API não está configurada. Verifique sua chave de API."
 
     target_model = model_name
+
     async def _make_call():
         while True:
             try_models = []
@@ -207,6 +231,7 @@ async def call_gemini_async(prompt: str, model_name: str = None) -> str:
             if _switch_api_key():
                 continue
             return "Erro: Todas as chaves de API disponíveis excederam a cota ou falharam."
+
     try:
         return await asyncio.wait_for(_make_call(), timeout=30.0)
     except asyncio.TimeoutError:
@@ -215,6 +240,7 @@ async def call_gemini_async(prompt: str, model_name: str = None) -> str:
     except Exception as e:
         logging.error(f"Erro inesperado no call_gemini_async: {e}")
         return f"Erro: {str(e)}"
+
 
 def start_chat_session(model_name: str = "gemini-2.0-pro"):
     """Start an interactive chat session with the specified model."""
@@ -229,7 +255,8 @@ def start_chat_session(model_name: str = "gemini-2.0-pro"):
         logging.error(f"Erro ao iniciar a sessão de chat: {e}")
         return None
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     print("Testando a listagem de modelos disponíveis...")
     models = get_available_models()
     if models:

@@ -36,7 +36,7 @@ Write-Host "Arquivos em src/agent_tools: $($srcFiles.Count)" -ForegroundColor Gr
 if (Test-Path "agent_tools") {
     $oldFiles = Get-ChildItem "agent_tools" -File | Where-Object { $_.Name -ne "__init__.py" }
     Write-Host "Arquivos restantes em agent_tools/: $($oldFiles.Count)" -ForegroundColor Cyan
-    
+
     if ($oldFiles.Count -gt 0) {
         Write-Host "`nArquivos que serao removidos:" -ForegroundColor Yellow
         foreach ($file in $oldFiles) {
@@ -119,7 +119,7 @@ if ($DryRun) {
     Write-Host "  docs/ - Documentacao estruturada" -ForegroundColor White
     Write-Host "  scripts/ - Scripts de desenvolvimento" -ForegroundColor White
     Write-Host "  config/ - Configuracoes do projeto" -ForegroundColor White
-    
+
     Write-Host "`nProximos passos recomendados:" -ForegroundColor Cyan
     Write-Host "1. Testar a aplicacao: python main.py" -ForegroundColor White
     Write-Host "2. Executar testes: pytest" -ForegroundColor White

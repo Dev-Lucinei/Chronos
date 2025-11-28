@@ -58,18 +58,18 @@ const SearchPanel = ({ onFileSelect }) => {
           <div className="no-results">No results found.</div>
         )}
         {results.map((result, index) => (
-          <div 
-            key={index} 
+          <div
+            key={index}
             className="search-result-item"
-            onClick={() => onFileSelect({ 
-              name: result.file, 
+            onClick={() => onFileSelect({
+              name: result.file,
               path: result.path,
-              line: result.line 
+              line: result.line
             })}
           >
             <div className="result-file">{result.relativePath}</div>
             <div className="result-preview">
-              <span className="line-number">{result.line}:</span> 
+              <span className="line-number">{result.line}:</span>
               <span className="line-content">{result.content}</span>
             </div>
           </div>

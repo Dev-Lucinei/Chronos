@@ -1,6 +1,6 @@
 # Guia de Desenvolvimento: Agent-Tools-Toolkit
 
-> **Guia prático e acionável** para desenvolvimento do projeto agent-tools-toolkit.  
+> **Guia prático e acionável** para desenvolvimento do projeto agent-tools-toolkit.
 > Para metodologia detalhada, consulte [METHODOLOGY_REFERENCE.md](METHODOLOGY_REFERENCE.md)
 
 ## Índice
@@ -99,11 +99,11 @@ def tool_function(input_data: str) -> str:
         # Validação de entrada
         if not input_data:
             return "Erro: Entrada não pode ser vazia."
-        
+
         # Processamento principal
         result = call_gemini(prompt)
         return result
-        
+
     except FileNotFoundError:
         return f"Erro: Arquivo não encontrado."
     except UnicodeDecodeError as e:
@@ -122,13 +122,13 @@ Use docstrings e comentários onde necessário.
 def create_requirements_spec(task_description: str) -> str:
     """
     Transforma descrição em linguagem natural em especificação YAML.
-    
+
     Args:
         task_description: Descrição da tarefa em linguagem natural
-        
+
     Returns:
         String contendo especificação YAML estruturada
-        
+
     Example:
         >>> spec = create_requirements_spec("Criar API REST para livros")
         >>> print(spec)
@@ -214,27 +214,27 @@ from gemini_api import call_gemini
 def main_function(input_param: str) -> str:
     """
     Função principal da ferramenta.
-    
+
     Args:
         input_param: Descrição do parâmetro
-        
+
     Returns:
         Resultado do processamento
     """
     # 1. Validação de entrada
     if not input_param:
         return "Erro: Parâmetro não pode ser vazio."
-    
+
     # 2. Preparação do prompt
     prompt = f"""
     Você é um especialista em X. Sua tarefa é Y.
-    
+
     [Instruções claras e específicas]
-    
+
     **Input:**
     {input_param}
     """
-    
+
     # 3. Chamada à API
     try:
         result = call_gemini(dedent(prompt))
@@ -253,7 +253,7 @@ if __name__ == "__main__":
         help="Descrição do parâmetro."
     )
     args = parser.parse_args()
-    
+
     # 5. Execução e output
     print(f"--- Resultado da Ferramenta ---")
     result = main_function(args.input_param)
@@ -315,15 +315,15 @@ if "```json" in response:
 ```python
 def process_file(file_path: str) -> str:
     """Processa arquivo com tratamento robusto de erros."""
-    
+
     # 1. Validação básica
     if not file_path:
         return "Erro: Caminho do arquivo é obrigatório."
-    
+
     # 2. Verificação de existência
     if not os.path.exists(file_path):
         return f"Erro: Arquivo '{file_path}' não encontrado."
-    
+
     # 3. Leitura com tratamento de encoding
     try:
         content = Path(file_path).read_text(encoding="utf-8")
@@ -332,7 +332,7 @@ def process_file(file_path: str) -> str:
             content = Path(file_path).read_text(encoding="latin-1")
         except Exception as e:
             return f"Erro ao ler arquivo: {e}"
-    
+
     # 4. Processamento com chamada à API
     try:
         result = call_gemini(f"Analise: {content}")
@@ -472,29 +472,29 @@ Se encontrar problemas, corrija-os antes de retornar o resultado final.
 class SimpleAgent:
     def __init__(self):
         self.history = []
-    
+
     def process(self, user_input: str) -> str:
         # Incluir histórico no prompt
         context = "\n".join([
-            f"User: {h['user']}\nAgent: {h['agent']}" 
+            f"User: {h['user']}\nAgent: {h['agent']}"
             for h in self.history
         ])
-        
+
         prompt = f"""
         Histórico da conversa:
         {context}
-        
+
         Nova mensagem do usuário: {user_input}
         """
-        
+
         response = call_gemini(prompt)
-        
+
         # Salvar no histórico
         self.history.append({
             'user': user_input,
             'agent': response
         })
-        
+
         return response
 ```
 
@@ -540,7 +540,7 @@ def test_analyze_quality_valid_file(tmp_path):
     # Criar arquivo temporário
     test_file = tmp_path / "test.py"
     test_file.write_text("def hello():\n    print('Hello')\n")
-    
+
     result = analyze_code_quality(str(test_file))
     assert result != ""
     assert "Erro" not in result
@@ -587,11 +587,11 @@ def test_create_action_plan(mock_gemini):
     ## Fase 1: Setup
     - Tarefa 1.1: Configurar ambiente
     """
-    
+
     # Executar função
     requirements = "project_goals: [criar API]"
     result = create_action_plan(requirements)
-    
+
     # Verificar
     assert "Plano de Ação" in result
     assert "Fase 1" in result
@@ -828,17 +828,17 @@ class RateLimiter:
     def __init__(self, calls_per_minute=50):  # Margem de segurança
         self.calls_per_minute = calls_per_minute
         self.calls = []
-    
+
     def wait_if_needed(self):
         now = datetime.now()
         # Remove chamadas antigas (>1 minuto)
-        self.calls = [call_time for call_time in self.calls 
+        self.calls = [call_time for call_time in self.calls
                      if now - call_time < timedelta(minutes=1)]
-        
+
         if len(self.calls) >= self.calls_per_minute:
             sleep_time = 60 - (now - self.calls[0]).seconds
             time.sleep(sleep_time)
-        
+
         self.calls.append(now)
 
 # Integração no gemini_api.py
@@ -855,25 +855,25 @@ def call_gemini(prompt, model_name=None):
 ```python
 def debug_step_by_step():
     """Template para debugging sistemático."""
-    
+
     # 1. Isolar o problema
     print("DEBUG: Iniciando debug sistemático")
-    
+
     # 2. Verificar inputs
     print(f"DEBUG: Input recebido: {input_data}")
     assert input_data is not None, "Input não pode ser None"
-    
+
     # 3. Verificar cada etapa
     step1_result = process_step1(input_data)
     print(f"DEBUG: Step 1 result: {step1_result}")
-    
+
     step2_result = process_step2(step1_result)
     print(f"DEBUG: Step 2 result: {step2_result}")
-    
+
     # 4. Verificar output
     final_result = finalize(step2_result)
     print(f"DEBUG: Final result: {final_result}")
-    
+
     return final_result
 ```
 
@@ -896,7 +896,7 @@ logger = logging.getLogger(__name__)
 
 def complex_function(data):
     logger.debug(f"Iniciando processamento com data: {data}")
-    
+
     try:
         result = process_data(data)
         logger.debug(f"Processamento concluído: {result}")
@@ -1014,13 +1014,13 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte...
 # Tentar múltiplos encodings
 def read_file_safe(file_path: str) -> str:
     encodings = ['utf-8', 'latin-1', 'cp1252']
-    
+
     for encoding in encodings:
         try:
             return Path(file_path).read_text(encoding=encoding)
         except UnicodeDecodeError:
             continue
-    
+
     raise ValueError(f"Não foi possível ler {file_path} com encodings suportados")
 ```
 
@@ -1045,9 +1045,9 @@ def extract_json_safe(response: str) -> dict:
         if "```json" in response:
             json_str = response.split("```json")[1].split("```")[0].strip()
             return json.loads(json_str)
-        
+
         # Último recurso: retornar estrutura padrão
-        print(f"WARN: Não foi possível extrair JSON: {response[:100]}", 
+        print(f"WARN: Não foi possível extrair JSON: {response[:100]}",
               file=sys.stderr)
         return {"intent": "unknown", "parameters": {}}
 ```
@@ -1126,23 +1126,23 @@ from gemini_api import call_gemini
 def funcao_principal(parametro: str) -> str:
     """
     Descrição da função.
-    
+
     Args:
         parametro: Descrição do parâmetro
-        
+
     Returns:
         Resultado do processamento
     """
     if not parametro:
         return "Erro: Parâmetro obrigatório."
-    
+
     prompt = f"""
     Você é um especialista em X.
     Tarefa: Y
-    
+
     Input: {parametro}
     """
-    
+
     try:
         return call_gemini(dedent(prompt))
     except Exception as e:
@@ -1152,7 +1152,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Descrição da ferramenta")
     parser.add_argument("parametro", type=str, help="Descrição do parâmetro")
     args = parser.parse_args()
-    
+
     print("--- Resultado ---")
     print(funcao_principal(args.parametro))
     print("--- Fim ---")
@@ -1290,8 +1290,8 @@ Breve descrição do que será implementado e por quê.
 ## User Stories
 
 ### Story 1: [Título]
-**Como** [tipo de usuário]  
-**Eu quero** [funcionalidade]  
+**Como** [tipo de usuário]
+**Eu quero** [funcionalidade]
 **Para que** [benefício/valor]
 
 #### Critérios de Aceitação
@@ -1364,7 +1364,7 @@ class NovaFuncionalidade:
     - Lógica principal do componente
     - Tratamento de erros
     - _Requisitos: Story 1, critério 1_
-  
+
   - [ ] 2.2 Implementar ComponenteB
     - Integração com ComponenteA
     - Validação de dados
@@ -1461,22 +1461,22 @@ Construir entendimento gradualmente, validando cada camada antes de avançar.
 ```python
 def analyze_incrementally():
     """Template para análise incremental."""
-    
+
     # Camada 1: Estrutura básica
     print("=== CAMADA 1: ESTRUTURA ===")
     structure = analyze_project_structure()
     validate_understanding("Estrutura está clara?", structure)
-    
+
     # Camada 2: Fluxo de dados
     print("=== CAMADA 2: FLUXO DE DADOS ===")
     data_flow = trace_data_flow(structure)
     validate_understanding("Fluxo está mapeado?", data_flow)
-    
+
     # Camada 3: Pontos de integração
     print("=== CAMADA 3: INTEGRAÇÕES ===")
     integrations = identify_integration_points(data_flow)
     validate_understanding("Integrações identificadas?", integrations)
-    
+
     return build_complete_picture(structure, data_flow, integrations)
 
 def validate_understanding(question: str, context: dict):
@@ -1543,7 +1543,7 @@ Cache híbrido (memória+disco) com invalidação inteligente
 
 **Predição**: Se aumentar TTL, cache hit rate deve melhorar
 
-**Teste**: 
+**Teste**:
 ```python
 # Antes: TTL = 1 hora
 config.cache_ttl_hours = 24  # Teste: 24 horas
@@ -1565,7 +1565,7 @@ class ContinuousValidator:
     def __init__(self):
         self.assumptions = []
         self.validations = []
-    
+
     def assume(self, description: str, condition: callable):
         """Registra uma suposição que deve ser validada."""
         self.assumptions.append({
@@ -1573,7 +1573,7 @@ class ContinuousValidator:
             'condition': condition,
             'validated': False
         })
-    
+
     def validate_all(self):
         """Valida todas as suposições registradas."""
         for assumption in self.assumptions:
@@ -1584,7 +1584,7 @@ class ContinuousValidator:
                 print(f"{status} {assumption['description']}")
             except Exception as e:
                 print(f"❌ {assumption['description']} - Erro: {e}")
-    
+
     def get_unvalidated(self):
         """Retorna suposições não validadas."""
         return [a for a in self.assumptions if not a['validated']]
@@ -1653,7 +1653,7 @@ validator.validate_all()
 ```python
 def analyze_system_impact(change_description: str):
     """Analisa impacto de uma mudança no sistema."""
-    
+
     impact_analysis = {
         'direct_impact': [],      # Componentes diretamente afetados
         'indirect_impact': [],    # Componentes indiretamente afetados
@@ -1662,7 +1662,7 @@ def analyze_system_impact(change_description: str):
         'testing_strategy': [],   # Como testar a mudança
         'monitoring_points': []   # O que monitorar após mudança
     }
-    
+
     # Exemplo de análise
     if 'cache' in change_description.lower():
         impact_analysis.update({
@@ -1681,7 +1681,7 @@ def analyze_system_impact(change_description: str):
                 'Tempo de resposta'
             ]
         })
-    
+
     return impact_analysis
 ```
 
@@ -1692,42 +1692,42 @@ def analyze_system_impact(change_description: str):
 ```python
 def defensive_function(input_data):
     """Template para programação defensiva."""
-    
+
     # 1. Validação de entrada rigorosa
     if input_data is None:
         raise ValueError("Input não pode ser None")
-    
+
     if not isinstance(input_data, str):
         raise TypeError(f"Esperado str, recebido {type(input_data)}")
-    
+
     if len(input_data.strip()) == 0:
         raise ValueError("Input não pode ser vazio")
-    
+
     # 2. Validação de estado do sistema
     if not system_is_ready():
         raise RuntimeError("Sistema não está pronto")
-    
+
     # 3. Processamento com múltiplos pontos de verificação
     try:
         step1_result = process_step1(input_data)
         assert step1_result is not None, "Step 1 retornou None"
-        
+
         step2_result = process_step2(step1_result)
         assert len(step2_result) > 0, "Step 2 retornou resultado vazio"
-        
+
         final_result = finalize(step2_result)
-        
+
         # 4. Validação de saída
         validate_output(final_result)
-        
+
         return final_result
-        
+
     except Exception as e:
         # 5. Logging detalhado para debugging
         logger.error(f"Erro em defensive_function: {e}")
         logger.error(f"Input: {input_data}")
         logger.error(f"Estado do sistema: {get_system_state()}")
-        
+
         # 6. Fallback gracioso
         return get_safe_fallback_result()
 
@@ -1735,10 +1735,10 @@ def validate_output(result):
     """Valida resultado antes de retornar."""
     if result is None:
         raise ValueError("Resultado não pode ser None")
-    
+
     if hasattr(result, '__len__') and len(result) == 0:
         raise ValueError("Resultado não pode ser vazio")
-    
+
     # Validações específicas do domínio
     if isinstance(result, str) and 'error' in result.lower():
         raise ValueError(f"Resultado contém erro: {result}")
@@ -1751,31 +1751,31 @@ def validate_output(result):
 ```python
 class ScenarioTest:
     """Framework para testes baseados em cenários."""
-    
+
     def __init__(self, scenario_name: str):
         self.scenario_name = scenario_name
         self.steps = []
         self.context = {}
-    
+
     def given(self, description: str, setup_func: callable):
         """Define pré-condições."""
         self.steps.append(('GIVEN', description, setup_func))
         return self
-    
+
     def when(self, description: str, action_func: callable):
         """Define ação principal."""
         self.steps.append(('WHEN', description, action_func))
         return self
-    
+
     def then(self, description: str, assertion_func: callable):
         """Define resultado esperado."""
         self.steps.append(('THEN', description, assertion_func))
         return self
-    
+
     def execute(self):
         """Executa o cenário completo."""
         print(f"\n=== CENÁRIO: {self.scenario_name} ===")
-        
+
         for step_type, description, func in self.steps:
             print(f"{step_type}: {description}")
             try:
@@ -1790,9 +1790,9 @@ class ScenarioTest:
 # Exemplo de uso
 def test_cache_optimization_scenario():
     """Testa cenário completo de otimização com cache."""
-    
+
     scenario = ScenarioTest("Otimização com Cache para Projeto Grande")
-    
+
     scenario.given(
         "Um projeto com mais de 50k caracteres",
         lambda ctx: {'project_size': 75000, 'files': ['large_file.py']}
@@ -1806,7 +1806,7 @@ def test_cache_optimization_scenario():
         "O resultado deve ser retornado em menos de 30s",
         lambda ctx: assert_response_time_under(30)
     )
-    
+
     scenario.execute()
 ```
 
@@ -1817,7 +1817,7 @@ def test_cache_optimization_scenario():
 ```python
 def generate_living_documentation():
     """Gera documentação baseada no código atual."""
-    
+
     doc = {
         'tools': discover_tools(),
         'apis': discover_api_endpoints(),
@@ -1825,7 +1825,7 @@ def generate_living_documentation():
         'tests': discover_test_coverage(),
         'performance': get_performance_metrics()
     }
-    
+
     # Gerar markdown automaticamente
     markdown = f"""
 # Documentação Viva - {datetime.now().strftime('%Y-%m-%d')}
@@ -1845,17 +1845,17 @@ def generate_living_documentation():
 ---
 *Documentação gerada automaticamente em {datetime.now()}*
 """
-    
+
     return markdown
 
 # Integração com CI/CD
 def update_living_docs():
     """Atualiza documentação viva após mudanças."""
     docs = generate_living_documentation()
-    
+
     with open('LIVING_DOCS.md', 'w') as f:
         f.write(docs)
-    
+
     print("📚 Documentação viva atualizada")
 ```
 
@@ -1864,7 +1864,7 @@ def update_living_docs():
 **Lembre-se**: Essas metodologias são ferramentas complementares. Use-as conforme a necessidade:
 
 - **AIC**: Para entender sistemas complexos
-- **DOH**: Para debugging sistemático  
+- **DOH**: Para debugging sistemático
 - **PVC**: Para validação contínua
 - **MRS**: Para refatoração segura
 - **AIS**: Para análise de impacto
@@ -2105,13 +2105,13 @@ Detalhes técnicos relevantes para implementação.
 ```python
 class IncrementalDocumentation:
     """Documenta decisões e conhecimento durante desenvolvimento."""
-    
+
     def __init__(self, project_name: str):
         self.project_name = project_name
         self.decisions = []
         self.learnings = []
         self.todos = []
-    
+
     def record_decision(self, decision: str, rationale: str):
         """Registra decisão técnica com justificativa."""
         self.decisions.append({
@@ -2119,7 +2119,7 @@ class IncrementalDocumentation:
             'decision': decision,
             'rationale': rationale
         })
-    
+
     def record_learning(self, topic: str, insight: str):
         """Registra aprendizado durante desenvolvimento."""
         self.learnings.append({
@@ -2127,7 +2127,7 @@ class IncrementalDocumentation:
             'topic': topic,
             'insight': insight
         })
-    
+
     def add_todo(self, task: str, priority: str = 'medium'):
         """Adiciona item para fazer depois."""
         self.todos.append({
@@ -2135,7 +2135,7 @@ class IncrementalDocumentation:
             'priority': priority,
             'added': datetime.now()
         })
-    
+
     def generate_summary(self) -> str:
         """Gera resumo da documentação incremental."""
         return f"""
@@ -2178,7 +2178,7 @@ doc.add_todo("Implementar compressão de dados no cache", "low")
 **Resumo das Metodologias Complementares**:
 
 1. **AIC** - Análise Incremental de Contexto
-2. **DOH** - Desenvolvimento Orientado por Hipóteses  
+2. **DOH** - Desenvolvimento Orientado por Hipóteses
 3. **PVC** - Padrão de Validação Contínua
 4. **MRS** - Metodologia de Refatoração Segura
 5. **AIS** - Análise de Impacto Sistêmico

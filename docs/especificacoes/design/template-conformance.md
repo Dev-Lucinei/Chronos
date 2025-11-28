@@ -151,20 +151,20 @@ for doc_path in find_api_docs():
 def validate_documentation():
     validator = ValidationSystem(".")
     failed_docs = []
-    
+
     for doc_file in get_documentation_files():
         doc_type = determine_document_type(doc_file)
         result = validator.validate_with_template_conformance(doc_file, doc_type)
-        
+
         if result['overall_score'] < 80:  # Threshold mínimo
             failed_docs.append((doc_file, result['overall_score']))
-    
+
     if failed_docs:
         print("Documentos abaixo do padrão de qualidade:")
         for doc, score in failed_docs:
             print(f"- {doc}: {score:.1f}%")
         return False
-    
+
     return True
 ```
 

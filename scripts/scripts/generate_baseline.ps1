@@ -9,7 +9,7 @@ param(
 
 function Write-Status {
     param($Message, $Level = "INFO")
-    
+
     $timestamp = Get-Date -Format "HH:mm:ss"
     $color = switch ($Level) {
         "SUCCESS" { "Green" }
@@ -17,29 +17,29 @@ function Write-Status {
         "WARNING" { "Yellow" }
         default { "White" }
     }
-    
+
     Write-Host "[$timestamp] $Message" -ForegroundColor $color
 }
 
 function Create-BaselineStructure {
     param([string]$BaselinePath)
-    
+
     Write-Status "Criando estrutura de baseline..." "INFO"
-    
+
     $directories = @(
         $BaselinePath,
         "$BaselinePath/generated_docs",
         "$BaselinePath/structure",
         "$BaselinePath/metadata"
     )
-    
+
     if ($DryRun) {
         foreach ($dir in $directories) {
             Write-Status "[DRY RUN] Diretorio seria criado: $dir" "INFO"
         }
         return $true
     }
-    
+
     try {
         foreach ($dir in $directories) {
             if (-not (Test-Path $dir)) {
@@ -47,7 +47,7 @@ function Create-BaselineStructure {
                 Write-Status "Diretorio criado: $dir" "SUCCESS"
             }
         }
-        
+
         Write-Status "Estrutura de baseline criada" "SUCCESS"
         return $true
     } catch {
@@ -61,9 +61,9 @@ function Capture-DirectoryStructure {
         [string]$RootPath = ".",
         [string]$OutputPath
     )
-    
+
     Write-Status "Capturando estrutura de diretorios..." "INFO"
-    
+
     try {
         $structure = @{
             Timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
@@ -71,7 +71,7 @@ function Capture-DirectoryStructure {
             Directories = @()
             Files = @()
         }
-        
+
         # Capturar diretorios
         $directories = Get-ChildItem -Path $RootPath -Recurse -Directory | Where-Object {
             $_.FullName -notmatch "__pycache__" -and
@@ -80,7 +80,7 @@ function Capture-DirectoryStructure {
             $_.FullName -notmatch "env" -and
             $_.FullName -notmatch "baseline_"
         }
-        
+
         foreach ($dir in $directories) {
             $structure.Directories += @{
                 Path = $dir.FullName.Replace((Get-Location).Path, "").TrimStart('\', '/')
@@ -89,7 +89,7 @@ function Capture-DirectoryStructure {
                 Modified = $dir.LastWriteTime.ToString("yyyy-MM-dd HH:mm:ss")
             }
         }
-        
+
         # Capturar arquivos
         $files = Get-ChildItem -Path $RootPath -Recurse -File | Where-Object {
             $_.FullName -notmatch "__pycache__" -and
@@ -98,7 +98,7 @@ function Capture-DirectoryStructure {
             $_.FullName -notmatch "env" -and
             $_.FullName -notmatch "baseline_"
         }
-        
+
         foreach ($file in $files) {
             $hash = ""
             try {
@@ -106,7 +106,7 @@ function Capture-DirectoryStructure {
             } catch {
                 $hash = "ERROR"
             }
-            
+
             $structure.Files += @{
                 Path = $file.FullName.Replace((Get-Location).Path, "").TrimStart('\', '/')
                 Name = $file.Name
@@ -117,14 +117,14 @@ function Capture-DirectoryStructure {
                 Hash = $hash
             }
         }
-        
+
         if ($DryRun) {
             Write-Status "[DRY RUN] Estrutura seria salva em: $OutputPath" "INFO"
         } else {
             $structure | ConvertTo-Json -Depth 10 | Out-File $OutputPath -Encoding UTF8
             Write-Status "Estrutura capturada: $($structure.Directories.Count) diretorios, $($structure.Files.Count) arquivos" "SUCCESS"
         }
-        
+
         return $structure
     } catch {
         Write-Status "Erro ao capturar estrutura: $($_.Exception.Message)" "ERROR"
@@ -137,9 +137,9 @@ function Create-BaselineManifest {
         [hashtable]$Structure,
         [string]$ManifestPath
     )
-    
+
     Write-Status "Criando manifesto do baseline..." "INFO"
-    
+
     try {
         $manifest = @{
             Timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
@@ -161,14 +161,14 @@ function Create-BaselineManifest {
                 Structure = "structure/directory_structure.json"
             }
         }
-        
+
         if ($DryRun) {
             Write-Status "[DRY RUN] Manifesto seria salvo em: $ManifestPath" "INFO"
         } else {
             $manifest | ConvertTo-Json -Depth 10 | Out-File $ManifestPath -Encoding UTF8
             Write-Status "Manifesto criado: $ManifestPath" "SUCCESS"
         }
-        
+
         return $manifest
     } catch {
         Write-Status "Erro ao criar manifesto: $($_.Exception.Message)" "ERROR"
@@ -188,43 +188,43 @@ try {
     # Etapa 1: Criar estrutura de baseline
     $baselinePath = $BaselineDir
     $structureCreated = Create-BaselineStructure -BaselinePath $baselinePath
-    
+
     if (-not $structureCreated) {
         Write-Status "Falha ao criar estrutura de baseline" "ERROR"
         exit 1
     }
-    
+
     # Etapa 2: Capturar estrutura de diretorios
     $structurePath = Join-Path $baselinePath "structure/directory_structure.json"
     $structure = Capture-DirectoryStructure -OutputPath $structurePath
-    
+
     if (-not $structure) {
         Write-Status "Falha ao capturar estrutura" "ERROR"
         exit 1
     }
-    
+
     # Etapa 3: Criar manifesto
     $manifestPath = Join-Path $baselinePath "baseline_manifest.json"
     $manifest = Create-BaselineManifest -Structure $structure -ManifestPath $manifestPath
-    
+
     $endTime = Get-Date
     $duration = $endTime - $startTime
-    
+
     # Relatorio final
     Write-Host "`nBASELINE GERADO COM SUCESSO" -ForegroundColor Green
     Write-Host "================================================================" -ForegroundColor Gray
     Write-Host "Tempo total: $($duration.ToString('mm\:ss'))" -ForegroundColor White
     Write-Host "Baseline salvo em: $baselinePath" -ForegroundColor White
-    
+
     if ($manifest) {
         Write-Host "`nEstatisticas do Baseline:" -ForegroundColor Cyan
         Write-Status "   Diretorios: $($manifest.Statistics.TotalDirectories)" "INFO"
         Write-Status "   Arquivos: $($manifest.Statistics.TotalFiles)" "INFO"
         Write-Status "   Scripts Python: $($manifest.Statistics.PythonFiles)" "INFO"
     }
-    
+
     exit 0
-    
+
 } catch {
     Write-Status "Erro na geracao de baseline: $($_.Exception.Message)" "ERROR"
     exit 1

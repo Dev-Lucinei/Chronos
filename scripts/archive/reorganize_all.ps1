@@ -24,17 +24,17 @@ if (-not (Test-Path "pyproject.toml") -or -not (Test-Path "agent_tools")) {
 # Função para executar script e verificar resultado
 function Invoke-ScriptWithCheck {
     param($ScriptPath, $Description, $Parameters = @())
-    
+
     Write-Host "`n🔄 Executando: $Description" -ForegroundColor Cyan
     Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Gray
-    
+
     try {
         $params = @($Parameters)
         if ($DryRun) { $params += "-DryRun" }
         if ($Verbose) { $params += "-Verbose" }
-        
+
         & $ScriptPath @params
-        
+
         if ($LASTEXITCODE -eq 0) {
             Write-Host "✅ $Description concluído com sucesso!" -ForegroundColor Green
             return $true
@@ -126,7 +126,7 @@ if ($DryRun) {
     Write-Host "   .\scripts\reorganize_all.ps1" -ForegroundColor White
 } else {
     Write-Host "`n🎯 PRÓXIMOS PASSOS RECOMENDADOS:" -ForegroundColor Cyan
-    
+
     if ($overallSuccess) {
         Write-Host "   1. ✅ Testar imports: python -c 'import src.agent_tools'" -ForegroundColor Green
         Write-Host "   2. ✅ Executar testes: pytest" -ForegroundColor Green

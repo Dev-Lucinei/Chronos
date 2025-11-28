@@ -9,7 +9,7 @@ from .schema import (
     MCPToolListResponse,
     ToolCategory,
     ExecutionContext,
-    ParameterSchema
+    ParameterSchema,
 )
 
 __all__ = [
@@ -19,5 +19,5 @@ __all__ = [
     "MCPToolListResponse",
     "ToolCategory",
     "ExecutionContext",
-    "ParameterSchema"
+    "ParameterSchema",
 ]

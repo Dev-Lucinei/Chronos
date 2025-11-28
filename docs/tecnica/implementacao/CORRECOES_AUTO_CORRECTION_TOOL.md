@@ -19,7 +19,7 @@ A validação revelou os seguintes problemas críticos na ferramenta original:
 
 ### 1. Validação de Sintaxe do Código Corrigido
 ```python
-def _apply_corrections_with_validation(original_code: str, 
+def _apply_corrections_with_validation(original_code: str,
                                      suggestions: List[CorrectionSuggestion]) -> str:
     """Aplica correções com validação de sintaxe."""
     # Validar sintaxe do código corrigido
@@ -37,12 +37,12 @@ def _apply_corrections_with_validation(original_code: str,
 ```python
 def _fix_syntax_errors(error_info: str, code: str) -> List[CorrectionSuggestion]:
     """Corrige erros de sintaxe específicos."""
-    
+
     # Correção 1: Parênteses não fechados
     if 'unexpected EOF' in error_info:
         if code.count('(') > code.count(')'):
             corrected = code + ')'
-    
+
     # Correção 2: Indentação
     if 'expected an indented block' in error_info:
         # Corrigir indentação automaticamente
@@ -51,11 +51,11 @@ def _fix_syntax_errors(error_info: str, code: str) -> List[CorrectionSuggestion]
 
 ### 3. Sistema de Timeout
 ```python
-def auto_correct_fixed(error_info: str, original_code: str, 
+def auto_correct_fixed(error_info: str, original_code: str,
                       timeout_seconds: int = 10) -> CorrectionPlan:
     """Versão com timeout para evitar travamentos."""
     start_time = time.time()
-    
+
     # Verificar timeout durante processamento
     if time.time() - start_time > timeout_seconds:
         return _create_timeout_correction_plan(original_code)
@@ -65,14 +65,14 @@ def auto_correct_fixed(error_info: str, original_code: str,
 ```python
 def _analyze_error_type_fixed(error_info: str, code: str) -> Dict[str, Any]:
     """Análise mais precisa de tipos de erro."""
-    
+
     # Detectar tipos específicos
     if 'syntaxerror' in error_lower:
         analysis['error_types'].append(CorrectionType.SYNTAX_FIX)
-    
+
     if 'nameerror' in error_lower:
         analysis['error_types'].append(CorrectionType.LOGIC_FIX)
-    
+
     # Extrair números de linha
     line_matches = re.findall(r'line (\d+)', error_info)
 ```

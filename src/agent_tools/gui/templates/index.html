@@ -35,7 +35,7 @@
         <h2 class="category-title">{{ category_data.name }}</h2>
         <span class="badge badge-custom bg-primary ms-auto">{{ category_data.tools|length }} ferramentas</span>
     </div>
-    
+
     <div class="tools-grid">
         {% for tool_id in category_data.tools %}
             {% if tool_id in metadata %}
@@ -58,23 +58,23 @@
             <i class="bi bi-trash"></i> Limpar Tudo
         </button>
     </div>
-    
+
     <!-- Tabs -->
     <ul class="nav nav-tabs mb-3" role="tablist">
         <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="artifacts-tab" data-bs-toggle="tab" 
+            <button class="nav-link active" id="artifacts-tab" data-bs-toggle="tab"
                     data-bs-target="#artifacts-panel" type="button" role="tab">
                 <i class="bi bi-file-earmark-code"></i> Artefatos (<span id="artifactsCount">0</span>)
             </button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link" id="history-tab" data-bs-toggle="tab" 
+            <button class="nav-link" id="history-tab" data-bs-toggle="tab"
                     data-bs-target="#history-panel" type="button" role="tab">
                 <i class="bi bi-clock-history"></i> Histórico (<span id="historyCount">0</span>)
             </button>
         </li>
     </ul>
-    
+
     <!-- Tab Content -->
     <div class="tab-content">
         <!-- Artifacts Tab -->
@@ -83,7 +83,7 @@
                 <p class="text-muted text-center">Nenhum artefato gerado ainda</p>
             </div>
         </div>
-        
+
         <!-- History Tab -->
         <div class="tab-pane fade" id="history-panel" role="tabpanel">
             <div id="historyContainer">
@@ -106,33 +106,33 @@
             </div>
             <div class="modal-body">
                 <p id="modalToolDescription" class="text-muted mb-4"></p>
-                
+
                 <form id="toolForm">
                     <div id="toolParameters"></div>
-                    
+
                     <div class="loading-spinner" id="loadingSpinner">
                         <div class="spinner-border text-primary mb-3" role="status">
                             <span class="visually-hidden">Executando...</span>
                         </div>
                         <h5 id="loadingTitle">Executando ferramenta...</h5>
                         <p class="text-muted mb-3" id="loadingStatus">Preparando execução...</p>
-                        
+
                         <!-- Progress Bar -->
                         <div class="progress mb-3" style="height: 25px;">
-                            <div class="progress-bar progress-bar-striped progress-bar-animated" 
-                                 role="progressbar" 
+                            <div class="progress-bar progress-bar-striped progress-bar-animated"
+                                 role="progressbar"
                                  id="progressBar"
                                  style="width: 0%">
                                 <span id="progressText">0%</span>
                             </div>
                         </div>
-                        
+
                         <!-- Elapsed Time -->
                         <p class="text-muted small">
                             <i class="bi bi-clock"></i> Tempo decorrido: <span id="elapsedTime">0s</span>
                         </p>
                     </div>
-                    
+
                     <div id="resultContainer" style="display: none;">
                         <div class="result-container">
                             <div class="result-header">
@@ -171,23 +171,23 @@ let toolMetadata = {{ metadata|tojson }};
 function openToolModal(toolId) {
     currentToolId = toolId;
     const tool = toolMetadata[toolId];
-    
+
     // Set modal content
     $('#modalToolIcon').text(tool.icon);
     $('#modalToolTitle').text(tool.name);
     $('#modalToolDescription').text(tool.description);
-    
+
     // Generate parameter inputs
     let paramsHtml = '';
     tool.params.forEach(param => {
         paramsHtml += generateParameterInput(param);
     });
     $('#toolParameters').html(paramsHtml);
-    
+
     // Reset result
     $('#resultContainer').hide();
     $('#loadingSpinner').removeClass('active');
-    
+
     // Show modal
     new bootstrap.Modal(document.getElementById('toolModal')).show();
 }
@@ -195,21 +195,21 @@ function openToolModal(toolId) {
 function generateParameterInput(param) {
     let inputHtml = `<div class="mb-3">
         <label class="form-label">${param.label}${param.required ? ' <span class="text-danger">*</span>' : ''}</label>`;
-    
+
     if (param.type === 'textarea' || param.type === 'code') {
-        inputHtml += `<textarea class="form-control" name="${param.name}" rows="5" 
+        inputHtml += `<textarea class="form-control" name="${param.name}" rows="5"
             ${param.required ? 'required' : ''}
             placeholder="Digite ${param.label.toLowerCase()}..."></textarea>`;
     } else if (param.type === 'file' || param.type === 'directory') {
-        inputHtml += `<input type="text" class="form-control" name="${param.name}" 
+        inputHtml += `<input type="text" class="form-control" name="${param.name}"
             ${param.required ? 'required' : ''}
             placeholder="Caminho do ${param.type === 'file' ? 'arquivo' : 'diretório'}...">`;
     } else {
-        inputHtml += `<input type="text" class="form-control" name="${param.name}" 
+        inputHtml += `<input type="text" class="form-control" name="${param.name}"
             ${param.required ? 'required' : ''}
             placeholder="Digite ${param.label.toLowerCase()}...">`;
     }
-    
+
     inputHtml += '</div>';
     return inputHtml;
 }
@@ -221,7 +221,7 @@ let currentArtifactId = null;
 
 function executeTool() {
     if (!currentToolId) return;
-    
+
     // Get form data
     const formData = {};
     $('#toolForm').find('[name]').each(function() {
@@ -231,23 +231,23 @@ function executeTool() {
             formData[name] = value;
         }
     });
-    
+
     // Show loading with enhanced feedback
     $('#loadingSpinner').addClass('active');
     $('#resultContainer').hide();
-    
+
     // Reset progress
     $('#progressBar').css('width', '0%');
     $('#progressText').text('0%');
     $('#elapsedTime').text('0s');
-    
+
     // Start progress simulation
     startTime = Date.now();
     simulateProgress();
-    
+
     // Start elapsed time counter
     elapsedTimeInterval = setInterval(updateElapsedTime, 100);
-    
+
     // Execute tool
     $.ajax({
         url: `/api/execute/${currentToolId}`,
@@ -274,7 +274,7 @@ function executeTool() {
 function simulateProgress() {
     let progress = 0;
     const toolName = toolMetadata[currentToolId].name;
-    
+
     // Status messages for different stages
     const statusMessages = [
         { progress: 10, message: '🔄 Inicializando ferramenta...' },
@@ -284,21 +284,21 @@ function simulateProgress() {
         { progress: 80, message: '✨ Finalizando...' },
         { progress: 95, message: '🎯 Quase pronto...' }
     ];
-    
+
     let currentStage = 0;
-    
+
     progressInterval = setInterval(function() {
         if (progress < 95) {
             // Slow down as we approach 95%
             const increment = progress < 50 ? 2 : (progress < 80 ? 1 : 0.5);
             progress += increment;
-            
+
             // Update progress bar
             $('#progressBar').css('width', progress + '%');
             $('#progressText').text(Math.round(progress) + '%');
-            
+
             // Update status message
-            if (currentStage < statusMessages.length && 
+            if (currentStage < statusMessages.length &&
                 progress >= statusMessages[currentStage].progress) {
                 $('#loadingStatus').text(statusMessages[currentStage].message);
                 currentStage++;
@@ -316,7 +316,7 @@ function stopProgress() {
         clearInterval(elapsedTimeInterval);
         elapsedTimeInterval = null;
     }
-    
+
     // Complete progress bar
     $('#progressBar').css('width', '100%');
     $('#progressText').text('100%');
@@ -335,7 +335,7 @@ function displayResult(response) {
     $('#resultTitle').text('Resultado da Execução');
     $('#resultContent').text(response.result);
     $('#resultContainer').show();
-    
+
     // Store artifact ID for copy/download
     currentArtifactId = response.artifact_id;
 }
@@ -351,12 +351,12 @@ function updateHistory() {
     $.get('/api/history', function(data) {
         const history = data.history || [];
         $('#historyCount').text(history.length);
-        
+
         if (history.length === 0) {
             $('#historyContainer').html('<p class="text-muted text-center">Nenhuma execução ainda</p>');
             return;
         }
-        
+
         let historyHtml = '';
         history.slice().reverse().slice(0, 10).forEach(item => {
             const date = new Date(item.timestamp);
@@ -372,7 +372,7 @@ function updateHistory() {
                 </div>
             `;
         });
-        
+
         $('#historyContainer').html(historyHtml);
     });
 }
@@ -381,17 +381,17 @@ function updateArtifacts() {
     $.get('/api/artifacts', function(data) {
         const artifacts = data.artifacts || [];
         $('#artifactsCount').text(artifacts.length);
-        
+
         if (artifacts.length === 0) {
             $('#artifactsContainer').html('<p class="text-muted text-center">Nenhum artefato gerado ainda</p>');
             return;
         }
-        
+
         let artifactsHtml = '';
         artifacts.slice().reverse().forEach(artifact => {
             const date = new Date(artifact.timestamp);
             const sizeKB = (artifact.size / 1024).toFixed(2);
-            
+
             artifactsHtml += `
                 <div class="artifact-item">
                     <div class="artifact-header">
@@ -418,7 +418,7 @@ function updateArtifacts() {
                 </div>
             `;
         });
-        
+
         $('#artifactsContainer').html(artifactsHtml);
     });
 }
@@ -455,7 +455,7 @@ function viewArtifact(artifactId) {
         $('#resultContent').text(artifact.content);
         $('#resultContainer').show();
         currentArtifactId = artifactId;
-        
+
         // Scroll to result
         $('#resultContainer')[0].scrollIntoView({ behavior: 'smooth' });
     });

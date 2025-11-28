@@ -26,15 +26,15 @@ function Initialize-Logging {
         [string]$LogFileName = "refactoring_$(Get-Date -Format 'yyyyMMdd_HHmmss').log",
         [string]$LogDirectory = $Global:LoggingConfig.LogDirectory
     )
-    
+
     # Criar diretório de logs se não existir
     if (-not (Test-Path $LogDirectory)) {
         New-Item -ItemType Directory -Path $LogDirectory -Force | Out-Null
     }
-    
+
     # Definir arquivo de log global
     $Global:CurrentLogFile = Join-Path $LogDirectory $LogFileName
-    
+
     # Criar cabeçalho do log
     $header = @"
 ================================================================
@@ -46,9 +46,9 @@ OS: $($PSVersionTable.OS)
 ================================================================
 
 "@
-    
+
     Add-Content -Path $Global:CurrentLogFile -Value $header
-    
+
     return $Global:CurrentLogFile
 }
 
@@ -61,16 +61,16 @@ function Write-RefactorLog {
         [switch]$NoConsole,
         [switch]$NoFile
     )
-    
+
     $timestamp = Get-Date -Format $Global:LoggingConfig.TimestampFormat
     $logEntry = "[$timestamp] [$Level] [$Component] $Message"
-    
+
     # Escrever no console (se habilitado)
     if ($Global:LoggingConfig.EnableConsole -and -not $NoConsole) {
         $color = $Global:LogLevels[$Level].Color
         Write-Host $logEntry -ForegroundColor $color
     }
-    
+
     # Escrever no arquivo (se habilitado e arquivo definido)
     if ($Global:LoggingConfig.EnableFile -and -not $NoFile -and $Global:CurrentLogFile) {
         Add-Content -Path $Global:CurrentLogFile -Value $logEntry
@@ -82,7 +82,7 @@ function Write-OperationStart {
         [string]$Operation,
         [string]$Component = "MAIN"
     )
-    
+
     Write-RefactorLog "🔄 INICIANDO: $Operation" "INFO" $Component
     Write-RefactorLog "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" "DEBUG" $Component
 }
@@ -93,7 +93,7 @@ function Write-OperationSuccess {
         [string]$Component = "MAIN",
         [string]$Details = ""
     )
-    
+
     $message = "✅ SUCESSO: $Operation"
     if ($Details) { $message += " - $Details" }
     Write-RefactorLog $message "SUCCESS" $Component
@@ -105,7 +105,7 @@ function Write-OperationError {
         [string]$Error,
         [string]$Component = "MAIN"
     )
-    
+
     Write-RefactorLog "❌ ERRO: $Operation - $Error" "ERROR" $Component
 }
 
@@ -115,29 +115,29 @@ function Write-OperationWarning {
         [string]$Warning,
         [string]$Component = "MAIN"
     )
-    
+
     Write-RefactorLog "⚠️  AVISO: $Operation - $Warning" "WARNING" $Component
 }
 
 function Start-OperationTimer {
     param([string]$OperationName)
-    
+
     $Global:OperationTimers = @{} if (-not $Global:OperationTimers)
     $Global:OperationTimers[$OperationName] = Get-Date
-    
+
     Write-RefactorLog "⏱️  Timer iniciado para: $OperationName" "DEBUG" "TIMER"
 }
 
 function Stop-OperationTimer {
     param([string]$OperationName)
-    
+
     if ($Global:OperationTimers -and $Global:OperationTimers.ContainsKey($OperationName)) {
         $startTime = $Global:OperationTimers[$OperationName]
         $duration = (Get-Date) - $startTime
         $durationText = $duration.ToString("mm\:ss\.fff")
-        
+
         Write-RefactorLog "⏱️  $OperationName concluído em: $durationText" "INFO" "TIMER"
-        
+
         $Global:OperationTimers.Remove($OperationName)
         return $duration
     } else {
@@ -151,7 +151,7 @@ function Write-SectionHeader {
         [string]$Title,
         [string]$Component = "MAIN"
     )
-    
+
     Write-RefactorLog "" "INFO" $Component -NoConsole
     Write-RefactorLog "═══════════════════════════════════════════════════════════════" "INFO" $Component
     Write-RefactorLog "  $Title" "INFO" $Component
@@ -166,18 +166,18 @@ function Write-FileOperation {
         [string]$Status = "SUCCESS",
         [string]$Component = "FILE"
     )
-    
+
     $message = "$Operation`: $SourcePath"
     if ($DestinationPath) {
         $message += " → $DestinationPath"
     }
-    
+
     $level = switch ($Status) {
         "SUCCESS" { "SUCCESS" }
         "ERROR" { "ERROR" }
         "WARNING" { "WARNING" }
         default { "INFO" }
     }
-    
+
     Write-RefactorLog $message $level $Component
 }

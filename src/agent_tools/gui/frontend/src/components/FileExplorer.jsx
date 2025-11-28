@@ -40,7 +40,7 @@ const FileNode = ({ node, level, onSelect, fetchFiles }) => {
 
   return (
     <div className="file-node-container">
-      <div 
+      <div
         className={`file-node ${isDir ? 'directory' : 'file'}`}
         style={{ paddingLeft }}
         onClick={handleClick}
@@ -68,10 +68,10 @@ const FileNode = ({ node, level, onSelect, fetchFiles }) => {
              </div>
           )}
           {!loading && !error && children && children.map((child) => (
-            <FileNode 
-              key={child.path} 
-              node={child} 
-              level={level + 1} 
+            <FileNode
+              key={child.path}
+              node={child}
+              level={level + 1}
               onSelect={onSelect}
               fetchFiles={fetchFiles}
             />
@@ -117,10 +117,10 @@ const FileExplorer = ({ onFileSelect }) => {
           <div className="loading">Loading files...</div>
         ) : (
           files.map(node => (
-            <FileNode 
-              key={node.path} 
-              node={node} 
-              level={0} 
+            <FileNode
+              key={node.path}
+              node={node}
+              level={0}
               onSelect={onFileSelect}
               fetchFiles={fetchFiles}
             />

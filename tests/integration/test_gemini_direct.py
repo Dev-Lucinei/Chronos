@@ -7,6 +7,7 @@ load_dotenv()
 
 key = os.getenv("GEMINI_API_KEY")
 import pytest
+
 if not key:
     pytest.skip("GEMINI_API_KEY not set or using dummy key")
 
@@ -15,7 +16,7 @@ genai.configure(api_key=key)
 print("🔍 Listando modelos disponíveis...\n")
 models = []
 for m in genai.list_models():
-    if 'generateContent' in m.supported_generation_methods:
+    if "generateContent" in m.supported_generation_methods:
         models.append(m.name)
         print(f"✅ {m.name}")
 

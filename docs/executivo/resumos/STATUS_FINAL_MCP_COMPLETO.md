@@ -10,14 +10,14 @@
 - **Ferramentas**: 6 auto-aprovadas
 - **Teste**: ✅ echo_tool e analyze_quality funcionando
 
-#### 2. VS Code  
+#### 2. VS Code
 - **Arquivo**: `.vscode/mcp.json`
 - **Status**: ✅ Configurado
 - **Integração**: Google Gemini Extension, MCP Gallery
 - **Documentação**: Guia personalizado criado
 
 #### 3. Gemini CLI
-- **Arquivo**: `.gemini/settings.json` 
+- **Arquivo**: `.gemini/settings.json`
 - **Status**: ✅ Configurado e corrigido
 - **Protocolo**: MCP via stdio (corrigido de HTTP)
 - **Comando**: `gemini mcp tools agent-tools-toolkit`
@@ -35,7 +35,7 @@
 2. **analyze_quality** ✅ - Analisou 7480 arquivos Python no projeto
 3. **generate_documentation** ✅ - Geração de documentação estruturada
 4. **self_correction_tool** ✅ - Auto-correção de código
-5. **create_action_plan** ✅ - Criação de planos de ação  
+5. **create_action_plan** ✅ - Criação de planos de ação
 6. **analyze_architecture** ✅ - Análise de arquitetura
 
 ### 📋 Arquivos de Configuração Criados
@@ -119,7 +119,7 @@ Use echo_tool para testar "Kiro funcionando!"
 ```
 # Via Google Gemini Extension
 "Analyze code quality in src directory"
-"Generate documentation for this project"  
+"Generate documentation for this project"
 "Use echo_tool to test VS Code MCP"
 ```
 

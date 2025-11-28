@@ -13,9 +13,4 @@ from .state import ApplicationState
 from ..core.view import ConsoleView
 from .executor import ToolExecutor
 
-__all__ = [
-    'AgentPresenter',
-    'ApplicationState', 
-    'ConsoleView',
-    'ToolExecutor'
-]
+__all__ = ["AgentPresenter", "ApplicationState", "ConsoleView", "ToolExecutor"]

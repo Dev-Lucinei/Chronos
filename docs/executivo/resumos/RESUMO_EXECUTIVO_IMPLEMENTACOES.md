@@ -204,6 +204,6 @@ O Agent Tools Toolkit agora oferece uma experiência de classe mundial para dese
 
 ---
 
-*Resumo Executivo - Janeiro 2025*  
-*Agent Tools Toolkit v2.1.1*  
+*Resumo Executivo - Janeiro 2025*
+*Agent Tools Toolkit v2.1.1*
 *Status: Implementações Concluídas e Validadas*

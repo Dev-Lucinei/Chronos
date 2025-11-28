@@ -11,7 +11,7 @@ from unittest.mock import patch
 from agent_tools.methodology.spec_tool import generate_spec
 
 
-@patch('agent_tools.methodology.spec_tool.call_gemini')
+@patch("agent_tools.methodology.spec_tool.call_gemini")
 def test_generate_spec_success(mock_call_gemini):
     """
     Testa a geração de especificações bem-sucedida.
@@ -42,7 +42,7 @@ def test_generate_spec_empty_description():
         generate_spec(description)
 
 
-@patch('agent_tools.methodology.spec_tool.call_gemini', side_effect=Exception("API Error"))
+@patch("agent_tools.methodology.spec_tool.call_gemini", side_effect=Exception("API Error"))
 def test_generate_spec_api_error(mock_call_gemini):
     """
     Testa o tratamento de erro quando a chamada da API falha.
@@ -51,5 +51,7 @@ def test_generate_spec_api_error(mock_call_gemini):
     description = "um sistema de login"
 
     # Act & Assert
-    with pytest.raises(RuntimeError, match="Erro ao chamar a API Gemini para gerar especificações: API Error"):
+    with pytest.raises(
+        RuntimeError, match="Erro ao chamar a API Gemini para gerar especificações: API Error"
+    ):
         generate_spec(description)

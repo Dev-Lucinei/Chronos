@@ -5,58 +5,60 @@ Ferramenta de planejamento de projetos.
 from datetime import datetime, timedelta
 from pathlib import Path
 
-def create_project_plan(task_description: str, project_path: str = ".", duration_weeks: int = 8) -> str:
+
+def create_project_plan(
+    task_description: str, project_path: str = ".", duration_weeks: int = 8
+) -> str:
     """
     Cria um plano detalhado para um projeto de software.
-    
+
     Args:
         task_description: Descrição da tarefa ou projeto
         project_path: Caminho do projeto
         duration_weeks: Duração estimada em semanas
-        
+
     Returns:
         Plano de projeto estruturado
     """
     try:
         if not task_description.strip():
             return "❌ Erro: Descrição da tarefa é obrigatória"
-        
+
         # Calcula datas do projeto
         start_date = datetime.now()
         end_date = start_date + timedelta(weeks=duration_weeks)
-        
+
         # Gera plano estruturado
-        return _generate_project_plan(task_description, project_path, duration_weeks, start_date, end_date)
-        
+        return _generate_project_plan(
+            task_description, project_path, duration_weeks, start_date, end_date
+        )
+
     except Exception as e:
         return f"❌ Erro ao criar plano: {str(e)}"
+
 
 def estimate_project_effort(features: str, complexity: str = "medium") -> str:
     """
     Estima esforço necessário para um projeto baseado nas funcionalidades.
-    
+
     Args:
         features: Lista de funcionalidades do projeto
         complexity: Nível de complexidade (low, medium, high)
-        
+
     Returns:
         Estimativa de esforço detalhada
     """
     try:
         # Mapeia complexidade para multiplicadores
-        complexity_multipliers = {
-            "low": 1.0,
-            "medium": 1.5,
-            "high": 2.0
-        }
-        
+        complexity_multipliers = {"low": 1.0, "medium": 1.5, "high": 2.0}
+
         multiplier = complexity_multipliers.get(complexity.lower(), 1.5)
-        
+
         # Estima baseado no número de funcionalidades
-        feature_count = len([f for f in features.split('\n') if f.strip()])
+        feature_count = len([f for f in features.split("\n") if f.strip()])
         base_weeks = max(2, feature_count * 0.5)  # Mínimo 2 semanas
         estimated_weeks = int(base_weeks * multiplier)
-        
+
         return f"""📊 Estimativa de Esforço do Projeto
 
 🎯 **Funcionalidades Analisadas**: {feature_count}
@@ -67,7 +69,7 @@ def estimate_project_effort(features: str, complexity: str = "medium") -> str:
 
 #### **Fases do Projeto**:
 - **Planejamento e Design**: {max(1, estimated_weeks // 4)} semanas
-- **Desenvolvimento**: {max(2, estimated_weeks // 2)} semanas  
+- **Desenvolvimento**: {max(2, estimated_weeks // 2)} semanas
 - **Testes e Validação**: {max(1, estimated_weeks // 4)} semanas
 - **Deploy e Documentação**: 1 semana
 
@@ -90,16 +92,23 @@ def estimate_project_effort(features: str, complexity: str = "medium") -> str:
 - Manter comunicação constante com stakeholders
 
 Estimativa gerada com base em {feature_count} funcionalidades e complexidade {complexity}."""
-        
+
     except Exception as e:
         return f"❌ Erro na estimativa: {str(e)}"
 
-def _generate_project_plan(task_description: str, project_path: str, duration_weeks: int, start_date: datetime, end_date: datetime) -> str:
+
+def _generate_project_plan(
+    task_description: str,
+    project_path: str,
+    duration_weeks: int,
+    start_date: datetime,
+    end_date: datetime,
+) -> str:
     """Gera plano de projeto detalhado."""
-    
+
     # Calcula marcos do projeto
     milestones = _calculate_milestones(start_date, duration_weeks)
-    
+
     plan = f"""🎯 Plano de Projeto Detalhado
 
 ## 📋 Informações Gerais
@@ -240,55 +249,56 @@ def _generate_project_plan(task_description: str, project_path: str, duration_we
 ✅ **Plano de projeto criado com sucesso!**
 Adapte as datas e atividades conforme necessário para seu contexto específico.
 """
-    
+
     return plan
+
 
 def _calculate_milestones(start_date: datetime, duration_weeks: int) -> dict:
     """Calcula marcos do projeto baseado na duração."""
-    
+
     # Distribui as semanas pelas fases
     planning_weeks = max(1, duration_weeks // 4)
     design_weeks = max(1, duration_weeks // 4)
     development_weeks = max(2, duration_weeks // 2)
     testing_weeks = max(1, duration_weeks // 4)
     deployment_weeks = 1
-    
+
     current_date = start_date
-    
+
     milestones = {}
-    
+
     # Fase de planejamento
-    milestones['planning'] = {
-        'start': current_date.strftime('%d/%m'),
-        'end': (current_date + timedelta(weeks=planning_weeks)).strftime('%d/%m')
+    milestones["planning"] = {
+        "start": current_date.strftime("%d/%m"),
+        "end": (current_date + timedelta(weeks=planning_weeks)).strftime("%d/%m"),
     }
     current_date += timedelta(weeks=planning_weeks)
-    
+
     # Fase de design
-    milestones['design'] = {
-        'start': current_date.strftime('%d/%m'),
-        'end': (current_date + timedelta(weeks=design_weeks)).strftime('%d/%m')
+    milestones["design"] = {
+        "start": current_date.strftime("%d/%m"),
+        "end": (current_date + timedelta(weeks=design_weeks)).strftime("%d/%m"),
     }
     current_date += timedelta(weeks=design_weeks)
-    
+
     # Fase de desenvolvimento
-    milestones['development'] = {
-        'start': current_date.strftime('%d/%m'),
-        'end': (current_date + timedelta(weeks=development_weeks)).strftime('%d/%m')
+    milestones["development"] = {
+        "start": current_date.strftime("%d/%m"),
+        "end": (current_date + timedelta(weeks=development_weeks)).strftime("%d/%m"),
     }
     current_date += timedelta(weeks=development_weeks)
-    
+
     # Fase de testes
-    milestones['testing'] = {
-        'start': current_date.strftime('%d/%m'),
-        'end': (current_date + timedelta(weeks=testing_weeks)).strftime('%d/%m')
+    milestones["testing"] = {
+        "start": current_date.strftime("%d/%m"),
+        "end": (current_date + timedelta(weeks=testing_weeks)).strftime("%d/%m"),
     }
     current_date += timedelta(weeks=testing_weeks)
-    
+
     # Fase de deployment
-    milestones['deployment'] = {
-        'start': current_date.strftime('%d/%m'),
-        'end': (current_date + timedelta(weeks=deployment_weeks)).strftime('%d/%m')
+    milestones["deployment"] = {
+        "start": current_date.strftime("%d/%m"),
+        "end": (current_date + timedelta(weeks=deployment_weeks)).strftime("%d/%m"),
     }
-    
+
     return milestones

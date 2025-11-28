@@ -18,11 +18,11 @@ const Layout = () => {
     const saved = localStorage.getItem('ide_showTerminal');
     return saved !== null ? JSON.parse(saved) : true;
   });
-  
+
   // Layout Dimensions State
   const [sidebarWidth, setSidebarWidth] = useState(() => parseInt(localStorage.getItem('ide_sidebarWidth')) || 250);
   const [terminalHeight, setTerminalHeight] = useState(() => parseInt(localStorage.getItem('ide_terminalHeight')) || 200);
-  
+
   // Tab System State
   const [openEditors, setOpenEditors] = useState(() => {
     const saved = localStorage.getItem('ide_openEditors');
@@ -49,7 +49,7 @@ const Layout = () => {
     if (activeEditorId) localStorage.setItem('ide_activeEditorId', activeEditorId);
     else localStorage.removeItem('ide_activeEditorId');
   }, [activeEditorId]);
-  
+
   // Save dimensions on change (debounced ideally, but simple effect works for now)
   useEffect(() => localStorage.setItem('ide_sidebarWidth', sidebarWidth), [sidebarWidth]);
   useEffect(() => localStorage.setItem('ide_terminalHeight', terminalHeight), [terminalHeight]);
@@ -79,7 +79,7 @@ const Layout = () => {
   const handleCloseTab = (tabId) => {
     const newEditors = openEditors.filter(tab => tab.tabId !== tabId);
     setOpenEditors(newEditors);
-    
+
     if (activeEditorId === tabId) {
       if (newEditors.length > 0) {
         setActiveEditorId(newEditors[newEditors.length - 1].tabId);
@@ -145,30 +145,30 @@ const Layout = () => {
     <div className="layout-container">
       <Header onAction={setActiveView} onToggleSidebar={toggleSidebar} />
       <div className="main-area">
-        <ActivityBar 
-          activeView={activeView} 
+        <ActivityBar
+          activeView={activeView}
           onViewSelect={setActiveView}
         />
-        
+
         {isSidebarVisible && (
           <div style={{ width: sidebarWidth, display: 'flex', flexDirection: 'column' }}>
             <ErrorBoundary componentName="SidePanel">
-              <SidePanel 
-                activeView={activeView} 
-                onSelectTool={handleSelectTool} 
+              <SidePanel
+                activeView={activeView}
+                onSelectTool={handleSelectTool}
                 onFileSelect={handleSelectFile}
               />
             </ErrorBoundary>
           </div>
         )}
-        
+
         {isSidebarVisible && (
           <div className="resizer-vertical" onMouseDown={startResizingSidebar} />
         )}
 
         <div className="content-area">
           <ErrorBoundary componentName="Editor">
-            <Editor 
+            <Editor
               openEditors={openEditors}
               activeEditorId={activeEditorId}
               onSelectTab={handleSelectTab}
@@ -198,7 +198,7 @@ const Layout = () => {
         </div>
       </div>
       <StatusBar onToggleTerminal={() => setShowTerminal(!showTerminal)} />
-      <AIResultPanel 
+      <AIResultPanel
         isOpen={showAiResult}
         onClose={() => setShowAiResult(false)}
         result={aiResult}

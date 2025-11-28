@@ -12,10 +12,10 @@ Write-Host "Modo: $(if ($DryRun) { 'DRY RUN (simulacao)' } else { 'EXECUCAO REAL
 # Funcao para mover arquivo com verificacao
 function Move-FileWithCheck {
     param($Source, $Destination)
-    
+
     if (Test-Path $Source) {
         $destDir = Split-Path $Destination -Parent
-        
+
         # Criar diretorio de destino se nao existir
         if (-not (Test-Path $destDir)) {
             if (-not $DryRun) {
@@ -23,7 +23,7 @@ function Move-FileWithCheck {
             }
             Write-Host "Criando diretorio: $destDir" -ForegroundColor Green
         }
-        
+
         # Mover arquivo
         if (-not $DryRun) {
             if (Test-Path $Destination) {
@@ -32,7 +32,7 @@ function Move-FileWithCheck {
             }
             Move-Item $Source $Destination -Force
         }
-        
+
         Write-Host "Movendo: $Source -> $Destination" -ForegroundColor Cyan
         return $true
     } else {
@@ -108,7 +108,7 @@ Write-Host "`nLimpando arquivos temporarios..." -ForegroundColor Magenta
 # Arquivos temporarios que podem ser removidos
 $tempFiles = @(
     "README_gerado.md",
-    "commit_msg.txt", 
+    "commit_msg.txt",
     "agent_output.log",
     "pytest.log",
     "STRUCTURE_PROPOSAL.md"
@@ -140,7 +140,7 @@ Write-Host "`nCriando arquivos __init__.py necessarios..." -ForegroundColor Mage
 $initFiles = @(
     "src/agent_tools/__init__.py",
     "src/agent_tools/core/__init__.py",
-    "src/agent_tools/methodology/__init__.py", 
+    "src/agent_tools/methodology/__init__.py",
     "src/agent_tools/optimization/__init__.py",
     "src/agent_tools/tools/__init__.py",
     "src/agent_tools/utils/__init__.py",
@@ -173,7 +173,7 @@ foreach ($initFile in $initFiles) {
 Write-Host "`nRESUMO DA REORGANIZACAO:" -ForegroundColor Green
 Write-Host "=========================" -ForegroundColor Gray
 Write-Host "Arquivos movidos: $movedCount" -ForegroundColor Cyan
-Write-Host "Arquivos removidos: $removedCount" -ForegroundColor Red  
+Write-Host "Arquivos removidos: $removedCount" -ForegroundColor Red
 Write-Host "Arquivos __init__.py criados: $createdCount" -ForegroundColor Green
 
 if ($DryRun) {

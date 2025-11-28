@@ -30,16 +30,16 @@ O agente precisa de lógica para detectar arquivos mencionados pelo usuário:
 ```python
 def _extract_file_content_if_needed(self, parameters: dict) -> dict:
     """Detecta se parâmetros contêm nomes de arquivo e carrega o conteúdo."""
-    
+
     # Para validate_implementation, verificar se implementation_code é um arquivo
     if 'implementation_code' in parameters:
         code_param = parameters['implementation_code']
-        
+
         # Detectar se é um nome de arquivo
-        if (isinstance(code_param, str) and 
+        if (isinstance(code_param, str) and
             len(code_param) < 100 and  # Nomes de arquivo são curtos
             ('.' in code_param and code_param.endswith('.py'))):
-            
+
             # Tentar ler o arquivo
             try:
                 file_path = f"src/agent_tools/methodology/{code_param}"
@@ -59,7 +59,7 @@ def _extract_file_content_if_needed(self, parameters: dict) -> dict:
                         continue
                 else:
                     logging.warning(f"Arquivo {code_param} não encontrado")
-    
+
     return parameters
 ```
 
@@ -70,14 +70,14 @@ Adicionar lógica específica para `validate_implementation`:
 elif intent == 'validate_implementation':
     # Extrair arquivo mencionado
     import re
-    
+
     # Procurar por arquivos .py mencionados
     file_pattern = r'`([^`]+\.py)`|"([^"]+\.py)"|\'([^\']+\.py)\'|(\w+\.py)'
     file_match = re.search(file_pattern, user_input)
-    
+
     if file_match:
         filename = next(group for group in file_match.groups() if group)
-        
+
         # Tentar ler o arquivo
         file_paths = [
             filename,
@@ -85,17 +85,17 @@ elif intent == 'validate_implementation':
             f"src/agent_tools/tools/{filename}",
             f"src/{filename}"
         ]
-        
+
         for file_path in file_paths:
             try:
                 with open(file_path, 'r', encoding='utf-8') as f:
                     parameters['implementation_code'] = f.read()
-                
+
                 # Extrair descrição da tarefa do comando
                 task_desc = f"Validar implementação da ferramenta {filename}"
                 if 'requisitos' in user_input.lower():
                     task_desc += " conforme requisitos documentados"
-                
+
                 parameters['task_description'] = task_desc
                 break
             except FileNotFoundError:

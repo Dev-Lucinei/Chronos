@@ -305,16 +305,16 @@ mark {
         flex-direction: column;
         gap: 1rem;
     }
-    
+
     .content-wrapper {
         grid-template-columns: 1fr;
     }
-    
+
     .sidebar {
         order: 2;
         position: static; /* Remove sticky em mobile */
     }
-    
+
     .search-box input {
         min-width: 150px;
     }

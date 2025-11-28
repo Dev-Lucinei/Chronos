@@ -68,7 +68,7 @@ project_plan:
           estimated_hours: 8
           dependencies: ["T2.3"]
           priority: "high"
-        - id: "T2.5" 
+        - id: "T2.5"
           description: "Criar testes de integração para o servidor MCP e as ferramentas integradas."
           deliverable: "Suite de testes de integração para MCP."
           estimated_hours: 10

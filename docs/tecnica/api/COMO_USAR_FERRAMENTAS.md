@@ -213,12 +213,12 @@ try:
     resultado = execute_safely(codigo)
     if not resultado.success:
         print(f"Erro: {resultado.error}")
-        
+
         # Tentar correção
         correcao = auto_correct(resultado.error, codigo)
         if correcao.overall_confidence > 0.5:
             codigo_corrigido = correcao.corrected_code
-            
+
 except Exception as e:
     print(f"Erro inesperado: {e}")
 ```

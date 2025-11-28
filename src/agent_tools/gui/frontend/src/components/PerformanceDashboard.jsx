@@ -4,7 +4,7 @@ import './PerformanceDashboard.css';
 
 /**
  * Dashboard visual para exibir métricas de performance em tempo real
- * 
+ *
  * Exibe:
  * - FPS atual e gráfico histórico
  * - Latência média
@@ -15,8 +15,8 @@ import './PerformanceDashboard.css';
 const PerformanceDashboard = ({ enabled = true, compact = false }) => {
   const [isVisible, setIsVisible] = useState(true);
   const [operationLog, setOperationLog] = useState([]);
-  
-  const metrics = usePerformanceMonitor({ 
+
+  const metrics = usePerformanceMonitor({
     enabled: enabled && isVisible,
     sampleInterval: 1000,
     jankThreshold: 50,
@@ -54,7 +54,7 @@ const PerformanceDashboard = ({ enabled = true, compact = false }) => {
 
   if (!isVisible) {
     return (
-      <button 
+      <button
         className="perf-dashboard-toggle"
         onClick={() => setIsVisible(true)}
         title="Abrir Dashboard de Performance (Ctrl+Shift+P)"
@@ -98,7 +98,7 @@ const PerformanceDashboard = ({ enabled = true, compact = false }) => {
           stroke={status.color}
           strokeWidth="2"
         />
-        <line x1="0" y1={height * 0.6} x2={width} y2={height * 0.6} 
+        <line x1="0" y1={height * 0.6} x2={width} y2={height * 0.6}
               stroke="#666" strokeWidth="1" strokeDasharray="2,2" />
       </svg>
     );
@@ -125,7 +125,7 @@ const PerformanceDashboard = ({ enabled = true, compact = false }) => {
     <div className="perf-dashboard">
       <div className="perf-header">
         <h3>Performance Monitor</h3>
-        <button 
+        <button
           className="perf-close"
           onClick={() => setIsVisible(false)}
           title="Fechar (Ctrl+Shift+P)"
@@ -139,7 +139,7 @@ const PerformanceDashboard = ({ enabled = true, compact = false }) => {
         <div className="perf-metric">
           <div className="perf-metric-header">
             <span className="perf-metric-label">FPS</span>
-            <span 
+            <span
               className="perf-metric-value"
               style={{ color: status.color }}
             >
@@ -159,7 +159,7 @@ const PerformanceDashboard = ({ enabled = true, compact = false }) => {
         <div className="perf-metric">
           <div className="perf-metric-header">
             <span className="perf-metric-label">Latência</span>
-            <span 
+            <span
               className="perf-metric-value"
               style={{ color: avgLatency < 200 ? '#4caf50' : avgLatency < 500 ? '#ffc107' : '#f44336' }}
             >
@@ -181,9 +181,9 @@ const PerformanceDashboard = ({ enabled = true, compact = false }) => {
               </span>
             </div>
             <div className="perf-metric-bar">
-              <div 
+              <div
                 className="perf-metric-bar-fill"
-                style={{ 
+                style={{
                   width: `${(memoryUsage.usedJSHeapSize / memoryUsage.limit) * 100}%`,
                   backgroundColor: memoryUsage.usedJSHeapSize / memoryUsage.limit > 0.8 ? '#f44336' : '#4caf50'
                 }}
@@ -211,7 +211,7 @@ const PerformanceDashboard = ({ enabled = true, compact = false }) => {
             {operationLog.map((op, i) => (
               <div key={i} className="perf-operation">
                 <span className="perf-operation-name">{op.name}</span>
-                <span 
+                <span
                   className="perf-operation-duration"
                   style={{ color: op.duration > 500 ? '#f44336' : op.duration > 200 ? '#ffc107' : '#4caf50' }}
                 >

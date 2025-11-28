@@ -13,9 +13,10 @@ from textwrap import dedent
 from typing import Dict, Any
 
 # Adiciona o diretório pai ao path para permitir a importação de gemini_api
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 from ..api.gemini_api import call_gemini
+
 
 def analyze_impact(requirements_content: str, codebase_context: str) -> Dict[str, Any]:
     """
@@ -31,7 +32,8 @@ def analyze_impact(requirements_content: str, codebase_context: str) -> Dict[str
     if not requirements_content:
         raise ValueError("O conteúdo dos requisitos não pode ser vazio.")
 
-    prompt = dedent(f"""
+    prompt = dedent(
+        f"""
         Você é um Arquiteto de Software Sênior e especialista em Análise de Impacto Sistêmico (AIS).
         Sua tarefa é analisar um documento de requisitos e, se fornecido, o contexto de um código-fonte para prever o impacto das mudanças.
 
@@ -62,22 +64,23 @@ def analyze_impact(requirements_content: str, codebase_context: str) -> Dict[str
         ---
         {codebase_context if codebase_context else "Nenhum contexto de código-fonte fornecido. Baseie a análise apenas nos requisitos."}
         ---
-    """)
+    """
+    )
 
     try:
         response_text = call_gemini(prompt)
-        
+
         # Limpar resposta se estiver envolvida em blocos de código markdown
         cleaned_response = response_text.strip()
-        if cleaned_response.startswith('```json'):
+        if cleaned_response.startswith("```json"):
             cleaned_response = cleaned_response[7:]  # Remove ```json
-        if cleaned_response.startswith('```'):
-            cleaned_response = cleaned_response[3:]   # Remove ```
-        if cleaned_response.endswith('```'):
+        if cleaned_response.startswith("```"):
+            cleaned_response = cleaned_response[3:]  # Remove ```
+        if cleaned_response.endswith("```"):
             cleaned_response = cleaned_response[:-3]  # Remove ``` final
-        
+
         cleaned_response = cleaned_response.strip()
-        
+
         return json.loads(cleaned_response)
     except json.JSONDecodeError as e:
         raise RuntimeError(f"A resposta da API não foi um JSON válido: {response_text}") from e

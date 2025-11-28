@@ -1,11 +1,11 @@
 # Dependências para auto_correct_tool.py
-# 
+#
 # Este arquivo lista todas as dependências necessárias para o funcionamento
 # completo da ferramenta de auto-correção de código.
 
 # Dependências principais (já incluídas no Python)
 # ast - Análise de árvore sintática abstrata (built-in)
-# re - Expressões regulares (built-in) 
+# re - Expressões regulares (built-in)
 # logging - Sistema de logging (built-in)
 # typing - Anotações de tipo (built-in Python 3.5+)
 # textwrap - Formatação de texto (built-in)

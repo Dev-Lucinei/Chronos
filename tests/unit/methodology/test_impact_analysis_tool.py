@@ -12,7 +12,7 @@ from unittest.mock import patch
 from agent_tools.methodology.impact_analysis_tool import analyze_impact
 
 
-@patch('agent_tools.methodology.impact_analysis_tool.call_gemini')
+@patch("agent_tools.methodology.impact_analysis_tool.call_gemini")
 def test_analyze_impact_success(mock_call_gemini):
     """
     Testa a análise de impacto bem-sucedida com uma resposta JSON válida.
@@ -22,7 +22,7 @@ def test_analyze_impact_success(mock_call_gemini):
         "direct_impact": ["main.py"],
         "indirect_impact": ["tests/test_main.py"],
         "risk_level": "medium",
-        "testing_strategy": "Criar testes de unidade."
+        "testing_strategy": "Criar testes de unidade.",
     }
     mock_call_gemini.return_value = json.dumps(mock_response_dict)
     requirements = "Adicionar uma nova função."
@@ -49,16 +49,20 @@ def test_analyze_impact_empty_requirements():
         analyze_impact(requirements, codebase_context)
 
 
-@patch('agent_tools.methodology.impact_analysis_tool.call_gemini', side_effect=Exception("API Error"))
+@patch(
+    "agent_tools.methodology.impact_analysis_tool.call_gemini", side_effect=Exception("API Error")
+)
 def test_analyze_impact_api_error(mock_call_gemini):
     """
     Testa o tratamento de erro quando a chamada da API falha.
     """
-    with pytest.raises(RuntimeError, match="Erro ao chamar a API Gemini para análise de impacto: API Error"):
+    with pytest.raises(
+        RuntimeError, match="Erro ao chamar a API Gemini para análise de impacto: API Error"
+    ):
         analyze_impact("Requisitos válidos", "Contexto")
 
 
-@patch('agent_tools.methodology.impact_analysis_tool.call_gemini')
+@patch("agent_tools.methodology.impact_analysis_tool.call_gemini")
 def test_analyze_impact_invalid_json(mock_call_gemini):
     """
     Testa o tratamento de erro quando a API retorna uma string que não é um JSON válido.
@@ -71,14 +75,14 @@ def test_analyze_impact_invalid_json(mock_call_gemini):
         analyze_impact("Requisitos válidos", "Contexto")
 
 
-@patch('agent_tools.methodology.impact_analysis_tool.call_gemini')
+@patch("agent_tools.methodology.impact_analysis_tool.call_gemini")
 def test_analyze_impact_no_codebase_context(mock_call_gemini):
     """
     Testa a análise de impacto quando nenhum contexto de código é fornecido.
     """
     # Arrange
     mock_call_gemini.return_value = json.dumps({"risk_level": "low"})
-    
+
     # Act
     analyze_impact("Requisitos válidos", "")
     # Assert

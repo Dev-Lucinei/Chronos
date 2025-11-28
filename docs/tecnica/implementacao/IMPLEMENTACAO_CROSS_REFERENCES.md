@@ -91,7 +91,7 @@ jaccard = len(intersection) / len(union)
 
 # Boosts por relacionamento
 category_boost = 0.2 if mesma_categoria else 0.0
-type_boost = 0.1 if mesmo_tipo else 0.0  
+type_boost = 0.1 if mesmo_tipo else 0.0
 dependency_boost = 0.3 if tem_dependencia else 0.0
 
 # Score final
@@ -107,7 +107,7 @@ similarity = min(1.0, jaccard + boosts)
 ### Referenced Documents
 - [Documento Referenciado](path/to/doc.md)
 
-### Referenced By  
+### Referenced By
 - [Documento que Referencia](path/to/source.md)
 
 ### Related Documents
@@ -137,7 +137,7 @@ similarity = min(1.0, jaccard + boosts)
 ### Testes Realizados
 
 ✅ **Detecção de Links Explícitos**: Markdown e referências de arquivos
-✅ **Análise de Similaridade**: Algoritmo de palavras-chave compartilhadas  
+✅ **Análise de Similaridade**: Algoritmo de palavras-chave compartilhadas
 ✅ **Referências Bidirecionais**: Sistema completo de backlinks
 ✅ **Integração com Portal**: Cross-references automáticos em páginas
 ✅ **Geração de Relatórios**: Estatísticas e exportação de dados
@@ -156,7 +156,7 @@ similarity = min(1.0, jaccard + boosts)
 feat: implementar sistema de cross-references para documentação
 
 - Adicionar CrossReferenceSystem para detecção automática de links
-- Implementar referências bidirecionais e backlinks  
+- Implementar referências bidirecionais e backlinks
 - Criar sugestões de documentos relacionados baseadas em similaridade
 - Integrar cross-references ao DocumentationPortal
 - Adicionar CrossReferenceManager para operações de alto nível

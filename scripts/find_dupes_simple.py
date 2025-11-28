@@ -9,13 +9,15 @@ from pathlib import Path
 from collections import defaultdict
 import json
 
+
 def hash_file(path):
     """Hash MD5 de arquivo."""
     try:
-        with open(path, 'rb') as f:
+        with open(path, "rb") as f:
             return hashlib.md5(f.read()).hexdigest()
     except:
         return None
+
 
 # Analisar apenas src/agent_tools
 root = Path("src/agent_tools")
@@ -24,7 +26,7 @@ hashes = defaultdict(list)
 print(f"🔍 Analisando arquivos Python em {root}...")
 
 for py_file in root.rglob("*.py"):
-    if '__pycache__' in str(py_file):
+    if "__pycache__" in str(py_file):
         continue
     h = hash_file(py_file)
     if h:
@@ -47,7 +49,7 @@ if dups:
         print()
 
 # Salvar JSON
-with open("duplicates_simple.json", 'w') as f:
-    json.dump({'groups': [{'files': files} for files in dups.values()]}, f, indent=2)
+with open("duplicates_simple.json", "w") as f:
+    json.dump({"groups": [{"files": files} for files in dups.values()]}, f, indent=2)
 
 print(f"✅ Relatório salvo em duplicates_simple.json")
