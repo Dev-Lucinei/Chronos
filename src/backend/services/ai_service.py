@@ -2,7 +2,12 @@ import logging
 import os
 from typing import Optional, Dict, Any
 from ...agent_tools.api.ai_provider_manager import AIProviderManager
-from ...agent_tools.api.providers import GeminiProvider, GroqProvider, OllamaProvider
+from ...agent_tools.api.providers import GeminiProvider, GroqProvider
+try:
+    from ...agent_tools.api.providers import OllamaProvider
+    OLLAMA_AVAILABLE = True
+except ImportError:
+    OLLAMA_AVAILABLE = False
 
 logger = logging.getLogger(__name__)
 
@@ -19,8 +24,11 @@ class AIService:
         providers = [
             GeminiProvider(),   # Primeiro tenta Gemini (com múltiplas chaves)
             GroqProvider(),     # Fallback para Groq (grátis, rápido)
-            OllamaProvider(),   # Fallback para Ollama (local)
         ]
+        
+        # Adicionar Ollama apenas se disponível
+        if OLLAMA_AVAILABLE:
+            providers.append(OllamaProvider())
         
         self.provider_manager = AIProviderManager(providers)
         logger.info("AIService initialized with multi-provider fallback")
