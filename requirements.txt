@@ -99,3 +99,6 @@ rich==13.7.0
 # Git operations and property-based testing for smart commit tool
 gitpython>=3.1.40
 hypothesis>=6.92.0
+
+# Code quality and pre-commit hooks
+pre-commit>=4.5.0

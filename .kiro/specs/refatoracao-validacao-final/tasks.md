@@ -102,7 +102,11 @@
 
 
 
-- [ ] 3. Adicionar métodos de serialização aos Models
+- [x] 3. Adicionar métodos de serialização aos Models
+
+
+
+
 
   - Implementar `to_dict()` em Entity
   - Implementar `to_dict()` em HistoryEntry
@@ -111,7 +115,8 @@
 
   - _Requisitos: 3.1, 3.2, 3.3, 3.4_
 
-- [ ] 3.1 Implementar serialização em Entity
+- [x] 3.1 Implementar serialização em Entity
+
   - Adicionar método `to_dict()` em Entity
   - Incluir todos os campos (name, entity_type, value, relevance_score)
   - Adicionar tratamento de erros
@@ -119,7 +124,8 @@
   - Adicionar docstring
   - _Requisitos: 3.1_
 
-- [ ] 3.2 Implementar serialização em HistoryEntry
+- [x] 3.2 Implementar serialização em HistoryEntry
+
   - Adicionar método `to_dict()` em HistoryEntry
   - Incluir todos os campos (content, role, session_id, timestamp, entities, etc)
 
@@ -127,7 +133,8 @@
   - Adicionar tratamento de erros
   - _Requisitos: 3.2_
 
-- [ ] 3.3 Implementar serialização em ConversationContext
+- [x] 3.3 Implementar serialização em ConversationContext
+
   - Adicionar método `to_dict()` em ConversationContext
 
   - Incluir todos os campos relevantes
@@ -137,13 +144,16 @@
 
 
 
-- [ ] 3.4 Refatorar export_conversation
+- [x] 3.4 Refatorar export_conversation
+
   - Modificar `export_conversation()` para usar `context.to_dict()`
   - Remover lógica de serialização manual
   - Simplificar código
   - _Requisitos: 2.4, 3.4_
 
-- [ ] 3.5 Criar testes para serialização
+- [x] 3.5 Criar testes para serialização
+
+
   - Escrever teste unitário para `Entity.to_dict()`
   - Escrever teste unitário para `HistoryEntry.to_dict()`
   - Escrever teste unitário para `ConversationContext.to_dict()`
@@ -154,7 +164,11 @@
 
 ### Dia 9: Setup CI/CD (6h)
 
-- [ ] 4. Configurar Pre-commit Hooks
+- [x] 4. Configurar Pre-commit Hooks
+
+
+
+
   - Criar arquivo `.pre-commit-config.yaml`
   - Configurar hooks básicos (trailing-whitespace, end-of-file-fixer)
   - Configurar black para formatação automática
@@ -162,7 +176,9 @@
   - Testar instalação e execução dos hooks
   - _Requisitos: 4.1, 4.2, 4.3, 4.4, 4.5_
 
-- [ ] 4.1 Criar configuração de pre-commit
+
+- [x] 4.1 Criar configuração de pre-commit
+
   - Criar arquivo `.pre-commit-config.yaml` na raiz do projeto
   - Adicionar repo pre-commit-hooks com trailing-whitespace, end-of-file-fixer
   - Adicionar repo black para formatação
@@ -170,7 +186,9 @@
   - Configurar versões e argumentos
   - _Requisitos: 4.1, 4.3, 4.4_
 
-- [ ] 4.2 Testar e validar pre-commit hooks
+
+- [x] 4.2 Testar e validar pre-commit hooks
+
   - Instalar pre-commit: `pip install pre-commit`
   - Executar: `pre-commit install`
   - Testar com commit de teste
