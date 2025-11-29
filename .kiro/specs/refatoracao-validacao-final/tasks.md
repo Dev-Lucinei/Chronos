@@ -302,7 +302,12 @@
 
 ### Dia 10: Testes e Docs (4h)
 
-- [ ] 7. Expandir Suite de Testes
+- [x] 7. Expandir Suite de Testes
+
+
+
+
+
   - Criar testes unitários para módulos sem cobertura
   - Criar testes de integração para fluxos principais
   - Configurar pytest com coverage
@@ -310,7 +315,9 @@
   - Atingir mínimo de 70% de cobertura geral
   - _Requisitos: 7.1, 7.2, 7.3, 7.4, 7.5_
 
-- [ ] 7.1 Criar testes unitários adicionais
+- [x] 7.1 Criar testes unitários adicionais
+
+
   - Identificar módulos com cobertura < 70%
   - Escrever testes para view.py (meta: 85%)
   - Escrever testes para conversation_manager.py (meta: 82%)
@@ -318,14 +325,18 @@
   - Seguir padrão Arrange-Act-Assert
   - _Requisitos: 7.1_
 
-- [ ] 7.2 Criar testes de integração
+
+- [x] 7.2 Criar testes de integração
+
   - Escrever teste de fluxo completo de conversa
   - Escrever teste de integração View + ConversationManager
   - Escrever teste de serialização end-to-end
   - Validar que refatorações não quebraram funcionalidade
   - _Requisitos: 7.3_
 
-- [ ] 7.3 Configurar pytest com coverage
+
+- [x] 7.3 Configurar pytest com coverage
+
   - Atualizar pytest.ini com configurações de coverage
   - Configurar geração de relatório HTML
   - Configurar geração de relatório terminal
